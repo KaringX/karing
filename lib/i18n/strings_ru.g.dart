@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Использовать удаленные ресурсы';
 	@override String get autoAppendRegion => 'Автоматически добавлять основные правила';
 	@override String get autoSelect => 'Автовыбор';
+	@override String get tailscaleCreateConfirm => 'Создать конфигурацию Tailscale?\n\nСозданная конфигурация Tailscale при подключении VPN автоматически добавит правила маршрутизации\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Игнорировать [фронт/цепные] прокси-серверы';
 	@override String get autoSelectServerInterval => 'Интервал проверок задержки';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Текущий интервал проверки работоспособности сервера';
@@ -628,6 +629,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get save => 'Сохранить';
 	@override String get ok => 'Ок';
 	@override String get cancel => 'Закрыть';
+	@override String get announce => 'Объявление';
 	@override String get feedback => 'Обратная связь';
 	@override String get feedbackContent => 'Содержание';
 	@override String get feedbackContentHit => 'Не более 500 символов';
@@ -1126,6 +1128,7 @@ extension on TranslationsRu {
 			'SettingsScreen.useRomoteRes' => 'Использовать удаленные ресурсы',
 			'SettingsScreen.autoAppendRegion' => 'Автоматически добавлять основные правила',
 			'SettingsScreen.autoSelect' => 'Автовыбор',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Создать конфигурацию Tailscale?\n\nСозданная конфигурация Tailscale при подключении VPN автоматически добавит правила маршрутизации\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Игнорировать [фронт/цепные] прокси-серверы',
 			'SettingsScreen.autoSelectServerInterval' => 'Интервал проверок задержки',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Текущий интервал проверки работоспособности сервера',
@@ -1276,6 +1279,7 @@ extension on TranslationsRu {
 			'meta.save' => 'Сохранить',
 			'meta.ok' => 'Ок',
 			'meta.cancel' => 'Закрыть',
+			'meta.announce' => 'Объявление',
 			'meta.feedback' => 'Обратная связь',
 			'meta.feedbackContent' => 'Содержание',
 			'meta.feedbackContentHit' => 'Не более 500 символов',
@@ -1494,10 +1498,10 @@ extension on TranslationsRu {
 			'meta.profileImport' => 'Импорт файла конфигурации',
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
-			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',
-			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',
+			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.',

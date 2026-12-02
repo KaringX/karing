@@ -42,7 +42,8 @@ class _AddProfileByImportFromFileScreenState
 
   final _textControllerRemark = TextEditingController();
   bool _loading = false;
-  bool preferOutboundDns = false;
+  bool _preferOutboundDns = true;
+  bool _removeRealityX25519MLKEM768 = true;
   bool _keepDiversionRules = false;
   bool _testLatencyAutoRemove = false;
   ProxyFilter _proxyFilter = ProxyFilter();
@@ -85,9 +86,10 @@ class _AddProfileByImportFromFileScreenState
       _filePath,
       widget.type,
       _proxyFilter,
-      preferOutboundDns,
+      _preferOutboundDns,
       _keepDiversionRules,
       _testLatencyAutoRemove,
+      _removeRealityX25519MLKEM768,
     );
     if (error == null) {
       ServerManager.setDirty(true);
@@ -328,9 +330,33 @@ class _AddProfileByImportFromFileScreenState
       GroupItemOptions(
         switchOptions: GroupItemSwitchOptions(
           name: tcontext.meta.preferOutboundDNS,
-          switchValue: preferOutboundDns,
+          switchValue: _preferOutboundDns,
           onSwitch: (bool value) async {
-            preferOutboundDns = value;
+            _preferOutboundDns = value;
+            setState(() {});
+          },
+        ),
+      ),
+      GroupItemOptions(
+        switchOptions: GroupItemSwitchOptions(
+          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
+          switchValue: _removeRealityX25519MLKEM768,
+          tips:
+              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+          onSwitch: (bool value) async {
+            _removeRealityX25519MLKEM768 = value;
+            setState(() {});
+          },
+        ),
+      ),
+      GroupItemOptions(
+        switchOptions: GroupItemSwitchOptions(
+          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
+          switchValue: _removeRealityX25519MLKEM768,
+          tips:
+              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+          onSwitch: (bool value) async {
+            _removeRealityX25519MLKEM768 = value;
             setState(() {});
           },
         ),

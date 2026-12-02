@@ -36,7 +36,7 @@ class _UrlTestGroupCustomScreenState
 
   void _buildData() {
     _groupData.clear();
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     for (var urltest in item.urltests) {
       _groupData.add(Tuple2(urltest.remark, urltest.preProxy));
     }
@@ -265,7 +265,7 @@ class _UrlTestGroupCustomScreenState
           DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
           return false;
         }
-        ServerConfigGroupItem item = ServerManager.getCustomGroup();
+        ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
         for (var i in item.urltests) {
           if (i.remark == text) {
             DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
@@ -277,7 +277,7 @@ class _UrlTestGroupCustomScreenState
       },
     );
     if (text != null) {
-      ServerConfigGroupItem item = ServerManager.getCustomGroup();
+      ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
       ProxyUrltest urltest = ProxyUrltest();
       urltest.remark = text;
       item.urltests.add(urltest);
@@ -288,7 +288,7 @@ class _UrlTestGroupCustomScreenState
   }
 
   void onTapItem(String current) async {
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     ProxyUrltest? urltest;
     for (var ut in item.urltests) {
       if (ut.remark == current) {
@@ -398,7 +398,7 @@ class _UrlTestGroupCustomScreenState
           selected: groupItem.item1 == preProxy,
           onTap: () async {
             Navigator.of(context).pop();
-            ServerConfigGroupItem item = ServerManager.getCustomGroup();
+            ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
             for (var i in item.urltests) {
               if (i.remark == current) {
                 if (i.remark == groupItem.item1) {
@@ -459,7 +459,7 @@ class _UrlTestGroupCustomScreenState
           DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
           return false;
         }
-        ServerConfigGroupItem item = ServerManager.getCustomGroup();
+        ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
         for (var i in item.urltests) {
           if (i.remark == text) {
             DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
@@ -471,7 +471,7 @@ class _UrlTestGroupCustomScreenState
       },
     );
     if (current != text && text != null) {
-      ServerConfigGroupItem item = ServerManager.getCustomGroup();
+      ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
       for (var i in item.urltests) {
         if (i.preProxy == current) {
           i.preProxy = text;
@@ -491,7 +491,7 @@ class _UrlTestGroupCustomScreenState
   }
 
   void onTapDel(String current) {
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     for (var i in item.urltests) {
       if (i.preProxy == current) {
         i.preProxy = "";

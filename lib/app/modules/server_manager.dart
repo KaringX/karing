@@ -26,6 +26,7 @@ import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/ruleset_codes_utils.dart';
 import 'package:karing/app/utils/singbox_config_builder.dart';
 import 'package:karing/app/utils/singbox_dns.dart';
+import 'package:karing/app/utils/singbox_outbound.dart';
 import 'package:karing/app/utils/tag_gen.dart';
 import 'package:karing/app/utils/zip_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
@@ -83,6 +84,7 @@ class ServerConfig {
       item.index = 0;
       item.groupid = ServerManager.getCustomGroupId();
       item.type = SubscriptionLinkType.singbox;
+      item.editAble = false;
       items.insert(0, item);
     }
   }
@@ -231,13 +233,13 @@ class DiversionGroupConfig {
       items.add(item);
       if (item.groupid == ServerManager.getCustomGroupId()) {
         hasCustom = true;
-        item.editAble = true;
+        item.editAble = false;
       }
     }
     if (!hasCustom) {
       ServerDiversionGroupItem item = ServerDiversionGroupItem();
       item.groupid = ServerManager.getCustomGroupId();
-      item.editAble = true;
+      item.editAble = false;
       items.insert(0, item);
     }
     Set<String> exists = {};
@@ -612,6 +614,7 @@ class ServerManager {
               decryptPasswordAGE: item.decryptPasswordAGE,
               outboundDns: item.outboundDns,
               preferOutboundDns: item.preferOutboundDns,
+              removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
             );
           } catch (err, _) {
             Log.w(
@@ -701,7 +704,7 @@ class ServerManager {
     List<DiversionGroupSetting> newGroups = [];
     List<DiversionGroupSetting> customGroups = [];
     List<DiversionGroupSetting> finalGroups = [];
-    ServerConfigGroupItem? custom = getCustomGroup();
+    ServerConfigGroupItem? custom = getOrCreateCustomGroup();
 
     for (var group in _use.diversionGroup) {
       if (group.serverGroupId == ServerManager.getUrltestGroupId()) {
@@ -801,7 +804,7 @@ class ServerManager {
   getDiversionGroups() {
     List<Tuple3<DiversionRulesGroup, ProxyConfig, List<String>>>
     diversionGroups = [];
-    ServerConfigGroupItem? custom = getCustomGroup();
+    ServerConfigGroupItem? custom = getOrCreateCustomGroup();
     //ServerDiversionGroupItem? customDiversion = getDiversionCustomGroup();
     Set<String> exists = {};
     var diversionGroupResult = diversionGroupSorted();
@@ -910,7 +913,7 @@ class ServerManager {
     if (!exists) {
       ServerDiversionGroupItem item = ServerDiversionGroupItem();
       item.groupid = ServerManager.getCustomGroupId();
-      item.editAble = true;
+      item.editAble = false;
       _diversionGroupConfig.items.insert(0, item);
       return;
     }
@@ -1603,6 +1606,7 @@ class ServerManager {
     String decryptPasswordAGE = "",
     List<String> outboundDns = const [],
     bool preferOutboundDns = false,
+    bool removeRealityX25519MLKEM768 = true,
   }) async {
     ServerConfigGroupItem item = ServerConfigGroupItem();
     ServerDiversionGroupItem diversionGroupItem = ServerDiversionGroupItem();
@@ -1617,6 +1621,7 @@ class ServerManager {
     item.userAgentCompatibles = userAgentCompatibles.toList();
     item.xhwid = xhwid;
     item.site = website ?? "";
+    item.editAble = true;
     item.keepDiversionRules = keepDiversionRules;
     item.enableDiversionRules = enableDiversionRules;
     item.reloadAfterProfileUpdate = reloadAfterProfileUpdate;
@@ -1632,6 +1637,7 @@ class ServerManager {
     item.decryptPasswordAGE = decryptPasswordAGE;
     //item.outboundDns = outboundDns.toList();
     item.preferOutboundDns = preferOutboundDns;
+    item.removeRealityX25519MLKEM768 = removeRealityX25519MLKEM768;
     item.updateDuration = duration;
 
     diversionGroupItem.groupid = item.groupid;
@@ -1694,14 +1700,16 @@ class ServerManager {
         exist.isp = item.isp;
         exist.decryptPasswordAES = item.decryptPasswordAES;
         exist.decryptPasswordAGE = item.decryptPasswordAGE;
-        exist.preferOutboundDns = preferOutboundDns;
+        exist.preferOutboundDns = item.preferOutboundDns;
         exist.outboundDns = item.outboundDns.isNotEmpty
             ? item.outboundDns.toList()
             : outboundDns.toList();
+        exist.removeRealityX25519MLKEM768 = item.removeRealityX25519MLKEM768;
         if (duration != null) {
           exist.updateDuration = duration;
         }
         exist.traffic = item.traffic;
+        exist.announce = item.announce;
         exist.servers = item.servers;
         exist.updateTestLatencyList();
         break;
@@ -1814,6 +1822,7 @@ class ServerManager {
     SubscriptionLinkType type,
     ProxyFilter filter,
     bool preferOutboundDns,
+    bool removeRealityX25519MLKEM768,
     bool keepDiversionRules,
     bool testLatencyAutoRemove,
   ) async {
@@ -1845,6 +1854,7 @@ class ServerManager {
       null,
       null,
       preferOutboundDns: preferOutboundDns,
+      removeRealityX25519MLKEM768: removeRealityX25519MLKEM768,
     );
 
     return result.error;
@@ -1875,6 +1885,7 @@ class ServerManager {
     String decryptPasswordAGE = "",
     List<String> outboundDns = const [],
     bool preferOutboundDns = false,
+    bool removeRealityX25519MLKEM768 = true,
   }) async {
     ReturnResult<ServerConfigGroupItem> result = await loadFrom(
       type,
@@ -1902,6 +1913,7 @@ class ServerManager {
       decryptPasswordAGE: decryptPasswordAGE,
       outboundDns: outboundDns,
       preferOutboundDns: preferOutboundDns,
+      removeRealityX25519MLKEM768: removeRealityX25519MLKEM768,
     );
 
     return result;
@@ -1916,7 +1928,7 @@ class ServerManager {
     }
 
     bool hasFinal = false;
-    ServerConfigGroupItem? custom = getCustomGroup();
+    ServerConfigGroupItem? custom = getOrCreateCustomGroup();
     ServerDiversionGroupItem? customDiversion = getDiversionCustomGroup();
     String content = "";
     try {
@@ -2110,7 +2122,7 @@ class ServerManager {
     return null;
   }
 
-  static ServerConfigGroupItem getCustomGroup() {
+  static ServerConfigGroupItem getOrCreateCustomGroup() {
     for (var item in _serverConfig.items) {
       if (item.groupid == getCustomGroupId()) {
         return item;
@@ -2122,8 +2134,60 @@ class ServerManager {
     item.type = SubscriptionLinkType.singbox;
     item.keepDiversionRules = false;
     item.enableDiversionRules = true;
+    item.editAble = false;
     _serverConfig.items.insert(0, item);
     return _serverConfig.items[0];
+  }
+
+  static String getCustomTailscaleServerTag() {
+    return "my-tailscale";
+  }
+
+  static ServerConfigGroupItem? getCustomTailscaleGroup() {
+    for (var item in _serverConfig.items) {
+      if (item.groupid == getCustomTailscaleGroupId()) {
+        if (item.servers.isNotEmpty) {
+          return item;
+        }
+      }
+    }
+    return null;
+  }
+
+  static ServerConfigGroupItem createCustomTailscaleGroup() {
+    final existItem = getCustomTailscaleGroup();
+    if (existItem != null) {
+      return existItem;
+    }
+    getOrCreateCustomGroup();
+
+    final options = SingboxOutboundTailscaleOptions(
+      auth_key: "",
+      hostname: "tailscaleDevice-${Platform.operatingSystem}",
+      state_directory: "tailscale",
+      accept_routes: false,
+      system_interface: false,
+    );
+    var server = ProxyConfig();
+    server.groupid = ServerManager.getCustomTailscaleGroupId();
+    server.index = 0;
+    server.type = "tailscale";
+    server.tag = getCustomTailscaleServerTag();
+    server.raw = options.toJson();
+    server.raw["type"] = server.type;
+    server.raw["tag"] = server.tag;
+
+    ServerConfigGroupItem item = ServerConfigGroupItem();
+    item.index = 1;
+    item.remark = getCustomTailscaleServerTag();
+    item.groupid = ServerManager.getCustomTailscaleGroupId();
+    item.type = SubscriptionLinkType.singbox;
+    item.editAble = false;
+    item.keepDiversionRules = false;
+    item.enableDiversionRules = true;
+    item.servers.add(server);
+    _serverConfig.items.insert(1, item);
+    return _serverConfig.items[1];
   }
 
   static Future<bool> enableGroup(String groupId, bool enable) async {
@@ -2176,7 +2240,7 @@ class ServerManager {
     }
     ServerDiversionGroupItem item = ServerDiversionGroupItem();
     item.groupid = ServerManager.getCustomGroupId();
-    item.editAble = true;
+    item.editAble = false;
     _diversionGroupConfig.items.insert(0, item);
     return _diversionGroupConfig.items[0];
   }
@@ -2240,6 +2304,7 @@ class ServerManager {
       decryptPasswordAGE: item.decryptPasswordAGE,
       outboundDns: item.outboundDns,
       preferOutboundDns: item.preferOutboundDns,
+      removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
     );
     _remoteReloading.remove(groupid);
     if (result.error != null) {
@@ -2324,6 +2389,7 @@ class ServerManager {
         decryptPasswordAGE: item.decryptPasswordAGE,
         outboundDns: item.outboundDns,
         preferOutboundDns: item.preferOutboundDns,
+        removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
       );
       _remoteReloading.remove(groupid);
       if (result.error != null) {
@@ -2601,6 +2667,10 @@ class ServerManager {
 
   static String getCustomGroupId() {
     return "custom";
+  }
+
+  static String getCustomTailscaleGroupId() {
+    return "custom-tailscale";
   }
 
   static String getDirectGroupId() {

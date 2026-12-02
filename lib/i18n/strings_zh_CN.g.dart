@@ -425,6 +425,7 @@ class Translations$SettingsScreen$zh_CN implements Translations$SettingsScreen$e
 	@override String get useRomoteRes => '使用远程资源';
 	@override String get autoAppendRegion => '自动附加基础规则';
 	@override String get autoSelect => '自动选择';
+	@override String get tailscaleCreateConfirm => '是否创建Tailscale配置?\n\n创建的Tailscale配置在VPN连接时,将自动添加路由规则\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '忽略[前置/链式]代理服务器';
 	@override String get autoSelectServerInterval => '延迟检测时间间隔';
 	@override String get autoSelectSelectedHealthCheckInterval => '当前服务器健康检测时间间隔';
@@ -628,6 +629,7 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get save => '保存';
 	@override String get ok => '确定';
 	@override String get cancel => '取消';
+	@override String get announce => '公告';
 	@override String get feedback => '反馈';
 	@override String get feedbackContent => '反馈内容';
 	@override String get feedbackContentHit => '必填, 最长500字符';
@@ -1126,6 +1128,7 @@ extension on TranslationsZhCn {
 			'SettingsScreen.useRomoteRes' => '使用远程资源',
 			'SettingsScreen.autoAppendRegion' => '自动附加基础规则',
 			'SettingsScreen.autoSelect' => '自动选择',
+			'SettingsScreen.tailscaleCreateConfirm' => '是否创建Tailscale配置?\n\n创建的Tailscale配置在VPN连接时,将自动添加路由规则\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '忽略[前置/链式]代理服务器',
 			'SettingsScreen.autoSelectServerInterval' => '延迟检测时间间隔',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => '当前服务器健康检测时间间隔',
@@ -1276,6 +1279,7 @@ extension on TranslationsZhCn {
 			'meta.save' => '保存',
 			'meta.ok' => '确定',
 			'meta.cancel' => '取消',
+			'meta.announce' => '公告',
 			'meta.feedback' => '反馈',
 			'meta.feedbackContent' => '反馈内容',
 			'meta.feedbackContentHit' => '必填, 最长500字符',
@@ -1494,10 +1498,10 @@ extension on TranslationsZhCn {
 			'meta.profileImport' => '导入配置文件',
 			'meta.profileAddUrlOrContent' => '添加配置链接',
 			'meta.profileExists' => '配置已存在,请勿重复添加',
-			'meta.profileUrlOrContent' => '配置链接/内容',
-			'meta.profileUrlOrContentHit' => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => '配置链接/内容',
+			'meta.profileUrlOrContentHit' => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)',
 			'meta.profileUrlOrContentCannotEmpty' => '配置链接不能为空',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '格式错误,请订正后重新添加:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '添加失败:${p}, 请尝试修改[UserAgent]后重试,或者用设备自带的浏览器打开配置链接,并将浏览器下载的配置文件导入到本应用',

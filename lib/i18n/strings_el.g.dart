@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$el implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Χρήση απομακρυσμένων πόρων';
 	@override String get autoAppendRegion => 'Αυτόματη προσάρτηση βασικών κανόνων';
 	@override String get autoSelect => 'Αυτόματη επιλογή';
+	@override String get tailscaleCreateConfirm => 'Να δημιουργηθεί διαμόρφωση Tailscale;\n\nΗ δημιουργημένη διαμόρφωση Tailscale θα προσθέσει αυτόματα κανόνες δρομολόγησης κατά τη σύνδεση VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Παράβλεψη διακομιστών proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Μεσοδιάστημα για ελέγχους καθυστέρησης';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Τρέχον μεσοδιάστημα ελέγχου υγείας διακομιστή';
@@ -628,6 +629,7 @@ class _Translations$meta$el implements Translations$meta$en {
 	@override String get save => 'Αποθήκευση';
 	@override String get ok => 'Οκ';
 	@override String get cancel => 'Ακύρωση';
+	@override String get announce => 'Ανακοίνωση';
 	@override String get feedback => 'Σχόλια';
 	@override String get feedbackContent => 'Περιεχόμενο σχολίων';
 	@override String get feedbackContentHit => 'Απαιτείται, έως 500 χαρακτήρες';
@@ -1126,6 +1128,7 @@ extension on TranslationsEl {
 			'SettingsScreen.useRomoteRes' => 'Χρήση απομακρυσμένων πόρων',
 			'SettingsScreen.autoAppendRegion' => 'Αυτόματη προσάρτηση βασικών κανόνων',
 			'SettingsScreen.autoSelect' => 'Αυτόματη επιλογή',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Να δημιουργηθεί διαμόρφωση Tailscale;\n\nΗ δημιουργημένη διαμόρφωση Tailscale θα προσθέσει αυτόματα κανόνες δρομολόγησης κατά τη σύνδεση VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Παράβλεψη διακομιστών proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Μεσοδιάστημα για ελέγχους καθυστέρησης',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Τρέχον μεσοδιάστημα ελέγχου υγείας διακομιστή',
@@ -1276,6 +1279,7 @@ extension on TranslationsEl {
 			'meta.save' => 'Αποθήκευση',
 			'meta.ok' => 'Οκ',
 			'meta.cancel' => 'Ακύρωση',
+			'meta.announce' => 'Ανακοίνωση',
 			'meta.feedback' => 'Σχόλια',
 			'meta.feedbackContent' => 'Περιεχόμενο σχολίων',
 			'meta.feedbackContentHit' => 'Απαιτείται, έως 500 χαρακτήρες',
@@ -1494,10 +1498,10 @@ extension on TranslationsEl {
 			'meta.profileImport' => 'Εισαγωγή αρχείου προφίλ',
 			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
 			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
-			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',
-			'meta.profileUrlOrContentHit' => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',
+			'meta.profileUrlOrContentHit' => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ο σύνδεσμος προφίλ δεν μπορεί να είναι κενός',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Η μορφή είναι εσφαλμένη, παρακαλούμε διορθώστε την και προσθέστε ξανά:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Η προσθήκη απέτυχε: ${p}, παρακαλούμε δοκιμάστε να τροποποιήσετε το [UserAgent] και δοκιμάστε ξανά, ή χρησιμοποιήστε το ενσωματωμένο πρόγραμμα περιήγησης της συσκευής για να ανοίξετε το σύνδεσμο διαμόρφωσης και να εισαγάγετε το αρχείο διαμόρφωσης που κατέβηκε από το πρόγραμμα περιήγησης σε αυτήν την εφαρμογή',

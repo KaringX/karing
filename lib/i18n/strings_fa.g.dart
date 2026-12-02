@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'از منابع راه‌دور استفاده کنید';
 	@override String get autoAppendRegion => 'به طور خودکار قوانین اساسی را پیوست کنید';
 	@override String get autoSelect => 'انتخاب خودکار';
+	@override String get tailscaleCreateConfirm => 'یک پیکربندی Tailscale ایجاد شود؟\n\nپیکربندی Tailscale ایجادشده هنگام اتصال VPN به‌طور خودکار قوانین مسیریابی را اضافه می‌کند\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'سرورهای پروکسی [جلو/زنجیری] را نادیده بگیرید';
 	@override String get autoSelectServerInterval => 'بازه زمانی بررسی تاخیر';
 	@override String get autoSelectSelectedHealthCheckInterval => 'فاصله بررسی سلامت سرور فعلی';
@@ -628,6 +629,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get save => 'ذخیره کنید';
 	@override String get ok => 'خُب';
 	@override String get cancel => 'لغو';
+	@override String get announce => 'اعلامیه';
 	@override String get feedback => 'بازخورد';
 	@override String get feedbackContent => 'محتوای بازخورد';
 	@override String get feedbackContentHit => 'الزامی، تا 500 حرف';
@@ -1126,6 +1128,7 @@ extension on TranslationsFa {
 			'SettingsScreen.useRomoteRes' => 'از منابع راه‌دور استفاده کنید',
 			'SettingsScreen.autoAppendRegion' => 'به طور خودکار قوانین اساسی را پیوست کنید',
 			'SettingsScreen.autoSelect' => 'انتخاب خودکار',
+			'SettingsScreen.tailscaleCreateConfirm' => 'یک پیکربندی Tailscale ایجاد شود؟\n\nپیکربندی Tailscale ایجادشده هنگام اتصال VPN به‌طور خودکار قوانین مسیریابی را اضافه می‌کند\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'سرورهای پروکسی [جلو/زنجیری] را نادیده بگیرید',
 			'SettingsScreen.autoSelectServerInterval' => 'بازه زمانی بررسی تاخیر',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'فاصله بررسی سلامت سرور فعلی',
@@ -1276,6 +1279,7 @@ extension on TranslationsFa {
 			'meta.save' => 'ذخیره کنید',
 			'meta.ok' => 'خُب',
 			'meta.cancel' => 'لغو',
+			'meta.announce' => 'اعلامیه',
 			'meta.feedback' => 'بازخورد',
 			'meta.feedbackContent' => 'محتوای بازخورد',
 			'meta.feedbackContentHit' => 'الزامی، تا 500 حرف',
@@ -1494,10 +1498,10 @@ extension on TranslationsFa {
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید',
-			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',
-			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از کلش، V2ray(پشتیبانی به‌صورت دسته‌ای)، لینک‌های پروفایل فرعی)، استش، کارینگ، سینگ‌باکس، شدوساکس، لینک‌های پروفایل فرعی)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',
+			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از کلش، V2ray(پشتیبانی به‌صورت دسته‌ای)، لینک‌های پروفایل فرعی)، استش، کارینگ، سینگ‌باکس، شدوساکس، لینک‌های پروفایل فرعی)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فرمت اشتباه است، لطفا آن را اصلاح کرده و مجدد اضافه کنید:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'افزودن نشد: ${p}، لطفاً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.',

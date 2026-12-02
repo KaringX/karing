@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$id implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Gunakan sumber daya jarak jauh';
 	@override String get autoAppendRegion => 'Tambahkan aturan dasar secara otomatis';
 	@override String get autoSelect => 'Pilih otomatis';
+	@override String get tailscaleCreateConfirm => 'Buat konfigurasi Tailscale?\n\nKonfigurasi Tailscale yang dibuat akan otomatis menambahkan aturan rute saat VPN terhubung\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Abaikan server proxy [depan/berantai]';
 	@override String get autoSelectServerInterval => 'Interval pemeriksaan latensi';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Interval pemeriksaan kesehatan server saat ini';
@@ -628,6 +629,7 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get save => 'Simpan';
 	@override String get ok => 'OK';
 	@override String get cancel => 'Batal';
+	@override String get announce => 'Pengumuman';
 	@override String get feedback => 'Umpan balik';
 	@override String get feedbackContent => 'Isi umpan balik';
 	@override String get feedbackContentHit => 'Wajib diisi, maksimum 500 karakter';
@@ -1126,6 +1128,7 @@ extension on TranslationsId {
 			'SettingsScreen.useRomoteRes' => 'Gunakan sumber daya jarak jauh',
 			'SettingsScreen.autoAppendRegion' => 'Tambahkan aturan dasar secara otomatis',
 			'SettingsScreen.autoSelect' => 'Pilih otomatis',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Buat konfigurasi Tailscale?\n\nKonfigurasi Tailscale yang dibuat akan otomatis menambahkan aturan rute saat VPN terhubung\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Abaikan server proxy [depan/berantai]',
 			'SettingsScreen.autoSelectServerInterval' => 'Interval pemeriksaan latensi',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Interval pemeriksaan kesehatan server saat ini',
@@ -1276,6 +1279,7 @@ extension on TranslationsId {
 			'meta.save' => 'Simpan',
 			'meta.ok' => 'OK',
 			'meta.cancel' => 'Batal',
+			'meta.announce' => 'Pengumuman',
 			'meta.feedback' => 'Umpan balik',
 			'meta.feedbackContent' => 'Isi umpan balik',
 			'meta.feedbackContentHit' => 'Wajib diisi, maksimum 500 karakter',
@@ -1494,10 +1498,10 @@ extension on TranslationsId {
 			'meta.profileImport' => 'Impor file konfigurasi',
 			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
 			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
-			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',
-			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung Clash,V2ray(mendukung batch),Stash,Karing,Sing-box,Shadowsocks,Sub,Github configuration link)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',
+			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung Clash,V2ray(mendukung batch),Stash,Karing,Sing-box,Shadowsocks,Sub,Github configuration link)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Tautan konfigurasi tidak boleh kosong',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format salah, silakan koreksi lalu tambahkan lagi:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Penambahan gagal:${p}, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini',

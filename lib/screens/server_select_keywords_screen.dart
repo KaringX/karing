@@ -213,7 +213,7 @@ class _ServerSelectKeywordsScreenState
 
     setState(() {});
 
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     bool dirty = false;
     for (int i = 0; i < item.urltests.length; ++i) {
       for (int j = 0; j < item.urltests[i].regexs.length; ++j) {
@@ -258,7 +258,7 @@ class _ServerSelectKeywordsScreenState
       _buildData();
       setState(() {});
 
-      ServerConfigGroupItem item = ServerManager.getCustomGroup();
+      ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
       bool dirty = false;
       for (int i = 0; i < item.urltests.length; ++i) {
         for (int j = 0; j < item.urltests[i].regexs.length; ++j) {

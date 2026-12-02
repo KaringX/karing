@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$ko implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => '원격 리소스 사용';
 	@override String get autoAppendRegion => '기본 규칙 자동 추가';
 	@override String get autoSelect => '자동 선택';
+	@override String get tailscaleCreateConfirm => 'Tailscale 설정을 생성하시겠습니까?\n\n생성된 Tailscale 설정은 VPN 연결 시 라우팅 규칙을 자동으로 추가합니다\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] 프록시 서버 무시';
 	@override String get autoSelectServerInterval => '지연 시간 확인 간격';
 	@override String get autoSelectSelectedHealthCheckInterval => '현재 서버 상태 확인 간격';
@@ -628,6 +629,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get save => '저장';
 	@override String get ok => '확인';
 	@override String get cancel => '취소';
+	@override String get announce => '공지';
 	@override String get feedback => '피드백';
 	@override String get feedbackContent => '피드백 내용';
 	@override String get feedbackContentHit => '필수, 최대 500자';
@@ -1126,6 +1128,7 @@ extension on TranslationsKo {
 			'SettingsScreen.useRomoteRes' => '원격 리소스 사용',
 			'SettingsScreen.autoAppendRegion' => '기본 규칙 자동 추가',
 			'SettingsScreen.autoSelect' => '자동 선택',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale 설정을 생성하시겠습니까?\n\n생성된 Tailscale 설정은 VPN 연결 시 라우팅 규칙을 자동으로 추가합니다\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] 프록시 서버 무시',
 			'SettingsScreen.autoSelectServerInterval' => '지연 시간 확인 간격',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => '현재 서버 상태 확인 간격',
@@ -1276,6 +1279,7 @@ extension on TranslationsKo {
 			'meta.save' => '저장',
 			'meta.ok' => '확인',
 			'meta.cancel' => '취소',
+			'meta.announce' => '공지',
 			'meta.feedback' => '피드백',
 			'meta.feedbackContent' => '피드백 내용',
 			'meta.feedbackContentHit' => '필수, 최대 500자',
@@ -1494,10 +1498,10 @@ extension on TranslationsKo {
 			'meta.profileImport' => '프로필 파일 가져오기',
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
 			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
-			'meta.profileUrlOrContent' => '프로필 링크/내용',
-			'meta.profileUrlOrContentHit' => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => '프로필 링크/내용',
+			'meta.profileUrlOrContentHit' => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '형식이 잘못되었습니다. 수정 후 다시 추가하십시오: ${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '추가 실패: ${p}. [UserAgent]를 수정하고 다시 시도하거나, 장치 내장 브라우저를 사용하여 구성 링크를 열고 브라우저에서 다운로드한 구성 파일을 이 앱으로 가져오십시오',

@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$sv implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Använd fjärresurser';
 	@override String get autoAppendRegion => 'Lägg automatiskt till grundregler';
 	@override String get autoSelect => 'Automatiskt val';
+	@override String get tailscaleCreateConfirm => 'Skapa en Tailscale-konfiguration?\n\nDen skapade Tailscale-konfigurationen lägger automatiskt till routingregler när VPN ansluts\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignorera [Front/Chain] proxyservrar';
 	@override String get autoSelectServerInterval => 'Intervall för latenskontroller';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Kontrollintervall för aktuell serverhälsa';
@@ -628,6 +629,7 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get save => 'Spara';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Avbryt';
+	@override String get announce => 'Meddelande';
 	@override String get feedback => 'Feedback';
 	@override String get feedbackContent => 'Feedbackinnehåll';
 	@override String get feedbackContentHit => 'Krävs, upp till 500 tecken';
@@ -1126,6 +1128,7 @@ extension on TranslationsSv {
 			'SettingsScreen.useRomoteRes' => 'Använd fjärresurser',
 			'SettingsScreen.autoAppendRegion' => 'Lägg automatiskt till grundregler',
 			'SettingsScreen.autoSelect' => 'Automatiskt val',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Skapa en Tailscale-konfiguration?\n\nDen skapade Tailscale-konfigurationen lägger automatiskt till routingregler när VPN ansluts\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignorera [Front/Chain] proxyservrar',
 			'SettingsScreen.autoSelectServerInterval' => 'Intervall för latenskontroller',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Kontrollintervall för aktuell serverhälsa',
@@ -1276,6 +1279,7 @@ extension on TranslationsSv {
 			'meta.save' => 'Spara',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Avbryt',
+			'meta.announce' => 'Meddelande',
 			'meta.feedback' => 'Feedback',
 			'meta.feedbackContent' => 'Feedbackinnehåll',
 			'meta.feedbackContentHit' => 'Krävs, upp till 500 tecken',
@@ -1494,10 +1498,10 @@ extension on TranslationsSv {
 			'meta.profileImport' => 'Importera profilfil',
 			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
 			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
-			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',
-			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',
+			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profillänk får inte vara tomt',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Formatet är felaktigt, korrigera det och försök lägga till igen:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Misslyckades med att lägga till: ${p}, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen',

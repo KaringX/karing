@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$tr implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Uzak Kaynakları Kullan';
 	@override String get autoAppendRegion => 'Temel kuralları otomatik ekle';
 	@override String get autoSelect => 'Otomatik Seç';
+	@override String get tailscaleCreateConfirm => 'Tailscale yapılandırması oluşturulsun mu?\n\nOluşturulan Tailscale yapılandırması, VPN bağlandığında otomatik olarak yönlendirme kurallarını ekler\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Ön/Zincir] Proxy Sunucularını Yoksay';
 	@override String get autoSelectServerInterval => 'Gecikme Kontrolü Aralığı';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Mevcut sunucu sağlık kontrolü aralığı';
@@ -628,6 +629,7 @@ class _Translations$meta$tr implements Translations$meta$en {
 	@override String get save => 'Kaydet';
 	@override String get ok => 'Tamam';
 	@override String get cancel => 'İptal';
+	@override String get announce => 'Duyuru';
 	@override String get feedback => 'Geri Bildirim';
 	@override String get feedbackContent => 'Geri Bildirim İçeriği';
 	@override String get feedbackContentHit => 'Gerekli, en fazla 500 karakter';
@@ -1126,6 +1128,7 @@ extension on TranslationsTr {
 			'SettingsScreen.useRomoteRes' => 'Uzak Kaynakları Kullan',
 			'SettingsScreen.autoAppendRegion' => 'Temel kuralları otomatik ekle',
 			'SettingsScreen.autoSelect' => 'Otomatik Seç',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale yapılandırması oluşturulsun mu?\n\nOluşturulan Tailscale yapılandırması, VPN bağlandığında otomatik olarak yönlendirme kurallarını ekler\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Ön/Zincir] Proxy Sunucularını Yoksay',
 			'SettingsScreen.autoSelectServerInterval' => 'Gecikme Kontrolü Aralığı',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Mevcut sunucu sağlık kontrolü aralığı',
@@ -1276,6 +1279,7 @@ extension on TranslationsTr {
 			'meta.save' => 'Kaydet',
 			'meta.ok' => 'Tamam',
 			'meta.cancel' => 'İptal',
+			'meta.announce' => 'Duyuru',
 			'meta.feedback' => 'Geri Bildirim',
 			'meta.feedbackContent' => 'Geri Bildirim İçeriği',
 			'meta.feedbackContentHit' => 'Gerekli, en fazla 500 karakter',
@@ -1494,10 +1498,10 @@ extension on TranslationsTr {
 			'meta.profileImport' => 'Profil Dosyasını İçe Aktar',
 			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
 			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
-			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',
-			'meta.profileUrlOrContentHit' => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',
+			'meta.profileUrlOrContentHit' => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profil Bağlantısı boş olamaz',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format yanlış, lütfen düzeltin ve tekrar ekleyin: ${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Ekleme başarısız oldu: ${p}, lütfen [UserAgent]\'ı değiştirmeyi deneyin ve tekrar deneyin veya yapılandırma bağlantısını açmak ve tarayıcı tarafından indirilen yapılandırma dosyasını bu uygulamaya aktarmak için cihazın yerleşik tarayıcısını kullanın',

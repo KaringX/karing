@@ -118,7 +118,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   bool _rePaint = false;
   @override
   void initState() {
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     item.remark = t.meta.custom;
 
     ServerDiversionGroupItem? itemDiversion =
@@ -562,6 +562,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           VPNService.getOutboundsWithoutUrltest(
             allOutboundsTags,
             allOutbounds,
+            null,
             null,
             null,
           );

@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$nl implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Externe bronnen gebruiken';
 	@override String get autoAppendRegion => 'Basisregels automatisch toevoegen';
 	@override String get autoSelect => 'Automatische selectie';
+	@override String get tailscaleCreateConfirm => 'Een Tailscale-configuratie aanmaken?\n\nDe aangemaakte Tailscale-configuratie voegt bij het verbinden met VPN automatisch routeringsregels toe\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] proxy-servers negeren';
 	@override String get autoSelectServerInterval => 'Interval voor vertragingscontroles';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Huidige interval voor statuscontrole van de server';
@@ -628,6 +629,7 @@ class _Translations$meta$nl implements Translations$meta$en {
 	@override String get save => 'Opslaan';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annuleren';
+	@override String get announce => 'Aankondiging';
 	@override String get feedback => 'Feedback';
 	@override String get feedbackContent => 'Inhoud feedback';
 	@override String get feedbackContentHit => 'Vereist, maximaal 500 tekens';
@@ -1126,6 +1128,7 @@ extension on TranslationsNl {
 			'SettingsScreen.useRomoteRes' => 'Externe bronnen gebruiken',
 			'SettingsScreen.autoAppendRegion' => 'Basisregels automatisch toevoegen',
 			'SettingsScreen.autoSelect' => 'Automatische selectie',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Een Tailscale-configuratie aanmaken?\n\nDe aangemaakte Tailscale-configuratie voegt bij het verbinden met VPN automatisch routeringsregels toe\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] proxy-servers negeren',
 			'SettingsScreen.autoSelectServerInterval' => 'Interval voor vertragingscontroles',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Huidige interval voor statuscontrole van de server',
@@ -1276,6 +1279,7 @@ extension on TranslationsNl {
 			'meta.save' => 'Opslaan',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annuleren',
+			'meta.announce' => 'Aankondiging',
 			'meta.feedback' => 'Feedback',
 			'meta.feedbackContent' => 'Inhoud feedback',
 			'meta.feedbackContentHit' => 'Vereist, maximaal 500 tekens',
@@ -1494,10 +1498,10 @@ extension on TranslationsNl {
 			'meta.profileImport' => 'Profielbestand importeren',
 			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
 			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
-			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',
-			'meta.profileUrlOrContentHit' => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',
+			'meta.profileUrlOrContentHit' => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profiellink mag niet leeg zijn',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Het formaat is onjuist, corrigeer het en voeg het opnieuw toe:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Toevoegen mislukt: ${p}, probeer de [UserAgent] te wijzigen en probeer het opnieuw, of gebruik de ingebouwde browser van het apparaat om de configuratielink te openen en importeer het door de browser gedownloade configuratiebestand in deze app',

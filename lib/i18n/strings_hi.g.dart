@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$hi implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'रिमोट संसाधनों का उपयोग करें';
 	@override String get autoAppendRegion => 'स्वचालित रूप से मूल नियम जोड़ें';
 	@override String get autoSelect => 'स्वचालित चयन';
+	@override String get tailscaleCreateConfirm => 'Tailscale कॉन्फ़िगरेशन बनाएं?\n\nबनाया गया Tailscale कॉन्फ़िगरेशन VPN कनेक्शन के समय स्वचालित रूप से रूटिंग नियम जोड़ देगा\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] प्रॉक्सी सर्वर को अनदेखा करें';
 	@override String get autoSelectServerInterval => 'विलंबता जांच के लिए अंतराल';
 	@override String get autoSelectSelectedHealthCheckInterval => 'वर्तमान सर्वर स्वास्थ्य जांच अंतराल';
@@ -628,6 +629,7 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String get save => 'सहेजें';
 	@override String get ok => 'ठीक है';
 	@override String get cancel => 'रद्द करें';
+	@override String get announce => 'घोषणा';
 	@override String get feedback => 'प्रतिक्रिया';
 	@override String get feedbackContent => 'प्रतिक्रिया सामग्री';
 	@override String get feedbackContentHit => 'आवश्यक, 500 वर्णों तक';
@@ -1126,6 +1128,7 @@ extension on TranslationsHi {
 			'SettingsScreen.useRomoteRes' => 'रिमोट संसाधनों का उपयोग करें',
 			'SettingsScreen.autoAppendRegion' => 'स्वचालित रूप से मूल नियम जोड़ें',
 			'SettingsScreen.autoSelect' => 'स्वचालित चयन',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale कॉन्फ़िगरेशन बनाएं?\n\nबनाया गया Tailscale कॉन्फ़िगरेशन VPN कनेक्शन के समय स्वचालित रूप से रूटिंग नियम जोड़ देगा\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] प्रॉक्सी सर्वर को अनदेखा करें',
 			'SettingsScreen.autoSelectServerInterval' => 'विलंबता जांच के लिए अंतराल',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'वर्तमान सर्वर स्वास्थ्य जांच अंतराल',
@@ -1276,6 +1279,7 @@ extension on TranslationsHi {
 			'meta.save' => 'सहेजें',
 			'meta.ok' => 'ठीक है',
 			'meta.cancel' => 'रद्द करें',
+			'meta.announce' => 'घोषणा',
 			'meta.feedback' => 'प्रतिक्रिया',
 			'meta.feedbackContent' => 'प्रतिक्रिया सामग्री',
 			'meta.feedbackContentHit' => 'आवश्यक, 500 वर्णों तक',
@@ -1494,10 +1498,10 @@ extension on TranslationsHi {
 			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
 			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
 			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
-			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',
-			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',
+			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',
 			'meta.profileUrlOrContentCannotEmpty' => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'प्रारूप गलत है, कृपया इसे ठीक करें और फिर से जोड़ें:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया [UserAgent] को संशोधित करने का प्रयास करें और फिर से प्रयास करें, या कॉन्फ़िगरेशन लिंक खोलने के लिए डिवाइस के अंतर्निहित ब्राउज़र का उपयोग करें और ब्राउज़र द्वारा डाउनलोड की गई कॉन्फ़िगरेशन फ़ाइल को इस एप्लिकेशन में आयात करें',

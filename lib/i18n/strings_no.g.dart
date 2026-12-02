@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$no implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Bruk eksterne ressurser';
 	@override String get autoAppendRegion => 'Legg til grunnregler automatisk';
 	@override String get autoSelect => 'Automatisk valg';
+	@override String get tailscaleCreateConfirm => 'Opprette en Tailscale-konfigurasjon?\n\nDen opprettede Tailscale-konfigurasjonen legger automatisk til rutingsregler når VPN kobles til\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignorer [Front/Chain] proxy-servere';
 	@override String get autoSelectServerInterval => 'Intervall for latenskontroller';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Gjeldende intervall for helsesjekk av server';
@@ -628,6 +629,7 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get save => 'Lagre';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Avbryt';
+	@override String get announce => 'Kunngjøring';
 	@override String get feedback => 'Tilbakemelding';
 	@override String get feedbackContent => 'Tilbakemeldingsinnhold';
 	@override String get feedbackContentHit => 'Påkrevd, opptil 500 tegn';
@@ -1126,6 +1128,7 @@ extension on TranslationsNo {
 			'SettingsScreen.useRomoteRes' => 'Bruk eksterne ressurser',
 			'SettingsScreen.autoAppendRegion' => 'Legg til grunnregler automatisk',
 			'SettingsScreen.autoSelect' => 'Automatisk valg',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Opprette en Tailscale-konfigurasjon?\n\nDen opprettede Tailscale-konfigurasjonen legger automatisk til rutingsregler når VPN kobles til\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignorer [Front/Chain] proxy-servere',
 			'SettingsScreen.autoSelectServerInterval' => 'Intervall for latenskontroller',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Gjeldende intervall for helsesjekk av server',
@@ -1276,6 +1279,7 @@ extension on TranslationsNo {
 			'meta.save' => 'Lagre',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Avbryt',
+			'meta.announce' => 'Kunngjøring',
 			'meta.feedback' => 'Tilbakemelding',
 			'meta.feedbackContent' => 'Tilbakemeldingsinnhold',
 			'meta.feedbackContentHit' => 'Påkrevd, opptil 500 tegn',
@@ -1494,10 +1498,10 @@ extension on TranslationsNo {
 			'meta.profileImport' => 'Importer profilfil',
 			'meta.profileAddUrlOrContent' => 'Legg til profilkobling',
 			'meta.profileExists' => 'Profilen eksisterer allerede, vennligst ikke legg den til flere ganger',
-			'meta.profileUrlOrContent' => 'Profilkobling/Innhold',
-			'meta.profileUrlOrContentHit' => 'Profilkobling/Innhold [Påkrevd] (Støtter Clash, V2ray (støttes i grupper), Stash, Karing, Sing-box, Shadowsocks, Sub-profilkoblinger)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profilkobling/Innhold',
+			'meta.profileUrlOrContentHit' => 'Profilkobling/Innhold [Påkrevd] (Støtter Clash, V2ray (støttes i grupper), Stash, Karing, Sing-box, Shadowsocks, Sub-profilkoblinger)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profilkobling kan ikke være tomt',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Formatet er feil, vennligst rett det og legg til på nytt:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Mislyktes i å legge til: ${p}, vennligst prøv å endre [UserAgent] og prøv på nytt, eller bruk enhetens innebygde nettleser for å åpne konfigurasjonskoblingen og importere konfigurasjonsfilen lastet ned av nettleseren til denne appen',

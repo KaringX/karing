@@ -48,7 +48,8 @@ class _MyProfilesEditScreenState
   bool _reloadAfterProfileUpdate = false;
   bool _testLatencyAfterProfileUpdate = false;
   bool _testLatencyAutoRemove = false;
-  bool _preferOutboundDns = false;
+  bool _preferOutboundDns = true;
+  bool _removeRealityX25519MLKEM768 = true;
 
   @override
   void initState() {
@@ -75,11 +76,14 @@ class _MyProfilesEditScreenState
       _decryptPasswordAES = item.decryptPasswordAES;
       _decryptPasswordAGE = item.decryptPasswordAGE;
       _preferOutboundDns = item.preferOutboundDns;
+      _removeRealityX25519MLKEM768 = item.removeRealityX25519MLKEM768;
     }
   }
 
   @override
   void dispose() {
+    _textControllerRemark.dispose();
+    _textControllerLink.dispose();
     super.dispose();
   }
 
@@ -222,7 +226,8 @@ class _MyProfilesEditScreenState
         item.testLatencyAutoRemove == _testLatencyAutoRemove &&
         item.decryptPasswordAES == _decryptPasswordAES &&
         item.decryptPasswordAGE == _decryptPasswordAGE &&
-        item.preferOutboundDns == _preferOutboundDns) {
+        item.preferOutboundDns == _preferOutboundDns &&
+        item.removeRealityX25519MLKEM768 == _removeRealityX25519MLKEM768) {
       Navigator.pop(context);
       return;
     }
@@ -252,6 +257,7 @@ class _MyProfilesEditScreenState
     item.decryptPasswordAES = _decryptPasswordAES;
     item.decryptPasswordAGE = _decryptPasswordAGE;
     item.preferOutboundDns = _preferOutboundDns;
+    item.removeRealityX25519MLKEM768 = _removeRealityX25519MLKEM768;
     ServerManager.modifyRemark(item.groupid, remarkText);
     ServerManager.modifyUrl(item.groupid, urlText);
 
@@ -358,7 +364,7 @@ class _MyProfilesEditScreenState
           textFormFieldOptions: GroupItemTextFieldOptions(
             name: tcontext.meta.decryptPasswordAES,
             text: _decryptPasswordAES,
-            textWidthPercent: 0.6,
+            textWidthPercent: 0.5,
             onChanged: (String value) {
               _decryptPasswordAES = value;
             },
@@ -368,7 +374,7 @@ class _MyProfilesEditScreenState
           textFormFieldOptions: GroupItemTextFieldOptions(
             name: tcontext.meta.decryptPasswordAGE,
             text: _decryptPasswordAGE,
-            textWidthPercent: 0.6,
+            textWidthPercent: 0.5,
             onChanged: (String value) {
               _decryptPasswordAGE = value;
             },
@@ -488,6 +494,19 @@ class _MyProfilesEditScreenState
             if (item.outboundDns.isNotEmpty) {
               ServerManager.setDirty(true);
             }
+            setState(() {});
+          },
+        ),
+      ),
+      GroupItemOptions(
+        switchOptions: GroupItemSwitchOptions(
+          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
+          switchValue: _removeRealityX25519MLKEM768,
+          tips:
+              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+          onSwitch: (bool value) async {
+            _removeRealityX25519MLKEM768 = value;
+            ServerManager.setDirty(true);
             setState(() {});
           },
         ),

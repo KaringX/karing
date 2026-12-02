@@ -62,7 +62,7 @@ android {
         named("release") {
             sentryPublish =
                     dartEnvironmentVariables["publish"] as
-                            Boolean // flutter build apk --dart-define=publish=true
+                            Boolean // flutter build apk --release --dart-define=publish=true
             // packagingOptions {
             //   doNotStrip = '**/*.so'
             // }
@@ -118,7 +118,8 @@ configurations.configureEach {
     )
 }
 
-val sentryKeystore = rootProject.file("../../private_for_build/karing/karing/android/sign/sentry.properties")
+val sentryKeystore =
+        rootProject.file("../../private_for_build/karing/karing/android/sign/sentry.properties")
 val sentryProp = Properties().apply { sentryKeystore.inputStream().use(this::load) }
 ///
 // import io.sentry.android.gradle.extensions.InstrumentationFeature

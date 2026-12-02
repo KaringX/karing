@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$ur implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'ریموٹ وسائل استعمال کریں';
 	@override String get autoAppendRegion => 'بنیادی رولز خود بخود شامل کریں';
 	@override String get autoSelect => 'خودکار انتخاب';
+	@override String get tailscaleCreateConfirm => 'Tailscale کنفیگریشن بنائیں؟\n\nبنائی گئی Tailscale کنفیگریشن VPN کنکشن کے دوران خودکار طور پر روٹنگ قواعد شامل کرے گی\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] پراکسی سرورز کو نظر انداز کریں';
 	@override String get autoSelectServerInterval => 'تاخیر کی جانچ کا وقفہ';
 	@override String get autoSelectSelectedHealthCheckInterval => 'موجودہ سرور کی صحت کی جانچ کا وقفہ';
@@ -628,6 +629,7 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get save => 'محفوظ کریں';
 	@override String get ok => 'ٹھیک ہے';
 	@override String get cancel => 'منسوخ کریں';
+	@override String get announce => 'اعلان';
 	@override String get feedback => 'فیڈ بیک';
 	@override String get feedbackContent => 'فیڈ بیک کا مواد';
 	@override String get feedbackContentHit => 'ضروری، 500 حروف تک';
@@ -1126,6 +1128,7 @@ extension on TranslationsUr {
 			'SettingsScreen.useRomoteRes' => 'ریموٹ وسائل استعمال کریں',
 			'SettingsScreen.autoAppendRegion' => 'بنیادی رولز خود بخود شامل کریں',
 			'SettingsScreen.autoSelect' => 'خودکار انتخاب',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale کنفیگریشن بنائیں؟\n\nبنائی گئی Tailscale کنفیگریشن VPN کنکشن کے دوران خودکار طور پر روٹنگ قواعد شامل کرے گی\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] پراکسی سرورز کو نظر انداز کریں',
 			'SettingsScreen.autoSelectServerInterval' => 'تاخیر کی جانچ کا وقفہ',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'موجودہ سرور کی صحت کی جانچ کا وقفہ',
@@ -1276,6 +1279,7 @@ extension on TranslationsUr {
 			'meta.save' => 'محفوظ کریں',
 			'meta.ok' => 'ٹھیک ہے',
 			'meta.cancel' => 'منسوخ کریں',
+			'meta.announce' => 'اعلان',
 			'meta.feedback' => 'فیڈ بیک',
 			'meta.feedbackContent' => 'فیڈ بیک کا مواد',
 			'meta.feedbackContentHit' => 'ضروری، 500 حروف تک',
@@ -1494,10 +1498,10 @@ extension on TranslationsUr {
 			'meta.profileImport' => 'پروفائل فائل درآمد کریں',
 			'meta.profileAddUrlOrContent' => 'پروفائل لنک شامل کریں',
 			'meta.profileExists' => 'پروفائل پہلے سے موجود ہے، براہ کرم اسے بار بار شامل نہ کریں',
-			'meta.profileUrlOrContent' => 'پروفائل لنک/مواد',
-			'meta.profileUrlOrContentHit' => 'پروفائل لنک/مواد [ضروری] (Clash, V2ray (بیچ سپورٹڈ), Stash, Karing, Sing-box, Shadowsocks, Sub پروفائل لنکس کو سپورٹ کرتا ہے)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'پروفائل لنک/مواد',
+			'meta.profileUrlOrContentHit' => 'پروفائل لنک/مواد [ضروری] (Clash, V2ray (بیچ سپورٹڈ), Stash, Karing, Sing-box, Shadowsocks, Sub پروفائل لنکس کو سپورٹ کرتا ہے)',
 			'meta.profileUrlOrContentCannotEmpty' => 'پروفائل لنک خالی نہیں ہو سکتا',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فارمیٹ غلط ہے، براہ کرم اسے درست کریں اور دوبارہ شامل کریں:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'شامل کرنے میں ناکامی: ${p}، براہ کرم [UserAgent] کو تبدیل کرنے کی کوشش کریں اور دوبارہ کوشش کریں، یا کنفیگریشن لنک کھولنے کے لیے ڈیوائس کا بلٹ ان براؤزر استعمال کریں اور براؤزر کے ذریعے ڈاؤن لوڈ کی گئی کنفیگریشن فائل کو اس ایپلی کیشن میں درآمد کریں',

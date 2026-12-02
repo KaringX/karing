@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$bn implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'রিমোট রিসোর্স ব্যবহার করুন';
 	@override String get autoAppendRegion => 'স্বয়ংক্রিয়ভাবে বেস রুল যুক্ত করুন';
 	@override String get autoSelect => 'স্বয়ংক্রিয় নির্বাচন';
+	@override String get tailscaleCreateConfirm => 'Tailscale কনফিগারেশন তৈরি করবেন?\n\nতৈরি করা Tailscale কনফিগারেশন VPN সংযোগের সময় স্বয়ংক্রিয়ভাবে রাউটিং নিয়ম যোগ করবে\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] প্রক্সি সার্ভার উপেক্ষা করুন';
 	@override String get autoSelectServerInterval => 'ল্যাটেন্সি চেকের জন্য ব্যবধান';
 	@override String get autoSelectSelectedHealthCheckInterval => 'বর্তমান সার্ভারের হেলথ চেক ব্যবধান';
@@ -628,6 +629,7 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get save => 'সেভ করুন';
 	@override String get ok => 'ঠিক আছে';
 	@override String get cancel => 'বাতিল করুন';
+	@override String get announce => 'ঘোষণা';
 	@override String get feedback => 'ফিডব্যাক';
 	@override String get feedbackContent => 'ফিডব্যাক বিষয়বস্তু';
 	@override String get feedbackContentHit => 'প্রয়োজন, ৫০০ অক্ষর পর্যন্ত';
@@ -1126,6 +1128,7 @@ extension on TranslationsBn {
 			'SettingsScreen.useRomoteRes' => 'রিমোট রিসোর্স ব্যবহার করুন',
 			'SettingsScreen.autoAppendRegion' => 'স্বয়ংক্রিয়ভাবে বেস রুল যুক্ত করুন',
 			'SettingsScreen.autoSelect' => 'স্বয়ংক্রিয় নির্বাচন',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale কনফিগারেশন তৈরি করবেন?\n\nতৈরি করা Tailscale কনফিগারেশন VPN সংযোগের সময় স্বয়ংক্রিয়ভাবে রাউটিং নিয়ম যোগ করবে\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] প্রক্সি সার্ভার উপেক্ষা করুন',
 			'SettingsScreen.autoSelectServerInterval' => 'ল্যাটেন্সি চেকের জন্য ব্যবধান',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'বর্তমান সার্ভারের হেলথ চেক ব্যবধান',
@@ -1276,6 +1279,7 @@ extension on TranslationsBn {
 			'meta.save' => 'সেভ করুন',
 			'meta.ok' => 'ঠিক আছে',
 			'meta.cancel' => 'বাতিল করুন',
+			'meta.announce' => 'ঘোষণা',
 			'meta.feedback' => 'ফিডব্যাক',
 			'meta.feedbackContent' => 'ফিডব্যাক বিষয়বস্তু',
 			'meta.feedbackContentHit' => 'প্রয়োজন, ৫০০ অক্ষর পর্যন্ত',
@@ -1494,10 +1498,10 @@ extension on TranslationsBn {
 			'meta.profileImport' => 'প্রোফাইল ফাইল আমদানি করুন',
 			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
 			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
-			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',
-			'meta.profileUrlOrContentHit' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',
+			'meta.profileUrlOrContentHit' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)',
 			'meta.profileUrlOrContentCannotEmpty' => 'প্রোফাইল লিঙ্ক খালি রাখা যাবে না',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'ফরম্যাট ভুল, অনুগ্রহ করে এটি ঠিক করুন এবং আবার যুক্ত করুন:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'যুক্ত করতে ব্যর্থ: ${p}, অনুগ্রহ করে [UserAgent] পরিবর্তন করার চেষ্টা করুন এবং আবার চেষ্টা করুন, অথবা কনফিগারেশন লিঙ্কটি খোলার জন্য ডিভাইসের বিল্ট-ইন ব্রাউজার ব্যবহার করুন এবং ব্রাউজার দ্বারা ডাউনলোড করা কনফিগারেশন ফাইলটি এই অ্যাপ্লিকেশনে আমদানি করুন',

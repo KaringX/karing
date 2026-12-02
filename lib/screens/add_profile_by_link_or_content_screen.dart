@@ -63,7 +63,8 @@ class _AddProfileByLinkOrContentScreenState
   bool _append = true;
   List<String> _compatible = [];
   bool _xhwid = false;
-  bool _preferOutboundDNS = false;
+  bool _preferOutboundDns = true;
+  bool _removeRealityX25519MLKEM768 = true;
   List<String> outboundDns = [];
   String _website = "";
   String _decryptPasswordAES = "";
@@ -104,7 +105,7 @@ class _AddProfileByLinkOrContentScreenState
       outboundDns.add(dns);
     }
     if (outboundDns.isNotEmpty) {
-      _preferOutboundDNS = true;
+      _preferOutboundDns = true;
     }
 
     super.initState();
@@ -147,7 +148,7 @@ class _AddProfileByLinkOrContentScreenState
       }
     }
     if (outboundDns.isNotEmpty) {
-      _preferOutboundDNS = true;
+      _preferOutboundDns = true;
     }
   }
 
@@ -281,7 +282,8 @@ class _AddProfileByLinkOrContentScreenState
       decryptPasswordAES: _decryptPasswordAES,
       decryptPasswordAGE: _decryptPasswordAGE,
       outboundDns: outboundDns,
-      preferOutboundDns: _preferOutboundDNS,
+      preferOutboundDns: _preferOutboundDns,
+      removeRealityX25519MLKEM768: _removeRealityX25519MLKEM768,
     );
     if (!mounted) {
       return;
@@ -544,7 +546,7 @@ class _AddProfileByLinkOrContentScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAES,
           text: _decryptPasswordAES,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _decryptPasswordAES = value;
           },
@@ -554,7 +556,7 @@ class _AddProfileByLinkOrContentScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAGE,
           text: _decryptPasswordAGE,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _decryptPasswordAGE = value;
           },
@@ -669,9 +671,21 @@ class _AddProfileByLinkOrContentScreenState
         switchOptions: GroupItemSwitchOptions(
           name: tcontext.meta.preferOutboundDNS,
           tips: outboundDns.join("\n"),
-          switchValue: _preferOutboundDNS,
+          switchValue: _preferOutboundDns,
           onSwitch: (bool value) async {
-            _preferOutboundDNS = value;
+            _preferOutboundDns = value;
+            setState(() {});
+          },
+        ),
+      ),
+      GroupItemOptions(
+        switchOptions: GroupItemSwitchOptions(
+          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
+          switchValue: _removeRealityX25519MLKEM768,
+          tips:
+              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+          onSwitch: (bool value) async {
+            _removeRealityX25519MLKEM768 = value;
             setState(() {});
           },
         ),

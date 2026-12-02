@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'استخدم الموارد البعيدة';
 	@override String get autoAppendRegion => 'إرفاق القواعد الأساسية تلقائيًا';
 	@override String get autoSelect => 'اختيار آلي';
+	@override String get tailscaleCreateConfirm => 'هل تريد إنشاء تكوين Tailscale؟\n\nسيضيف تكوين Tailscale الذي تم إنشاؤه قواعد توجيه تلقائيًا عند اتصال VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'تجاهل الخوادم الوكيلة [المواجهة/المتسلسلة].';
 	@override String get autoSelectServerInterval => 'فاصل الشيكات الكمون';
 	@override String get autoSelectSelectedHealthCheckInterval => 'فترة فحص صحة الخادم الحالية';
@@ -628,6 +629,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get save => 'يحفظ';
 	@override String get ok => 'نعم';
 	@override String get cancel => 'يلغي';
+	@override String get announce => 'إعلان';
 	@override String get feedback => 'تعليق';
 	@override String get feedbackContent => 'محتوى ردود الفعل';
 	@override String get feedbackContentHit => 'مطلوب ، ما يصل إلى 500 حرف';
@@ -1126,6 +1128,7 @@ extension on TranslationsAr {
 			'SettingsScreen.useRomoteRes' => 'استخدم الموارد البعيدة',
 			'SettingsScreen.autoAppendRegion' => 'إرفاق القواعد الأساسية تلقائيًا',
 			'SettingsScreen.autoSelect' => 'اختيار آلي',
+			'SettingsScreen.tailscaleCreateConfirm' => 'هل تريد إنشاء تكوين Tailscale؟\n\nسيضيف تكوين Tailscale الذي تم إنشاؤه قواعد توجيه تلقائيًا عند اتصال VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'تجاهل الخوادم الوكيلة [المواجهة/المتسلسلة].',
 			'SettingsScreen.autoSelectServerInterval' => 'فاصل الشيكات الكمون',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'فترة فحص صحة الخادم الحالية',
@@ -1276,6 +1279,7 @@ extension on TranslationsAr {
 			'meta.save' => 'يحفظ',
 			'meta.ok' => 'نعم',
 			'meta.cancel' => 'يلغي',
+			'meta.announce' => 'إعلان',
 			'meta.feedback' => 'تعليق',
 			'meta.feedbackContent' => 'محتوى ردود الفعل',
 			'meta.feedbackContentHit' => 'مطلوب ، ما يصل إلى 500 حرف',
@@ -1494,10 +1498,10 @@ extension on TranslationsAr {
 			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
 			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
-			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',
-			'meta.profileUrlOrContentHit' => 'ارتباط ملف التعريف/المحتوى [مطلوب] (دعم الدعم ، V2Ray (مدعوم الدفعة) ، خبأ ، karing ، sing-box ، shadowsocks ، روابط الملف الشخصي الفرعي)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',
+			'meta.profileUrlOrContentHit' => 'ارتباط ملف التعريف/المحتوى [مطلوب] (دعم الدعم ، V2Ray (مدعوم الدفعة) ، خبأ ، karing ، sing-box ، shadowsocks ، روابط الملف الشخصي الفرعي)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'التنسيق خاطئ ، يرجى تصحيحه وإضافته مرة أخرى:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'فشلت إضافة: ${p}، يرجى محاولة تعديل [UserAgent] والمحاولة مرة أخرى، أو استخدم المتصفح الخاص بالجهاز لفتح رابط التكوين واستيراد ملف التكوين الذي تم تنزيله بواسطة المتصفح إلى هذا التطبيق',

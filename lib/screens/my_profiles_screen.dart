@@ -68,7 +68,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
   bool _rePaint = false;
   @override
   void initState() {
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     item.remark = t.meta.custom;
 
     ServerDiversionGroupItem? itemDiversion =
@@ -284,7 +284,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
         item.bindNO = count++;
         item.data = servers[i];
         item.creator = (data, index, bindNO) {
-          return createServer(provider, data, bindNO!);
+          return createServer(provider, group, data, bindNO!);
         };
         _listViewParts.add(item);
       }
@@ -514,7 +514,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             ),
           ],
         ],
-        if (!item.isRemote()) ...[
+        if (!item.isRemote() &&
+            item.groupid != ServerManager.getCustomTailscaleGroupId()) ...[
           Row(
             children: [
               Tooltip(
@@ -532,7 +533,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
         ],
         if ((provider?.hideNodeDetails != true) && !Platform.isWindows ||
             (Platform.isWindows &&
-                VersionHelper.instance.isWindows10RS5OrGreater)) ...[
+                    VersionHelper.instance.isWindows10RS5OrGreater) &&
+                item.groupid != ServerManager.getCustomTailscaleGroupId()) ...[
           Row(
             children: [
               Tooltip(
@@ -548,7 +550,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             ],
           ),
         ],
-        if (item.groupid != ServerManager.getCustomGroupId()) ...[
+        if (item.groupid != ServerManager.getCustomGroupId() &&
+            (item.groupid != ServerManager.getCustomTailscaleGroupId())) ...[
           Row(
             children: [
               Tooltip(
@@ -689,6 +692,26 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             ],
           ),
         ],
+        if (item.announce != null && item.announce!.isNotEmpty) ...[
+          Row(
+            children: [
+              Tooltip(
+                message: tcontext.meta.announce,
+                child: InkWell(
+                  onTap: () {
+                    DialogUtils.showAlertDialog(
+                      context,
+                      item.announce!,
+                      title: tcontext.meta.announce,
+                    );
+                  },
+                  child: const Icon(Icons.announcement_outlined, size: 26),
+                ),
+              ),
+              const SizedBox(width: 5),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -764,6 +787,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
 
   Widget createServer(
     BoardProviderConfig? provider,
+    ServerConfigGroupItem group,
     ProxyConfig server,
     int index,
   ) {
@@ -793,10 +817,10 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       child: InkWell(
         onTapDown: (details) {},
         onSecondaryTapUp: (TapUpDetails details) {
-          onLongPressServer(provider, server, isTesting, isWaitTesting);
+          onLongPressServer(provider, group, server, isTesting, isWaitTesting);
         },
         onLongPress: () async {
-          onLongPressServer(provider, server, isTesting, isWaitTesting);
+          onLongPressServer(provider, group, server, isTesting, isWaitTesting);
         },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: padding),
@@ -1121,6 +1145,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
 
   List<Widget> getLongPressServerWidgets(
     BoardProviderConfig? provider,
+    ServerConfigGroupItem group,
     ProxyConfig server,
     bool isTesting,
     bool isWaitTesting,
@@ -1140,24 +1165,27 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
     msg += "[${server.type};${server.server};${server.serverport}]";
 
     var widgets = [
-      ListTile(
-        title: Text(insertBlackspace ? "  $msg" : msg),
-        onTap: () async {
-          Navigator.pop(context);
-          var use = ServerManager.getUse();
-          if (disabled) {
-            use.disable.remove(disableKey);
-          } else {
-            use.disable.add(disableKey);
-          }
-          if (item.enable) {
-            ServerManager.setDirty(true);
-          }
+      if (item.groupid != ServerManager.getCustomTailscaleGroupId()) ...[
+        ListTile(
+          title: Text(insertBlackspace ? "  $msg" : msg),
+          onTap: () async {
+            Navigator.pop(context);
+            var use = ServerManager.getUse();
+            if (disabled) {
+              use.disable.remove(disableKey);
+            } else {
+              use.disable.add(disableKey);
+            }
+            if (item.enable) {
+              ServerManager.setDirty(true);
+            }
 
-          setState(() {});
-        },
-      ),
-      if (provider?.hideNodeDetails != true) ...[
+            setState(() {});
+          },
+        ),
+      ],
+      if (item.groupid != ServerManager.getCustomTailscaleGroupId() &&
+          provider?.hideNodeDetails != true) ...[
         ListTile(
           title: Text(
             insertBlackspace ? "  ${tcontext.meta.share}" : tcontext.meta.share,
@@ -1182,6 +1210,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             );
           },
         ),
+      ],
+      if (provider?.hideNodeDetails != true) ...[
         ListTile(
           title: Text(
             insertBlackspace ? "  ${tcontext.meta.view}" : tcontext.meta.view,
@@ -1203,7 +1233,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           },
         ),
       ],
-      if (!isTesting &&
+      if ((item.groupid != ServerManager.getCustomTailscaleGroupId()) &&
+          !isTesting &&
           !isWaitTesting &&
           item.testLatency.isEmpty &&
           item.testLatencyIndepends.isEmpty) ...[
@@ -1233,7 +1264,8 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           },
         ),
       ],
-      if (!SettingManager.getConfig().novice) ...[
+      if ((item.groupid != ServerManager.getCustomTailscaleGroupId()) &&
+          !SettingManager.getConfig().novice) ...[
         if (provider?.hideNodeDetails != true) ...[
           ListTile(
             title: Text(
@@ -1253,12 +1285,14 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
 
   void onLongPressServer(
     BoardProviderConfig? provider,
+    ServerConfigGroupItem group,
     ProxyConfig server,
     bool isTesting,
     bool isWaitTesting,
   ) async {
     var widgets = getLongPressServerWidgets(
       provider,
+      group,
       server,
       isTesting,
       isWaitTesting,
@@ -1802,6 +1836,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       {},
       [],
       null,
+      null,
       SingboxExportType.karing,
     );
     if (result.error != null) {
@@ -1913,7 +1948,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       return;
     }
     List<String> autocompleteCandidates = [""];
-    ServerConfigGroupItem customItem = ServerManager.getCustomGroup();
+    ServerConfigGroupItem customItem = ServerManager.getOrCreateCustomGroup();
     for (var ut in customItem.urltests) {
       if (ut.remark != item.remark) {
         autocompleteCandidates.add("$kOutboundTagUrltest-${ut.remark}");

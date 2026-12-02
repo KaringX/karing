@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$it implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Usa Risorse Remote';
 	@override String get autoAppendRegion => 'Allega automaticamente regole di base';
 	@override String get autoSelect => 'Selezione Automatica';
+	@override String get tailscaleCreateConfirm => 'Creare una configurazione Tailscale?\n\nLa configurazione Tailscale creata aggiungerà automaticamente le regole di instradamento quando si connette la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignora i server Proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Intervallo Controlli Latenza';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Intervallo di controllo integrità del server attuale';
@@ -628,6 +629,7 @@ class _Translations$meta$it implements Translations$meta$en {
 	@override String get save => 'Salva';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annulla';
+	@override String get announce => 'Annuncio';
 	@override String get feedback => 'Feedback';
 	@override String get feedbackContent => 'Contenuto Feedback';
 	@override String get feedbackContentHit => 'Richiesto, fino a 500 caratteri';
@@ -1126,6 +1128,7 @@ extension on TranslationsIt {
 			'SettingsScreen.useRomoteRes' => 'Usa Risorse Remote',
 			'SettingsScreen.autoAppendRegion' => 'Allega automaticamente regole di base',
 			'SettingsScreen.autoSelect' => 'Selezione Automatica',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Creare una configurazione Tailscale?\n\nLa configurazione Tailscale creata aggiungerà automaticamente le regole di instradamento quando si connette la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignora i server Proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Intervallo Controlli Latenza',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Intervallo di controllo integrità del server attuale',
@@ -1276,6 +1279,7 @@ extension on TranslationsIt {
 			'meta.save' => 'Salva',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annulla',
+			'meta.announce' => 'Annuncio',
 			'meta.feedback' => 'Feedback',
 			'meta.feedbackContent' => 'Contenuto Feedback',
 			'meta.feedbackContentHit' => 'Richiesto, fino a 500 caratteri',
@@ -1494,10 +1498,10 @@ extension on TranslationsIt {
 			'meta.profileImport' => 'Importa File Profilo',
 			'meta.profileAddUrlOrContent' => 'Aggiungi Link Profilo',
 			'meta.profileExists' => 'Il Profilo esiste già, non aggiungerlo ripetutamente',
-			'meta.profileUrlOrContent' => 'Link/Contenuto Profilo',
-			'meta.profileUrlOrContentHit' => 'Link/Contenuto Profilo [Richiesto] (Supporta link Profilo Clash, V2ray (supportato in batch), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Link/Contenuto Profilo',
+			'meta.profileUrlOrContentHit' => 'Link/Contenuto Profilo [Richiesto] (Supporta link Profilo Clash, V2ray (supportato in batch), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Il link del Profilo non può essere vuoto',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Il formato è errato, correggilo e aggiungilo di nuovo:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Aggiunta fallita: ${p}, prova a modificare lo [UserAgent] e riprova, oppure usa il browser integrato del dispositivo per aprire il link di configurazione e importare il file di configurazione scaricato dal browser in questa applicazione',

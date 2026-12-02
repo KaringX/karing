@@ -425,6 +425,7 @@ class Translations$SettingsScreen$zh_TW implements Translations$SettingsScreen$e
 	@override String get useRomoteRes => '使用遠端資源';
 	@override String get autoAppendRegion => '自動附加基礎規則';
 	@override String get autoSelect => '自動選擇';
+	@override String get tailscaleCreateConfirm => '是否建立 Tailscale 設定？\n\n建立的 Tailscale 設定會在 VPN 連線時自動加入路由規則\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '忽略 [前置/鏈式] 代理伺服器';
 	@override String get autoSelectServerInterval => '延遲檢測時間間隔';
 	@override String get autoSelectSelectedHealthCheckInterval => '當前伺服器健康檢測時間間隔';
@@ -628,6 +629,7 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get save => '儲存';
 	@override String get ok => '確定';
 	@override String get cancel => '取消';
+	@override String get announce => '公告';
 	@override String get feedback => '回饋';
 	@override String get feedbackContent => '回饋內容';
 	@override String get feedbackContentHit => '必填, 最長 500 字元';
@@ -1126,6 +1128,7 @@ extension on TranslationsZhTw {
 			'SettingsScreen.useRomoteRes' => '使用遠端資源',
 			'SettingsScreen.autoAppendRegion' => '自動附加基礎規則',
 			'SettingsScreen.autoSelect' => '自動選擇',
+			'SettingsScreen.tailscaleCreateConfirm' => '是否建立 Tailscale 設定？\n\n建立的 Tailscale 設定會在 VPN 連線時自動加入路由規則\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '忽略 [前置/鏈式] 代理伺服器',
 			'SettingsScreen.autoSelectServerInterval' => '延遲檢測時間間隔',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => '當前伺服器健康檢測時間間隔',
@@ -1276,6 +1279,7 @@ extension on TranslationsZhTw {
 			'meta.save' => '儲存',
 			'meta.ok' => '確定',
 			'meta.cancel' => '取消',
+			'meta.announce' => '公告',
 			'meta.feedback' => '回饋',
 			'meta.feedbackContent' => '回饋內容',
 			'meta.feedbackContentHit' => '必填, 最長 500 字元',
@@ -1494,10 +1498,10 @@ extension on TranslationsZhTw {
 			'meta.profileImport' => '匯入設定檔',
 			'meta.profileAddUrlOrContent' => '新增配置連結',
 			'meta.profileExists' => '配置已存在, 請勿重複新增',
-			'meta.profileUrlOrContent' => '配置連結/內容',
-			'meta.profileUrlOrContentHit' => '配置連結/內容 [必填] (支援 Clash, V2ray(支援批量), Stash, Karing, Sing-box, Shadowsocks, Sub, Github 配置連結)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => '配置連結/內容',
+			'meta.profileUrlOrContentHit' => '配置連結/內容 [必填] (支援 Clash, V2ray(支援批量), Stash, Karing, Sing-box, Shadowsocks, Sub, Github 配置連結)',
 			'meta.profileUrlOrContentCannotEmpty' => '配置連結不能為空',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '格式錯誤, 請訂正後重新新增: ${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '新增失敗: ${p}, 請嘗試修改 [UserAgent] 後重試, 或者用設備自帶的瀏覽器開啟配置連結, 並將瀏覽器下載的設定檔匯入到本應用程式',

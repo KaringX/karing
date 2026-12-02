@@ -1148,6 +1148,7 @@ class SettingConfigItemTLS {
   bool enableMixedCaseSNI = false;
   bool enablePadding = false;
   String paddingSize = SettingConfigItemTLS.kPaddingSize;
+  bool removeRealityX25519MLKEM768 = true;
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> ret = {
@@ -1158,6 +1159,7 @@ class SettingConfigItemTLS {
       'enable_mixed_case_sni': enableMixedCaseSNI,
       'enable_padding': enablePadding,
       'padding_size': paddingSize,
+      'remove_reality_x25519mlkem768': removeRealityX25519MLKEM768,
     };
     return ret;
   }
@@ -1175,6 +1177,7 @@ class SettingConfigItemTLS {
     enableMixedCaseSNI = map["enable_mixed_case_sni"] ?? false;
     enablePadding = map["enable_padding"] ?? false;
     paddingSize = map["padding_size"] ?? SettingConfigItemTLS.kPaddingSize;
+    removeRealityX25519MLKEM768 = map["remove_reality_x25519mlkem768"] ?? true;
   }
 
   static SettingConfigItemTLS fromJsonStatic(Map<String, dynamic>? map) {

@@ -1681,7 +1681,20 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
               return false;
             }
             settingConfig.tailscale.authKey = authKey;
-            SettingManager.setDirty(true);
+            if (ServerManager.getCustomTailscaleGroup() == null) {
+              final tcontext = Translations.of(context);
+              bool? ok = await DialogUtils.showConfirmDialog(
+                context,
+                tcontext.SettingsScreen.tailscaleCreateConfirm,
+              );
+              if (ok == true) {
+                ServerManager.createCustomTailscaleGroup();
+                SettingManager.setDirty(true);
+              }
+            } else {
+              SettingManager.setDirty(true);
+            }
+
             return true;
           },
         ),
@@ -2313,6 +2326,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
           ),
         ),
       ];
+
       return [
         GroupItem(options: options0),
         GroupItem(options: options1),

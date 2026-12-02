@@ -35,14 +35,20 @@ class DiversionRulesScreenState
   @override
   void initState() {
     super.initState();
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     item.remark = t.meta.custom;
 
     ServerDiversionGroupItem itemDiversion =
         ServerManager.getDiversionCustomGroup();
 
     itemDiversion.remark = t.meta.custom;
-    VPNService.getOutboundsWithoutUrltest(_allOutboundsTags, null, null, null);
+    VPNService.getOutboundsWithoutUrltest(
+      _allOutboundsTags,
+      null,
+      null,
+      null,
+      null,
+    );
   }
 
   @override
@@ -240,7 +246,8 @@ class DiversionRulesScreenState
                 selected.item1.tag != ServerManager.getUrltest().tag &&
                 selected.item1.groupid == ServerManager.getUrltestGroupId()) {
               bool exists = false;
-              ServerConfigGroupItem item = ServerManager.getCustomGroup();
+              ServerConfigGroupItem item =
+                  ServerManager.getOrCreateCustomGroup();
               for (var i in item.urltests) {
                 if (i.remark == selected.item2) {
                   exists = true;
@@ -620,7 +627,7 @@ class DiversionRulesScreenState
             [],
           );
         } else if (rts.serverGroupId == ServerManager.getUrltestGroupId()) {
-          ServerConfigGroupItem item = ServerManager.getCustomGroup();
+          ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
           for (var urltest in item.urltests) {
             if (urltest.remark == rts.serverName) {
               return Tuple3(

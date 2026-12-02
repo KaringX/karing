@@ -777,6 +777,9 @@ class Translations$SettingsScreen$en {
 	/// en: 'Auto Select'
 	String get autoSelect => 'Auto Select';
 
+	/// en: 'Create a Tailscale configuration? The created Tailscale configuration will automatically add routing rules when VPN connects: "ip_cidr": [ "100.64.0.0/10", "fd7a:115c:a1e0::/48" ]'
+	String get tailscaleCreateConfirm => 'Create a Tailscale configuration?\n\nThe created Tailscale configuration will automatically add routing rules when VPN connects:\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
+
 	/// en: 'Ignore [Front/Chaine] Proxy Servers'
 	String get autoSelectServerIgnorePerProxyServer => 'Ignore [Front/Chaine] Proxy Servers';
 
@@ -1275,6 +1278,9 @@ class Translations$meta$en {
 
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
+
+	/// en: 'Announcement'
+	String get announce => 'Announcement';
 
 	/// en: 'Feedback'
 	String get feedback => 'Feedback';
@@ -2303,6 +2309,7 @@ extension on Translations {
 			'SettingsScreen.useRomoteRes' => 'Use Remote Resources',
 			'SettingsScreen.autoAppendRegion' => 'Auto attach basic rules',
 			'SettingsScreen.autoSelect' => 'Auto Select',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Create a Tailscale configuration?\n\nThe created Tailscale configuration will automatically add routing rules when VPN connects:\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignore [Front/Chaine] Proxy Servers',
 			'SettingsScreen.autoSelectServerInterval' => 'Latency Checks Interval',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Current server health check interval',
@@ -2453,6 +2460,7 @@ extension on Translations {
 			'meta.save' => 'Save',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Cancel',
+			'meta.announce' => 'Announcement',
 			'meta.feedback' => 'Feedback',
 			'meta.feedbackContent' => 'Feedback Content',
 			'meta.feedbackContentHit' => 'Required, up to 500 characters',
@@ -2671,10 +2679,10 @@ extension on Translations {
 			'meta.profileImport' => 'Import Profile File',
 			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
-			'meta.profileUrlOrContent' => 'Profile Link/Content',
-			'meta.profileUrlOrContentHit' => 'Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profile Link/Content',
+			'meta.profileUrlOrContentHit' => 'Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'The format is wrong, please correct it and add it again:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application',

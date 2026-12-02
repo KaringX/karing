@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'ใช้ทรัพยากรระยะไกล';
 	@override String get autoAppendRegion => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ';
 	@override String get autoSelect => 'เลือกอัตโนมัติ';
+	@override String get tailscaleCreateConfirm => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'ละเว้น [Front/Chaine] เซิร์ฟเวอร์พร็อกซี';
 	@override String get autoSelectServerInterval => 'ช่วงเวลาการตรวจสอบความล่าช้า';
 	@override String get autoSelectSelectedHealthCheckInterval => 'ช่วงเวลาการตรวจสอบสุขภาพของเซิร์ฟเวอร์ปัจจุบัน';
@@ -628,6 +629,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get save => 'บันทึก';
 	@override String get ok => 'ตกลง';
 	@override String get cancel => 'ยกเลิก';
+	@override String get announce => 'ประกาศ';
 	@override String get feedback => 'ข้อเสนอแนะ';
 	@override String get feedbackContent => 'เนื้อหาความเห็น';
 	@override String get feedbackContentHit => 'จำเป็นต้องมี สูงสุด 500 อักขระ';
@@ -1126,6 +1128,7 @@ extension on TranslationsTh {
 			'SettingsScreen.useRomoteRes' => 'ใช้ทรัพยากรระยะไกล',
 			'SettingsScreen.autoAppendRegion' => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ',
 			'SettingsScreen.autoSelect' => 'เลือกอัตโนมัติ',
+			'SettingsScreen.tailscaleCreateConfirm' => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'ละเว้น [Front/Chaine] เซิร์ฟเวอร์พร็อกซี',
 			'SettingsScreen.autoSelectServerInterval' => 'ช่วงเวลาการตรวจสอบความล่าช้า',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'ช่วงเวลาการตรวจสอบสุขภาพของเซิร์ฟเวอร์ปัจจุบัน',
@@ -1276,6 +1279,7 @@ extension on TranslationsTh {
 			'meta.save' => 'บันทึก',
 			'meta.ok' => 'ตกลง',
 			'meta.cancel' => 'ยกเลิก',
+			'meta.announce' => 'ประกาศ',
 			'meta.feedback' => 'ข้อเสนอแนะ',
 			'meta.feedbackContent' => 'เนื้อหาความเห็น',
 			'meta.feedbackContentHit' => 'จำเป็นต้องมี สูงสุด 500 อักขระ',
@@ -1494,10 +1498,10 @@ extension on TranslationsTh {
 			'meta.profileImport' => 'นำเข้าไฟล์โปรไฟล์',
 			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
 			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
-			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',
-			'meta.profileUrlOrContentHit' => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',
+			'meta.profileUrlOrContentHit' => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)',
 			'meta.profileUrlOrContentCannotEmpty' => 'ลิงก์โปรไฟล์ไม่สามารถว่างเปล่า',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'รูปแบบไม่ถูกต้อง โปรดแก้ไขและเพิ่มอีกครั้ง:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'เพิ่มล้มเหลว: ${p} โปรดลองแก้ไข [UserAgent] และลองใหม่ หรือใช้เบราว์เซอร์ในตัวของอุปกรณ์เพื่อเปิดลิงก์การกำหนดค่า และนำเข้าไฟล์การกำหนดค่าที่ดาวน์โหลดโดยเบราว์เซอร์เข้าสู่แอปพลิเคชันนี้',

@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$vi implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Sử dụng tài nguyên từ xa';
 	@override String get autoAppendRegion => 'Tự động đính kèm quy tắc cơ bản';
 	@override String get autoSelect => 'Tự động chọn';
+	@override String get tailscaleCreateConfirm => 'Tạo cấu hình Tailscale?\n\nCấu hình Tailscale được tạo sẽ tự động thêm các quy tắc định tuyến khi VPN kết nối\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Bỏ qua máy chủ proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Khoảng thời gian kiểm tra độ trễ';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Khoảng thời gian kiểm tra tình trạng máy chủ hiện tại';
@@ -628,6 +629,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get save => 'Lưu';
 	@override String get ok => 'Đồng ý';
 	@override String get cancel => 'Hủy';
+	@override String get announce => 'Thông báo';
 	@override String get feedback => 'Góp ý';
 	@override String get feedbackContent => 'Nội dung góp ý';
 	@override String get feedbackContentHit => 'Bắt buộc, tối đa 500 ký tự';
@@ -1126,6 +1128,7 @@ extension on TranslationsVi {
 			'SettingsScreen.useRomoteRes' => 'Sử dụng tài nguyên từ xa',
 			'SettingsScreen.autoAppendRegion' => 'Tự động đính kèm quy tắc cơ bản',
 			'SettingsScreen.autoSelect' => 'Tự động chọn',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tạo cấu hình Tailscale?\n\nCấu hình Tailscale được tạo sẽ tự động thêm các quy tắc định tuyến khi VPN kết nối\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Bỏ qua máy chủ proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Khoảng thời gian kiểm tra độ trễ',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Khoảng thời gian kiểm tra tình trạng máy chủ hiện tại',
@@ -1276,6 +1279,7 @@ extension on TranslationsVi {
 			'meta.save' => 'Lưu',
 			'meta.ok' => 'Đồng ý',
 			'meta.cancel' => 'Hủy',
+			'meta.announce' => 'Thông báo',
 			'meta.feedback' => 'Góp ý',
 			'meta.feedbackContent' => 'Nội dung góp ý',
 			'meta.feedbackContentHit' => 'Bắt buộc, tối đa 500 ký tự',
@@ -1494,10 +1498,10 @@ extension on TranslationsVi {
 			'meta.profileImport' => 'Nhập tệp cấu hình',
 			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
 			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
-			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',
-			'meta.profileUrlOrContentHit' => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',
+			'meta.profileUrlOrContentHit' => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Liên kết cấu hình không được để trống',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Định dạng sai, vui lòng sửa lại và thêm lại: ${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Thêm thất bại: ${p}, vui lòng thử sửa đổi [UserAgent] và thử lại, hoặc sử dụng trình duyệt tích hợp của thiết bị để mở liên kết cấu hình và nhập tệp cấu hình đã tải xuống vào ứng dụng này',

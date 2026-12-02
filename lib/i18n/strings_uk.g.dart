@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$uk implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Використовувати віддалені ресурси';
 	@override String get autoAppendRegion => 'Автоматично додавати основні правила';
 	@override String get autoSelect => 'Автовибір';
+	@override String get tailscaleCreateConfirm => 'Створити конфігурацію Tailscale?\n\nСтворена конфігурація Tailscale під час підключення VPN автоматично додасть правила маршрутизації\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ігнорувати проксі-сервери [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Інтервал перевірки затримки';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Поточний інтервал перевірки працездатності сервера';
@@ -628,6 +629,7 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get save => 'Зберегти';
 	@override String get ok => 'Ок';
 	@override String get cancel => 'Скасувати';
+	@override String get announce => 'Оголошення';
 	@override String get feedback => 'Зворотний зв\'язок';
 	@override String get feedbackContent => 'Зміст зворотного зв\'язку';
 	@override String get feedbackContentHit => 'Обов\'язково, до 500 символів';
@@ -1126,6 +1128,7 @@ extension on TranslationsUk {
 			'SettingsScreen.useRomoteRes' => 'Використовувати віддалені ресурси',
 			'SettingsScreen.autoAppendRegion' => 'Автоматично додавати основні правила',
 			'SettingsScreen.autoSelect' => 'Автовибір',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Створити конфігурацію Tailscale?\n\nСтворена конфігурація Tailscale під час підключення VPN автоматично додасть правила маршрутизації\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ігнорувати проксі-сервери [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Інтервал перевірки затримки',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Поточний інтервал перевірки працездатності сервера',
@@ -1276,6 +1279,7 @@ extension on TranslationsUk {
 			'meta.save' => 'Зберегти',
 			'meta.ok' => 'Ок',
 			'meta.cancel' => 'Скасувати',
+			'meta.announce' => 'Оголошення',
 			'meta.feedback' => 'Зворотний зв\'язок',
 			'meta.feedbackContent' => 'Зміст зворотного зв\'язку',
 			'meta.feedbackContentHit' => 'Обов\'язково, до 500 символів',
@@ -1494,10 +1498,10 @@ extension on TranslationsUk {
 			'meta.profileImport' => 'Імпортувати файл профілю',
 			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
 			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
-			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',
-			'meta.profileUrlOrContentHit' => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',
+			'meta.profileUrlOrContentHit' => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Посилання на профіль не може бути порожнім',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильний формат, будь ласка, виправте його та додайте знову:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не вдалося додати: ${p}, будь ласка, спробуйте змінити [UserAgent] і спробуйте знову, або скористайтеся вбудованим браузером пристрою, щоб відкрити посилання на конфігурацію та імпортувати файл конфігурації, завантажений браузером, у цю програму',

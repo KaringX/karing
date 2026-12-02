@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$pl implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Użyj zasobów zdalnych';
 	@override String get autoAppendRegion => 'Automatycznie dołączaj podstawowe reguły';
 	@override String get autoSelect => 'Automatyczny wybór';
+	@override String get tailscaleCreateConfirm => 'Czy utworzyć konfigurację Tailscale?\n\nUtworzona konfiguracja Tailscale automatycznie dodaje reguły routingu po nawiązaniu połączenia VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignoruj serwery proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Interwał sprawdzania opóźnienia';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Bieżący interwał sprawdzania stanu serwera';
@@ -628,6 +629,7 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get save => 'Zapisz';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Anuluj';
+	@override String get announce => 'Ogłoszenie';
 	@override String get feedback => 'Opinia';
 	@override String get feedbackContent => 'Treść opinii';
 	@override String get feedbackContentHit => 'Wymagane, do 500 znaków';
@@ -1126,6 +1128,7 @@ extension on TranslationsPl {
 			'SettingsScreen.useRomoteRes' => 'Użyj zasobów zdalnych',
 			'SettingsScreen.autoAppendRegion' => 'Automatycznie dołączaj podstawowe reguły',
 			'SettingsScreen.autoSelect' => 'Automatyczny wybór',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Czy utworzyć konfigurację Tailscale?\n\nUtworzona konfiguracja Tailscale automatycznie dodaje reguły routingu po nawiązaniu połączenia VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignoruj serwery proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Interwał sprawdzania opóźnienia',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Bieżący interwał sprawdzania stanu serwera',
@@ -1276,6 +1279,7 @@ extension on TranslationsPl {
 			'meta.save' => 'Zapisz',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Anuluj',
+			'meta.announce' => 'Ogłoszenie',
 			'meta.feedback' => 'Opinia',
 			'meta.feedbackContent' => 'Treść opinii',
 			'meta.feedbackContentHit' => 'Wymagane, do 500 znaków',
@@ -1494,10 +1498,10 @@ extension on TranslationsPl {
 			'meta.profileImport' => 'Importuj plik profilu',
 			'meta.profileAddUrlOrContent' => 'Dodaj link do profilu',
 			'meta.profileExists' => 'Profil już istnieje, nie dodawaj go wielokrotnie',
-			'meta.profileUrlOrContent' => 'Link/Zawartość profilu',
-			'meta.profileUrlOrContentHit' => 'Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Link/Zawartość profilu',
+			'meta.profileUrlOrContentHit' => 'Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Link do profilu nie może być pusty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format jest błędny, popraw go i spróbuj dodać ponownie:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Dodawanie nie powiodło się: ${p}, spróbuj zmienić [UserAgent] i spróbuj ponownie, lub użyj wbudowanej przeglądarki urządzenia, aby otworzyć link konfiguracyjny i zaimportuj plik konfiguracyjny pobrany przez przeglądarkę do tej aplikacji',

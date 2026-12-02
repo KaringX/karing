@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$ja implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'リモートリソースを使用する';
 	@override String get autoAppendRegion => '基本ルールを自動的に追加する';
 	@override String get autoSelect => '自動選択';
+	@override String get tailscaleCreateConfirm => 'Tailscale設定を作成しますか？\n\n作成されたTailscale設定は、VPN接続時にルーティングルールを自動的に追加します\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] プロキシサーバーを無視する';
 	@override String get autoSelectServerInterval => 'レイテンシチェックの間隔';
 	@override String get autoSelectSelectedHealthCheckInterval => '現在のサーバーのヘルスチェック間隔';
@@ -628,6 +629,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get save => '保存';
 	@override String get ok => 'OK';
 	@override String get cancel => 'キャンセル';
+	@override String get announce => 'お知らせ';
 	@override String get feedback => 'フィードバック';
 	@override String get feedbackContent => 'フィードバック内容';
 	@override String get feedbackContentHit => '必須、最大500文字';
@@ -1126,6 +1128,7 @@ extension on TranslationsJa {
 			'SettingsScreen.useRomoteRes' => 'リモートリソースを使用する',
 			'SettingsScreen.autoAppendRegion' => '基本ルールを自動的に追加する',
 			'SettingsScreen.autoSelect' => '自動選択',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale設定を作成しますか？\n\n作成されたTailscale設定は、VPN接続時にルーティングルールを自動的に追加します\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] プロキシサーバーを無視する',
 			'SettingsScreen.autoSelectServerInterval' => 'レイテンシチェックの間隔',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => '現在のサーバーのヘルスチェック間隔',
@@ -1276,6 +1279,7 @@ extension on TranslationsJa {
 			'meta.save' => '保存',
 			'meta.ok' => 'OK',
 			'meta.cancel' => 'キャンセル',
+			'meta.announce' => 'お知らせ',
 			'meta.feedback' => 'フィードバック',
 			'meta.feedbackContent' => 'フィードバック内容',
 			'meta.feedbackContentHit' => '必須、最大500文字',
@@ -1494,10 +1498,10 @@ extension on TranslationsJa {
 			'meta.profileImport' => 'プロファイルファイルをインポート',
 			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
 			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
-			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',
-			'meta.profileUrlOrContentHit' => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',
+			'meta.profileUrlOrContentHit' => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)',
 			'meta.profileUrlOrContentCannotEmpty' => 'プロファイルリンクを空にすることはできません',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '形式が正しくありません。修正して再度追加してください: ${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '追加に失敗しました: ${p}。[UserAgent] を変更して再試行するか、デバイス内蔵のブラウザを使用して設定リンクを開き、ブラウザでダウンロードした設定ファイルをこのアプリにインポートしてください',

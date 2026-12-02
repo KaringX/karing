@@ -347,7 +347,7 @@ class _NetConnectionsScreenState
 
   @override
   void initState() {
-    ServerConfigGroupItem item = ServerManager.getCustomGroup();
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
     item.remark = t.meta.custom;
 
     ServerDiversionGroupItem? itemDiversion =

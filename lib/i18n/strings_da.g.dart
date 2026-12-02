@@ -425,6 +425,7 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 	@override String get useRomoteRes => 'Brug fjernressourcer';
 	@override String get autoAppendRegion => 'Vedhæft automatisk basisregler';
 	@override String get autoSelect => 'Automatisk valg';
+	@override String get tailscaleCreateConfirm => 'Vil du oprette en Tailscale-konfiguration?\n\nDen oprettede Tailscale-konfiguration tilføjer automatisk routingregler, når VPN-forbindelsen etableres\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignorer [Front/Chain] proxy-servere';
 	@override String get autoSelectServerInterval => 'Interval for latenskontrol';
 	@override String get autoSelectSelectedHealthCheckInterval => 'Nuværende interval for kontrol af serverens tilstand';
@@ -628,6 +629,7 @@ class _Translations$meta$da implements Translations$meta$en {
 	@override String get save => 'Gem';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annuller';
+	@override String get announce => 'Meddelelse';
 	@override String get feedback => 'Feedback';
 	@override String get feedbackContent => 'Feedbackindhold';
 	@override String get feedbackContentHit => 'Påkrævet, op til 500 tegn';
@@ -1126,6 +1128,7 @@ extension on TranslationsDa {
 			'SettingsScreen.useRomoteRes' => 'Brug fjernressourcer',
 			'SettingsScreen.autoAppendRegion' => 'Vedhæft automatisk basisregler',
 			'SettingsScreen.autoSelect' => 'Automatisk valg',
+			'SettingsScreen.tailscaleCreateConfirm' => 'Vil du oprette en Tailscale-konfiguration?\n\nDen oprettede Tailscale-konfiguration tilføjer automatisk routingregler, når VPN-forbindelsen etableres\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignorer [Front/Chain] proxy-servere',
 			'SettingsScreen.autoSelectServerInterval' => 'Interval for latenskontrol',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Nuværende interval for kontrol af serverens tilstand',
@@ -1276,6 +1279,7 @@ extension on TranslationsDa {
 			'meta.save' => 'Gem',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annuller',
+			'meta.announce' => 'Meddelelse',
 			'meta.feedback' => 'Feedback',
 			'meta.feedbackContent' => 'Feedbackindhold',
 			'meta.feedbackContentHit' => 'Påkrævet, op til 500 tegn',
@@ -1494,10 +1498,10 @@ extension on TranslationsDa {
 			'meta.profileImport' => 'Importer profilfil',
 			'meta.profileAddUrlOrContent' => 'Tilføj profillink',
 			'meta.profileExists' => 'Profilen findes allerede, tilføj den ikke gentagne gange',
-			'meta.profileUrlOrContent' => 'Profillink/indhold',
-			'meta.profileUrlOrContentHit' => 'Profillink/indhold [Påkrævet] (Understøtter Clash, V2ray (batch understøttet), Stash, Karing, Sing-box, Shadowsocks, Sub-profillinks)',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileUrlOrContent' => 'Profillink/indhold',
+			'meta.profileUrlOrContentHit' => 'Profillink/indhold [Påkrævet] (Understøtter Clash, V2ray (batch understøttet), Stash, Karing, Sing-box, Shadowsocks, Sub-profillinks)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profillink må ikke være tomt',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Formatet er forkert, ret det venligst og tilføj igen:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Kunne ikke tilføje: ${p}, prøv venligst at ændre [UserAgent] og prøv igen, eller brug enhedens indbyggede browser til at åbne konfigurationslinket og importere den konfigurationsfil, der er downloadet af browseren, til denne app',
