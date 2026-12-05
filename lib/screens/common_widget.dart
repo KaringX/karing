@@ -123,7 +123,7 @@ class CommonWidget {
     SubscriptionTraffic? traffic,
     double offset,
     MainAxisAlignment? mainAxisAlignment,
-    double windowWidth,
+
     void Function(String) reloadStart,
     void Function(String, ReturnResult<SubscriptionTraffic> value) reloadFinish,
   ) {
@@ -137,18 +137,14 @@ class CommonWidget {
     bool expiring = exp.item1;
     String expireTime = exp.item2;
 
-    double fontSize = windowWidth >= 335
-        ? ThemeConfig.kFontSizeListSubItem
-        : 12;
-
     return Row(
       mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
       children: [
         SizedBox(width: offset),
         Text(
-          "↑ ${traffic.upload} ↓ ${traffic.download} / ${traffic.total}",
+          "↑ ${traffic.upload} ↓ ${traffic.download}/${traffic.total}",
           style: TextStyle(
-            fontSize: fontSize,
+            fontSize: ThemeConfig.kFontSizeListSubItem,
             color: traffic.overQuota ? Colors.red : null,
           ),
         ),
@@ -167,7 +163,7 @@ class CommonWidget {
               Text(
                 expireTime,
                 style: TextStyle(
-                  fontSize: fontSize,
+                  fontSize: ThemeConfig.kFontSizeListSubItem,
                   color: expiring ? Colors.red : null,
                 ),
               ),

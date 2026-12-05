@@ -123,7 +123,6 @@ class _AddProfileByImportFromFileScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
 
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -143,8 +142,7 @@ class _AddProfileByImportFromFileScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Expanded(
                     child: Text(
                       widget.title.isNotEmpty
                           ? widget.title
@@ -333,18 +331,6 @@ class _AddProfileByImportFromFileScreenState
           switchValue: _preferOutboundDns,
           onSwitch: (bool value) async {
             _preferOutboundDns = value;
-            setState(() {});
-          },
-        ),
-      ),
-      GroupItemOptions(
-        switchOptions: GroupItemSwitchOptions(
-          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
-          switchValue: _removeRealityX25519MLKEM768,
-          tips:
-              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
-          onSwitch: (bool value) async {
-            _removeRealityX25519MLKEM768 = value;
             setState(() {});
           },
         ),

@@ -42,7 +42,6 @@ class _AccessibilityScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
 
     return PopScope(
       canPop: false,
@@ -66,8 +65,7 @@ class _AccessibilityScreenState
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const SizedBox(width: 50),
-                              SizedBox(
-                                width: windowSize.width - 50 - 65,
+                              Flexible(
                                 child: Text(
                                   tcontext.SettingsScreen.accessibility,
                                   textAlign: TextAlign.center,

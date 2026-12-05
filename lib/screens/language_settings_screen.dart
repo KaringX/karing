@@ -85,7 +85,7 @@ class _LanguageSettingsScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     var setting = SettingManager.getConfig();
     return PopScope(
       canPop: widget.canPop,
@@ -118,8 +118,7 @@ class _LanguageSettingsScreenState
                                 ),
                               )
                             : const SizedBox(width: 50, height: 30),
-                        SizedBox(
-                          width: windowSize.width - 50 - 65,
+                        Expanded(
                           child: Text(
                             tcontext.meta.language,
                             textAlign: TextAlign.center,
@@ -240,25 +239,15 @@ class _LanguageSettingsScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: ThemeConfig.kListItemHeight2,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            t.locales[current.languageTag]!,
-                            style: TextStyle(
-                              fontSize: ThemeConfig.kFontSizeGroupItem,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                  Text(
+                    t.locales[current.languageTag]!,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
                   ),
                 ],
               ),

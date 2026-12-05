@@ -48,7 +48,6 @@ class _MapStringAndStringAddScreenState
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -69,8 +68,7 @@ class _MapStringAndStringAddScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -104,15 +102,13 @@ class _MapStringAndStringAddScreenState
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
-
     return Scrollbar(
       thumbVisibility: true,
       child: ListView.separated(
         itemCount: widget.data.length,
         itemBuilder: (BuildContext context, int index) {
           var current = widget.data[index];
-          return createWidget(index, current, windowSize);
+          return createWidget(index, current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -121,13 +117,8 @@ class _MapStringAndStringAddScreenState
     );
   }
 
-  Widget createWidget(
-    int index,
-    Tuple2<String, String> current,
-    Size windowSize,
-  ) {
+  Widget createWidget(int index, Tuple2<String, String> current) {
     const double rightWidth = 30.0;
-    double centerWidth = windowSize.width - rightWidth - 20;
 
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
@@ -139,43 +130,35 @@ class _MapStringAndStringAddScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: ThemeConfig.kListItemHeight2,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: centerWidth,
-                            child: Text(
-                              current.item1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: rightWidth,
-                            height: ThemeConfig.kListItemHeight2 - 2,
-                            child: InkWell(
-                              onTap: () async {
-                                onTapDelete(index);
-                              },
-                              child: const Icon(
-                                Icons.remove_circle_outlined,
-                                size: 26,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ),
-                        ],
+                  Flexible(
+                    child: Text(
+                      current.item1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: ThemeConfig.kFontSizeGroupItem,
                       ),
-                    ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: rightWidth,
+                    height: ThemeConfig.kListItemHeight2 - 2,
+                    child: InkWell(
+                      onTap: () async {
+                        onTapDelete(index);
+                      },
+                      child: const Icon(
+                        Icons.remove_circle_outlined,
+                        size: 26,
+                        color: Colors.red,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -191,7 +174,7 @@ class _MapStringAndStringAddScreenState
       context,
       current.item1,
       current.item2,
-      "",
+      widget.dialogTextHit2,
       null,
       null,
       (text) {
@@ -221,7 +204,7 @@ class _MapStringAndStringAddScreenState
     String? text = await DialogUtils.showTextInputDialog(
       context,
       tcontext.meta.add,
-      "",
+      widget.dialogTextHit1,
       "",
       null,
       null,

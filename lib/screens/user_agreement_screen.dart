@@ -34,7 +34,6 @@ class _UserAgreementScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
 
     String termOfUse = AppUtils.getTermsOfServiceUrl();
     return PopScope(
@@ -47,92 +46,83 @@ class _UserAgreementScreenState
             child: Column(
               children: [
                 const SizedBox(height: 20),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Text(
-                        tcontext.UserAgreementScreen.privacyFirst,
-                        style: const TextStyle(
-                          fontSize: ThemeConfig.kFontSizeListItem,
-                          fontWeight: ThemeConfig.kFontWeightListItem,
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      Container(
-                        alignment: Alignment.topCenter,
-                        height: windowSize.height * 0.68,
-                        child: FutureBuilder(
-                          future: getData(),
-                          builder:
-                              (
-                                BuildContext context,
-                                AsyncSnapshot<String> snapshot,
-                              ) {
-                                String data = snapshot.hasData
-                                    ? snapshot.data!
-                                    : "";
-                                return Text.rich(TextSpan(text: data));
-                              },
-                        ),
-                      ),
-                      SizedBox(
-                        height: 45.0,
-                        child: ElevatedButton(
-                          autofocus: true,
-                          child: Text(
-                            tcontext.UserAgreementScreen.agreeAndContinue,
-                          ),
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (termOfUse.isNotEmpty) ...[
-                            InkWell(
-                              child: Text(
-                                tcontext.meta.termOfUse,
-                                style: const TextStyle(
-                                  color: Colors.blueAccent,
-                                ),
-                              ),
-                              onTap: () async {
-                                await WebviewHelper.loadUrl(
-                                  context,
-                                  AppUtils.getTermsOfServiceUrl(),
-                                  "termOfUse",
-                                  title: tcontext.meta.termOfUse,
-                                  useInappWebViewForPC: true,
-                                );
-                              },
-                            ),
-                            const SizedBox(width: 60),
-                          ],
-                          InkWell(
-                            child: Text(
-                              tcontext.meta.privacyPolicy,
-                              style: const TextStyle(color: Colors.blueAccent),
-                            ),
-                            onTap: () async {
-                              var remoteConfig =
-                                  RemoteConfigManager.getConfig();
-                              await WebviewHelper.loadUrl(
-                                context,
-                                remoteConfig.privacyPolicy,
-                                "privacyPolicy",
-                                title: tcontext.meta.privacyPolicy,
-                                useInappWebViewForPC: true,
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
+                Text(
+                  tcontext.UserAgreementScreen.privacyFirst,
+                  style: const TextStyle(
+                    fontSize: ThemeConfig.kFontSizeListItem,
+                    fontWeight: ThemeConfig.kFontWeightListItem,
                   ),
                 ),
+                const SizedBox(height: 20),
+                Expanded(
+                  child: Container(
+                    alignment: Alignment.topCenter,
+                    child: FutureBuilder(
+                      future: getData(),
+                      builder:
+                          (
+                            BuildContext context,
+                            AsyncSnapshot<String> snapshot,
+                          ) {
+                            String data = snapshot.hasData
+                                ? snapshot.data!
+                                : "";
+                            return Text.rich(TextSpan(text: data));
+                          },
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 45.0,
+                  child: ElevatedButton(
+                    autofocus: true,
+                    child: Text(tcontext.UserAgreementScreen.agreeAndContinue),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (termOfUse.isNotEmpty) ...[
+                      InkWell(
+                        child: Text(
+                          tcontext.meta.termOfUse,
+                          style: const TextStyle(color: Colors.blueAccent),
+                        ),
+                        onTap: () async {
+                          await WebviewHelper.loadUrl(
+                            context,
+                            AppUtils.getTermsOfServiceUrl(),
+                            "termOfUse",
+                            title: tcontext.meta.termOfUse,
+                            useInappWebViewForPC: true,
+                          );
+                        },
+                      ),
+                      const SizedBox(width: 60),
+                    ],
+                    InkWell(
+                      child: Text(
+                        tcontext.meta.privacyPolicy,
+                        style: const TextStyle(color: Colors.blueAccent),
+                      ),
+                      onTap: () async {
+                        var remoteConfig = RemoteConfigManager.getConfig();
+                        await WebviewHelper.loadUrl(
+                          context,
+                          remoteConfig.privacyPolicy,
+                          "privacyPolicy",
+                          title: tcontext.meta.privacyPolicy,
+                          useInappWebViewForPC: true,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
               ],
             ),
           ),

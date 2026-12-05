@@ -15,6 +15,7 @@ class ListAddScreen extends LasyRenderingStatefulWidget {
   final String title;
   List<String> data;
   final Set<String> invalidData;
+  final List<String> selectData;
   final String dialogTitle;
   final String dialogTextHit;
   final Future<List<String>> Function()? onTapAdd;
@@ -23,6 +24,7 @@ class ListAddScreen extends LasyRenderingStatefulWidget {
     required this.title,
     required this.data,
     this.invalidData = const {},
+    this.selectData = const [],
     this.dialogTitle = "",
     this.dialogTextHit = "",
     this.onTapAdd,
@@ -45,7 +47,6 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -66,8 +67,7 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -101,14 +101,12 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
     return Scrollbar(
-      thumbVisibility: true,
       child: ListView.separated(
         itemCount: widget.data.length,
         itemBuilder: (BuildContext context, int index) {
           var current = widget.data[index];
-          return createWidget(index, current, windowSize);
+          return createWidget(index, current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -117,64 +115,56 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
     );
   }
 
-  Widget createWidget(int index, dynamic current, Size windowSize) {
+  Widget createWidget(int index, dynamic current) {
     const double rightWidth = 30.0;
-    double centerWidth = windowSize.width - rightWidth - 20;
 
-    return Material(
-      borderRadius: ThemeDefine.kBorderRadius,
-      child: InkWell(
-        onTap: () {
-          Navigator.pop(context, current);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          width: double.infinity,
-          height: ThemeConfig.kListItemHeight2,
-          child: Row(
-            children: [
-              Row(
-                children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: centerWidth,
-                            child: Text(
-                              current,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                                color: widget.invalidData.contains(current)
-                                    ? Colors.red
-                                    : null,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: rightWidth,
-                            height: ThemeConfig.kListItemHeight2 - 2,
-                            child: InkWell(
-                              onTap: () async {
-                                onTapDelete(current);
-                              },
-                              child: const Icon(
-                                Icons.remove_circle_outlined,
-                                size: 26,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ),
-                        ],
+    return Container(
+      margin: const EdgeInsets.only(bottom: 2),
+      child: Material(
+        borderRadius: ThemeDefine.kBorderRadius,
+        child: InkWell(
+          onTap: () {
+            Navigator.pop(context, current);
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      child: Text(
+                        current,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: ThemeConfig.kFontSizeGroupItem,
+                          color: widget.invalidData.contains(current)
+                              ? Colors.red
+                              : null,
+                        ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
+                    ),
+                    SizedBox(
+                      width: rightWidth,
+                      height: ThemeConfig.kListItemHeight2 - 2,
+                      child: InkWell(
+                        onTap: () async {
+                          onTapDelete(current);
+                        },
+                        child: const Icon(
+                          Icons.remove_circle_outlined,
+                          size: 26,
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -183,27 +173,44 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
 
   void onTapAdd() async {
     List<String> text;
+
     if (widget.onTapAdd != null) {
       text = await widget.onTapAdd!();
     } else {
       final tcontext = Translations.of(context);
-      final result = await DialogUtils.showTextInputDialog(
-        context,
-        widget.dialogTitle.isNotEmpty ? widget.dialogTitle : tcontext.meta.add,
-        "",
-        widget.dialogTextHit.isNotEmpty ? widget.dialogTextHit : "",
-        null,
-        null,
-        (text) {
-          text = text.trim();
-          if (text.isEmpty) {
-            return false;
-          }
+      if (widget.selectData.isNotEmpty) {
+        DialogUtilsResult<String>? result =
+            await DialogUtils.showStringPickerDialog(
+              context,
+              widget.title,
+              widget.selectData,
+              widget.selectData.first,
+            );
+        if (result == null || result.data == null) {
+          return;
+        }
+        text = [result.data!];
+      } else {
+        final result = await DialogUtils.showTextInputDialog(
+          context,
+          widget.dialogTitle.isNotEmpty
+              ? widget.dialogTitle
+              : tcontext.meta.add,
+          "",
+          widget.dialogTextHit.isNotEmpty ? widget.dialogTextHit : "",
+          null,
+          null,
+          (text) {
+            text = text.trim();
+            if (text.isEmpty) {
+              return false;
+            }
 
-          return true;
-        },
-      );
-      text = result != null ? [result] : [];
+            return true;
+          },
+        );
+        text = result != null ? [result] : [];
+      }
     }
 
     if (text.isEmpty) {

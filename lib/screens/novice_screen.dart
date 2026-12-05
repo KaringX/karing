@@ -38,7 +38,7 @@ class _NoviceScreenState extends LasyRenderingState<NoviceScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     var setting = SettingManager.getConfig();
     return PopScope(
       canPop: false,
@@ -62,8 +62,7 @@ class _NoviceScreenState extends LasyRenderingState<NoviceScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const SizedBox(width: 50),
-                              SizedBox(
-                                width: windowSize.width - 50 - 65,
+                              Flexible(
                                 child: Text(
                                   tcontext.meta.setting,
                                   textAlign: TextAlign.center,

@@ -334,7 +334,6 @@ class _AddProfileByLinkOrContentScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -353,12 +352,7 @@ class _AddProfileByLinkOrContentScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width:
-                        windowSize.width -
-                        (!_loading && _remoteContent.text.isNotEmpty
-                            ? 50 * 3
-                            : 50 * 2),
+                  Expanded(
                     child: Text(
                       tcontext.meta.profileAddUrlOrContent,
                       textAlign: TextAlign.center,

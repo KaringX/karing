@@ -17,10 +17,10 @@ import 'package:karing/app/utils/file_utils.dart';
 import 'package:karing/app/utils/path_utils.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/ruleset_codes_utils.dart';
+import 'package:karing/app/utils/share_utils.dart';
 import 'package:karing/app/utils/singbox_config_builder.dart';
 import 'package:karing/app/utils/singbox_outbound.dart';
 import 'package:karing/app/utils/url_launcher_utils.dart' show UrlLauncherUtils;
-import 'package:karing/app/utils/windows_version_helper.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/common_widget.dart';
 import 'package:karing/screens/dialog_utils.dart';
@@ -34,8 +34,8 @@ import 'package:karing/screens/listview_multi_parts_builder.dart';
 import 'package:karing/screens/my_profiles_edit_screen.dart';
 import 'package:karing/screens/my_profiles_merge_screen.dart';
 import 'package:karing/screens/my_profiles_reorder_screen.dart';
-import 'package:karing/screens/server_select_keywords_screen.dart';
 import 'package:karing/screens/qrcode_screen.dart';
+import 'package:karing/screens/server_select_keywords_screen.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
@@ -296,17 +296,11 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
     ServerConfigGroupItem item,
   ) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
-    const double leftWidth = 5;
-    const double rightWidth = 40 + 15 + 26 + 15;
 
-    double centerWidth = windowSize.width - leftWidth - rightWidth;
     return Row(
       children: [
         const SizedBox(width: 5),
-        SizedBox(
-          height: 40,
-          width: centerWidth,
+        Expanded(
           child: InkWell(
             onTap: () async {
               onTapGroupTitle(item.groupid);
@@ -330,14 +324,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                   size: 26,
                 ),
                 if (provider != null) ...[Icon(Icons.business, size: 16)],
-                SizedBox(
-                  width:
-                      centerWidth -
-                      2 * 2 -
-                      15 -
-                      26 -
-                      2 -
-                      (provider != null ? 16 : 0),
+                Expanded(
                   child: Tooltip(
                     message: "${item.remark}[${item.servers.length}]",
                     child: Text(
@@ -354,7 +341,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             ),
           ),
         ),
-        const Spacer(),
+        const SizedBox(width: 5),
         SizedBox(
           width: 40,
           child: FittedBox(
@@ -531,10 +518,9 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             ],
           ),
         ],
-        if ((provider?.hideNodeDetails != true) && !Platform.isWindows ||
-            (Platform.isWindows &&
-                    VersionHelper.instance.isWindows10RS5OrGreater) &&
-                item.groupid != ServerManager.getCustomTailscaleGroupId()) ...[
+        if ((provider?.hideNodeDetails != true) &&
+            ShareUtils.support() &&
+            item.groupid != ServerManager.getCustomTailscaleGroupId()) ...[
           Row(
             children: [
               Tooltip(
@@ -721,7 +707,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
     ServerConfigGroupItem item,
   ) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
 
     return Column(
       children: [
@@ -739,7 +724,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
               item.traffic,
               10,
               MainAxisAlignment.start,
-              windowSize.width,
+
               (String groupId) {
                 setState(() {});
               },
@@ -805,13 +790,10 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       isWaitTesting = item.testLatency.contains(server.tag);
     }
 
-    Size windowSize = MediaQuery.of(context).size;
     const double padding = 10;
     const double leftWidth = 30.0;
     const double rightWidth = 135.0;
 
-    double centerWidth =
-        windowSize.width - leftWidth - rightWidth - padding * 2;
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -829,49 +811,40 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           color: disabled ? Colors.grey : null,
           child: Row(
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      SizedBox(
-                        width: leftWidth,
-                        child: Text(
-                          index.toString(),
-                          style: const TextStyle(fontSize: 12),
-                        ),
+              SizedBox(
+                width: leftWidth,
+                child: Text(
+                  index.toString(),
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  server.tag,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 3,
+                  style: TextStyle(
+                    fontSize: ThemeConfig.kFontSizeListSubItem,
+                    fontFamily: Platform.isWindows ? 'Emoji' : null,
+                  ),
+                ),
+              ),
+              server.attach.isEmpty
+                  ? const SizedBox.shrink()
+                  : SizedBox(
+                      width: 30,
+                      child: Text(
+                        server.attach,
+                        style: const TextStyle(fontSize: 10),
                       ),
-                      SizedBox(
-                        width: server.attach.isEmpty
-                            ? centerWidth
-                            : centerWidth - 30,
-                        child: Text(
-                          server.tag,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 3,
-                          style: TextStyle(
-                            fontSize: ThemeConfig.kFontSizeListSubItem,
-                            fontFamily: Platform.isWindows ? 'Emoji' : null,
-                          ),
-                        ),
-                      ),
-                      server.attach.isEmpty
-                          ? const SizedBox.shrink()
-                          : SizedBox(
-                              width: 30,
-                              child: Text(
-                                server.attach,
-                                style: const TextStyle(fontSize: 10),
-                              ),
-                            ),
-                      Container(
-                        alignment: Alignment.centerRight,
-                        width: rightWidth,
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 5),
-                            /*InkWell(
+                    ),
+              Container(
+                alignment: Alignment.centerRight,
+                width: rightWidth,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 5),
+                    /*InkWell(
                           onTap: () {
                             Navigator.push(
                                 context,
@@ -894,95 +867,90 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                         const SizedBox(
                           width: 10,
                         ),*/
-                            SizedBox(
-                              height: ThemeConfig.kListItemHeight,
-                              child: InkWell(
-                                onTap: () {
-                                  ServerManager.toggleFav(server);
-                                  if (SettingManager.getConfig()
-                                      .autoSelect
-                                      .prioritizeMyFav) {
-                                    ServerManager.setDirty(true);
-                                  }
-                                  setState(() {});
-                                },
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      decoration: const BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Colors.orange,
-                                      ),
-                                      child: Container(
-                                        width: 20,
-                                        height: 20,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.white.withValues(
-                                            alpha: 0.8,
-                                          ),
-                                        ),
-                                        child: Icon(
-                                          Icons.star_outlined,
-                                          size: 20,
-                                          color:
-                                              ServerManager.getUse().fav
-                                                  .contains(server)
-                                              ? Colors.orange
-                                              : Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 2),
-                                    SizedBox(
-                                      width: 45,
-                                      child: Text(
-                                        server.getShowType(),
-                                        style: const TextStyle(fontSize: 12),
-                                      ),
-                                    ),
-                                  ],
+                    SizedBox(
+                      height: ThemeConfig.kListItemHeight,
+                      child: InkWell(
+                        onTap: () {
+                          ServerManager.toggleFav(server);
+                          if (SettingManager.getConfig()
+                              .autoSelect
+                              .prioritizeMyFav) {
+                            ServerManager.setDirty(true);
+                          }
+                          setState(() {});
+                        },
+                        child: Row(
+                          children: [
+                            Container(
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.orange,
+                              ),
+                              child: Container(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                ),
+                                child: Icon(
+                                  Icons.star_outlined,
+                                  size: 20,
+                                  color:
+                                      ServerManager.getUse().fav.contains(
+                                        server,
+                                      )
+                                      ? Colors.orange
+                                      : Colors.white,
                                 ),
                               ),
                             ),
                             const SizedBox(width: 2),
-                            CommonWidget.createLatencyWidget(
-                              context,
-                              themes,
-                              ThemeConfig.kListItemHeight,
-                              isTesting || isWaitTesting,
-                              isTesting,
-                              server.latency,
-                              onTapLatencyReload: () async {
-                                if (!await startVPN()) {
-                                  return;
-                                }
-                                ServerManager.testOutboundLatencyForServer(
-                                  server.tag,
-                                  server.groupid,
-                                ).then((err) {
-                                  if (err != null) {
-                                    if (mounted) {
-                                      setState(() {});
-
-                                      DialogUtils.showAlertDialog(
-                                        context,
-                                        err.message,
-                                        showCopy: true,
-                                        showFAQ: true,
-                                        withVersion: true,
-                                      );
-                                    }
-                                  }
-                                });
-                              },
+                            SizedBox(
+                              width: 45,
+                              child: Text(
+                                server.getShowType(),
+                                style: const TextStyle(fontSize: 12),
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(width: 2),
+                    CommonWidget.createLatencyWidget(
+                      context,
+                      themes,
+                      ThemeConfig.kListItemHeight,
+                      isTesting || isWaitTesting,
+                      isTesting,
+                      server.latency,
+                      onTapLatencyReload: () async {
+                        if (!await startVPN()) {
+                          return;
+                        }
+                        ServerManager.testOutboundLatencyForServer(
+                          server.tag,
+                          server.groupid,
+                        ).then((err) {
+                          if (err != null) {
+                            if (mounted) {
+                              setState(() {});
+
+                              DialogUtils.showAlertDialog(
+                                context,
+                                err.message,
+                                showCopy: true,
+                                showFAQ: true,
+                                withVersion: true,
+                              );
+                            }
+                          }
+                        });
+                      },
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -994,7 +962,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -1015,31 +982,32 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    InkWell(
-                      onTap: () {
-                        onTapExpandAllGroup();
-                      },
-                      child: Row(
-                        children: [
-                          Icon(
-                            _expandGroup.isNotEmpty
-                                ? Icons.keyboard_double_arrow_up_outlined
-                                : Icons.keyboard_double_arrow_down_outlined,
-                            size: 26,
-                          ),
-                          SizedBox(
-                            width: windowSize.width - 50 * 3 - 26,
-                            child: Text(
-                              tcontext.meta.myProfiles,
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: ThemeConfig.kFontWeightTitle,
-                                fontSize: ThemeConfig.kFontSizeTitle,
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          onTapExpandAllGroup();
+                        },
+                        child: Row(
+                          children: [
+                            Icon(
+                              _expandGroup.isNotEmpty
+                                  ? Icons.keyboard_double_arrow_up_outlined
+                                  : Icons.keyboard_double_arrow_down_outlined,
+                              size: 26,
+                            ),
+                            Expanded(
+                              child: Text(
+                                tcontext.meta.myProfiles,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: ThemeConfig.kFontWeightTitle,
+                                  fontSize: ThemeConfig.kFontSizeTitle,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     Row(

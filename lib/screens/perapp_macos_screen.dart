@@ -111,7 +111,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -132,8 +132,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.PerAppAndroidScreen.title,
                         textAlign: TextAlign.center,
@@ -225,7 +224,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
         ],
       );
     }
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scrollbar(
       controller: _scrollController,
       thumbVisibility: true,
@@ -235,7 +234,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           MacosProcessInfo current = _searchedData[index];
-          return createWidget(current, windowSize);
+          return createWidget(current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -244,7 +243,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
     );
   }
 
-  Widget createWidget(MacosProcessInfo current, Size windowSize) {
+  Widget createWidget(MacosProcessInfo current) {
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -253,81 +252,73 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: current.hasIcon
-                                ? FutureBuilder(
-                                    future: getProcessIcon(current.identifier),
-                                    builder:
-                                        (
-                                          BuildContext context,
-                                          AsyncSnapshot<Image?> snapshot,
-                                        ) {
-                                          if (!snapshot.hasData ||
-                                              snapshot.data == null) {
-                                            return const SizedBox.shrink();
-                                          }
-                                          return SizedBox(
-                                            width: 48,
-                                            height: 48,
-                                            child: snapshot.data,
-                                          );
-                                        },
-                                  )
-                                : SizedBox(width: 48, height: 48),
+                  SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: current.hasIcon
+                        ? FutureBuilder(
+                            future: getProcessIcon(current.identifier),
+                            builder:
+                                (
+                                  BuildContext context,
+                                  AsyncSnapshot<Image?> snapshot,
+                                ) {
+                                  if (!snapshot.hasData ||
+                                      snapshot.data == null) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return SizedBox(
+                                    width: 48,
+                                    height: 48,
+                                    child: snapshot.data,
+                                  );
+                                },
+                          )
+                        : SizedBox(width: 48, height: 48),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          current.name,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
                           ),
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            width: windowSize.width - 140,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  current.name,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                  ),
-                                ),
-                                Text(
-                                  current.identifier,
-                                  style: const TextStyle(fontSize: 12),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            tristate: true,
-                            value: SettingManager.getConfig().perapp.list
-                                .contains(current.identifier),
-                            onChanged: (bool? value) {
-                              if (value == true) {
-                                SettingManager.getConfig().perapp.list.add(
-                                  current.identifier,
-                                );
-                              } else {
-                                SettingManager.getConfig().perapp.list.remove(
-                                  current.identifier,
-                                );
-                              }
-                              SettingManager.setDirty(true);
-                              setState(() {});
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                        Text(
+                          current.identifier,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Checkbox(
+                    tristate: true,
+                    value: SettingManager.getConfig().perapp.list.contains(
+                      current.identifier,
+                    ),
+                    onChanged: (bool? value) {
+                      if (value == true) {
+                        SettingManager.getConfig().perapp.list.add(
+                          current.identifier,
+                        );
+                      } else {
+                        SettingManager.getConfig().perapp.list.remove(
+                          current.identifier,
+                        );
+                      }
+                      SettingManager.setDirty(true);
+                      setState(() {});
+                    },
                   ),
                 ],
               ),

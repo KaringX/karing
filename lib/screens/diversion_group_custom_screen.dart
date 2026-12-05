@@ -75,7 +75,7 @@ class _DiversionGroupCustomScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -96,8 +96,7 @@ class _DiversionGroupCustomScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.meta.diversionCustomGroup,
                         textAlign: TextAlign.center,
@@ -169,10 +168,8 @@ class _DiversionGroupCustomScreenState
   }
 
   Widget createWidget(String current) {
-    Size windowSize = MediaQuery.of(context).size;
     const double padding = 4;
     const double rightWidth = 120;
-    double leftWidth = windowSize.width - rightWidth - padding * 2 - 4;
     return Column(
       key: Key(current),
       children: [
@@ -182,7 +179,6 @@ class _DiversionGroupCustomScreenState
             onTap: () {
               onTapItem(current);
             },
-
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: padding),
               width: double.infinity,
@@ -191,8 +187,7 @@ class _DiversionGroupCustomScreenState
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const SizedBox(width: 4),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: leftWidth),
+                  Expanded(
                     child: Text(
                       current,
                       style: TextStyle(

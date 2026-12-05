@@ -1,14 +1,11 @@
 // ignore_for_file: empty_catches
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/utils/file_utils.dart';
 import 'package:karing/app/utils/path_utils.dart';
-import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/qrcode_utils.dart';
-import 'package:karing/app/utils/windows_version_helper.dart';
+import 'package:karing/app/utils/share_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/theme_config.dart';
@@ -59,13 +56,6 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
-    double height = PlatformUtils.isPC()
-        ? windowSize.height - 270
-        : windowSize.height - 320;
-    if (height > windowSize.width) {
-      height = windowSize.width;
-    }
 
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -85,8 +75,7 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Expanded(
                     child: Text(
                       widget.title.isEmpty
                           ? tcontext.meta.qrcode
@@ -99,143 +88,103 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 50),
+                  Row(
+                    children: [
+                      if (_url != null) ...[
+                        InkWell(
+                          onTap: () async {
+                            if (widget.callback != null) {
+                              widget.callback!();
+                            } else {
+                              await WebviewHelper.loadUrl(
+                                context,
+                                _content,
+                                "qrcode",
+                              );
+                            }
+                          },
+                          child: Tooltip(
+                            message: tcontext.meta.openUrl,
+                            child: SizedBox(
+                              width: 50,
+                              height: 30,
+                              child: Icon(Icons.open_in_new_outlined, size: 26),
+                            ),
+                          ),
+                        ),
+                      ],
+                      InkWell(
+                        onTap: () async {
+                          try {
+                            await Clipboard.setData(
+                              ClipboardData(text: _content),
+                            );
+                          } catch (e) {}
+                        },
+                        child: Tooltip(
+                          message: tcontext.meta.copyUrl,
+                          child: SizedBox(
+                            width: 50,
+                            height: 30,
+                            child: Icon(Icons.copy, size: 26),
+                          ),
+                        ),
+                      ),
+
+                      if (_image != null && ShareUtils.support()) ...[
+                        InkWell(
+                          onTap: () async {
+                            _shareQrcode();
+                          },
+                          child: Tooltip(
+                            message: tcontext.meta.qrcodeShare,
+                            child: SizedBox(
+                              width: 50,
+                              height: 30,
+                              child: Icon(Icons.share, size: 26),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               Expanded(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SizedBox(
-                      child: Column(
-                        children: [
-                          Container(
-                            height: height,
-                            color: Colors.white,
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                              child:
-                                  _image ??
-                                  Text(
-                                    tcontext.meta.qrcodeTooLong,
-                                    style: const TextStyle(
-                                      fontWeight: ThemeConfig.kFontWeightTitle,
-                                      fontSize: ThemeConfig.kFontSizeTitle,
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                            child: Text(
-                              _content,
-                              maxLines: 2,
-                              style: const TextStyle(
-                                fontSize: ThemeConfig.kFontSizeListSubItem,
+                    Expanded(
+                      child: Container(
+                        color: Colors.white,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                          child:
+                              _image ??
+                              Text(
+                                tcontext.meta.qrcodeTooLong,
+                                style: const TextStyle(
+                                  fontWeight: ThemeConfig.kFontWeightTitle,
+                                  fontSize: ThemeConfig.kFontSizeTitle,
+                                  color: Colors.red,
+                                ),
                               ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                        ],
+                        ),
                       ),
                     ),
-                    const Spacer(),
-                    SizedBox(
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: 45.0,
-                            child: ElevatedButton(
-                              child: Text(tcontext.meta.copyUrl),
-                              onPressed: () async {
-                                try {
-                                  await Clipboard.setData(
-                                    ClipboardData(text: _content),
-                                  );
-                                } catch (e) {}
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          if (_url != null) ...[
-                            SizedBox(
-                              height: 45.0,
-                              child: ElevatedButton(
-                                child: Text(tcontext.meta.openUrl),
-                                onPressed: () async {
-                                  if (widget.callback != null) {
-                                    widget.callback!();
-                                  } else {
-                                    await WebviewHelper.loadUrl(
-                                      context,
-                                      _content,
-                                      "qrcode",
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 10),
-                          if (_image != null &&
-                              (!Platform.isWindows ||
-                                  (Platform.isWindows &&
-                                      VersionHelper
-                                          .instance
-                                          .isWindows10RS5OrGreater))) ...[
-                            SizedBox(
-                              height: 45.0,
-                              child: ElevatedButton(
-                                child: Text(t.meta.qrcodeShare),
-                                onPressed: () async {
-                                  String savePath = path.join(
-                                    await PathUtils.cacheDir(),
-                                    'qrcode_share.png',
-                                  );
-                                  await FileUtils.deletePath(savePath);
-                                  await QrcodeUtils.saveAsImage(
-                                    _content,
-                                    savePath,
-                                  );
-                                  if (!context.mounted) {
-                                    return;
-                                  }
-                                  try {
-                                    final box =
-                                        context.findRenderObject()
-                                            as RenderBox?;
-                                    final rect = box != null
-                                        ? box.localToGlobal(Offset.zero) &
-                                              box.size
-                                        : null;
-                                    await SharePlus.instance.share(
-                                      ShareParams(
-                                        files: [XFile(savePath)],
-                                        sharePositionOrigin: rect,
-                                      ),
-                                    );
-                                  } catch (err, stacktrace) {
-                                    if (!context.mounted) {
-                                      return;
-                                    }
-                                    DialogUtils.showExceptionDialog(
-                                      context,
-                                      err,
-                                      stacktrace,
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 50),
-                        ],
+                    const SizedBox(height: 5),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      child: Text(
+                        _content,
+                        maxLines: 3,
+                        style: const TextStyle(
+                          fontSize: ThemeConfig.kFontSizeListSubItem,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    const SizedBox(height: 50),
                   ],
                 ),
               ),
@@ -244,5 +193,28 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
         ),
       ),
     );
+  }
+
+  void _shareQrcode() async {
+    String savePath = path.join(await PathUtils.cacheDir(), 'qrcode_share.png');
+    await FileUtils.deletePath(savePath);
+    await QrcodeUtils.saveAsImage(_content, savePath);
+    if (!context.mounted) {
+      return;
+    }
+    try {
+      final box = context.findRenderObject() as RenderBox?;
+      final rect = box != null
+          ? box.localToGlobal(Offset.zero) & box.size
+          : null;
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(savePath)], sharePositionOrigin: rect),
+      );
+    } catch (err, stacktrace) {
+      if (!context.mounted) {
+        return;
+      }
+      DialogUtils.showExceptionDialog(context, err, stacktrace);
+    }
   }
 }

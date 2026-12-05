@@ -89,7 +89,7 @@ class _UWPLoopbackExemptionWindowsScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -110,8 +110,7 @@ class _UWPLoopbackExemptionWindowsScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 - 50 - 50,
+                    Expanded(
                       child: Text(
                         tcontext.meta.uwpExemption,
                         textAlign: TextAlign.center,
@@ -184,14 +183,14 @@ class _UWPLoopbackExemptionWindowsScreenState
         ],
       );
     }
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scrollbar(
       thumbVisibility: true,
       child: ListView.separated(
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           UWPMapping current = _searchedData[index];
-          return createWidget(current, windowSize, index);
+          return createWidget(current, index);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -200,7 +199,7 @@ class _UWPLoopbackExemptionWindowsScreenState
     );
   }
 
-  Widget createWidget(UWPMapping current, Size windowSize, int index) {
+  Widget createWidget(UWPMapping current, int index) {
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -209,61 +208,50 @@ class _UWPLoopbackExemptionWindowsScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const SizedBox(width: 5),
-                          SizedBox(
-                            width: 30,
-                            child: Text(
-                              (index + 1).toString(),
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          SizedBox(
-                            width: windowSize.width - 110,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  current.name,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                  ),
-                                ),
-                                Text(
-                                  current.sid,
-                                  style: const TextStyle(fontSize: 8),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            tristate: true,
-                            value: _checked.contains(current.sid),
-                            onChanged: (bool? value) {
-                              if (value == true) {
-                                _checked.add(current.sid);
-                              } else {
-                                _checked.remove(current.sid);
-                              }
-                              setState(() {});
-                            },
-                          ),
-                        ],
+                  const SizedBox(width: 5),
+                  SizedBox(
+                    width: 30,
+                    child: Text(
+                      (index + 1).toString(),
+                      style: TextStyle(
+                        fontSize: ThemeConfig.kFontSizeGroupItem,
                       ),
-                    ],
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          current.name,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
+                          ),
+                        ),
+                        Text(current.sid, style: const TextStyle(fontSize: 8)),
+                      ],
+                    ),
+                  ),
+                  Checkbox(
+                    tristate: true,
+                    value: _checked.contains(current.sid),
+                    onChanged: (bool? value) {
+                      if (value == true) {
+                        _checked.add(current.sid);
+                      } else {
+                        _checked.remove(current.sid);
+                      }
+                      setState(() {});
+                    },
                   ),
                 ],
               ),

@@ -88,7 +88,7 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -109,8 +109,7 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -169,14 +168,13 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
     return Scrollbar(
       thumbVisibility: true,
       child: ListView.separated(
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           MultiSelectScreenDateItem current = _searchedData[index];
-          return createWidget(current, windowSize);
+          return createWidget(current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -185,7 +183,7 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
     );
   }
 
-  Widget createWidget(MultiSelectScreenDateItem current, Size windowSize) {
+  Widget createWidget(MultiSelectScreenDateItem current) {
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -194,55 +192,46 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            width: windowSize.width - 80,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  current.text,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                    color: current.color,
-                                  ),
-                                ),
-                                if (widget.showKey) ...[
-                                  Text(
-                                    current.key,
-                                    style: const TextStyle(fontSize: 12),
-                                  ),
-                                ],
-                              ],
-                            ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          current.text,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
+                            color: current.color,
                           ),
-                          Checkbox(
-                            tristate: true,
-                            value: widget.selectedData.contains(current.key),
-                            onChanged: (bool? value) {
-                              if (value == true) {
-                                widget.selectedData.add(current.key);
-                              } else {
-                                widget.selectedData.remove(current.key);
-                              }
-
-                              setState(() {});
-                            },
+                        ),
+                        if (widget.showKey) ...[
+                          Text(
+                            current.key,
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ],
-                      ),
-                    ],
+                      ],
+                    ),
+                  ),
+                  Checkbox(
+                    tristate: true,
+                    value: widget.selectedData.contains(current.key),
+                    onChanged: (bool? value) {
+                      if (value == true) {
+                        widget.selectedData.add(current.key);
+                      } else {
+                        widget.selectedData.remove(current.key);
+                      }
+
+                      setState(() {});
+                    },
                   ),
                 ],
               ),

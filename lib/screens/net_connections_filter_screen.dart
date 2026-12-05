@@ -129,7 +129,7 @@ class _NetConnectionsFilterScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -150,8 +150,7 @@ class _NetConnectionsFilterScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 3,
+                    Expanded(
                       child: Text(
                         tcontext.meta.filter,
                         textAlign: TextAlign.center,
@@ -290,7 +289,6 @@ class _NetConnectionsFilterScreenState
   }
 
   Widget createGroupItem(String text, Set<String> filter) {
-    Size windowSize = MediaQuery.of(context).size;
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -299,47 +297,38 @@ class _NetConnectionsFilterScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           //height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: windowSize.width - 80,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  text,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                  ),
-                                ),
-                              ],
-                            ),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          text,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
                           ),
-                          Checkbox(
-                            tristate: true,
-                            value: filter.contains(text),
-                            onChanged: (bool? value) {
-                              _dirty = true;
-                              if (value == true) {
-                                filter.add(text);
-                              } else {
-                                filter.remove(text);
-                              }
-                              setState(() {});
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Checkbox(
+                    tristate: true,
+                    value: filter.contains(text),
+                    onChanged: (bool? value) {
+                      _dirty = true;
+                      if (value == true) {
+                        filter.add(text);
+                      } else {
+                        filter.remove(text);
+                      }
+                      setState(() {});
+                    },
                   ),
                 ],
               ),

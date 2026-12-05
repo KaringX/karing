@@ -733,11 +733,9 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   }
 
   Widget createSearchKeywords(String keyword) {
-    Size windowSize = MediaQuery.of(context).size;
     const double padding = 10;
     const double leftWidth = 30.0;
 
-    double centerWidth = windowSize.width - leftWidth - padding * 2;
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: Container(
@@ -746,47 +744,32 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         height: ThemeConfig.kListItemHeight,
         child: Row(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    SizedBox(
-                      width: leftWidth,
-                      height: ThemeConfig.kListItemHeight,
-                      child: Checkbox(
-                        tristate: true,
-                        value: widget.multiSelect!.searchKeywords.contains(
-                          keyword,
-                        ),
-                        onChanged: (bool? value) {
-                          if (value == true) {
-                            widget.multiSelect!.searchKeywords.add(keyword);
-                          } else {
-                            widget.multiSelect!.searchKeywords.remove(keyword);
-                          }
-                          _searchText = widget.multiSelect!.searchKeywords.join(
-                            "|",
-                          );
-                          _buildData();
-                          setState(() {});
-                        },
-                      ),
-                    ),
-                    SizedBox(
-                      width: centerWidth,
-                      child: Text(
-                        keyword,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: ThemeConfig.kFontSizeListSubItem,
-                        ),
-                      ),
-                    ),
-                  ],
+            SizedBox(
+              width: leftWidth,
+              height: ThemeConfig.kListItemHeight,
+              child: Checkbox(
+                tristate: true,
+                value: widget.multiSelect!.searchKeywords.contains(keyword),
+                onChanged: (bool? value) {
+                  if (value == true) {
+                    widget.multiSelect!.searchKeywords.add(keyword);
+                  } else {
+                    widget.multiSelect!.searchKeywords.remove(keyword);
+                  }
+                  _searchText = widget.multiSelect!.searchKeywords.join("|");
+                  _buildData();
+                  setState(() {});
+                },
+              ),
+            ),
+            Expanded(
+              child: Text(
+                keyword,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: ThemeConfig.kFontSizeListSubItem,
                 ),
-              ],
+              ),
             ),
           ],
         ),
@@ -802,14 +785,11 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   }) {
     itemName = itemName.isNotEmpty ? itemName : item.remark;
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     int count =
         ServerManager.getTestOutboundServerLatencyTestingCount(item.groupid) +
         item.testLatency.length;
-    const double leftWidth = 5;
-    const double rightWidth = 26 + 26 + 26 + 15 + 10;
 
-    double centerWidth = windowSize.width - leftWidth - rightWidth;
     bool groupChecked = false;
     if (widget.multiSelect != null) {
       groupChecked = widget.multiSelect!.selectedServers
@@ -821,9 +801,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     return Row(
       children: [
         const SizedBox(width: 5),
-        SizedBox(
-          height: 40,
-          width: centerWidth,
+        Expanded(
           child: InkWell(
             onTap: () async {
               onTapGroupTitle(item.groupid);
@@ -872,8 +850,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                       : Icons.keyboard_arrow_down_outlined,
                   size: 26,
                 ),
-                SizedBox(
-                  width: centerWidth - 2 * 2 - 26,
+                Expanded(
                   child: Tooltip(
                     message: replaceCount == null
                         ? "$itemName[${item.servers.length}]"
@@ -894,7 +871,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
             ),
           ),
         ),
-        const Spacer(),
+        const SizedBox(width: 5),
         if (widget.singleSelect != null &&
             widget.singleSelect!.showUpdate &&
             item.isRemote()) ...[
@@ -1007,7 +984,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     int? replaceCount,
   }) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Column(
       children: [
         Column(
@@ -1029,7 +1005,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                 item.traffic,
                 10,
                 MainAxisAlignment.start,
-                windowSize.width,
                 (String groupId) {
                   setState(() {});
                 },
@@ -1087,7 +1062,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     Color? iconColor,
     Function? onIconTap,
   ) {
-    Size windowSize = MediaQuery.of(context).size;
     return Column(
       children: [
         const SizedBox(height: 20),
@@ -1098,9 +1072,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
             Row(
               children: [
                 const SizedBox(width: 5),
-                SizedBox(
-                  width: windowSize.width * 0.7,
-                  height: 40,
+                Expanded(
                   child: Text(
                     remark,
                     style: const TextStyle(
@@ -1154,7 +1126,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
       isWaitTesting = item.testLatency.contains(server.tag);
     }
 
-    Size windowSize = MediaQuery.of(context).size;
     const double padding = 10;
     const double leftWidth = 30.0;
     const double rightWidth = 135.0;
@@ -1177,15 +1148,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
       }
     }
 
-    double centerWidth =
-        windowSize.width - leftWidth - rightWidth - padding * 2;
-    double tagWidth = centerWidth;
-    if (count != null) {
-      tagWidth = tagWidth - 60;
-    }
-    if (server.attach.isNotEmpty) {
-      tagWidth = tagWidth - 30;
-    }
     bool noFavGroup =
         server.groupid == ServerManager.getUrltestGroupId() ||
         server.groupid == ServerManager.getDirectGroupId() ||
@@ -1254,179 +1216,157 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           height: ThemeConfig.kListItemHeight,
           child: Row(
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      SizedBox(
-                        width: leftWidth,
-                        height: ThemeConfig.kListItemHeight,
-                        child: widget.singleSelect != null
-                            ? Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      index.toString(),
-                                      style: TextStyle(fontSize: 12),
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Checkbox(
-                                tristate: true,
-                                value: widget.multiSelect!.selectedServers
-                                    .contains(server),
-                                onChanged: (bool? value) {
-                                  if (value == true) {
-                                    widget.multiSelect!.selectedServers.add(
-                                      server,
-                                    );
-                                  } else {
-                                    widget.multiSelect!.selectedServers.remove(
-                                      server,
-                                    );
-                                  }
-                                  setState(() {});
-                                },
-                              ),
-                      ),
-                      SizedBox(
-                        width: tagWidth,
-                        child: Text(
-                          tag,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 3,
-                          style: TextStyle(
-                            fontSize: ThemeConfig.kFontSizeListSubItem,
-                            fontFamily: Platform.isWindows ? 'Emoji' : null,
-                            color: singleSelectCurrentInvalid
-                                ? Colors.red
-                                : null,
-                          ),
-                        ),
-                      ),
-                      if (server.attach.isNotEmpty) ...[
-                        SizedBox(
-                          width: 30,
-                          child: Text(
-                            server.attach,
-                            style: const TextStyle(fontSize: 10),
-                          ),
-                        ),
-                      ],
-                      if (count != null) ...[
-                        SizedBox(
-                          width: 60,
-                          child: Text(
-                            count,
-                            style: const TextStyle(
-                              fontSize: ThemeConfig.kFontSizeListSubItem,
+              SizedBox(
+                width: leftWidth,
+                height: ThemeConfig.kListItemHeight,
+                child: widget.singleSelect != null
+                    ? Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              index.toString(),
+                              style: TextStyle(fontSize: 12),
                             ),
                           ),
+                        ],
+                      )
+                    : Checkbox(
+                        tristate: true,
+                        value: widget.multiSelect!.selectedServers.contains(
+                          server,
                         ),
-                      ],
-                      Container(
-                        alignment: Alignment.centerRight,
-                        width: rightWidth,
+                        onChanged: (bool? value) {
+                          if (value == true) {
+                            widget.multiSelect!.selectedServers.add(server);
+                          } else {
+                            widget.multiSelect!.selectedServers.remove(server);
+                          }
+                          setState(() {});
+                        },
+                      ),
+              ),
+              Expanded(
+                child: Text(
+                  tag,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 3,
+                  style: TextStyle(
+                    fontSize: ThemeConfig.kFontSizeListSubItem,
+                    fontFamily: Platform.isWindows ? 'Emoji' : null,
+                    color: singleSelectCurrentInvalid ? Colors.red : null,
+                  ),
+                ),
+              ),
+              if (server.attach.isNotEmpty) ...[
+                SizedBox(
+                  width: 30,
+                  child: Text(
+                    server.attach,
+                    style: const TextStyle(fontSize: 10),
+                  ),
+                ),
+              ],
+              if (count != null) ...[
+                SizedBox(
+                  width: 60,
+                  child: Text(
+                    count,
+                    style: const TextStyle(
+                      fontSize: ThemeConfig.kFontSizeListSubItem,
+                    ),
+                  ),
+                ),
+              ],
+              Container(
+                alignment: Alignment.centerRight,
+                width: rightWidth,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 5),
+                    SizedBox(
+                      height: ThemeConfig.kListItemHeight,
+                      child: InkWell(
+                        onTap: noFavGroup
+                            ? null
+                            : () {
+                                ServerManager.toggleFav(server);
+                                if (SettingManager.getConfig()
+                                    .autoSelect
+                                    .prioritizeMyFav) {
+                                  ServerManager.setDirty(true);
+                                }
+                                _buildData();
+                                setState(() {});
+                              },
                         child: Row(
                           children: [
-                            const SizedBox(width: 5),
-                            SizedBox(
-                              height: ThemeConfig.kListItemHeight,
-                              child: InkWell(
-                                onTap: noFavGroup
-                                    ? null
-                                    : () {
-                                        ServerManager.toggleFav(server);
-                                        if (SettingManager.getConfig()
-                                            .autoSelect
-                                            .prioritizeMyFav) {
-                                          ServerManager.setDirty(true);
-                                        }
-                                        _buildData();
-                                        setState(() {});
-                                      },
-                                child: Row(
-                                  children: [
-                                    if (!(!showFav || noFavGroup)) ...[
-                                      Container(
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.orange,
-                                        ),
-                                        child: Container(
-                                          width: 20,
-                                          height: 20,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.white.withValues(
-                                              alpha: 0.8,
-                                            ),
-                                          ),
-                                          child: Icon(
-                                            Icons.star_outlined,
-                                            size: 20,
-                                            color: isFav
-                                                ? Colors.orange
-                                                : Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                    const SizedBox(width: 2),
-                                    SizedBox(
-                                      width: !showFav || noFavGroup
-                                          ? 45 + 20
-                                          : 45,
-                                      child: Text(
-                                        server.getShowType(),
-                                        style: const TextStyle(fontSize: 12),
-                                      ),
-                                    ),
-                                  ],
+                            if (!(!showFav || noFavGroup)) ...[
+                              Container(
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.orange,
+                                ),
+                                child: Container(
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.white.withValues(alpha: 0.8),
+                                  ),
+                                  child: Icon(
+                                    Icons.star_outlined,
+                                    size: 20,
+                                    color: isFav ? Colors.orange : Colors.white,
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                             const SizedBox(width: 2),
-                            CommonWidget.createLatencyWidget(
-                              context,
-                              themes,
-                              ThemeConfig.kListItemHeight,
-                              isTesting || isWaitTesting,
-                              isTesting,
-                              server.latency,
-                              onTapLatencyReload: () async {
-                                if (!await startVPN()) {
-                                  return;
-                                }
-                                ServerManager.testOutboundLatencyForServer(
-                                  server.tag,
-                                  server.groupid,
-                                ).then((err) {
-                                  if (err != null) {
-                                    if (mounted) {
-                                      setState(() {});
-
-                                      DialogUtils.showAlertDialog(
-                                        context,
-                                        err.message,
-                                        showCopy: true,
-                                        showFAQ: true,
-                                        withVersion: true,
-                                      );
-                                    }
-                                  }
-                                });
-                              },
+                            SizedBox(
+                              width: !showFav || noFavGroup ? 45 + 20 : 45,
+                              child: Text(
+                                server.getShowType(),
+                                style: const TextStyle(fontSize: 12),
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(width: 2),
+                    CommonWidget.createLatencyWidget(
+                      context,
+                      themes,
+                      ThemeConfig.kListItemHeight,
+                      isTesting || isWaitTesting,
+                      isTesting,
+                      server.latency,
+                      onTapLatencyReload: () async {
+                        if (!await startVPN()) {
+                          return;
+                        }
+                        ServerManager.testOutboundLatencyForServer(
+                          server.tag,
+                          server.groupid,
+                        ).then((err) {
+                          if (err != null) {
+                            if (mounted) {
+                              setState(() {});
+
+                              DialogUtils.showAlertDialog(
+                                context,
+                                err.message,
+                                showCopy: true,
+                                showFAQ: true,
+                                withVersion: true,
+                              );
+                            }
+                          }
+                        });
+                      },
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -1474,7 +1414,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
       return SizedBox.shrink();
     }
 
-    Size windowSize = MediaQuery.of(context).size;
     return Material(
       color: server.isSame(widget.singleSelect!.selectedServer)
           ? ThemeDefine.kColorBlueWithAlpha
@@ -1490,43 +1429,32 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           height: ThemeConfig.kListItemHeight,
           child: Row(
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      if (tip.isNotEmpty) ...[
-                        Tooltip(
-                          message: tip,
-                          child: InkWell(
-                            onTap: () {
-                              DialogUtils.showAlertDialog(context, tip);
-                            },
-                            child: const Icon(Icons.info_outlined, size: 20),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                      ],
-                      SizedBox(
-                        width: windowSize.width * 0.47,
-                        height: 45,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                name,
-                                style: const TextStyle(
-                                  fontSize: ThemeConfig.kFontSizeListSubItem,
-                                ),
-                              ),
-                            ),
-                          ],
+              if (tip.isNotEmpty) ...[
+                Tooltip(
+                  message: tip,
+                  child: InkWell(
+                    onTap: () {
+                      DialogUtils.showAlertDialog(context, tip);
+                    },
+                    child: const Icon(Icons.info_outlined, size: 20),
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Row(
+                  children: [
+                    SizedBox(width: tip.isNotEmpty ? 0 : 30),
+                    Expanded(
+                      child: Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: ThemeConfig.kFontSizeListSubItem,
                         ),
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -1538,7 +1466,6 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -1570,33 +1497,34 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    InkWell(
-                      onTap: () {
-                        onTapExpandAllGroup();
-                      },
-                      child: Row(
-                        children: [
-                          Icon(
-                            _expandGroup.isNotEmpty
-                                ? Icons.keyboard_double_arrow_up_outlined
-                                : Icons.keyboard_double_arrow_down_outlined,
-                            size: 26,
-                          ),
-                          SizedBox(
-                            width: windowSize.width - 50 * 3 - 26,
-                            child: Text(
-                              widget.title != null && widget.title!.isNotEmpty
-                                  ? widget.title!
-                                  : tcontext.ServerSelectScreen.title,
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: ThemeConfig.kFontWeightTitle,
-                                fontSize: ThemeConfig.kFontSizeTitle,
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          onTapExpandAllGroup();
+                        },
+                        child: Row(
+                          children: [
+                            Icon(
+                              _expandGroup.isNotEmpty
+                                  ? Icons.keyboard_double_arrow_up_outlined
+                                  : Icons.keyboard_double_arrow_down_outlined,
+                              size: 26,
+                            ),
+                            Expanded(
+                              child: Text(
+                                widget.title != null && widget.title!.isNotEmpty
+                                    ? widget.title!
+                                    : tcontext.ServerSelectScreen.title,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: ThemeConfig.kFontWeightTitle,
+                                  fontSize: ThemeConfig.kFontSizeTitle,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     Row(

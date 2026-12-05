@@ -8,7 +8,7 @@ import 'package:karing/app/utils/file_utils.dart';
 import 'package:karing/app/utils/path_utils.dart';
 import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
-import 'package:karing/app/utils/windows_version_helper.dart';
+import 'package:karing/app/utils/share_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/theme_config.dart';
@@ -114,7 +114,6 @@ class FileContentViewerScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -133,8 +132,7 @@ class FileContentViewerScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Expanded(
                     child: Text(
                       tcontext.FileContentViewerScreen.title,
                       textAlign: TextAlign.center,
@@ -236,43 +234,31 @@ class FileContentViewerScreenState
               ),
               const SizedBox(height: 10),
               Expanded(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      child: FutureBuilder(
-                        future: loadContent(),
-                        builder:
-                            (
-                              BuildContext context,
-                              AsyncSnapshot<String> snapshot,
-                            ) {
-                              _editController.value = _editController.value
-                                  .copyWith(
-                                    text: snapshot.hasData
-                                        ? snapshot.data!
-                                        : "",
-                                  );
-                              return SizedBox(
-                                height: PlatformUtils.isPC()
-                                    ? windowSize.height - 120
-                                    : windowSize.height - 180,
-                                child: TextField(
-                                  readOnly: true,
-                                  expands: true,
-                                  maxLines: null,
-                                  minLines: null,
-                                  controller: _editController,
-                                  scrollController: _scrollController,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                  ),
-                                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                  child: FutureBuilder(
+                    future: loadContent(),
+                    builder:
+                        (BuildContext context, AsyncSnapshot<String> snapshot) {
+                          _editController.value = _editController.value
+                              .copyWith(
+                                text: snapshot.hasData ? snapshot.data! : "",
                               );
-                            },
-                      ),
-                    ),
-                  ],
+                          return Expanded(
+                            child: TextField(
+                              readOnly: true,
+                              expands: true,
+                              maxLines: null,
+                              minLines: null,
+                              controller: _editController,
+                              scrollController: _scrollController,
+                              style: TextStyle(
+                                fontSize: ThemeConfig.kFontSizeGroupItem,
+                              ),
+                            ),
+                          );
+                        },
+                  ),
                 ),
               ),
             ],
@@ -326,9 +312,7 @@ class FileContentViewerScreenState
           },
         ),
       ],
-      if (!Platform.isWindows ||
-          (Platform.isWindows &&
-              VersionHelper.instance.isWindows10RS5OrGreater)) ...[
+      if (ShareUtils.support()) ...[
         ListTile(
           title: Text(tcontext.meta.share),
           leading: Icon(Icons.share_outlined),

@@ -48,7 +48,7 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -74,8 +74,7 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.meta.qrcodeScan,
                         textAlign: TextAlign.center,
@@ -124,22 +123,7 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                SizedBox(
-                  width: windowSize.width,
-                  child: Column(
-                    children: [
-                      Container(
-                        color: Colors.white,
-                        width: windowSize.width,
-                        height: windowSize.height * 0.8,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                          child: _buildQrView(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                Expanded(child: _buildQrView(context)),
               ],
             ),
           ),

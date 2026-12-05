@@ -1895,13 +1895,9 @@ class _ServerSelectCardState extends State<ServerSelectCard> {
       _testingTag = "";
     }
 
-    Size windowSize = MediaQuery.of(context).size;
     int alpha = SettingManager.getConfig().uiScreen.getWidgetAlpha();
     const double arrowWidth = 25;
-    double width = windowSize.width - 10 * 2 - arrowWidth * 2;
-    if (delay.isNotEmpty) {
-      width -= CommonWidget.kLatencyWidget + 5;
-    }
+
     ServerConfigGroupItem? item = ServerManager.getByGroupId(groupid);
     bool isTesting = false;
     bool isWaitTesting = false;
@@ -1926,85 +1922,70 @@ class _ServerSelectCardState extends State<ServerSelectCard> {
             height: 60,
             child: Row(
               children: [
-                Row(
-                  children: [
-                    const SizedBox(width: arrowWidth),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              width: width,
-                              height: 60,
-                              child: Text(
-                                text,
-                                style: TextStyle(
-                                  fontWeight:
-                                      ThemeConfig.kFontWeightListSubItem,
-                                  fontSize: ThemeConfig.kFontSizeListSubItem,
-                                  fontFamily: Platform.isWindows
-                                      ? 'Emoji'
-                                      : null,
-                                ),
-                              ),
+                const SizedBox(width: arrowWidth),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          alignment: Alignment.center,
+                          height: 60,
+                          child: Text(
+                            text,
+                            style: TextStyle(
+                              fontWeight: ThemeConfig.kFontWeightListSubItem,
+                              fontSize: ThemeConfig.kFontSizeListSubItem,
+                              fontFamily: Platform.isWindows ? 'Emoji' : null,
                             ),
-                            if (delay.isNotEmpty) ...[
-                              const SizedBox(width: 5),
-                              CommonWidget.createLatencyWidget(
-                                context,
-                                themes,
-                                null,
-                                isTesting ||
-                                    isWaitTesting ||
-                                    _testingTag.isNotEmpty,
-                                isWaitTesting,
-                                delay,
-                                onTapLatencyReload:
-                                    tag.isEmpty || groupid.isEmpty
-                                    ? null
-                                    : () async {
-                                        bool ok =
-                                            await Biz.startOrRestartIfDirtyVPN(
-                                              context,
-                                              "ServerSelectCard",
-                                            );
-                                        if (!ok) {
-                                          return;
-                                        }
-                                        _testingTag = tag;
-                                        setState(() {});
-                                        ServerManager.testOutboundLatencyForServer(
-                                          tag,
-                                          groupid,
-                                        ).then((err) {
-                                          if (!mounted) {
-                                            return;
-                                          }
-                                          if (err != null) {
-                                            _testingTag = "";
-                                            setState(() {});
-                                            DialogUtils.showAlertDialog(
-                                              context,
-                                              err.message,
-                                              showCopy: true,
-                                              showFAQ: true,
-                                              withVersion: true,
-                                            );
-                                          }
-                                        });
-                                      },
-                              ),
-                            ],
-                          ],
+                          ),
+                        ),
+                      ),
+                      if (delay.isNotEmpty) ...[
+                        const SizedBox(width: 5),
+                        CommonWidget.createLatencyWidget(
+                          context,
+                          themes,
+                          null,
+                          isTesting || isWaitTesting || _testingTag.isNotEmpty,
+                          isWaitTesting,
+                          delay,
+                          onTapLatencyReload: tag.isEmpty || groupid.isEmpty
+                              ? null
+                              : () async {
+                                  bool ok = await Biz.startOrRestartIfDirtyVPN(
+                                    context,
+                                    "ServerSelectCard",
+                                  );
+                                  if (!ok) {
+                                    return;
+                                  }
+                                  _testingTag = tag;
+                                  setState(() {});
+                                  ServerManager.testOutboundLatencyForServer(
+                                    tag,
+                                    groupid,
+                                  ).then((err) {
+                                    if (!mounted) {
+                                      return;
+                                    }
+                                    if (err != null) {
+                                      _testingTag = "";
+                                      setState(() {});
+                                      DialogUtils.showAlertDialog(
+                                        context,
+                                        err.message,
+                                        showCopy: true,
+                                        showFAQ: true,
+                                        withVersion: true,
+                                      );
+                                    }
+                                  });
+                                },
                         ),
                       ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 SizedBox(
                   width: arrowWidth,
                   child: setting.originSBProfile.isNotEmpty

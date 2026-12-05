@@ -302,8 +302,7 @@ class _HomeTVOSScreenState extends LasyRenderingState<HomeTVOSScreen>
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 4,
+                  Expanded(
                     child: Text(
                       tcontext.meta.appleTV,
                       textAlign: TextAlign.center,

@@ -42,7 +42,6 @@ class MyProfilesMergeScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -63,8 +62,7 @@ class MyProfilesMergeScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.MyProfilesMergeScreen.profilesMerge,
                         textAlign: TextAlign.center,
@@ -136,7 +134,7 @@ class MyProfilesMergeScreenState
                     itemCount: _sources.length,
                     itemBuilder: (BuildContext context, int index) {
                       ServerConfigGroupItem current = _sources[index];
-                      return createWidgetTarget(current, windowSize);
+                      return createWidgetTarget(current);
                     },
                     separatorBuilder: (BuildContext context, int index) {
                       return const Divider(height: 1, thickness: 0.3);
@@ -169,7 +167,7 @@ class MyProfilesMergeScreenState
     return groupOptions;
   }
 
-  Widget createWidgetTarget(ServerConfigGroupItem group, Size windowSize) {
+  Widget createWidgetTarget(ServerConfigGroupItem group) {
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -178,40 +176,31 @@ class MyProfilesMergeScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Checkbox(
-                            tristate: true,
-                            value: _selectedSources.contains(group),
-                            onChanged: (bool? value) {
-                              if (value == true) {
-                                _selectedSources.add(group);
-                              } else {
-                                _selectedSources.remove(group);
-                              }
-                              setState(() {});
-                            },
-                          ),
-                          SizedBox(
-                            width: windowSize.width - 80,
-                            child: Text(
-                              group.remark,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ),
-                        ],
+                  Checkbox(
+                    tristate: true,
+                    value: _selectedSources.contains(group),
+                    onChanged: (bool? value) {
+                      if (value == true) {
+                        _selectedSources.add(group);
+                      } else {
+                        _selectedSources.remove(group);
+                      }
+                      setState(() {});
+                    },
+                  ),
+                  Expanded(
+                    child: Text(
+                      group.remark,
+                      style: TextStyle(
+                        fontSize: ThemeConfig.kFontSizeGroupItem,
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),

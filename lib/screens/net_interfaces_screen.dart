@@ -36,7 +36,7 @@ class _NetInterfacesScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     final setting = SettingManager.getConfig();
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -58,8 +58,7 @@ class _NetInterfacesScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.meta.netInterfaces,
                         textAlign: TextAlign.center,
@@ -103,14 +102,13 @@ class _NetInterfacesScreenState
   }
 
   Widget _loadListView(BuildContext context, List<NetInterfacesInfo> list) {
-    Size windowSize = MediaQuery.of(context).size;
     return Scrollbar(
       thumbVisibility: true,
       child: ListView.separated(
         itemCount: list.length,
         itemBuilder: (BuildContext context, int index) {
           var current = list[index];
-          return createWidget(current, index, windowSize);
+          return createWidget(current, index);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -119,10 +117,10 @@ class _NetInterfacesScreenState
     );
   }
 
-  Widget createWidget(NetInterfacesInfo current, int index, Size windowSize) {
+  Widget createWidget(NetInterfacesInfo current, int index) {
     const double padding = 4;
     const double leftWidth = 30;
-    double rightWidth = windowSize.width - leftWidth - padding * 2;
+
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -133,45 +131,40 @@ class _NetInterfacesScreenState
           height: ThemeConfig.kListItemHeight2,
           child: Row(
             children: [
-              Row(
-                children: [
-                  SizedBox(
-                    width: leftWidth,
-                    child: Text(
-                      (index + 1).toString(),
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ),
-                  SizedBox(
-                    width: rightWidth,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              SizedBox(
+                width: leftWidth,
+                child: Text(
+                  (index + 1).toString(),
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            Text(
-                              current.name,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              current.address,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ],
+                        Text(
+                          current.name,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                    Row(
+                      children: [
+                        Text(
+                          current.address,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -121,7 +121,7 @@ class _RegionSetingsScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     var setting = SettingManager.getConfig();
     return PopScope(
       canPop: widget.canPop,
@@ -154,8 +154,7 @@ class _RegionSetingsScreenState
                                 ),
                               )
                             : const SizedBox(width: 50, height: 30),
-                        SizedBox(
-                          width: windowSize.width - 50 - 65,
+                        Flexible(
                           child: Text(
                             tcontext.RegionSettingsScreen.title,
                             textAlign: TextAlign.center,
@@ -320,31 +319,27 @@ class _RegionSetingsScreenState
           height: ThemeConfig.kListItemHeight2,
           child: Row(
             children: [
-              Row(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          _flag(current.alpha2),
-                          const SizedBox(width: 15),
-                          Text(
-                            current.alpha2,
-                            style: TextStyle(
-                              fontSize: ThemeConfig.kFontSizeGroupItem,
-                            ),
-                          ),
-                          const SizedBox(width: 15),
-                          Text(
-                            current.isoShortNameByLocale[SettingConfig.languageTagForCountry()] ??
-                                "",
-                            style: TextStyle(
-                              fontSize: ThemeConfig.kFontSizeGroupItem,
-                            ),
-                          ),
-                        ],
+                      _flag(current.alpha2),
+                      const SizedBox(width: 15),
+                      Text(
+                        current.alpha2,
+                        style: TextStyle(
+                          fontSize: ThemeConfig.kFontSizeGroupItem,
+                        ),
+                      ),
+                      const SizedBox(width: 15),
+                      Text(
+                        current.isoShortNameByLocale[SettingConfig.languageTagForCountry()] ??
+                            "",
+                        style: TextStyle(
+                          fontSize: ThemeConfig.kFontSizeGroupItem,
+                        ),
                       ),
                     ],
                   ),

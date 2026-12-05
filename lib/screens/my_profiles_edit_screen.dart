@@ -90,7 +90,7 @@ class _MyProfilesEditScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     ServerConfigGroupItem? item = ServerManager.getByGroupId(widget.groupid);
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -110,8 +110,7 @@ class _MyProfilesEditScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Expanded(
                     child: Text(
                       tcontext.meta.profileEdit,
                       textAlign: TextAlign.center,

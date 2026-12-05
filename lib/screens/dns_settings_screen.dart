@@ -107,7 +107,6 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     final tcontext = Translations.of(context);
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -129,8 +128,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 3,
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -228,7 +226,6 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
     final themes = Provider.of<Themes>(context, listen: false);
 
     return Scrollbar(
@@ -237,7 +234,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           var current = _searchedData[index];
-          return createWidget(themes, current, windowSize);
+          return createWidget(themes, current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -335,11 +332,8 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
     _taskQueue!.run();
   }
 
-  Widget createWidget(Themes themes, dynamic current, Size windowSize) {
-    const double latencyWidth = 60.0;
+  Widget createWidget(Themes themes, dynamic current) {
     const double deleteWidth = 30.0;
-
-    double centerWidth = windowSize.width - latencyWidth * 2 - deleteWidth - 70;
 
     var addr = current[SettingConfigItemDNS.kDNSUrl];
     var isp = current[SettingConfigItemDNS.kDNSIsp];
@@ -361,109 +355,91 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
         height: ThemeConfig.kListItemHeight + 5,
         child: Row(
           children: [
-            Row(
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          isp,
-                          style: TextStyle(
-                            fontSize: ThemeConfig.kFontSizeGroupItem,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: centerWidth,
-                          child: Text(
-                            addr,
-                            style: TextStyle(
-                              fontSize: ThemeConfig.kFontSizeGroupItem,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                CommonWidget.createLatencyWidget(
-                  context,
-                  themes,
-                  ThemeConfig.kListItemHeight,
-                  _taskQueue != null && directLatenty == null,
-                  _taskQueue != null && _taskQueue!.running(addr),
-                  directLatenty ?? "",
-                  onTapLatencyReload: () async {
-                    _testConnectLatency(
-                      [current],
-                      _contectDirectLatency,
-                      _contectCurrentLatency,
-                      kOutboundTagDirect,
-                      VPNService.getCurrentRealTag(),
-                    );
-
-                    setState(() {});
-                  },
-                ),
-                CommonWidget.createLatencyWidget(
-                  context,
-                  themes,
-                  ThemeConfig.kListItemHeight,
-                  _taskQueue != null && currentLatenty == null,
-                  _taskQueue != null && _taskQueue!.running(addr),
-                  currentLatenty ?? "",
-                  onTapLatencyReload: () async {
-                    _testConnectLatency(
-                      [current],
-                      _contectDirectLatency,
-                      _contectCurrentLatency,
-                      kOutboundTagDirect,
-                      VPNService.getCurrentRealTag(),
-                    );
-
-                    setState(() {});
-                  },
-                ),
-                Checkbox(
-                  tristate: true,
-                  value: servers.contains(addr),
-                  onChanged: disable
-                      ? null
-                      : (bool? value) {
-                          if (value == true) {
-                            servers.add(addr);
-                          } else {
-                            servers.remove(addr);
-                          }
-                          widget.onChanged.call(addr, value == true);
-                          setState(() {});
-                        },
-                ),
-                !SettingConfigItemDNS.containsDNSURL(addr) &&
-                        (_taskQueue == null)
-                    ? SizedBox(
-                        width: deleteWidth,
-                        height: ThemeConfig.kListItemHeight,
-                        child: InkWell(
-                          onTap: () async {
-                            onTapDelete(addr, servers.contains(addr));
-                          },
-                          child: const Icon(
-                            Icons.remove_circle_outlined,
-                            size: 26,
-                            color: Colors.red,
-                          ),
-                        ),
-                      )
-                    : const SizedBox(width: deleteWidth),
-              ],
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isp,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
+                  ),
+                  Text(
+                    addr,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
+                  ),
+                ],
+              ),
             ),
+            CommonWidget.createLatencyWidget(
+              context,
+              themes,
+              ThemeConfig.kListItemHeight,
+              _taskQueue != null && directLatenty == null,
+              _taskQueue != null && _taskQueue!.running(addr),
+              directLatenty ?? "",
+              onTapLatencyReload: () async {
+                _testConnectLatency(
+                  [current],
+                  _contectDirectLatency,
+                  _contectCurrentLatency,
+                  kOutboundTagDirect,
+                  VPNService.getCurrentRealTag(),
+                );
+
+                setState(() {});
+              },
+            ),
+            CommonWidget.createLatencyWidget(
+              context,
+              themes,
+              ThemeConfig.kListItemHeight,
+              _taskQueue != null && currentLatenty == null,
+              _taskQueue != null && _taskQueue!.running(addr),
+              currentLatenty ?? "",
+              onTapLatencyReload: () async {
+                _testConnectLatency(
+                  [current],
+                  _contectDirectLatency,
+                  _contectCurrentLatency,
+                  kOutboundTagDirect,
+                  VPNService.getCurrentRealTag(),
+                );
+
+                setState(() {});
+              },
+            ),
+            Checkbox(
+              tristate: true,
+              value: servers.contains(addr),
+              onChanged: disable
+                  ? null
+                  : (bool? value) {
+                      if (value == true) {
+                        servers.add(addr);
+                      } else {
+                        servers.remove(addr);
+                      }
+                      widget.onChanged.call(addr, value == true);
+                      setState(() {});
+                    },
+            ),
+            !SettingConfigItemDNS.containsDNSURL(addr) && (_taskQueue == null)
+                ? SizedBox(
+                    width: deleteWidth,
+                    height: ThemeConfig.kListItemHeight,
+                    child: InkWell(
+                      onTap: () async {
+                        onTapDelete(addr, servers.contains(addr));
+                      },
+                      child: const Icon(
+                        Icons.remove_circle_outlined,
+                        size: 26,
+                        color: Colors.red,
+                      ),
+                    ),
+                  )
+                : const SizedBox(width: deleteWidth),
           ],
         ),
       ),

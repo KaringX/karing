@@ -55,7 +55,7 @@ class _DiversionRulesCustomSetScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     var setting = SettingManager.getConfig();
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -91,14 +91,7 @@ class _DiversionRulesCustomSetScreenState
                                       ),
                                     )
                                   : const SizedBox(width: 50, height: 30),
-                              SizedBox(
-                                width:
-                                    windowSize.width -
-                                    50 -
-                                    (widget.nextText != null ||
-                                            widget.nextIcon != null
-                                        ? 65
-                                        : 50),
+                              Expanded(
                                 child: Text(
                                   widget.title,
                                   textAlign: TextAlign.center,

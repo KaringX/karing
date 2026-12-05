@@ -897,7 +897,7 @@ class _DiversionGroupCustomEditScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {},
@@ -921,8 +921,7 @@ class _DiversionGroupCustomEditScreenState
                           child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                         ),
                       ),
-                      SizedBox(
-                        width: windowSize.width - 50 * 2,
+                      Expanded(
                         child: Text(
                           widget.name,
                           textAlign: TextAlign.center,
@@ -1048,15 +1047,13 @@ class _DiversionGroupCustomEditScreenState
     String hint,
     Future<List<String>?> Function()? getSelected,
   ) {
-    Size windowSize = MediaQuery.of(context).size;
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
         child: Row(
           children: [
-            SizedBox(
-              width: windowSize.width - 10 * 2 - 50,
+            Flexible(
               child: SingleChildScrollView(
                 child: TextFieldEx(
                   textInputAction: TextInputAction.newline,

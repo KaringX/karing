@@ -570,7 +570,7 @@ class _NetConnectionsScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {},
@@ -594,8 +594,7 @@ class _NetConnectionsScreenState
                           child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                         ),
                       ),
-                      SizedBox(
-                        width: windowSize.width - 50 * 2,
+                      Expanded(
                         child: Text(
                           tcontext.meta.connect,
                           textAlign: TextAlign.center,
@@ -682,7 +681,6 @@ class _NetConnectionsScreenState
   }
 
   Widget _loadListViewConnectionsIn(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     _connectionInList = _states.values.toList();
     if (_filter.networks.isNotEmpty) {
       for (int i = 0; i < _connectionInList.length; ++i) {
@@ -739,7 +737,7 @@ class _NetConnectionsScreenState
         itemCount: _connectionInList.length,
         itemBuilder: (BuildContext context, int index) {
           var current = _connectionInList[index];
-          return createWidgetConnectionIn(current, index + 1, windowSize);
+          return createWidgetConnectionIn(current, index + 1);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -750,14 +748,13 @@ class _NetConnectionsScreenState
 
   Widget _loadListViewConnectionsOut(BuildContext context) {
     sortConnectionOut(_connectionOutList);
-    Size windowSize = MediaQuery.of(context).size;
     return Scrollbar(
       thumbVisibility: true,
       child: ListView.separated(
         itemCount: _connectionOutList.length,
         itemBuilder: (BuildContext context, int index) {
           var current = _connectionOutList[index];
-          return createWidgetConnectionOut(current, index + 1, windowSize);
+          return createWidgetConnectionOut(current, index + 1);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -824,11 +821,7 @@ class _NetConnectionsScreenState
     await _websocket?.disconnect();
   }
 
-  Widget createWidgetConnectionIn(
-    NetConnectionStateIn current,
-    int index,
-    Size windowSize,
-  ) {
+  Widget createWidgetConnectionIn(NetConnectionStateIn current, int index) {
     if (current.showProcess.isEmpty) {
       current.showProcess = current.getProcessName();
     }
@@ -845,13 +838,7 @@ class _NetConnectionsScreenState
 
     const double padding = 4;
     const double arrow_forward_ios_rounded = 14;
-    double centerWidth =
-        windowSize.width -
-        8 -
-        5 -
-        30 -
-        padding * 2 * 2 -
-        arrow_forward_ios_rounded;
+
     double height = 100;
 
     String processName = current.showProcess;
@@ -887,197 +874,183 @@ class _NetConnectionsScreenState
           height: height,
           child: Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: current.ids.isNotEmpty
-                          ? Colors.green
-                          : Colors.grey,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  SizedBox(
-                    width: 30,
-                    child: Text(
-                      index.toString(),
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ),
-                  SizedBox(
-                    width: centerWidth,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: current.ids.isNotEmpty ? Colors.green : Colors.grey,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 5),
+              SizedBox(
+                width: 30,
+                child: Text(
+                  index.toString(),
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: centerWidth - 5 - 40 - 10,
-                              child: Text(
-                                "${current.showHost}:${current.port}",
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            SizedBox(
-                              child: Text(
-                                durTime,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              "${current.sourceip}:${current.sourceport}",
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              current.protocol,
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ],
-                        ),
-                        if (processName.isNotEmpty) ...[
-                          Row(
-                            children: [
-                              FutureBuilder(
-                                future: getInstalledPackageOrProcessIcon(
-                                  current,
-                                ),
-                                builder:
-                                    (
-                                      BuildContext context,
-                                      AsyncSnapshot<Image?> snapshot,
-                                    ) {
-                                      if (!snapshot.hasData ||
-                                          snapshot.data == null) {
-                                        return const SizedBox.shrink();
-                                      }
-                                      return Row(
-                                        children: [
-                                          SizedBox(
-                                            width: 12,
-                                            height: 12,
-                                            child: snapshot.data,
-                                          ),
-                                          SizedBox(width: 5),
-                                        ],
-                                      );
-                                    },
-                              ),
-                              Text(
-                                processName,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ],
+                        Expanded(
+                          child: Text(
+                            "${current.showHost}:${current.port}",
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
                           ),
-                        ],
-                        if (current.package.isNotEmpty) ...[
-                          Row(
-                            children: [
-                              Text(
-                                current.package,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ],
+                        ),
+                        const SizedBox(width: 5),
+                        SizedBox(
+                          child: Text(
+                            durTime,
+                            style: const TextStyle(fontSize: 12),
                           ),
-                        ],
-                        Row(
-                          children: [
-                            Text(
-                              current.network,
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                            Text(
-                              "(${current.ids.length}:${current.removedIds.length})",
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: current.ids.length > 100
-                                    ? Colors.red
-                                    : null,
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              "↑ ${ProxyConfUtils.convertTrafficToStringDouble(current.getUpload())}",
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              "↓ ${ProxyConfUtils.convertTrafficToStringDouble(current.getDownload())}",
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                            if (current.ids.isNotEmpty &&
-                                (lastUpload != noSpeed)) ...[
-                              const SizedBox(width: 5),
-                              Text(
-                                "↑ $lastUpload/s",
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.green,
-                                ),
-                              ),
-                            ],
-                            if (current.ids.isNotEmpty &&
-                                (lastDownload != noSpeed)) ...[
-                              const SizedBox(width: 5),
-                              Text(
-                                "↓ $lastDownload/s",
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.green,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: centerWidth,
-                              child: Text(
-                                current.showRule,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: centerWidth,
-                              child: Text(
-                                current.showChain,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                          ],
                         ),
                       ],
                     ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(padding),
-                    child: isself
-                        ? const SizedBox(width: arrow_forward_ios_rounded)
-                        : const Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: arrow_forward_ios_rounded,
+                    Row(
+                      children: [
+                        Text(
+                          "${current.sourceip}:${current.sourceport}",
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          current.protocol,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                    if (processName.isNotEmpty) ...[
+                      Row(
+                        children: [
+                          FutureBuilder(
+                            future: getInstalledPackageOrProcessIcon(current),
+                            builder:
+                                (
+                                  BuildContext context,
+                                  AsyncSnapshot<Image?> snapshot,
+                                ) {
+                                  if (!snapshot.hasData ||
+                                      snapshot.data == null) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 12,
+                                        height: 12,
+                                        child: snapshot.data,
+                                      ),
+                                      SizedBox(width: 5),
+                                    ],
+                                  );
+                                },
                           ),
-                  ),
-                ],
+                          Text(
+                            processName,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ],
+                    if (current.package.isNotEmpty) ...[
+                      Row(
+                        children: [
+                          Text(
+                            current.package,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ],
+                    Row(
+                      children: [
+                        Text(
+                          current.network,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        Text(
+                          "(${current.ids.length}:${current.removedIds.length})",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: current.ids.length > 100 ? Colors.red : null,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          "↑ ${ProxyConfUtils.convertTrafficToStringDouble(current.getUpload())}",
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          "↓ ${ProxyConfUtils.convertTrafficToStringDouble(current.getDownload())}",
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        if (current.ids.isNotEmpty &&
+                            (lastUpload != noSpeed)) ...[
+                          const SizedBox(width: 5),
+                          Text(
+                            "↑ $lastUpload/s",
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.green,
+                            ),
+                          ),
+                        ],
+                        if (current.ids.isNotEmpty &&
+                            (lastDownload != noSpeed)) ...[
+                          const SizedBox(width: 5),
+                          Text(
+                            "↓ $lastDownload/s",
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.green,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            current.showRule,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            current.showChain,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(padding),
+                child: isself
+                    ? const SizedBox(width: arrow_forward_ios_rounded)
+                    : const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: arrow_forward_ios_rounded,
+                      ),
               ),
             ],
           ),
@@ -1086,14 +1059,10 @@ class _NetConnectionsScreenState
     );
   }
 
-  Widget createWidgetConnectionOut(
-    NetConnectionStateOut current,
-    int index,
-    Size windowSize,
-  ) {
+  Widget createWidgetConnectionOut(NetConnectionStateOut current, int index) {
     const double padding = 4;
     double height = 60;
-    double centerWidth = windowSize.width - 5 - 30 - padding * 2 * 2;
+
     String durTime = "";
     if (current.start != null) {
       Duration dur = DateTime.now().difference(current.start!);
@@ -1107,61 +1076,52 @@ class _NetConnectionsScreenState
         height: height,
         child: Row(
           children: [
-            Row(
-              children: [
-                const SizedBox(width: 5),
-                SizedBox(
-                  width: 30,
-                  child: Text(
-                    index.toString(),
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ),
-                SizedBox(
-                  width: centerWidth,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            const SizedBox(width: 5),
+            SizedBox(
+              width: 30,
+              child: Text(
+                index.toString(),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: centerWidth - 5 - 40,
-                            child: Text(
-                              current.fqdn.isEmpty
-                                  ? current.destination
-                                  : "${current.fqdn} [${current.destination}]",
-                              style: const TextStyle(
-                                fontSize: 12,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
+                      Expanded(
+                        child: Text(
+                          current.fqdn.isEmpty
+                              ? current.destination
+                              : "${current.fqdn} [${current.destination}]",
+                          style: const TextStyle(
+                            fontSize: 12,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(width: 5),
-                          SizedBox(
-                            child: Text(
-                              durTime,
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                       const SizedBox(width: 5),
                       SizedBox(
                         child: Text(
-                          current.network,
+                          durTime,
                           style: const TextStyle(fontSize: 12),
                         ),
                       ),
-                      const SizedBox(width: 5),
-                      Text(
-                        current.outbound,
-                        style: const TextStyle(fontSize: 12),
-                      ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(width: 5),
+                  SizedBox(
+                    child: Text(
+                      current.network,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Text(current.outbound, style: const TextStyle(fontSize: 12)),
+                ],
+              ),
             ),
           ],
         ),

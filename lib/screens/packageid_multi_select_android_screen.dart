@@ -172,7 +172,7 @@ class _PackageIdMultiSelectAndroidScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -193,8 +193,7 @@ class _PackageIdMultiSelectAndroidScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.meta.appPackage,
                         textAlign: TextAlign.center,
@@ -299,7 +298,7 @@ class _PackageIdMultiSelectAndroidScreenState
         ],
       );
     }
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scrollbar(
       controller: _scrollController,
       thumbVisibility: true,
@@ -309,7 +308,7 @@ class _PackageIdMultiSelectAndroidScreenState
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           PackageInfoEx current = _searchedData[index];
-          return createWidget(current, windowSize);
+          return createWidget(current);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -318,7 +317,7 @@ class _PackageIdMultiSelectAndroidScreenState
     );
   }
 
-  Widget createWidget(PackageInfoEx current, Size windowSize) {
+  Widget createWidget(PackageInfoEx current) {
     return Material(
       borderRadius: ThemeDefine.kBorderRadius,
       child: InkWell(
@@ -327,84 +326,70 @@ class _PackageIdMultiSelectAndroidScreenState
           padding: const EdgeInsets.symmetric(horizontal: 10),
           width: double.infinity,
           height: 66,
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: FutureBuilder(
-                              future: getInstalledPackageIcon(
-                                current.info.packageName!,
-                              ),
-                              builder:
-                                  (
-                                    BuildContext context,
-                                    AsyncSnapshot<Image?> snapshot,
-                                  ) {
-                                    if (!snapshot.hasData ||
-                                        snapshot.data == null) {
-                                      return const SizedBox.shrink();
-                                    }
-                                    return SizedBox(
-                                      width: 48,
-                                      height: 48,
-                                      child: snapshot.data,
-                                    );
-                                  },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            width: windowSize.width - 140,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  current.name,
-                                  style: TextStyle(
-                                    fontSize: ThemeConfig.kFontSizeGroupItem,
-                                  ),
-                                ),
-                                current.name == current.info.packageName
-                                    ? const SizedBox.shrink()
-                                    : Text(
-                                        current.info.packageName!,
-                                        style: const TextStyle(fontSize: 12),
-                                      ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            tristate: true,
-                            value: widget.selectedData.contains(
-                              current.info.packageName!,
-                            ),
-                            onChanged: (bool? value) {
-                              if (value == true) {
-                                widget.selectedData.add(
-                                  current.info.packageName!,
-                                );
-                              } else {
-                                widget.selectedData.remove(
-                                  current.info.packageName!,
-                                );
-                              }
-
-                              setState(() {});
-                            },
-                          ),
-                        ],
+                  SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: FutureBuilder(
+                      future: getInstalledPackageIcon(
+                        current.info.packageName!,
                       ),
-                    ],
+                      builder:
+                          (
+                            BuildContext context,
+                            AsyncSnapshot<Image?> snapshot,
+                          ) {
+                            if (!snapshot.hasData || snapshot.data == null) {
+                              return const SizedBox.shrink();
+                            }
+                            return SizedBox(
+                              width: 48,
+                              height: 48,
+                              child: snapshot.data,
+                            );
+                          },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          current.name,
+                          style: TextStyle(
+                            fontSize: ThemeConfig.kFontSizeGroupItem,
+                          ),
+                        ),
+                        current.name == current.info.packageName
+                            ? const SizedBox.shrink()
+                            : Text(
+                                current.info.packageName!,
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                      ],
+                    ),
+                  ),
+                  Checkbox(
+                    tristate: true,
+                    value: widget.selectedData.contains(
+                      current.info.packageName!,
+                    ),
+                    onChanged: (bool? value) {
+                      if (value == true) {
+                        widget.selectedData.add(current.info.packageName!);
+                      } else {
+                        widget.selectedData.remove(current.info.packageName!);
+                      }
+
+                      setState(() {});
+                    },
                   ),
                 ],
               ),

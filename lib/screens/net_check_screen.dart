@@ -817,7 +817,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -836,8 +836,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 3 - 26,
+                  Expanded(
                     child: Text(
                       tcontext.NetCheckScreen.title,
                       textAlign: TextAlign.center,
@@ -990,9 +989,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
     if (item == null) {
       return const SizedBox.shrink();
     }
-    Size windowSize = MediaQuery.of(context).size;
     const double paddingLR = 18;
-    double textWidth = windowSize.width - 10 - 15 - 5 - paddingLR * 2;
     return Padding(
       padding: const EdgeInsets.fromLTRB(paddingLR, 10, paddingLR, 10),
       child: Column(
@@ -1017,8 +1014,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
                   size: 15,
                 ),
                 const SizedBox(width: 5),
-                SizedBox(
-                  width: textWidth,
+                Flexible(
                   child: Text(
                     result.error == null ? result.data! : result.error!.message,
                     style: TextStyle(

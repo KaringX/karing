@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/utils/file_utils.dart';
 import 'package:karing/app/utils/path_utils.dart';
+import 'package:karing/app/utils/share_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/theme_config.dart';
@@ -63,7 +64,7 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -82,8 +83,7 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Expanded(
                     child: Text(
                       widget.title,
                       textAlign: TextAlign.center,
@@ -145,39 +145,44 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
           } catch (e) {}
         },
       ),
-      ListTile(
-        title: Text(tcontext.meta.share),
-        leading: Icon(Icons.share_outlined),
-        onTap: () async {
-          Navigator.pop(context);
-          String fileName = "file_view_share.txt";
-          if (widget.file.isNotEmpty) {
-            fileName = path.basename(widget.file);
-          }
-          String savePath = path.join(await PathUtils.cacheDir(), fileName);
-          await FileUtils.deletePath(savePath);
-          try {
-            await File(savePath).writeAsString(_content ?? "", flush: true);
-          } catch (err) {}
-          if (!mounted) {
-            return;
-          }
-          try {
-            final box = context.findRenderObject() as RenderBox?;
-            final rect = box != null
-                ? box.localToGlobal(Offset.zero) & box.size
-                : null;
-            await SharePlus.instance.share(
-              ShareParams(files: [XFile(savePath)], sharePositionOrigin: rect),
-            );
-          } catch (err, stacktrace) {
+      if (ShareUtils.support()) ...[
+        ListTile(
+          title: Text(tcontext.meta.share),
+          leading: Icon(Icons.share_outlined),
+          onTap: () async {
+            Navigator.pop(context);
+            String fileName = "file_view_share.txt";
+            if (widget.file.isNotEmpty) {
+              fileName = path.basename(widget.file);
+            }
+            String savePath = path.join(await PathUtils.cacheDir(), fileName);
+            await FileUtils.deletePath(savePath);
+            try {
+              await File(savePath).writeAsString(_content ?? "", flush: true);
+            } catch (err) {}
             if (!mounted) {
               return;
             }
-            DialogUtils.showExceptionDialog(context, err, stacktrace);
-          }
-        },
-      ),
+            try {
+              final box = context.findRenderObject() as RenderBox?;
+              final rect = box != null
+                  ? box.localToGlobal(Offset.zero) & box.size
+                  : null;
+              await SharePlus.instance.share(
+                ShareParams(
+                  files: [XFile(savePath)],
+                  sharePositionOrigin: rect,
+                ),
+              );
+            } catch (err, stacktrace) {
+              if (!mounted) {
+                return;
+              }
+              DialogUtils.showExceptionDialog(context, err, stacktrace);
+            }
+          },
+        ),
+      ],
     ];
     showSheetWidgets(context: context, widgets: widgets);
   }

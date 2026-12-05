@@ -63,7 +63,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -84,8 +84,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Expanded(
                       child: Text(
                         tcontext.SettingsScreen.dnsAutoSetServer,
                         textAlign: TextAlign.center,
@@ -236,7 +235,6 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
   }
 
   Widget _loadListView(bool tun) {
-    Size windowSize = MediaQuery.of(context).size;
     final themes = Provider.of<Themes>(context, listen: false);
     return Scrollbar(
       thumbVisibility: true,
@@ -244,7 +242,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
         itemCount: _searchedData.length,
         itemBuilder: (BuildContext context, int index) {
           var current = _searchedData[index];
-          return createWidget(current, windowSize, themes);
+          return createWidget(current, themes);
         },
         separatorBuilder: (BuildContext context, int index) {
           return const Divider(height: 1, thickness: 0.3);
@@ -419,11 +417,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
     return result;
   }
 
-  Widget createWidget(dynamic current, Size windowSize, Themes themes) {
-    const double latencyWidth = 60.0;
-
-    double centerWidth = windowSize.width - latencyWidth * 2 - 30;
-
+  Widget createWidget(dynamic current, Themes themes) {
     var addr = current[SettingConfigItemDNS.kDNSUrl];
     var isp = current[SettingConfigItemDNS.kDNSIsp];
     String? directLatenty = DnsSettingsScreen.getDirect()[addr];
@@ -437,54 +431,37 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
         height: ThemeConfig.kListItemHeight + 5,
         child: Row(
           children: [
-            Row(
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          isp,
-                          style: TextStyle(
-                            fontSize: ThemeConfig.kFontSizeGroupItem,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: centerWidth,
-                          child: Text(
-                            addr,
-                            style: TextStyle(
-                              fontSize: ThemeConfig.kFontSizeGroupItem,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                CommonWidget.createLatencyWidget(
-                  context,
-                  themes,
-                  ThemeConfig.kListItemHeight,
-                  _taskQueue != null && directLatenty == null,
-                  _taskQueue != null && _taskQueue!.running(addr),
-                  directLatenty ?? "",
-                ),
-                CommonWidget.createLatencyWidget(
-                  context,
-                  themes,
-                  ThemeConfig.kListItemHeight,
-                  _taskQueue != null && currentLatenty == null,
-                  _taskQueue != null && _taskQueue!.running(addr),
-                  currentLatenty ?? "",
-                ),
-              ],
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isp,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
+                  ),
+                  Text(
+                    addr,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
+                  ),
+                ],
+              ),
+            ),
+            CommonWidget.createLatencyWidget(
+              context,
+              themes,
+              ThemeConfig.kListItemHeight,
+              _taskQueue != null && directLatenty == null,
+              _taskQueue != null && _taskQueue!.running(addr),
+              directLatenty ?? "",
+            ),
+            CommonWidget.createLatencyWidget(
+              context,
+              themes,
+              ThemeConfig.kListItemHeight,
+              _taskQueue != null && currentLatenty == null,
+              _taskQueue != null && _taskQueue!.running(addr),
+              currentLatenty ?? "",
             ),
           ],
         ),

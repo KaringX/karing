@@ -110,13 +110,7 @@ class GroupHelper {
               if (!context.mounted) {
                 return;
               }
-              await WebviewHelper.loadUrl(
-                context,
-                url,
-                "SSS_getTranffic",
-                title: tcontext.SettingsScreen.getTranffic,
-                inappWebViewOpenExternal: true,
-              );
+              await UrlLauncherUtils.loadUrl(url);
             },
           ),
         ),
@@ -2752,7 +2746,7 @@ class GroupHelper {
                             ? snapshot.data!
                             : [];
                         return SizedBox(
-                          width: windowSize.width,
+                          width: windowSize.width * 0.8,
                           child: Column(
                             children: GroupItemCreator.createGroups(
                               context,
