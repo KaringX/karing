@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] کنکشن ناکام رہا\nغلطی:[$p2]",
         "dnsServer": "DNS سرور",
         "dnsOk": "[$p1] DNS استفسار کامیاب رہا\nDNS رول:[$p2]\nتاخیر:[$p3 ms]\nپتہ:[$p4]",
-        "dnsFailed": "[$p1] DNS استفسار کامیاب رہا\n nDNS رول:[$p2]\nغلطی:[$p3]",
+        "dnsFailed": "[$p1] DNS استفسار ناکام رہا\nDNS رول:[$p2]\nغلطی:[$p3]",
         "host": "HTTP کنکشن",
         "hostConnection": "[$p1]\nڈائیورژنرول:[$p2]\nپراکسی سرور:[$p3]",
         "hostConnectionOk": "کنکشن کامیاب رہا",

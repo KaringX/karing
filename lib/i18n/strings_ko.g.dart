@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] 연결 실패\n오류: [${p2}]';
 	@override String get dnsServer => 'DNS 서버';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n지연 시간: [${p3} ms]\n주소: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n오류: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 실패\nDNS 규칙: [${p2}]\n오류: [${p3}]';
 	@override String get host => 'HTTP 연결';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n분류 규칙: [${p2}]\n프록시 서버: [${p3}]';
 	@override String get hostConnectionOk => '연결 성공';
@@ -1056,7 +1056,7 @@ extension on TranslationsKo {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] 연결 실패\n오류: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS 서버',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n지연 시간: [${p3} ms]\n주소: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n오류: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 실패\nDNS 규칙: [${p2}]\n오류: [${p3}]',
 			'NetCheckScreen.host' => 'HTTP 연결',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n분류 규칙: [${p2}]\n프록시 서버: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => '연결 성공',

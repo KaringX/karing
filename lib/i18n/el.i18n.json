@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] σύνδεση απέτυχε\nΣφάλμα:[$p2]",
         "dnsServer": "Διακομιστής DNS",
         "dnsOk": "[$p1] Ερώτημα DNS επιτυχές\nΚανόνας DNS:[$p2]\nΚαθυστέρηση:[$p3 ms]\nΔιεύθυνση:[$p4]",
-        "dnsFailed": "[$p1] Ερώτημα DNS επιτυχές\n nΚανόνας DNS:[$p2]\nΣφάλμα:[$p3]",
+        "dnsFailed": "[$p1] Αποτυχία ερωτήματος DNS\nΚανόνας DNS:[$p2]\nΣφάλμα:[$p3]",
         "host": "Σύνδεση HTTP",
         "hostConnection": "[$p1]\nΚανόναςΕκτροπής:[$p2]\nΔιακομιστής Proxy:[$p3]",
         "hostConnectionOk": "σύνδεση επιτυχής",
@@ -290,13 +290,13 @@
     },
     "loginScreen": {
         "provider": "Πάροχος VPN",
-        "providerName": "Κωδικος/ψευδωνυμο/URL του @:{loginScreen.provider}",
-        "providerNameRequired": "Εισαγαγετε κωδικο/ψευδωνυμο/URL του @:{loginScreen.provider}",
-        "unsupportedProvider": "Μη υποστηριζομενος @:{loginScreen.provider}",
-        "unsupportedProviderType": "Μη υποστηριζομενος τυπος @:{loginScreen.provider}",
+        "providerName": "Κωδικός/ψευδώνυμο/URL του @:{loginScreen.provider}",
+        "providerNameRequired": "Εισαγάγετε κωδικό/ψευδώνυμο/URL του @:{loginScreen.provider}",
+        "unsupportedProvider": "Μη υποστηριζόμενος @:{loginScreen.provider}",
+        "unsupportedProviderType": "Μη υποστηριζόμενος τύπος @:{loginScreen.provider}",
         "unActivedProvider": "Η σύνδεση παρόχου δεν είναι ενεργοποιημένη",
-        "providerLoginSupportRequired": "Για κωδικο/ψευδωνυμο επικοινωνηστε με τον @:{loginScreen.provider}\nΓια ενσωματωση @:{loginScreen.provider}, δειτε: $p",
-        "providerDisclaimer": "Αποποιηση: ο @:{loginScreen.provider} ειναι υπηρεσια τριτου μερους και δεν σχετιζεται με αυτη την εφαρμογη"
+        "providerLoginSupportRequired": "Για κωδικό/ψευδώνυμο επικοινωνήστε με τον @:{loginScreen.provider}\nΓια ενσωμάτωση @:{loginScreen.provider}, δείτε: $p",
+        "providerDisclaimer": "Αποποίηση ευθύνης: ο @:{loginScreen.provider} είναι υπηρεσία τρίτου μέρους και δεν σχετίζεται με αυτή την εφαρμογή"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Εάν η επιλογή [Πάντα ενεργό VPN] είναι ενεργοποιημένη, απενεργοποιήστε την και προσπαθήστε να συνδεθείτε ξανά",

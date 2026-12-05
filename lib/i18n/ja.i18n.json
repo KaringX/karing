@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] への接続に失敗しました\nエラー: [$p2]",
         "dnsServer": "DNS サーバー",
         "dnsOk": "[$p1] の DNS クエリ成功\nDNS ルール: [$p2]\nレイテンシ: [$p3 ms]\nアドレス: [$p4]",
-        "dnsFailed": "[$p1] の DNS クエリ成功\nDNS ルール: [$p2]\nエラー: [$p3]",
+        "dnsFailed": "[$p1] の DNS クエリ失敗\nDNS ルール: [$p2]\nエラー: [$p3]",
         "host": "HTTP 接続",
         "hostConnection": "[$p1]\n分流ルール: [$p2]\nプロキシサーバー: [$p3]",
         "hostConnectionOk": "接続成功",
@@ -290,12 +290,12 @@
     },
     "loginScreen": {
         "provider": "VPNサービス提供者",
-        "providerName": "@:{loginScreen.provider} code/alias/URL",
-        "providerNameRequired": "@:{loginScreen.provider} code/alias/URL を入力してください",
+        "providerName": "@:{loginScreen.provider} コード/エイリアス/URL",
+        "providerNameRequired": "@:{loginScreen.provider} コード/エイリアス/URL を入力してください",
         "unsupportedProvider": "未対応の@:{loginScreen.provider}",
         "unsupportedProviderType": "未対応の@:{loginScreen.provider}タイプ",
         "unActivedProvider": "プロバイダ連携機能は有効化されていません",
-        "providerLoginSupportRequired": "code/alias は@:{loginScreen.provider}にお問い合わせください\n@:{loginScreen.provider}連携は次を参照: $p",
+        "providerLoginSupportRequired": "コード/エイリアスは@:{loginScreen.provider}にお問い合わせください\n@:{loginScreen.provider}連携は次を参照: $p",
         "providerDisclaimer": "免責事項: @:{loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です"
     },
     "CommonWidget": {

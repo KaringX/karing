@@ -43,7 +43,7 @@
         "ispCanNotEmpty": "ISP tidak boleh kosong",
         "urlCanNotEmpty": "URL tidak boleh kosong",
         "error": "Tipe tidak didukung:$p",
-        "dnsDesc": "Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy]解析 melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung"
+        "dnsDesc": "Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy] DNS diurai melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung"
     },
     "FileContentViewerScreen": {
         "title": "Lihat isi file",

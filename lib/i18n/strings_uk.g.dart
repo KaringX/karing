@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$uk implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Підключення [${p1}] не вдалося\nПомилка:[${p2}]';
 	@override String get dnsServer => 'DNS-сервер';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'DNS-запит [${p1}] успішний\nПравило DNS:[${p2}]\nЗатримка:[${p3} мс]\nАдреса:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'DNS-запит [${p1}] успішний\n nПравило DNS:[${p2}]\nПомилка:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Помилка DNS-запиту [${p1}]\nПравило DNS:[${p2}]\nПомилка:[${p3}]';
 	@override String get host => 'HTTP-підключення';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравилоВідхилення:[${p2}]\nПроксі-сервер:[${p3}]';
 	@override String get hostConnectionOk => 'підключення успішне';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$uk implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'VPN-провайдер';
-	@override String get providerName => 'Kod/alias/URL ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Vvedit kod/alias/URL ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => 'Nepidtrymuvanyi ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Nepidtrymuvanyi typ ${_root.loginScreen.provider}';
+	@override String get providerName => 'Код/псевдонім/URL ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Введіть код/псевдонім/URL ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => 'Непідтримуваний ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Непідтримуваний тип ${_root.loginScreen.provider}';
 	@override String get unActivedProvider => 'Прив\'язка провайдера не активована';
-	@override String providerLoginSupportRequired({required Object p}) => 'Za kodom/alias zvernit\'sia do svoho ${_root.loginScreen.provider}\nShchodo intehratsii ${_root.loginScreen.provider} dyv.: ${p}';
-	@override String get providerDisclaimer => 'Zasterezhennia: ${_root.loginScreen.provider} ye storonnoiu sluzhboiu i ne poviazanyi z tsym zastosunkom';
+	@override String providerLoginSupportRequired({required Object p}) => 'Щоб отримати код/псевдонім, зверніться до свого ${_root.loginScreen.provider}\nЩодо інтеграції ${_root.loginScreen.provider} див.: ${p}';
+	@override String get providerDisclaimer => 'Застереження: ${_root.loginScreen.provider} є сторонньою службою і не пов\'язаний із цим застосунком';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsUk {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Підключення [${p1}] не вдалося\nПомилка:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-сервер',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'DNS-запит [${p1}] успішний\nПравило DNS:[${p2}]\nЗатримка:[${p3} мс]\nАдреса:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'DNS-запит [${p1}] успішний\n nПравило DNS:[${p2}]\nПомилка:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Помилка DNS-запиту [${p1}]\nПравило DNS:[${p2}]\nПомилка:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-підключення',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравилоВідхилення:[${p2}]\nПроксі-сервер:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'підключення успішне',
@@ -1238,13 +1238,13 @@ extension on TranslationsUk {
 			'VersionUpdateScreen.update' => 'Перезапустити для оновлення',
 			'VersionUpdateScreen.cancel' => 'Не зараз',
 			'loginScreen.provider' => 'VPN-провайдер',
-			'loginScreen.providerName' => 'Kod/alias/URL ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Vvedit kod/alias/URL ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => 'Nepidtrymuvanyi ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Nepidtrymuvanyi typ ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Код/псевдонім/URL ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Введіть код/псевдонім/URL ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => 'Непідтримуваний ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Непідтримуваний тип ${_root.loginScreen.provider}',
 			'loginScreen.unActivedProvider' => 'Прив\'язка провайдера не активована',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Za kodom/alias zvernit\'sia do svoho ${_root.loginScreen.provider}\nShchodo intehratsii ${_root.loginScreen.provider} dyv.: ${p}',
-			'loginScreen.providerDisclaimer' => 'Zasterezhennia: ${_root.loginScreen.provider} ye storonnoiu sluzhboiu i ne poviazanyi z tsym zastosunkom',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Щоб отримати код/псевдонім, зверніться до свого ${_root.loginScreen.provider}\nЩодо інтеграції ${_root.loginScreen.provider} див.: ${p}',
+			'loginScreen.providerDisclaimer' => 'Застереження: ${_root.loginScreen.provider} є сторонньою службою і не пов\'язаний із цим застосунком',
 			'CommonWidget.diableAlwayOnVPN' => 'Якщо [Завжди увімкнений VPN] увімкнено, вимкніть його та спробуйте підключитися знову',
 			'CommonWidget.resetPort' => 'Будь ласка, змініть порт на інший доступний порт або закрийте програму, що займає порт.',
 			'main.tray.menuOpen' => 'Відкрити',

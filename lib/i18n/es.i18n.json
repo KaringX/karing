@@ -90,7 +90,7 @@
         "outboundFailed": "Error al conectar con [$p1]\nError: [$p2]",
         "dnsServer": "Servidor DNS",
         "dnsOk": "Consulta DNS para [$p1] exitosa\nRegla DNS: [$p2]\nLatencia: [$p3 ms]\nDirección: [$p4]",
-        "dnsFailed": "Consulta DNS para [$p1] exitosa\nRegla DNS: [$p2]\nError: [$p3]",
+        "dnsFailed": "Consulta DNS para [$p1] fallida\nRegla DNS: [$p2]\nError: [$p3]",
         "host": "Conexión HTTP",
         "hostConnection": "[$p1]\nRegla de desvío: [$p2]\nServidor Proxy: [$p3]",
         "hostConnectionOk": "Conexión exitosa",
@@ -290,13 +290,13 @@
     },
     "loginScreen": {
         "provider": "proveedor de VPN",
-        "providerName": "Codigo/alias/URL de @:{loginScreen.provider}",
-        "providerNameRequired": "Introduce el codigo/alias/URL de @:{loginScreen.provider}",
+        "providerName": "Código/alias/URL de @:{loginScreen.provider}",
+        "providerNameRequired": "Introduce el código/alias/URL de @:{loginScreen.provider}",
         "unsupportedProvider": "@:{loginScreen.provider} no compatible",
         "unsupportedProviderType": "Tipo de @:{loginScreen.provider} no compatible",
         "unActivedProvider": "La vinculación del proveedor no está activada",
-        "providerLoginSupportRequired": "Para codigo/alias, contacta con tu @:{loginScreen.provider}\nPara integrar @:{loginScreen.provider}, consulta: $p",
-        "providerDisclaimer": "Aviso: @:{loginScreen.provider} es un servicio de terceros y no esta relacionado con esta app"
+        "providerLoginSupportRequired": "Para código/alias, contacta con tu @:{loginScreen.provider}\nPara integrar @:{loginScreen.provider}, consulta: $p",
+        "providerDisclaimer": "Aviso: @:{loginScreen.provider} es un servicio de terceros y no está relacionado con esta app"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Si [VPN siempre activa] está activada, desactívela e intente conectar de nuevo",

@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$no implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] tilkobling mislyktes\nFeil:[${p2}]';
 	@override String get dnsServer => 'DNS-server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørsel vellykket\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel vellykket\n nDNS-regel:[${p2}]\nFeil:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel mislyktes\nDNS-regel:[${p2}]\nFeil:[${p3}]';
 	@override String get host => 'HTTP-tilkobling';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]';
 	@override String get hostConnectionOk => 'tilkobling vellykket';
@@ -366,7 +366,7 @@ class _Translations$ServerSelectScreen$no implements Translations$ServerSelectSc
 	@override String get recentUse => 'Nylig brukt';
 	@override String get myFav => 'Mine favoritter';
 	@override String selectLocal({required Object p}) => 'Den valgte serveren er en lokal adresse og fungerer kanskje ikke som den skal:${p}';
-	@override String get selectRequireEnableIPv6 => 'Den valda serveren er en IPv6-adresse og krever [Aktiver IPv6]';
+	@override String get selectRequireEnableIPv6 => 'Den valgte serveren er en IPv6-adresse og krever [Aktiver IPv6]';
 	@override String get selectDisabled => 'Denne serveren er deaktivert';
 	@override String get error404 => 'Latensgjenkjenning oppdaget en feil, vennligst sjekk om det finnes en konfigurasjon med samme innhold';
 }
@@ -561,12 +561,12 @@ class _Translations$loginScreen$no implements Translations$loginScreen$en {
 	final TranslationsNo _root; // ignore: unused_field
 
 	// Translations
-	@override String get provider => 'VPN-leverandor';
+	@override String get provider => 'VPN-leverandør';
 	@override String get providerName => '${_root.loginScreen.provider}-kode/alias/URL';
 	@override String get providerNameRequired => 'Skriv inn ${_root.loginScreen.provider}-kode/alias/URL';
-	@override String get unsupportedProvider => 'Ikke-stottet ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Ikke-stottet ${_root.loginScreen.provider}-type';
-	@override String get unActivedProvider => 'Leverandorkobling er ikke aktivert';
+	@override String get unsupportedProvider => 'Ikke-støttet ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Ikke-støttet ${_root.loginScreen.provider}-type';
+	@override String get unActivedProvider => 'Leverandørkobling er ikke aktivert';
 	@override String providerLoginSupportRequired({required Object p}) => 'For kode/alias, kontakt din ${_root.loginScreen.provider}\nFor ${_root.loginScreen.provider}-integrasjon, se: ${p}';
 	@override String get providerDisclaimer => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke knyttet til denne appen';
 }
@@ -1056,7 +1056,7 @@ extension on TranslationsNo {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] tilkobling mislyktes\nFeil:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørsel vellykket\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel vellykket\n nDNS-regel:[${p2}]\nFeil:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel mislyktes\nDNS-regel:[${p2}]\nFeil:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-tilkobling',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'tilkobling vellykket',
@@ -1078,7 +1078,7 @@ extension on TranslationsNo {
 			'ServerSelectScreen.recentUse' => 'Nylig brukt',
 			'ServerSelectScreen.myFav' => 'Mine favoritter',
 			'ServerSelectScreen.selectLocal' => ({required Object p}) => 'Den valgte serveren er en lokal adresse og fungerer kanskje ikke som den skal:${p}',
-			'ServerSelectScreen.selectRequireEnableIPv6' => 'Den valda serveren er en IPv6-adresse og krever [Aktiver IPv6]',
+			'ServerSelectScreen.selectRequireEnableIPv6' => 'Den valgte serveren er en IPv6-adresse og krever [Aktiver IPv6]',
 			'ServerSelectScreen.selectDisabled' => 'Denne serveren er deaktivert',
 			'ServerSelectScreen.error404' => 'Latensgjenkjenning oppdaget en feil, vennligst sjekk om det finnes en konfigurasjon med samme innhold',
 			'SettingsScreen.getTranffic' => 'Hent trafikk',
@@ -1237,12 +1237,12 @@ extension on TranslationsNo {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Den nye versjonen [${p}] er klar',
 			'VersionUpdateScreen.update' => 'Start på nytt for å oppdatere',
 			'VersionUpdateScreen.cancel' => 'Ikke nå',
-			'loginScreen.provider' => 'VPN-leverandor',
+			'loginScreen.provider' => 'VPN-leverandør',
 			'loginScreen.providerName' => '${_root.loginScreen.provider}-kode/alias/URL',
 			'loginScreen.providerNameRequired' => 'Skriv inn ${_root.loginScreen.provider}-kode/alias/URL',
-			'loginScreen.unsupportedProvider' => 'Ikke-stottet ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Ikke-stottet ${_root.loginScreen.provider}-type',
-			'loginScreen.unActivedProvider' => 'Leverandorkobling er ikke aktivert',
+			'loginScreen.unsupportedProvider' => 'Ikke-støttet ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Ikke-støttet ${_root.loginScreen.provider}-type',
+			'loginScreen.unActivedProvider' => 'Leverandørkobling er ikke aktivert',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'For kode/alias, kontakt din ${_root.loginScreen.provider}\nFor ${_root.loginScreen.provider}-integrasjon, se: ${p}',
 			'loginScreen.providerDisclaimer' => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke knyttet til denne appen',
 			'CommonWidget.diableAlwayOnVPN' => 'Hvis [Alltid på VPN] er på, vennligst slå det av og prøv å koble til på nytt',

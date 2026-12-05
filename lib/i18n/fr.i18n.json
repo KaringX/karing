@@ -90,7 +90,7 @@
         "outboundFailed": "Échec de la connexion à [$p1]\nErreur : [$p2]",
         "dnsServer": "Serveur DNS",
         "dnsOk": "Requête DNS pour [$p1] réussie\nRègle DNS : [$p2]\nLatence : [$p3 ms]\nAdresse : [$p4]",
-        "dnsFailed": "Requête DNS pour [$p1] réussie\nRègle DNS : [$p2]\nErreur : [$p3]",
+        "dnsFailed": "Échec de la requête DNS pour [$p1]\nRègle DNS : [$p2]\nErreur : [$p3]",
         "host": "Connexion HTTP",
         "hostConnection": "[$p1]\nRègle de diversion : [$p2]\nServeur proxy : [$p3]",
         "hostConnectionOk": "Connexion réussie",
@@ -224,7 +224,7 @@
         "chainProxy": "Proxy en chaîne",
         "frontProxy": "Proxy Front/Chain",
         "frontProxyTips": "Données -> Serveur proxy Front/Chain [Plusieurs serveurs : de haut en bas] -> Serveur proxy [$p] -> Serveur cible",
-        "postProxyTips": "Donnees->Serveur proxy[$p]->Serveur proxy en chaine[Plusieurs serveurs proxy : de haut en bas]->Serveur cible",
+        "postProxyTips": "Données->Serveur proxy[$p]->Serveur proxy en chaîne[Plusieurs serveurs proxy : de haut en bas]->Serveur cible",
         "allowOtherHostsConnect": "Autoriser les autres à se connecter",
         "allowOtherHostsConnectTips": "socks : $sp, http(s) : $hp",
         "allowOtherHostsConnectWarn": "En raison des limitations du système, une fois activé, les applications de cet appareil qui utilisent le http pour accéder au réseau peuvent ne pas être en mesure de se connecter correctement au réseau.",
@@ -295,7 +295,7 @@
         "unsupportedProvider": "@:{loginScreen.provider} non pris en charge",
         "unsupportedProviderType": "Type de @:{loginScreen.provider} non pris en charge",
         "unActivedProvider": "La liaison du fournisseur n'est pas activée",
-        "providerLoginSupportRequired": "Pour le code/alias, contactez votre @:{loginScreen.provider}\nPour l'integration @:{loginScreen.provider}, consultez : $p",
+        "providerLoginSupportRequired": "Pour le code/alias, contactez votre @:{loginScreen.provider}\nPour l'intégration @:{loginScreen.provider}, consultez : $p",
         "providerDisclaimer": "Avertissement : @:{loginScreen.provider} est un service tiers, sans lien avec cette application"
     },
     "CommonWidget": {

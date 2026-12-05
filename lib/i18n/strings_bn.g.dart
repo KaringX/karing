@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$bn implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] সংযোগ ব্যর্থ হয়েছে\nত্রুটি:[${p2}]';
 	@override String get dnsServer => 'DNS সার্ভার';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\nDNS রুল:[${p2}]\nল্যাটেন্সি:[${p3} ms]\nঠিকানা:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\n nDNS রুল:[${p2}]\nত্রুটি:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি ব্যর্থ হয়েছে\nDNS রুল:[${p2}]\nত্রুটি:[${p3}]';
 	@override String get host => 'HTTP সংযোগ';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশনরুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]';
 	@override String get hostConnectionOk => 'সংযোগ সফল হয়েছে';
@@ -1056,7 +1056,7 @@ extension on TranslationsBn {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] সংযোগ ব্যর্থ হয়েছে\nত্রুটি:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS সার্ভার',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\nDNS রুল:[${p2}]\nল্যাটেন্সি:[${p3} ms]\nঠিকানা:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\n nDNS রুল:[${p2}]\nত্রুটি:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি ব্যর্থ হয়েছে\nDNS রুল:[${p2}]\nত্রুটি:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP সংযোগ',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশনরুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'সংযোগ সফল হয়েছে',

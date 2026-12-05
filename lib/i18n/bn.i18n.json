@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] সংযোগ ব্যর্থ হয়েছে\nত্রুটি:[$p2]",
         "dnsServer": "DNS সার্ভার",
         "dnsOk": "[$p1] DNS কুয়েরি সফল হয়েছে\nDNS রুল:[$p2]\nল্যাটেন্সি:[$p3 ms]\nঠিকানা:[$p4]",
-        "dnsFailed": "[$p1] DNS কুয়েরি সফল হয়েছে\n nDNS রুল:[$p2]\nত্রুটি:[$p3]",
+        "dnsFailed": "[$p1] DNS কুয়েরি ব্যর্থ হয়েছে\nDNS রুল:[$p2]\nত্রুটি:[$p3]",
         "host": "HTTP সংযোগ",
         "hostConnection": "[$p1]\nডাইভারশনরুল:[$p2]\nপ্রক্সি সার্ভার:[$p3]",
         "hostConnectionOk": "সংযোগ সফল হয়েছে",

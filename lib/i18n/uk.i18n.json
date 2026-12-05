@@ -90,7 +90,7 @@
         "outboundFailed": "Підключення [$p1] не вдалося\nПомилка:[$p2]",
         "dnsServer": "DNS-сервер",
         "dnsOk": "DNS-запит [$p1] успішний\nПравило DNS:[$p2]\nЗатримка:[$p3 мс]\nАдреса:[$p4]",
-        "dnsFailed": "DNS-запит [$p1] успішний\n nПравило DNS:[$p2]\nПомилка:[$p3]",
+        "dnsFailed": "Помилка DNS-запиту [$p1]\nПравило DNS:[$p2]\nПомилка:[$p3]",
         "host": "HTTP-підключення",
         "hostConnection": "[$p1]\nПравилоВідхилення:[$p2]\nПроксі-сервер:[$p3]",
         "hostConnectionOk": "підключення успішне",
@@ -290,13 +290,13 @@
     },
     "loginScreen": {
         "provider": "VPN-провайдер",
-        "providerName": "Kod/alias/URL @:{loginScreen.provider}",
-        "providerNameRequired": "Vvedit kod/alias/URL @:{loginScreen.provider}",
-        "unsupportedProvider": "Nepidtrymuvanyi @:{loginScreen.provider}",
-        "unsupportedProviderType": "Nepidtrymuvanyi typ @:{loginScreen.provider}",
+        "providerName": "Код/псевдонім/URL @:{loginScreen.provider}",
+        "providerNameRequired": "Введіть код/псевдонім/URL @:{loginScreen.provider}",
+        "unsupportedProvider": "Непідтримуваний @:{loginScreen.provider}",
+        "unsupportedProviderType": "Непідтримуваний тип @:{loginScreen.provider}",
         "unActivedProvider": "Прив'язка провайдера не активована",
-        "providerLoginSupportRequired": "Za kodom/alias zvernit'sia do svoho @:{loginScreen.provider}\nShchodo intehratsii @:{loginScreen.provider} dyv.: $p",
-        "providerDisclaimer": "Zasterezhennia: @:{loginScreen.provider} ye storonnoiu sluzhboiu i ne poviazanyi z tsym zastosunkom"
+        "providerLoginSupportRequired": "Щоб отримати код/псевдонім, зверніться до свого @:{loginScreen.provider}\nЩодо інтеграції @:{loginScreen.provider} див.: $p",
+        "providerDisclaimer": "Застереження: @:{loginScreen.provider} є сторонньою службою і не пов'язаний із цим застосунком"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Якщо [Завжди увімкнений VPN] увімкнено, вимкніть його та спробуйте підключитися знову",

@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$es implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Error al conectar con [${p1}]\nError: [${p2}]';
 	@override String get dnsServer => 'Servidor DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nLatencia: [${p3} ms]\nDirección: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nError: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] fallida\nRegla DNS: [${p2}]\nError: [${p3}]';
 	@override String get host => 'Conexión HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegla de desvío: [${p2}]\nServidor Proxy: [${p3}]';
 	@override String get hostConnectionOk => 'Conexión exitosa';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$es implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'proveedor de VPN';
-	@override String get providerName => 'Codigo/alias/URL de ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Introduce el codigo/alias/URL de ${_root.loginScreen.provider}';
+	@override String get providerName => 'Código/alias/URL de ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Introduce el código/alias/URL de ${_root.loginScreen.provider}';
 	@override String get unsupportedProvider => '${_root.loginScreen.provider} no compatible';
 	@override String get unsupportedProviderType => 'Tipo de ${_root.loginScreen.provider} no compatible';
 	@override String get unActivedProvider => 'La vinculación del proveedor no está activada';
-	@override String providerLoginSupportRequired({required Object p}) => 'Para codigo/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}';
-	@override String get providerDisclaimer => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no esta relacionado con esta app';
+	@override String providerLoginSupportRequired({required Object p}) => 'Para código/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}';
+	@override String get providerDisclaimer => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta app';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsEs {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Error al conectar con [${p1}]\nError: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'Servidor DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nLatencia: [${p3} ms]\nDirección: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nError: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] fallida\nRegla DNS: [${p2}]\nError: [${p3}]',
 			'NetCheckScreen.host' => 'Conexión HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegla de desvío: [${p2}]\nServidor Proxy: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Conexión exitosa',
@@ -1238,13 +1238,13 @@ extension on TranslationsEs {
 			'VersionUpdateScreen.update' => 'Reiniciar para actualizar',
 			'VersionUpdateScreen.cancel' => 'Ahora no',
 			'loginScreen.provider' => 'proveedor de VPN',
-			'loginScreen.providerName' => 'Codigo/alias/URL de ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Introduce el codigo/alias/URL de ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Código/alias/URL de ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Introduce el código/alias/URL de ${_root.loginScreen.provider}',
 			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} no compatible',
 			'loginScreen.unsupportedProviderType' => 'Tipo de ${_root.loginScreen.provider} no compatible',
 			'loginScreen.unActivedProvider' => 'La vinculación del proveedor no está activada',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para codigo/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}',
-			'loginScreen.providerDisclaimer' => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no esta relacionado con esta app',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para código/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}',
+			'loginScreen.providerDisclaimer' => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta app',
 			'CommonWidget.diableAlwayOnVPN' => 'Si [VPN siempre activa] está activada, desactívela e intente conectar de nuevo',
 			'CommonWidget.resetPort' => 'Cambie el puerto a otro disponible o cierre la aplicación que ocupa el puerto.',
 			'main.tray.menuOpen' => 'Abrir',

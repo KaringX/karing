@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$vi implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Kết nối với [${p1}] thất bại\nLỗi: [${p2}]';
 	@override String get dnsServer => 'Máy chủ DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nĐộ trễ: [${p3} ms]\nĐịa chỉ: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thất bại\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]';
 	@override String get host => 'Kết nối HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nQuy tắc phân luồng: [${p2}]\nMáy chủ Proxy: [${p3}]';
 	@override String get hostConnectionOk => 'Kết nối thành công';
@@ -475,7 +475,7 @@ class _Translations$SettingsScreen$vi implements Translations$SettingsScreen$en 
 	@override String get chainProxy => 'Proxy chuỗi';
 	@override String get frontProxy => 'Proxy Front/Chain';
 	@override String frontProxyTips({required Object p}) => 'Dữ liệu -> Máy chủ Proxy Front/Chain [Nhiều máy chủ: Từ trên xuống dưới] -> Máy chủ Proxy [${p}] -> Máy chủ đích';
-	@override String postProxyTips({required Object p}) => 'Du lieu->May chu proxy[${p}]->May chu proxy chuoi[Nhieu may chu proxy: tu tren xuong duoi]->May chu dich';
+	@override String postProxyTips({required Object p}) => 'Dữ liệu->Máy chủ proxy[${p}]->Máy chủ proxy chuỗi[Nhiều máy chủ proxy: từ trên xuống dưới]->Máy chủ đích';
 	@override String get allowOtherHostsConnect => 'Cho phép thiết bị khác kết nối';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}';
 	@override String get allowOtherHostsConnectWarn => 'Do giới hạn của hệ thống, sau khi bật tính năng này, các ứng dụng trên thiết bị này sử dụng http để truy cập mạng có thể không kết nối được mạng bình thường.';
@@ -561,14 +561,14 @@ class _Translations$loginScreen$vi implements Translations$loginScreen$en {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get provider => 'nha cung cap VPN';
-	@override String get providerName => 'Ma/bi danh/URL cua ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Vui long nhap ma/bi danh/URL cua ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => '${_root.loginScreen.provider} khong duoc ho tro';
-	@override String get unsupportedProviderType => 'Loai ${_root.loginScreen.provider} khong duoc ho tro';
+	@override String get provider => 'nhà cung cấp VPN';
+	@override String get providerName => 'Mã/bí danh/URL của ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Vui lòng nhập mã/bí danh/URL của ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => '${_root.loginScreen.provider} không được hỗ trợ';
+	@override String get unsupportedProviderType => 'Loại ${_root.loginScreen.provider} không được hỗ trợ';
 	@override String get unActivedProvider => 'Tính năng ràng buộc nhà cung cấp chưa được kích hoạt';
-	@override String providerLoginSupportRequired({required Object p}) => 'De lay ma/bi danh, hay lien he ${_root.loginScreen.provider} cua ban\nDe tich hop ${_root.loginScreen.provider}, xem: ${p}';
-	@override String get providerDisclaimer => 'Tuyen bo: ${_root.loginScreen.provider} la dich vu ben thu ba va khong lien quan den ung dung nay';
+	@override String providerLoginSupportRequired({required Object p}) => 'Để lấy mã/bí danh, hãy liên hệ ${_root.loginScreen.provider} của bạn\nĐể tích hợp ${_root.loginScreen.provider}, xem: ${p}';
+	@override String get providerDisclaimer => 'Tuyên bố miễn trừ trách nhiệm: ${_root.loginScreen.provider} là dịch vụ bên thứ ba và không liên quan đến ứng dụng này';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsVi {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Kết nối với [${p1}] thất bại\nLỗi: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'Máy chủ DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nĐộ trễ: [${p3} ms]\nĐịa chỉ: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thất bại\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]',
 			'NetCheckScreen.host' => 'Kết nối HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nQuy tắc phân luồng: [${p2}]\nMáy chủ Proxy: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Kết nối thành công',
@@ -1178,7 +1178,7 @@ extension on TranslationsVi {
 			'SettingsScreen.chainProxy' => 'Proxy chuỗi',
 			'SettingsScreen.frontProxy' => 'Proxy Front/Chain',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Dữ liệu -> Máy chủ Proxy Front/Chain [Nhiều máy chủ: Từ trên xuống dưới] -> Máy chủ Proxy [${p}] -> Máy chủ đích',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Du lieu->May chu proxy[${p}]->May chu proxy chuoi[Nhieu may chu proxy: tu tren xuong duoi]->May chu dich',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Dữ liệu->Máy chủ proxy[${p}]->Máy chủ proxy chuỗi[Nhiều máy chủ proxy: từ trên xuống dưới]->Máy chủ đích',
 			'SettingsScreen.allowOtherHostsConnect' => 'Cho phép thiết bị khác kết nối',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'Do giới hạn của hệ thống, sau khi bật tính năng này, các ứng dụng trên thiết bị này sử dụng http để truy cập mạng có thể không kết nối được mạng bình thường.',
@@ -1237,14 +1237,14 @@ extension on TranslationsVi {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Phiên bản mới [${p}] đã sẵn sàng',
 			'VersionUpdateScreen.update' => 'Khởi động lại để cập nhật',
 			'VersionUpdateScreen.cancel' => 'Để sau',
-			'loginScreen.provider' => 'nha cung cap VPN',
-			'loginScreen.providerName' => 'Ma/bi danh/URL cua ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Vui long nhap ma/bi danh/URL cua ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} khong duoc ho tro',
-			'loginScreen.unsupportedProviderType' => 'Loai ${_root.loginScreen.provider} khong duoc ho tro',
+			'loginScreen.provider' => 'nhà cung cấp VPN',
+			'loginScreen.providerName' => 'Mã/bí danh/URL của ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Vui lòng nhập mã/bí danh/URL của ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} không được hỗ trợ',
+			'loginScreen.unsupportedProviderType' => 'Loại ${_root.loginScreen.provider} không được hỗ trợ',
 			'loginScreen.unActivedProvider' => 'Tính năng ràng buộc nhà cung cấp chưa được kích hoạt',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'De lay ma/bi danh, hay lien he ${_root.loginScreen.provider} cua ban\nDe tich hop ${_root.loginScreen.provider}, xem: ${p}',
-			'loginScreen.providerDisclaimer' => 'Tuyen bo: ${_root.loginScreen.provider} la dich vu ben thu ba va khong lien quan den ung dung nay',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Để lấy mã/bí danh, hãy liên hệ ${_root.loginScreen.provider} của bạn\nĐể tích hợp ${_root.loginScreen.provider}, xem: ${p}',
+			'loginScreen.providerDisclaimer' => 'Tuyên bố miễn trừ trách nhiệm: ${_root.loginScreen.provider} là dịch vụ bên thứ ba và không liên quan đến ứng dụng này',
 			'CommonWidget.diableAlwayOnVPN' => 'Nếu [VPN luôn bật] đang bật, vui lòng tắt nó và thử kết nối lại',
 			'CommonWidget.resetPort' => 'Vui lòng đổi cổng sang cổng khác khả dụng hoặc đóng ứng dụng đang chiếm cổng.',
 			'main.tray.menuOpen' => 'Mở',

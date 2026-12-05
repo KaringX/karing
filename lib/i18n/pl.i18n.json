@@ -90,7 +90,7 @@
         "outboundFailed": "Połączenie [$p1] nie powiodło się\nBłąd:[$p2]",
         "dnsServer": "Serwer DNS",
         "dnsOk": "Zapytanie DNS [$p1] powiodło się\nReguła DNS:[$p2]\nOpóźnienie:[$p3 ms]\nAdres:[$p4]",
-        "dnsFailed": "Zapytanie DNS [$p1] powiodło się\n nReguła DNS:[$p2]\nBłąd:[$p3]",
+        "dnsFailed": "Zapytanie DNS [$p1] nie powiodło się\nReguła DNS:[$p2]\nBłąd:[$p3]",
         "host": "Połączenie HTTP",
         "hostConnection": "[$p1]\nRegułaPrzekierowania:[$p2]\nSerwer proxy:[$p3]",
         "hostConnectionOk": "połączenie powiodło się",
@@ -291,12 +291,12 @@
     "loginScreen": {
         "provider": "dostawca VPN",
         "providerName": "Kod/alias/URL @:{loginScreen.provider}",
-        "providerNameRequired": "Wprowadz kod/alias/URL @:{loginScreen.provider}",
-        "unsupportedProvider": "Nieobslugiwany @:{loginScreen.provider}",
-        "unsupportedProviderType": "Nieobslugiwany typ @:{loginScreen.provider}",
+        "providerNameRequired": "Wprowadź kod/alias/URL @:{loginScreen.provider}",
+        "unsupportedProvider": "Nieobsługiwany @:{loginScreen.provider}",
+        "unsupportedProviderType": "Nieobsługiwany typ @:{loginScreen.provider}",
         "unActivedProvider": "Wiązanie dostawcy nie jest aktywne",
-        "providerLoginSupportRequired": "Aby uzyskac kod/alias, skontaktuj sie z @:{loginScreen.provider}\nIntegracja @:{loginScreen.provider}: $p",
-        "providerDisclaimer": "Zastrzezenie: @:{loginScreen.provider} to usluga strony trzeciej i nie jest zwiazana z ta aplikacja"
+        "providerLoginSupportRequired": "Aby uzyskać kod/alias, skontaktuj się z @:{loginScreen.provider}\nIntegracja @:{loginScreen.provider}: $p",
+        "providerDisclaimer": "Zastrzeżenie: @:{loginScreen.provider} to usługa strony trzeciej i nie jest związana z tą aplikacją"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Jeśli [Zawsze włączony VPN] jest włączony, wyłącz go i spróbuj połączyć się ponownie",

@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$it implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Connessione [${p1}] fallita\nErrore:[${p2}]';
 	@override String get dnsServer => 'Server DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Query DNS [${p1}] riuscita\nRegola DNS:[${p2}]\nLatenza:[${p3} ms]\nIndirizzo:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Query DNS [${p1}] riuscita\n nRegola DNS:[${p2}]\nErrore:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Query DNS [${p1}] non riuscita\nRegola DNS:[${p2}]\nErrore:[${p3}]';
 	@override String get host => 'Connessione HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegolaDiversione:[${p2}]\nServer Proxy:[${p3}]';
 	@override String get hostConnectionOk => 'connessione riuscita';
@@ -568,7 +568,7 @@ class _Translations$loginScreen$it implements Translations$loginScreen$en {
 	@override String get unsupportedProviderType => 'Tipo di ${_root.loginScreen.provider} non supportato';
 	@override String get unActivedProvider => 'Il collegamento del provider non è attivato';
 	@override String providerLoginSupportRequired({required Object p}) => 'Per codice/alias, contatta il tuo ${_root.loginScreen.provider}\nPer l\'integrazione di ${_root.loginScreen.provider}, vedi: ${p}';
-	@override String get providerDisclaimer => 'Dichiarazione: ${_root.loginScreen.provider} e un servizio di terze parti e non e affiliato a questa app';
+	@override String get providerDisclaimer => 'Dichiarazione: ${_root.loginScreen.provider} è un servizio di terze parti e non è affiliato a questa app';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsIt {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Connessione [${p1}] fallita\nErrore:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'Server DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Query DNS [${p1}] riuscita\nRegola DNS:[${p2}]\nLatenza:[${p3} ms]\nIndirizzo:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Query DNS [${p1}] riuscita\n nRegola DNS:[${p2}]\nErrore:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Query DNS [${p1}] non riuscita\nRegola DNS:[${p2}]\nErrore:[${p3}]',
 			'NetCheckScreen.host' => 'Connessione HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegolaDiversione:[${p2}]\nServer Proxy:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'connessione riuscita',
@@ -1244,7 +1244,7 @@ extension on TranslationsIt {
 			'loginScreen.unsupportedProviderType' => 'Tipo di ${_root.loginScreen.provider} non supportato',
 			'loginScreen.unActivedProvider' => 'Il collegamento del provider non è attivato',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Per codice/alias, contatta il tuo ${_root.loginScreen.provider}\nPer l\'integrazione di ${_root.loginScreen.provider}, vedi: ${p}',
-			'loginScreen.providerDisclaimer' => 'Dichiarazione: ${_root.loginScreen.provider} e un servizio di terze parti e non e affiliato a questa app',
+			'loginScreen.providerDisclaimer' => 'Dichiarazione: ${_root.loginScreen.provider} è un servizio di terze parti e non è affiliato a questa app',
 			'CommonWidget.diableAlwayOnVPN' => 'Se [VPN sempre attiva] è attiva, disabilitala e riprova a connetterti',
 			'CommonWidget.resetPort' => 'Cambia la porta con un\'altra disponibile o chiudi l\'applicazione che la occupa.',
 			'main.tray.menuOpen' => 'Apri',

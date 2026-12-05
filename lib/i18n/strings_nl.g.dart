@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$nl implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] verbinding mislukt\nFout:[${p2}]';
 	@override String get dnsServer => 'DNS-server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-query geslaagd\nDNS-regel:[${p2}]\nVertraging:[${p3} ms]\nAdres:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-query geslaagd\n nDNS-regel:[${p2}]\nFout:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-query mislukt\nDNS-regel:[${p2}]\nFout:[${p3}]';
 	@override String get host => 'HTTP-verbinding';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmleidingsregel:[${p2}]\nProxy-server:[${p3}]';
 	@override String get hostConnectionOk => 'verbinding geslaagd';
@@ -1056,7 +1056,7 @@ extension on TranslationsNl {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] verbinding mislukt\nFout:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-query geslaagd\nDNS-regel:[${p2}]\nVertraging:[${p3} ms]\nAdres:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-query geslaagd\n nDNS-regel:[${p2}]\nFout:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-query mislukt\nDNS-regel:[${p2}]\nFout:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-verbinding',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmleidingsregel:[${p2}]\nProxy-server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'verbinding geslaagd',

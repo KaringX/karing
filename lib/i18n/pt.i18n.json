@@ -90,7 +90,7 @@
         "outboundFailed": "Ligação [$p1] falhou\nErro:[$p2]",
         "dnsServer": "Servidor DNS",
         "dnsOk": "Consulta DNS [$p1] bem-sucedida\nRegra DNS:[$p2]\nLatência:[$p3 ms]\nEndereço:[$p4]",
-        "dnsFailed": "Consulta DNS [$p1] bem-sucedida\n nRegra DNS:[$p2]\nErro:[$p3]",
+        "dnsFailed": "Consulta DNS [$p1] falhou\nRegra DNS:[$p2]\nErro:[$p3]",
         "host": "Ligação HTTP",
         "hostConnection": "[$p1]\nRegra de Desvio:[$p2]\nServidor Proxy:[$p3]",
         "hostConnectionOk": "ligação bem-sucedida",
@@ -290,13 +290,13 @@
     },
     "loginScreen": {
         "provider": "provedor de VPN",
-        "providerName": "Codigo/alias/URL do @:{loginScreen.provider}",
-        "providerNameRequired": "Insira o codigo/alias/URL do @:{loginScreen.provider}",
-        "unsupportedProvider": "@:{loginScreen.provider} nao suportado",
-        "unsupportedProviderType": "Tipo de @:{loginScreen.provider} nao suportado",
+        "providerName": "Código/alias/URL do @:{loginScreen.provider}",
+        "providerNameRequired": "Insira o código/alias/URL do @:{loginScreen.provider}",
+        "unsupportedProvider": "@:{loginScreen.provider} não suportado",
+        "unsupportedProviderType": "Tipo de @:{loginScreen.provider} não suportado",
         "unActivedProvider": "A vinculação do provedor não está ativada",
-        "providerLoginSupportRequired": "Para codigo/alias, contate seu @:{loginScreen.provider}\nPara integracao de @:{loginScreen.provider}, consulte: $p",
-        "providerDisclaimer": "Aviso legal: @:{loginScreen.provider} e um servico de terceiros e nao tem relacao com este app"
+        "providerLoginSupportRequired": "Para código/alias, contate seu @:{loginScreen.provider}\nPara integração de @:{loginScreen.provider}, consulte: $p",
+        "providerDisclaimer": "Aviso legal: @:{loginScreen.provider} é um serviço de terceiros e não tem relação com este app"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Se a [VPN sempre ligada] estiver ativada, por favor desligue a [VPN sempre ligada] e tente ligar-se novamente",

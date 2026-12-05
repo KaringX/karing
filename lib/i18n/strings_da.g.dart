@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$da implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] forbindelse mislykkedes\nFejl:[${p2}]';
 	@override String get dnsServer => 'DNS-server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørgsel lykkedes\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel lykkedes\n nDNS-regel:[${p2}]\nFejl:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørgsel mislykkedes\nDNS-regel:[${p2}]\nFejl:[${p3}]';
 	@override String get host => 'HTTP-forbindelse';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]';
 	@override String get hostConnectionOk => 'forbindelse lykkedes';
@@ -564,8 +564,8 @@ class _Translations$loginScreen$da implements Translations$loginScreen$en {
 	@override String get provider => 'VPN-udbyder';
 	@override String get providerName => '${_root.loginScreen.provider}-kode/alias/URL';
 	@override String get providerNameRequired => 'Indtast ${_root.loginScreen.provider}-kode/alias/URL';
-	@override String get unsupportedProvider => 'Ikke-understottet ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Ikke-understottet ${_root.loginScreen.provider}-type';
+	@override String get unsupportedProvider => 'Ikke-understøttet ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Ikke-understøttet ${_root.loginScreen.provider}-type';
 	@override String get unActivedProvider => 'Udbyderbinding er ikke aktiveret';
 	@override String providerLoginSupportRequired({required Object p}) => 'Kontakt din ${_root.loginScreen.provider} for kode/alias\nFor integration af ${_root.loginScreen.provider}, se: ${p}';
 	@override String get providerDisclaimer => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke relateret til denne app';
@@ -1056,7 +1056,7 @@ extension on TranslationsDa {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] forbindelse mislykkedes\nFejl:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørgsel lykkedes\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel lykkedes\n nDNS-regel:[${p2}]\nFejl:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørgsel mislykkedes\nDNS-regel:[${p2}]\nFejl:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-forbindelse',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'forbindelse lykkedes',
@@ -1240,8 +1240,8 @@ extension on TranslationsDa {
 			'loginScreen.provider' => 'VPN-udbyder',
 			'loginScreen.providerName' => '${_root.loginScreen.provider}-kode/alias/URL',
 			'loginScreen.providerNameRequired' => 'Indtast ${_root.loginScreen.provider}-kode/alias/URL',
-			'loginScreen.unsupportedProvider' => 'Ikke-understottet ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Ikke-understottet ${_root.loginScreen.provider}-type',
+			'loginScreen.unsupportedProvider' => 'Ikke-understøttet ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Ikke-understøttet ${_root.loginScreen.provider}-type',
 			'loginScreen.unActivedProvider' => 'Udbyderbinding er ikke aktiveret',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kontakt din ${_root.loginScreen.provider} for kode/alias\nFor integration af ${_root.loginScreen.provider}, se: ${p}',
 			'loginScreen.providerDisclaimer' => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke relateret til denne app',

@@ -77,7 +77,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$reloadReason$ru reloadReason = _Translations$reloadReason$ru._(_root);
 	@override late final _Translations$theme$ru theme = _Translations$theme$ru._(_root);
 	@override String get downloadProxyStrategy => 'Канал загрузки';
-	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[ ${_root.dnsProxyResolveMode.fakeip}]: через прокси-сервер Сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]';
+	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]';
 	@override String get routeFinal => 'Final';
 	@override String get protocolSniff => 'Перехват и анализ протокола (Sniffing)';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Используйте [${p}]';
@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$ru implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'Имя провайдера не может быть пустым';
 	@override String get urlCanNotEmpty => 'URL не может быть пустой';
 	@override String error({required Object p}) => 'Неподдерживаемый тип:${p}';
-	@override String get dnsDesc => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.';
+	@override String get dnsDesc => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.';
 }
 
 // Path: FileContentViewerScreen
@@ -409,7 +409,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
 	@override String get dnsTypeResolver => 'DNS-сервер';
-	@override String get dnsEnableRuleTips => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилаах маршрутизации DNS.';
+	@override String get dnsEnableRuleTips => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилах маршрутизации DNS.';
 	@override String get dnsEnableFakeIpTips => 'После включения FakeIP и отключения от VPN может потребоваться перезапуск приложений. Работает только при включенном [Режиме TUN].';
 	@override String get dnsTypeOutboundTips => 'Для разрешения доменных имен прокси-сервера рекомендуется использовать безопасный DNS';
 	@override String get dnsTypeDirectTips => 'Разрешение доменного имени для [${_root.meta.trafficDirect}]';
@@ -1019,7 +1019,7 @@ extension on TranslationsRu {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'Имя провайдера не может быть пустым',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL не может быть пустой',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Неподдерживаемый тип:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.',
+			'DnsSettingsScreen.dnsDesc' => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.',
 			'FileContentViewerScreen.title' => 'Просмотр содержимого файла',
 			'FileContentViewerScreen.clearFileContent' => 'Вы уверены, что хотите очистить содержимое файла?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Вы точно хотите очистить файл профиля? Это может привести к потере данных или сбоям в работе приложения, делайте это осмотрительно.',
@@ -1112,7 +1112,7 @@ extension on TranslationsRu {
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
 			'SettingsScreen.dnsTypeResolver' => 'DNS-сервер',
-			'SettingsScreen.dnsEnableRuleTips' => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилаах маршрутизации DNS.',
+			'SettingsScreen.dnsEnableRuleTips' => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилах маршрутизации DNS.',
 			'SettingsScreen.dnsEnableFakeIpTips' => 'После включения FakeIP и отключения от VPN может потребоваться перезапуск приложений. Работает только при включенном [Режиме TUN].',
 			'SettingsScreen.dnsTypeOutboundTips' => 'Для разрешения доменных имен прокси-сервера рекомендуется использовать безопасный DNS',
 			'SettingsScreen.dnsTypeDirectTips' => 'Разрешение доменного имени для [${_root.meta.trafficDirect}]',
@@ -1553,7 +1553,7 @@ extension on TranslationsRu {
 			'theme.dark' => 'Тёмная',
 			'theme.auto' => 'Автоматически',
 			'downloadProxyStrategy' => 'Канал загрузки',
-			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[ ${_root.dnsProxyResolveMode.fakeip}]: через прокси-сервер Сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]',
+			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]',
 			'routeFinal' => 'Final',
 			'protocolSniff' => 'Перехват и анализ протокола (Sniffing)',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Используйте [${p}]',

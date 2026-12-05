@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$ja implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] への接続に失敗しました\nエラー: [${p2}]';
 	@override String get dnsServer => 'DNS サーバー';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] の DNS クエリ成功\nDNS ルール: [${p2}]\nレイテンシ: [${p3} ms]\nアドレス: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] の DNS クエリ成功\nDNS ルール: [${p2}]\nエラー: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] の DNS クエリ失敗\nDNS ルール: [${p2}]\nエラー: [${p3}]';
 	@override String get host => 'HTTP 接続';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n分流ルール: [${p2}]\nプロキシサーバー: [${p3}]';
 	@override String get hostConnectionOk => '接続成功';
@@ -562,12 +562,12 @@ class _Translations$loginScreen$ja implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'VPNサービス提供者';
-	@override String get providerName => '${_root.loginScreen.provider} code/alias/URL';
-	@override String get providerNameRequired => '${_root.loginScreen.provider} code/alias/URL を入力してください';
+	@override String get providerName => '${_root.loginScreen.provider} コード/エイリアス/URL';
+	@override String get providerNameRequired => '${_root.loginScreen.provider} コード/エイリアス/URL を入力してください';
 	@override String get unsupportedProvider => '未対応の${_root.loginScreen.provider}';
 	@override String get unsupportedProviderType => '未対応の${_root.loginScreen.provider}タイプ';
 	@override String get unActivedProvider => 'プロバイダ連携機能は有効化されていません';
-	@override String providerLoginSupportRequired({required Object p}) => 'code/alias は${_root.loginScreen.provider}にお問い合わせください\n${_root.loginScreen.provider}連携は次を参照: ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'コード/エイリアスは${_root.loginScreen.provider}にお問い合わせください\n${_root.loginScreen.provider}連携は次を参照: ${p}';
 	@override String get providerDisclaimer => '免責事項: ${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です';
 }
 
@@ -1056,7 +1056,7 @@ extension on TranslationsJa {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] への接続に失敗しました\nエラー: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS サーバー',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] の DNS クエリ成功\nDNS ルール: [${p2}]\nレイテンシ: [${p3} ms]\nアドレス: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] の DNS クエリ成功\nDNS ルール: [${p2}]\nエラー: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] の DNS クエリ失敗\nDNS ルール: [${p2}]\nエラー: [${p3}]',
 			'NetCheckScreen.host' => 'HTTP 接続',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n分流ルール: [${p2}]\nプロキシサーバー: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => '接続成功',
@@ -1238,12 +1238,12 @@ extension on TranslationsJa {
 			'VersionUpdateScreen.update' => '再起動して更新',
 			'VersionUpdateScreen.cancel' => '今はしない',
 			'loginScreen.provider' => 'VPNサービス提供者',
-			'loginScreen.providerName' => '${_root.loginScreen.provider} code/alias/URL',
-			'loginScreen.providerNameRequired' => '${_root.loginScreen.provider} code/alias/URL を入力してください',
+			'loginScreen.providerName' => '${_root.loginScreen.provider} コード/エイリアス/URL',
+			'loginScreen.providerNameRequired' => '${_root.loginScreen.provider} コード/エイリアス/URL を入力してください',
 			'loginScreen.unsupportedProvider' => '未対応の${_root.loginScreen.provider}',
 			'loginScreen.unsupportedProviderType' => '未対応の${_root.loginScreen.provider}タイプ',
 			'loginScreen.unActivedProvider' => 'プロバイダ連携機能は有効化されていません',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'code/alias は${_root.loginScreen.provider}にお問い合わせください\n${_root.loginScreen.provider}連携は次を参照: ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'コード/エイリアスは${_root.loginScreen.provider}にお問い合わせください\n${_root.loginScreen.provider}連携は次を参照: ${p}',
 			'loginScreen.providerDisclaimer' => '免責事項: ${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です',
 			'CommonWidget.diableAlwayOnVPN' => '[常に VPN を接続] がオンの場合は、オフにしてから再接続を試してください',
 			'CommonWidget.resetPort' => 'ポートを利用可能な別のポートに変更するか、ポートを使用しているアプリケーションを終了してください。',

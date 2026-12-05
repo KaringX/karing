@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$sv implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] anslutning misslyckades\nFel:[${p2}]';
 	@override String get dnsServer => 'DNS-server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-fråga lyckades\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdress:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-fråga lyckades\n nDNS-regel:[${p2}]\nFel:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-fråga misslyckades\nDNS-regel:[${p2}]\nFel:[${p3}]';
 	@override String get host => 'HTTP-anslutning';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxyserver:[${p3}]';
 	@override String get hostConnectionOk => 'anslutning lyckades';
@@ -561,14 +561,14 @@ class _Translations$loginScreen$sv implements Translations$loginScreen$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get provider => 'VPN-leverantor';
+	@override String get provider => 'VPN-leverantör';
 	@override String get providerName => '${_root.loginScreen.provider}-kod/alias/URL';
 	@override String get providerNameRequired => 'Ange ${_root.loginScreen.provider}-kod/alias/URL';
-	@override String get unsupportedProvider => '${_root.loginScreen.provider} stods inte';
-	@override String get unsupportedProviderType => 'Typ av ${_root.loginScreen.provider} stods inte';
+	@override String get unsupportedProvider => '${_root.loginScreen.provider} stöds inte';
+	@override String get unsupportedProviderType => 'Typ av ${_root.loginScreen.provider} stöds inte';
 	@override String get unActivedProvider => 'Leverantörskopplingen är inte aktiverad';
-	@override String providerLoginSupportRequired({required Object p}) => 'For kod/alias, kontakta din ${_root.loginScreen.provider}\nFor ${_root.loginScreen.provider}-integration, se: ${p}';
-	@override String get providerDisclaimer => 'Ansvarsfriskrivning: ${_root.loginScreen.provider} ar en tredjepartstjanst och ar inte kopplad till den har appen';
+	@override String providerLoginSupportRequired({required Object p}) => 'För kod/alias, kontakta din ${_root.loginScreen.provider}\nFör ${_root.loginScreen.provider}-integration, se: ${p}';
+	@override String get providerDisclaimer => 'Ansvarsfriskrivning: ${_root.loginScreen.provider} är en tredjepartstjänst och är inte kopplad till den här appen';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsSv {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] anslutning misslyckades\nFel:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-fråga lyckades\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdress:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-fråga lyckades\n nDNS-regel:[${p2}]\nFel:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-fråga misslyckades\nDNS-regel:[${p2}]\nFel:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-anslutning',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxyserver:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'anslutning lyckades',
@@ -1237,14 +1237,14 @@ extension on TranslationsSv {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Den nya versionen [${p}] är klar',
 			'VersionUpdateScreen.update' => 'Starta om för att uppdatera',
 			'VersionUpdateScreen.cancel' => 'Inte nu',
-			'loginScreen.provider' => 'VPN-leverantor',
+			'loginScreen.provider' => 'VPN-leverantör',
 			'loginScreen.providerName' => '${_root.loginScreen.provider}-kod/alias/URL',
 			'loginScreen.providerNameRequired' => 'Ange ${_root.loginScreen.provider}-kod/alias/URL',
-			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} stods inte',
-			'loginScreen.unsupportedProviderType' => 'Typ av ${_root.loginScreen.provider} stods inte',
+			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} stöds inte',
+			'loginScreen.unsupportedProviderType' => 'Typ av ${_root.loginScreen.provider} stöds inte',
 			'loginScreen.unActivedProvider' => 'Leverantörskopplingen är inte aktiverad',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'For kod/alias, kontakta din ${_root.loginScreen.provider}\nFor ${_root.loginScreen.provider}-integration, se: ${p}',
-			'loginScreen.providerDisclaimer' => 'Ansvarsfriskrivning: ${_root.loginScreen.provider} ar en tredjepartstjanst och ar inte kopplad till den har appen',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'För kod/alias, kontakta din ${_root.loginScreen.provider}\nFör ${_root.loginScreen.provider}-integration, se: ${p}',
+			'loginScreen.providerDisclaimer' => 'Ansvarsfriskrivning: ${_root.loginScreen.provider} är en tredjepartstjänst och är inte kopplad till den här appen',
 			'CommonWidget.diableAlwayOnVPN' => 'Om [Alltid på VPN] är på, stäng av det och försök ansluta igen',
 			'CommonWidget.resetPort' => 'Ändra porten till en annan tillgänglig port eller stäng programmet som upptar porten.',
 			'main.tray.menuOpen' => 'Öppna',
