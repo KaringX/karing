@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$tr implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] bağlantısı başarısız oldu\nHata: [${p2}]';
 	@override String get dnsServer => 'DNS Sunucusu';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nGecikme: [${p3} ms]\nAdres: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nHata: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarısız oldu\nDNS Kuralı: [${p2}]\nHata: [${p3}]';
 	@override String get host => 'HTTP Bağlantısı';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nYönlendirme Kuralı: [${p2}]\nProxy Sunucusu: [${p3}]';
 	@override String get hostConnectionOk => 'bağlantı başarılı';
@@ -475,7 +475,7 @@ class _Translations$SettingsScreen$tr implements Translations$SettingsScreen$en 
 	@override String get chainProxy => 'Zincir Proxy';
 	@override String get frontProxy => 'Ön/Zincir Proxy';
 	@override String frontProxyTips({required Object p}) => 'Veri -> Ön/Zincir Proxy Sunucusu [Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya] -> Proxy Sunucusu [${p}] -> Hedef Sunucu';
-	@override String postProxyTips({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Bircok Proxy Sunucusu: Yukaridan Asagiya]->Hedef Sunucu';
+	@override String postProxyTips({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya]->Hedef Sunucu';
 	@override String get allowOtherHostsConnect => 'Diğerlerinin Bağlanmasına İzin Ver';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}';
 	@override String get allowOtherHostsConnectWarn => 'Sistem kısıtlamaları nedeniyle, bu etkinleştirildikten sonra bu cihazdaki ağa erişmek için http kullanan uygulamalar ağa düzgün şekilde bağlanamayabilir.';
@@ -563,12 +563,12 @@ class _Translations$loginScreen$tr implements Translations$loginScreen$en {
 	// Translations
 	@override String get provider => 'VPN sağlayıcısı';
 	@override String get providerName => '${_root.loginScreen.provider} kod/takma ad/URL';
-	@override String get providerNameRequired => 'Lutfen ${_root.loginScreen.provider} kod/takma ad/URL girin';
+	@override String get providerNameRequired => 'Lütfen ${_root.loginScreen.provider} kod/takma ad/URL girin';
 	@override String get unsupportedProvider => 'Desteklenmeyen ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Desteklenmeyen ${_root.loginScreen.provider} turu';
+	@override String get unsupportedProviderType => 'Desteklenmeyen ${_root.loginScreen.provider} türü';
 	@override String get unActivedProvider => 'Sağlayıcı bağlama özelliği etkin değil';
-	@override String providerLoginSupportRequired({required Object p}) => 'Kod/takma ad icin ${_root.loginScreen.provider} ile iletisime gecin\n${_root.loginScreen.provider} entegrasyonu icin bkz: ${p}';
-	@override String get providerDisclaimer => 'Yasal uyari: ${_root.loginScreen.provider} ucuncu taraf bir hizmettir ve bu uygulama ile ilgili degildir';
+	@override String providerLoginSupportRequired({required Object p}) => 'Kod/takma ad için ${_root.loginScreen.provider} ile iletişime geçin\n${_root.loginScreen.provider} entegrasyonu için bkz: ${p}';
+	@override String get providerDisclaimer => 'Yasal uyarı: ${_root.loginScreen.provider} üçüncü taraf bir hizmettir ve bu uygulama ile ilgili değildir';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsTr {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] bağlantısı başarısız oldu\nHata: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS Sunucusu',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nGecikme: [${p3} ms]\nAdres: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nHata: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarısız oldu\nDNS Kuralı: [${p2}]\nHata: [${p3}]',
 			'NetCheckScreen.host' => 'HTTP Bağlantısı',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nYönlendirme Kuralı: [${p2}]\nProxy Sunucusu: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'bağlantı başarılı',
@@ -1178,7 +1178,7 @@ extension on TranslationsTr {
 			'SettingsScreen.chainProxy' => 'Zincir Proxy',
 			'SettingsScreen.frontProxy' => 'Ön/Zincir Proxy',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Veri -> Ön/Zincir Proxy Sunucusu [Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya] -> Proxy Sunucusu [${p}] -> Hedef Sunucu',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Bircok Proxy Sunucusu: Yukaridan Asagiya]->Hedef Sunucu',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya]->Hedef Sunucu',
 			'SettingsScreen.allowOtherHostsConnect' => 'Diğerlerinin Bağlanmasına İzin Ver',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'Sistem kısıtlamaları nedeniyle, bu etkinleştirildikten sonra bu cihazdaki ağa erişmek için http kullanan uygulamalar ağa düzgün şekilde bağlanamayabilir.',
@@ -1239,12 +1239,12 @@ extension on TranslationsTr {
 			'VersionUpdateScreen.cancel' => 'Şimdi Değil',
 			'loginScreen.provider' => 'VPN sağlayıcısı',
 			'loginScreen.providerName' => '${_root.loginScreen.provider} kod/takma ad/URL',
-			'loginScreen.providerNameRequired' => 'Lutfen ${_root.loginScreen.provider} kod/takma ad/URL girin',
+			'loginScreen.providerNameRequired' => 'Lütfen ${_root.loginScreen.provider} kod/takma ad/URL girin',
 			'loginScreen.unsupportedProvider' => 'Desteklenmeyen ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Desteklenmeyen ${_root.loginScreen.provider} turu',
+			'loginScreen.unsupportedProviderType' => 'Desteklenmeyen ${_root.loginScreen.provider} türü',
 			'loginScreen.unActivedProvider' => 'Sağlayıcı bağlama özelliği etkin değil',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kod/takma ad icin ${_root.loginScreen.provider} ile iletisime gecin\n${_root.loginScreen.provider} entegrasyonu icin bkz: ${p}',
-			'loginScreen.providerDisclaimer' => 'Yasal uyari: ${_root.loginScreen.provider} ucuncu taraf bir hizmettir ve bu uygulama ile ilgili degildir',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kod/takma ad için ${_root.loginScreen.provider} ile iletişime geçin\n${_root.loginScreen.provider} entegrasyonu için bkz: ${p}',
+			'loginScreen.providerDisclaimer' => 'Yasal uyarı: ${_root.loginScreen.provider} üçüncü taraf bir hizmettir ve bu uygulama ile ilgili değildir',
 			'CommonWidget.diableAlwayOnVPN' => '[Her Zaman Açık VPN] açıksa lütfen kapatın ve tekrar bağlanmayı deneyin',
 			'CommonWidget.resetPort' => 'Lütfen bağlantı noktasını kullanılabilir başka bir bağlantı noktasına değiştirin veya bağlantı noktasını işgal eden uygulamayı kapatın.',
 			'main.tray.menuOpen' => 'Aç',

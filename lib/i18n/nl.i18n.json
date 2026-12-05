@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] verbinding mislukt\nFout:[$p2]",
         "dnsServer": "DNS-server",
         "dnsOk": "[$p1] DNS-query geslaagd\nDNS-regel:[$p2]\nVertraging:[$p3 ms]\nAdres:[$p4]",
-        "dnsFailed": "[$p1] DNS-query geslaagd\n nDNS-regel:[$p2]\nFout:[$p3]",
+        "dnsFailed": "[$p1] DNS-query mislukt\nDNS-regel:[$p2]\nFout:[$p3]",
         "host": "HTTP-verbinding",
         "hostConnection": "[$p1]\nOmleidingsregel:[$p2]\nProxy-server:[$p3]",
         "hostConnectionOk": "verbinding geslaagd",

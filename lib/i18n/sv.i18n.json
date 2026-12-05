@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] anslutning misslyckades\nFel:[$p2]",
         "dnsServer": "DNS-server",
         "dnsOk": "[$p1] DNS-fråga lyckades\nDNS-regel:[$p2]\nLatens:[$p3 ms]\nAdress:[$p4]",
-        "dnsFailed": "[$p1] DNS-fråga lyckades\n nDNS-regel:[$p2]\nFel:[$p3]",
+        "dnsFailed": "[$p1] DNS-fråga misslyckades\nDNS-regel:[$p2]\nFel:[$p3]",
         "host": "HTTP-anslutning",
         "hostConnection": "[$p1]\nOmledningsregel:[$p2]\nProxyserver:[$p3]",
         "hostConnectionOk": "anslutning lyckades",
@@ -289,14 +289,14 @@
         "cancel": "Inte nu"
     },
     "loginScreen": {
-        "provider": "VPN-leverantor",
+        "provider": "VPN-leverantör",
         "providerName": "@:{loginScreen.provider}-kod/alias/URL",
         "providerNameRequired": "Ange @:{loginScreen.provider}-kod/alias/URL",
-        "unsupportedProvider": "@:{loginScreen.provider} stods inte",
-        "unsupportedProviderType": "Typ av @:{loginScreen.provider} stods inte",
+        "unsupportedProvider": "@:{loginScreen.provider} stöds inte",
+        "unsupportedProviderType": "Typ av @:{loginScreen.provider} stöds inte",
         "unActivedProvider": "Leverantörskopplingen är inte aktiverad",
-        "providerLoginSupportRequired": "For kod/alias, kontakta din @:{loginScreen.provider}\nFor @:{loginScreen.provider}-integration, se: $p",
-        "providerDisclaimer": "Ansvarsfriskrivning: @:{loginScreen.provider} ar en tredjepartstjanst och ar inte kopplad till den har appen"
+        "providerLoginSupportRequired": "För kod/alias, kontakta din @:{loginScreen.provider}\nFör @:{loginScreen.provider}-integration, se: $p",
+        "providerDisclaimer": "Ansvarsfriskrivning: @:{loginScreen.provider} är en tredjepartstjänst och är inte kopplad till den här appen"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Om [Alltid på VPN] är på, stäng av det och försök ansluta igen",

@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] 연결 실패\n오류: [$p2]",
         "dnsServer": "DNS 서버",
         "dnsOk": "[$p1]에 대한 DNS 쿼리 성공\nDNS 규칙: [$p2]\n지연 시간: [$p3 ms]\n주소: [$p4]",
-        "dnsFailed": "[$p1]에 대한 DNS 쿼리 성공\nDNS 규칙: [$p2]\n오류: [$p3]",
+        "dnsFailed": "[$p1]에 대한 DNS 쿼리 실패\nDNS 규칙: [$p2]\n오류: [$p3]",
         "host": "HTTP 연결",
         "hostConnection": "[$p1]\n분류 규칙: [$p2]\n프록시 서버: [$p3]",
         "hostConnectionOk": "연결 성공",

@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$hi implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]';
 	@override String get dnsServer => 'DNS सर्वर';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी विफल रही\nDNS नियम:[${p2}]\nत्रुटि:[${p3}]';
 	@override String get host => 'HTTP कनेक्शन';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]';
 	@override String get hostConnectionOk => 'कनेक्शन सफल रहा';
@@ -1056,7 +1056,7 @@ extension on TranslationsHi {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS सर्वर',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी विफल रही\nDNS नियम:[${p2}]\nत्रुटि:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP कनेक्शन',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'कनेक्शन सफल रहा',

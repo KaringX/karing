@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$id implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'ISP tidak boleh kosong';
 	@override String get urlCanNotEmpty => 'URL tidak boleh kosong';
 	@override String error({required Object p}) => 'Tipe tidak didukung:${p}';
-	@override String get dnsDesc => 'Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy]解析 melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung';
+	@override String get dnsDesc => 'Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy] DNS diurai melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung';
 }
 
 // Path: FileContentViewerScreen
@@ -1019,7 +1019,7 @@ extension on TranslationsId {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP tidak boleh kosong',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL tidak boleh kosong',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Tipe tidak didukung:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy]解析 melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung',
+			'DnsSettingsScreen.dnsDesc' => 'Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy] DNS diurai melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung',
 			'FileContentViewerScreen.title' => 'Lihat isi file',
 			'FileContentViewerScreen.clearFileContent' => 'Konfirmasi hapus isi file?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Konfirmasi hapus isi file konfigurasi? Menghapus isi file konfigurasi dapat menyebabkan kehilangan data atau fungsi aplikasi tidak normal, harap lakukan dengan hati-hati',

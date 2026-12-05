@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$ur implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] کنکشن ناکام رہا\nغلطی:[${p2}]';
 	@override String get dnsServer => 'DNS سرور';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS استفسار کامیاب رہا\nDNS رول:[${p2}]\nتاخیر:[${p3} ms]\nپتہ:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار کامیاب رہا\n nDNS رول:[${p2}]\nغلطی:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار ناکام رہا\nDNS رول:[${p2}]\nغلطی:[${p3}]';
 	@override String get host => 'HTTP کنکشن';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژنرول:[${p2}]\nپراکسی سرور:[${p3}]';
 	@override String get hostConnectionOk => 'کنکشن کامیاب رہا';
@@ -1056,7 +1056,7 @@ extension on TranslationsUr {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] کنکشن ناکام رہا\nغلطی:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS سرور',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS استفسار کامیاب رہا\nDNS رول:[${p2}]\nتاخیر:[${p3} ms]\nپتہ:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار کامیاب رہا\n nDNS رول:[${p2}]\nغلطی:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار ناکام رہا\nDNS رول:[${p2}]\nغلطی:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP کنکشن',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژنرول:[${p2}]\nپراکسی سرور:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'کنکشن کامیاب رہا',

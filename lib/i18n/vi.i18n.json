@@ -90,7 +90,7 @@
         "outboundFailed": "Kết nối với [$p1] thất bại\nLỗi: [$p2]",
         "dnsServer": "Máy chủ DNS",
         "dnsOk": "Truy vấn DNS cho [$p1] thành công\nQuy tắc DNS: [$p2]\nĐộ trễ: [$p3 ms]\nĐịa chỉ: [$p4]",
-        "dnsFailed": "Truy vấn DNS cho [$p1] thành công\nQuy tắc DNS: [$p2]\nLỗi: [$p3]",
+        "dnsFailed": "Truy vấn DNS cho [$p1] thất bại\nQuy tắc DNS: [$p2]\nLỗi: [$p3]",
         "host": "Kết nối HTTP",
         "hostConnection": "[$p1]\nQuy tắc phân luồng: [$p2]\nMáy chủ Proxy: [$p3]",
         "hostConnectionOk": "Kết nối thành công",
@@ -224,7 +224,7 @@
         "chainProxy": "Proxy chuỗi",
         "frontProxy": "Proxy Front/Chain",
         "frontProxyTips": "Dữ liệu -> Máy chủ Proxy Front/Chain [Nhiều máy chủ: Từ trên xuống dưới] -> Máy chủ Proxy [$p] -> Máy chủ đích",
-        "postProxyTips": "Du lieu->May chu proxy[$p]->May chu proxy chuoi[Nhieu may chu proxy: tu tren xuong duoi]->May chu dich",
+        "postProxyTips": "Dữ liệu->Máy chủ proxy[$p]->Máy chủ proxy chuỗi[Nhiều máy chủ proxy: từ trên xuống dưới]->Máy chủ đích",
         "allowOtherHostsConnect": "Cho phép thiết bị khác kết nối",
         "allowOtherHostsConnectTips": "socks: $sp, http(s): $hp",
         "allowOtherHostsConnectWarn": "Do giới hạn của hệ thống, sau khi bật tính năng này, các ứng dụng trên thiết bị này sử dụng http để truy cập mạng có thể không kết nối được mạng bình thường.",
@@ -289,14 +289,14 @@
         "cancel": "Để sau"
     },
     "loginScreen": {
-        "provider": "nha cung cap VPN",
-        "providerName": "Ma/bi danh/URL cua @:{loginScreen.provider}",
-        "providerNameRequired": "Vui long nhap ma/bi danh/URL cua @:{loginScreen.provider}",
-        "unsupportedProvider": "@:{loginScreen.provider} khong duoc ho tro",
-        "unsupportedProviderType": "Loai @:{loginScreen.provider} khong duoc ho tro",
+        "provider": "nhà cung cấp VPN",
+        "providerName": "Mã/bí danh/URL của @:{loginScreen.provider}",
+        "providerNameRequired": "Vui lòng nhập mã/bí danh/URL của @:{loginScreen.provider}",
+        "unsupportedProvider": "@:{loginScreen.provider} không được hỗ trợ",
+        "unsupportedProviderType": "Loại @:{loginScreen.provider} không được hỗ trợ",
         "unActivedProvider": "Tính năng ràng buộc nhà cung cấp chưa được kích hoạt",
-        "providerLoginSupportRequired": "De lay ma/bi danh, hay lien he @:{loginScreen.provider} cua ban\nDe tich hop @:{loginScreen.provider}, xem: $p",
-        "providerDisclaimer": "Tuyen bo: @:{loginScreen.provider} la dich vu ben thu ba va khong lien quan den ung dung nay"
+        "providerLoginSupportRequired": "Để lấy mã/bí danh, hãy liên hệ @:{loginScreen.provider} của bạn\nĐể tích hợp @:{loginScreen.provider}, xem: $p",
+        "providerDisclaimer": "Tuyên bố miễn trừ trách nhiệm: @:{loginScreen.provider} là dịch vụ bên thứ ba và không liên quan đến ứng dụng này"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Nếu [VPN luôn bật] đang bật, vui lòng tắt nó và thử kết nối lại",

@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] कनेक्शन विफल रहा\nत्रुटि:[$p2]",
         "dnsServer": "DNS सर्वर",
         "dnsOk": "[$p1] DNS क्वेरी सफल रही\nDNS नियम:[$p2]\nविलंबता:[$p3 ms]\nपता:[$p4]",
-        "dnsFailed": "[$p1] DNS क्वेरी सफल रही\n nDNS नियम:[$p2]\nत्रुटि:[$p3]",
+        "dnsFailed": "[$p1] DNS क्वेरी विफल रही\nDNS नियम:[$p2]\nत्रुटि:[$p3]",
         "host": "HTTP कनेक्शन",
         "hostConnection": "[$p1]\nविचलननियम:[$p2]\nप्रॉक्सी सर्वर:[$p3]",
         "hostConnectionOk": "कनेक्शन सफल रहा",

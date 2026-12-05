@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$th implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'ISP ไม่สามารถว่างเปล่า';
 	@override String get urlCanNotEmpty => 'URL ไม่สามารถว่างเปล่า';
 	@override String error({required Object p}) => 'ประเภทที่ไม่รองรับ:${p}';
-	@override String get dnsDesc => 'คอลัมน์แรกของข้อมูลความล่าช้าคือความล่าช้าของการสอบถามการเชื่อมต่อโดยตรง\nคอลัมน์ที่สอง: เปิด [[Proxy Traffic]Resolve DNS through proxy server]: ข้อมูลความล่าช้าคือความล่าช้าของการสอบถามที่ส่งต่อผ่านเซิร์ฟเวอร์พร็อกซีปัจจุบัน หากเปิด [[Proxy Traffic]Resolve DNS through proxy server]: ข้อมูลความล่าช้าคือความล่าช้าของการเชื่อมต่อโดยตรง';
+	@override String get dnsDesc => 'คอลัมน์แรกของข้อมูลความล่าช้าคือความล่าช้าของการสอบถามการเชื่อมต่อโดยตรง\nคอลัมน์ที่สอง: เปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการสอบถามที่ส่งต่อผ่านเซิร์ฟเวอร์พร็อกซีปัจจุบัน หากปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการเชื่อมต่อโดยตรง';
 }
 
 // Path: FileContentViewerScreen
@@ -259,7 +259,7 @@ class _Translations$LaunchFailedScreen$th implements Translations$LaunchFailedSc
 	@override String get invalidProfile => 'แอปไม่สามารถเริ่มต้น [ไม่สามารถเข้าถึงโปรไฟล์] โปรดติดตั้งแอปใหม่';
 	@override String get invalidVersion => 'แอปไม่สามารถเริ่มต้น [เวอร์ชันไม่ถูกต้อง] โปรดติดตั้งแอปใหม่';
 	@override String get systemVersionLow => 'แอปไม่สามารถเริ่มต้น [เวอร์ชันของระบบต่ำเกินไป]';
-	@override String get invalidInstallPath => '경로ติดตั้งไม่ถูกต้อง โปรดติดตั้งใหม่ในเส้นทางที่ถูกต้อง';
+	@override String get invalidInstallPath => 'เส้นทางติดตั้งไม่ถูกต้อง โปรดติดตั้งใหม่ในเส้นทางที่ถูกต้อง';
 }
 
 // Path: MyProfilesMergeScreen
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$th implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] การเชื่อมต่อล้มเหลว\nข้อผิดพลาด:[${p2}]';
 	@override String get dnsServer => 'เซิร์ฟเวอร์ DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]การสอบถาม DNS สำเร็จ\nกฎ DNS:[${p2}]\nความล่าช้า:[${p3} ms]\nที่อยู่:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]การสอบถาม DNS สำเร็จ\nกฎ DNS:[${p2}]\nข้อผิดพลาด:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]การสอบถาม DNS ล้มเหลว\nกฎ DNS:[${p2}]\nข้อผิดพลาด:[${p3}]';
 	@override String get host => 'การเชื่อมต่อ HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nกฎการเปลี่ยนเส้นทาง:[${p2}]\nเซิร์ฟเวอร์พร็อกซี:[${p3}]';
 	@override String get hostConnectionOk => 'การเชื่อมต่อสำเร็จ';
@@ -426,15 +426,15 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get autoAppendRegion => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ';
 	@override String get autoSelect => 'เลือกอัตโนมัติ';
 	@override String get tailscaleCreateConfirm => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
-	@override String get autoSelectServerIgnorePerProxyServer => 'ละเว้น [Front/Chaine] เซิร์ฟเวอร์พร็อกซี';
+	@override String get autoSelectServerIgnorePerProxyServer => 'ละเว้น [Front/Chain] เซิร์ฟเวอร์พร็อกซี';
 	@override String get autoSelectServerInterval => 'ช่วงเวลาการตรวจสอบความล่าช้า';
 	@override String get autoSelectSelectedHealthCheckInterval => 'ช่วงเวลาการตรวจสอบสุขภาพของเซิร์ฟเวอร์ปัจจุบัน';
 	@override String get autoSelectServerReTestIfNetworkUpdate => 'ตรวจสอบความล่าช้าอีกครั้งเมื่อเครือข่ายเปลี่ยนแปลง';
 	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'อัปเดตเซิร์ฟเวอร์ปัจจุบันหลังจากตรวจสอบความล่าช้าด้วยตนเอง';
 	@override String get autoSelectServerIntervalTips => 'ช่วงเวลายิ่งสั้นเท่าใด การอัปเดตข้อมูลความล่าช้าของเซิร์ฟเวอร์ก็ยิ่งทันเวลา ซึ่งจะใช้ทรัพยากรมากขึ้นและใช้พลังงานมากขึ้น';
 	@override String get autoSelectSelectedHealthCheckIntervalTips => 'หากการตรวจสอบล้มเหลว เซิร์ฟเวอร์จะเปลี่ยน หากไม่พบเซิร์ฟเวอร์ที่พร้อมใช้งานเมื่อเปลี่ยนเซิร์ฟเวอร์ กลุ่มจะตรวจสอบความล่าช้าอีกครั้ง';
-	@override String get autoSelectServerFavFirst => 'Pri-ใช้ [รายการโปรด]';
-	@override String get autoSelectServerFavFirstTips => 'หากรายการ [My Favs] ไม่ว่าง ให้ใช้เซิร์ฟเวอร์ใน [My Favs]';
+	@override String get autoSelectServerFavFirst => 'ใช้ [รายการโปรด] ก่อน';
+	@override String get autoSelectServerFavFirstTips => 'หากรายการ [รายการโปรด] ไม่ว่าง ให้ใช้เซิร์ฟเวอร์ใน [รายการโปรด]';
 	@override String get autoSelectServerFilter => 'ตัวกรองเซิร์ฟเวอร์ที่ไม่ถูกต้อง';
 	@override String autoSelectServerFilterTips({required Object p}) => 'การตรวจสอบความล่าช้าของเซิร์ฟเวอร์ที่ล้มเหลวจะถูกกรอง หากไม่มีเซิร์ฟเวอร์ที่พร้อมใช้งานหลังจากการกรอง เซิร์ฟเวอร์ [${p}] ตัวแรกจะถูกใช้แทน';
 	@override String get autoSelectServerLimitedNum => 'จำนวนเซิร์ฟเวอร์สูงสุด';
@@ -474,7 +474,7 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get networkShare => 'การแบ่งปันเครือข่าย';
 	@override String get chainProxy => 'พร็อกซีแบบลูกโซ่';
 	@override String get frontProxy => 'Front/Chain Proxy';
-	@override String frontProxyTips({required Object p}) => 'Data->Front/Chaine Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server';
+	@override String frontProxyTips({required Object p}) => 'ข้อมูล->เซิร์ฟเวอร์ Front/Chain Proxy [หลายเซิร์ฟเวอร์พร็อกซี: จากบนลงล่าง]->เซิร์ฟเวอร์พร็อกซี [${p}]->เซิร์ฟเวอร์ปลายทาง';
 	@override String postProxyTips({required Object p}) => 'ข้อมูล->พร็อกซีเซิร์ฟเวอร์[${p}]->พร็อกซีแบบลูกโซ่[พร็อกซีหลายเซิร์ฟเวอร์: จากบนลงล่าง]->เซิร์ฟเวอร์ปลายทาง';
 	@override String get allowOtherHostsConnect => 'อนุญาตให้ผู้อื่นเชื่อมต่อ';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
@@ -501,13 +501,13 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get tunHijackTips => 'หลังจากปิด คำขอ DNS จาก TUN จะถูกส่งต่อโดยตรงไปยังเซิร์ฟเวอร์ DNS ที่ตรงกัน';
 	@override String get launchAtStartup => 'เปิดใช้งานเมื่อเริ่มต้น';
 	@override String get quitWhenSwitchSystemUser => 'ออกจากแอปเมื่อสลับผู้ใช้ระบบ';
-	@override String get handleScheme => 'โทรระบบ Scheme';
+	@override String get handleScheme => 'การเรียกใช้ Scheme ของระบบ';
 	@override String get portableMode => 'โหมดพกพา';
 	@override String get portableModeDisableTips => 'หากคุณต้องการออกจากโหมดพกพา โปรดออกจาก [karing] และลบโฟลเดอร์ [profiles] ด้วยตนเองในไดเรกทอรีเดียวกับ [karing.exe]';
 	@override String get accessibility => 'การเข้าถึง';
-	@override String get handleKaringScheme => 'จัดการการโทร karing://';
-	@override String get handleClashScheme => 'จัดการการโทร clash://';
-	@override String get handleSingboxScheme => 'จัดการการโทร sing-box://';
+	@override String get handleKaringScheme => 'จัดการการเรียกใช้ karing://';
+	@override String get handleClashScheme => 'จัดการการเรียกใช้ clash://';
+	@override String get handleSingboxScheme => 'จัดการการเรียกใช้ sing-box://';
 	@override String get alwayOnVPN => 'การเชื่อมต่อที่เปิดอยู่เสมอ';
 	@override String get disconnectAfterSleep => 'ตัดการเชื่อมต่อหลังการนอนหลับของระบบ';
 	@override String get removeSystemVPNConfig => 'ลบการกำหนดค่า VPN ของระบบ';
@@ -1019,7 +1019,7 @@ extension on TranslationsTh {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP ไม่สามารถว่างเปล่า',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL ไม่สามารถว่างเปล่า',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'ประเภทที่ไม่รองรับ:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'คอลัมน์แรกของข้อมูลความล่าช้าคือความล่าช้าของการสอบถามการเชื่อมต่อโดยตรง\nคอลัมน์ที่สอง: เปิด [[Proxy Traffic]Resolve DNS through proxy server]: ข้อมูลความล่าช้าคือความล่าช้าของการสอบถามที่ส่งต่อผ่านเซิร์ฟเวอร์พร็อกซีปัจจุบัน หากเปิด [[Proxy Traffic]Resolve DNS through proxy server]: ข้อมูลความล่าช้าคือความล่าช้าของการเชื่อมต่อโดยตรง',
+			'DnsSettingsScreen.dnsDesc' => 'คอลัมน์แรกของข้อมูลความล่าช้าคือความล่าช้าของการสอบถามการเชื่อมต่อโดยตรง\nคอลัมน์ที่สอง: เปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการสอบถามที่ส่งต่อผ่านเซิร์ฟเวอร์พร็อกซีปัจจุบัน หากปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการเชื่อมต่อโดยตรง',
 			'FileContentViewerScreen.title' => 'โปรแกรมดูเนื้อหาไฟล์',
 			'FileContentViewerScreen.clearFileContent' => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์?',
 			'FileContentViewerScreen.clearFileContentTips' => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์โปรไฟล์? การล้างไฟล์โปรไฟล์อาจทำให้เสียข้อมูลหรือฟังก์ชันแอปพลิเคชันผิดปกติ โปรดดำเนินการด้วยความระมัดระวัง',
@@ -1034,7 +1034,7 @@ extension on TranslationsTh {
 			'LaunchFailedScreen.invalidProfile' => 'แอปไม่สามารถเริ่มต้น [ไม่สามารถเข้าถึงโปรไฟล์] โปรดติดตั้งแอปใหม่',
 			'LaunchFailedScreen.invalidVersion' => 'แอปไม่สามารถเริ่มต้น [เวอร์ชันไม่ถูกต้อง] โปรดติดตั้งแอปใหม่',
 			'LaunchFailedScreen.systemVersionLow' => 'แอปไม่สามารถเริ่มต้น [เวอร์ชันของระบบต่ำเกินไป]',
-			'LaunchFailedScreen.invalidInstallPath' => '경로ติดตั้งไม่ถูกต้อง โปรดติดตั้งใหม่ในเส้นทางที่ถูกต้อง',
+			'LaunchFailedScreen.invalidInstallPath' => 'เส้นทางติดตั้งไม่ถูกต้อง โปรดติดตั้งใหม่ในเส้นทางที่ถูกต้อง',
 			'MyProfilesMergeScreen.profilesMerge' => 'รวมโปรไฟล์',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'โปรไฟล์เป้าหมาย',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'โปรไฟล์ต้นทาง',
@@ -1056,7 +1056,7 @@ extension on TranslationsTh {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] การเชื่อมต่อล้มเหลว\nข้อผิดพลาด:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'เซิร์ฟเวอร์ DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]การสอบถาม DNS สำเร็จ\nกฎ DNS:[${p2}]\nความล่าช้า:[${p3} ms]\nที่อยู่:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]การสอบถาม DNS สำเร็จ\nกฎ DNS:[${p2}]\nข้อผิดพลาด:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]การสอบถาม DNS ล้มเหลว\nกฎ DNS:[${p2}]\nข้อผิดพลาด:[${p3}]',
 			'NetCheckScreen.host' => 'การเชื่อมต่อ HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nกฎการเปลี่ยนเส้นทาง:[${p2}]\nเซิร์ฟเวอร์พร็อกซี:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'การเชื่อมต่อสำเร็จ',
@@ -1129,15 +1129,15 @@ extension on TranslationsTh {
 			'SettingsScreen.autoAppendRegion' => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ',
 			'SettingsScreen.autoSelect' => 'เลือกอัตโนมัติ',
 			'SettingsScreen.tailscaleCreateConfirm' => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
-			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'ละเว้น [Front/Chaine] เซิร์ฟเวอร์พร็อกซี',
+			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'ละเว้น [Front/Chain] เซิร์ฟเวอร์พร็อกซี',
 			'SettingsScreen.autoSelectServerInterval' => 'ช่วงเวลาการตรวจสอบความล่าช้า',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'ช่วงเวลาการตรวจสอบสุขภาพของเซิร์ฟเวอร์ปัจจุบัน',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'ตรวจสอบความล่าช้าอีกครั้งเมื่อเครือข่ายเปลี่ยนแปลง',
 			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'อัปเดตเซิร์ฟเวอร์ปัจจุบันหลังจากตรวจสอบความล่าช้าด้วยตนเอง',
 			'SettingsScreen.autoSelectServerIntervalTips' => 'ช่วงเวลายิ่งสั้นเท่าใด การอัปเดตข้อมูลความล่าช้าของเซิร์ฟเวอร์ก็ยิ่งทันเวลา ซึ่งจะใช้ทรัพยากรมากขึ้นและใช้พลังงานมากขึ้น',
 			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'หากการตรวจสอบล้มเหลว เซิร์ฟเวอร์จะเปลี่ยน หากไม่พบเซิร์ฟเวอร์ที่พร้อมใช้งานเมื่อเปลี่ยนเซิร์ฟเวอร์ กลุ่มจะตรวจสอบความล่าช้าอีกครั้ง',
-			'SettingsScreen.autoSelectServerFavFirst' => 'Pri-ใช้ [รายการโปรด]',
-			'SettingsScreen.autoSelectServerFavFirstTips' => 'หากรายการ [My Favs] ไม่ว่าง ให้ใช้เซิร์ฟเวอร์ใน [My Favs]',
+			'SettingsScreen.autoSelectServerFavFirst' => 'ใช้ [รายการโปรด] ก่อน',
+			'SettingsScreen.autoSelectServerFavFirstTips' => 'หากรายการ [รายการโปรด] ไม่ว่าง ให้ใช้เซิร์ฟเวอร์ใน [รายการโปรด]',
 			'SettingsScreen.autoSelectServerFilter' => 'ตัวกรองเซิร์ฟเวอร์ที่ไม่ถูกต้อง',
 			'SettingsScreen.autoSelectServerFilterTips' => ({required Object p}) => 'การตรวจสอบความล่าช้าของเซิร์ฟเวอร์ที่ล้มเหลวจะถูกกรอง หากไม่มีเซิร์ฟเวอร์ที่พร้อมใช้งานหลังจากการกรอง เซิร์ฟเวอร์ [${p}] ตัวแรกจะถูกใช้แทน',
 			'SettingsScreen.autoSelectServerLimitedNum' => 'จำนวนเซิร์ฟเวอร์สูงสุด',
@@ -1177,7 +1177,7 @@ extension on TranslationsTh {
 			'SettingsScreen.networkShare' => 'การแบ่งปันเครือข่าย',
 			'SettingsScreen.chainProxy' => 'พร็อกซีแบบลูกโซ่',
 			'SettingsScreen.frontProxy' => 'Front/Chain Proxy',
-			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Data->Front/Chaine Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server',
+			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'ข้อมูล->เซิร์ฟเวอร์ Front/Chain Proxy [หลายเซิร์ฟเวอร์พร็อกซี: จากบนลงล่าง]->เซิร์ฟเวอร์พร็อกซี [${p}]->เซิร์ฟเวอร์ปลายทาง',
 			'SettingsScreen.postProxyTips' => ({required Object p}) => 'ข้อมูล->พร็อกซีเซิร์ฟเวอร์[${p}]->พร็อกซีแบบลูกโซ่[พร็อกซีหลายเซิร์ฟเวอร์: จากบนลงล่าง]->เซิร์ฟเวอร์ปลายทาง',
 			'SettingsScreen.allowOtherHostsConnect' => 'อนุญาตให้ผู้อื่นเชื่อมต่อ',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
@@ -1204,13 +1204,13 @@ extension on TranslationsTh {
 			'SettingsScreen.tunHijackTips' => 'หลังจากปิด คำขอ DNS จาก TUN จะถูกส่งต่อโดยตรงไปยังเซิร์ฟเวอร์ DNS ที่ตรงกัน',
 			'SettingsScreen.launchAtStartup' => 'เปิดใช้งานเมื่อเริ่มต้น',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'ออกจากแอปเมื่อสลับผู้ใช้ระบบ',
-			'SettingsScreen.handleScheme' => 'โทรระบบ Scheme',
+			'SettingsScreen.handleScheme' => 'การเรียกใช้ Scheme ของระบบ',
 			'SettingsScreen.portableMode' => 'โหมดพกพา',
 			'SettingsScreen.portableModeDisableTips' => 'หากคุณต้องการออกจากโหมดพกพา โปรดออกจาก [karing] และลบโฟลเดอร์ [profiles] ด้วยตนเองในไดเรกทอรีเดียวกับ [karing.exe]',
 			'SettingsScreen.accessibility' => 'การเข้าถึง',
-			'SettingsScreen.handleKaringScheme' => 'จัดการการโทร karing://',
-			'SettingsScreen.handleClashScheme' => 'จัดการการโทร clash://',
-			'SettingsScreen.handleSingboxScheme' => 'จัดการการโทร sing-box://',
+			'SettingsScreen.handleKaringScheme' => 'จัดการการเรียกใช้ karing://',
+			'SettingsScreen.handleClashScheme' => 'จัดการการเรียกใช้ clash://',
+			'SettingsScreen.handleSingboxScheme' => 'จัดการการเรียกใช้ sing-box://',
 			'SettingsScreen.alwayOnVPN' => 'การเชื่อมต่อที่เปิดอยู่เสมอ',
 			'SettingsScreen.disconnectAfterSleep' => 'ตัดการเชื่อมต่อหลังการนอนหลับของระบบ',
 			'SettingsScreen.removeSystemVPNConfig' => 'ลบการกำหนดค่า VPN ของระบบ',

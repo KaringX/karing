@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$el implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] σύνδεση απέτυχε\nΣφάλμα:[${p2}]';
 	@override String get dnsServer => 'Διακομιστής DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] Ερώτημα DNS επιτυχές\nΚανόνας DNS:[${p2}]\nΚαθυστέρηση:[${p3} ms]\nΔιεύθυνση:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] Ερώτημα DNS επιτυχές\n nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] Αποτυχία ερωτήματος DNS\nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]';
 	@override String get host => 'Σύνδεση HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nΚανόναςΕκτροπής:[${p2}]\nΔιακομιστής Proxy:[${p3}]';
 	@override String get hostConnectionOk => 'σύνδεση επιτυχής';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$el implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'Πάροχος VPN';
-	@override String get providerName => 'Κωδικος/ψευδωνυμο/URL του ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Εισαγαγετε κωδικο/ψευδωνυμο/URL του ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => 'Μη υποστηριζομενος ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Μη υποστηριζομενος τυπος ${_root.loginScreen.provider}';
+	@override String get providerName => 'Κωδικός/ψευδώνυμο/URL του ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Εισαγάγετε κωδικό/ψευδώνυμο/URL του ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => 'Μη υποστηριζόμενος ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Μη υποστηριζόμενος τύπος ${_root.loginScreen.provider}';
 	@override String get unActivedProvider => 'Η σύνδεση παρόχου δεν είναι ενεργοποιημένη';
-	@override String providerLoginSupportRequired({required Object p}) => 'Για κωδικο/ψευδωνυμο επικοινωνηστε με τον ${_root.loginScreen.provider}\nΓια ενσωματωση ${_root.loginScreen.provider}, δειτε: ${p}';
-	@override String get providerDisclaimer => 'Αποποιηση: ο ${_root.loginScreen.provider} ειναι υπηρεσια τριτου μερους και δεν σχετιζεται με αυτη την εφαρμογη';
+	@override String providerLoginSupportRequired({required Object p}) => 'Για κωδικό/ψευδώνυμο επικοινωνήστε με τον ${_root.loginScreen.provider}\nΓια ενσωμάτωση ${_root.loginScreen.provider}, δείτε: ${p}';
+	@override String get providerDisclaimer => 'Αποποίηση ευθύνης: ο ${_root.loginScreen.provider} είναι υπηρεσία τρίτου μέρους και δεν σχετίζεται με αυτή την εφαρμογή';
 }
 
 // Path: CommonWidget
@@ -1056,7 +1056,7 @@ extension on TranslationsEl {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] σύνδεση απέτυχε\nΣφάλμα:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'Διακομιστής DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] Ερώτημα DNS επιτυχές\nΚανόνας DNS:[${p2}]\nΚαθυστέρηση:[${p3} ms]\nΔιεύθυνση:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] Ερώτημα DNS επιτυχές\n nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] Αποτυχία ερωτήματος DNS\nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]',
 			'NetCheckScreen.host' => 'Σύνδεση HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nΚανόναςΕκτροπής:[${p2}]\nΔιακομιστής Proxy:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'σύνδεση επιτυχής',
@@ -1238,13 +1238,13 @@ extension on TranslationsEl {
 			'VersionUpdateScreen.update' => 'Επανεκκίνηση για ενημέρωση',
 			'VersionUpdateScreen.cancel' => 'Όχι τώρα',
 			'loginScreen.provider' => 'Πάροχος VPN',
-			'loginScreen.providerName' => 'Κωδικος/ψευδωνυμο/URL του ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Εισαγαγετε κωδικο/ψευδωνυμο/URL του ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => 'Μη υποστηριζομενος ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Μη υποστηριζομενος τυπος ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Κωδικός/ψευδώνυμο/URL του ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Εισαγάγετε κωδικό/ψευδώνυμο/URL του ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => 'Μη υποστηριζόμενος ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Μη υποστηριζόμενος τύπος ${_root.loginScreen.provider}',
 			'loginScreen.unActivedProvider' => 'Η σύνδεση παρόχου δεν είναι ενεργοποιημένη',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Για κωδικο/ψευδωνυμο επικοινωνηστε με τον ${_root.loginScreen.provider}\nΓια ενσωματωση ${_root.loginScreen.provider}, δειτε: ${p}',
-			'loginScreen.providerDisclaimer' => 'Αποποιηση: ο ${_root.loginScreen.provider} ειναι υπηρεσια τριτου μερους και δεν σχετιζεται με αυτη την εφαρμογη',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Για κωδικό/ψευδώνυμο επικοινωνήστε με τον ${_root.loginScreen.provider}\nΓια ενσωμάτωση ${_root.loginScreen.provider}, δείτε: ${p}',
+			'loginScreen.providerDisclaimer' => 'Αποποίηση ευθύνης: ο ${_root.loginScreen.provider} είναι υπηρεσία τρίτου μέρους και δεν σχετίζεται με αυτή την εφαρμογή',
 			'CommonWidget.diableAlwayOnVPN' => 'Εάν η επιλογή [Πάντα ενεργό VPN] είναι ενεργοποιημένη, απενεργοποιήστε την και προσπαθήστε να συνδεθείτε ξανά',
 			'CommonWidget.resetPort' => 'Παρακαλούμε αλλάξτε τη θύρα σε μια άλλη διαθέσιμη θύρα ή κλείστε την εφαρμογή που καταλαμβάνει τη θύρα.',
 			'main.tray.menuOpen' => 'Άνοιγμα',

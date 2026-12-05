@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] tilkobling mislyktes\nFeil:[$p2]",
         "dnsServer": "DNS-server",
         "dnsOk": "[$p1] DNS-forespørsel vellykket\nDNS-regel:[$p2]\nLatens:[$p3 ms]\nAdresse:[$p4]",
-        "dnsFailed": "[$p1] DNS-forespørsel vellykket\n nDNS-regel:[$p2]\nFeil:[$p3]",
+        "dnsFailed": "[$p1] DNS-forespørsel mislyktes\nDNS-regel:[$p2]\nFeil:[$p3]",
         "host": "HTTP-tilkobling",
         "hostConnection": "[$p1]\nOmledningsregel:[$p2]\nProxy-server:[$p3]",
         "hostConnectionOk": "tilkobling vellykket",
@@ -122,7 +122,7 @@
         "recentUse": "Nylig brukt",
         "myFav": "Mine favoritter",
         "selectLocal": "Den valgte serveren er en lokal adresse og fungerer kanskje ikke som den skal:$p",
-        "selectRequireEnableIPv6": "Den valda serveren er en IPv6-adresse og krever [Aktiver IPv6]",
+        "selectRequireEnableIPv6": "Den valgte serveren er en IPv6-adresse og krever [Aktiver IPv6]",
         "selectDisabled": "Denne serveren er deaktivert",
         "error404": "Latensgjenkjenning oppdaget en feil, vennligst sjekk om det finnes en konfigurasjon med samme innhold"
     },
@@ -289,12 +289,12 @@
         "cancel": "Ikke nå"
     },
     "loginScreen": {
-        "provider": "VPN-leverandor",
+        "provider": "VPN-leverandør",
         "providerName": "@:{loginScreen.provider}-kode/alias/URL",
         "providerNameRequired": "Skriv inn @:{loginScreen.provider}-kode/alias/URL",
-        "unsupportedProvider": "Ikke-stottet @:{loginScreen.provider}",
-        "unsupportedProviderType": "Ikke-stottet @:{loginScreen.provider}-type",
-        "unActivedProvider": "Leverandorkobling er ikke aktivert",
+        "unsupportedProvider": "Ikke-støttet @:{loginScreen.provider}",
+        "unsupportedProviderType": "Ikke-støttet @:{loginScreen.provider}-type",
+        "unActivedProvider": "Leverandørkobling er ikke aktivert",
         "providerLoginSupportRequired": "For kode/alias, kontakt din @:{loginScreen.provider}\nFor @:{loginScreen.provider}-integrasjon, se: $p",
         "providerDisclaimer": "Ansvarsfraskrivelse: @:{loginScreen.provider} er en tredjepartstjeneste og er ikke knyttet til denne appen"
     },
