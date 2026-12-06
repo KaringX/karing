@@ -61,7 +61,7 @@ class TranslationsId with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$CommonWidget$id CommonWidget = _Translations$CommonWidget$id._(_root);
 	@override late final _Translations$main$id main = _Translations$main$id._(_root);
 	@override late final _Translations$meta$id meta = _Translations$meta$id._(_root);
-	@override String get diversionRulesKeep => 'Pertahankan [${_root.meta.isp}]${_root.meta.diversionRules}';
+	@override String get diversionRulesKeep => 'Pertahankan [${_root.meta.isp}] ${_root.meta.diversionRules}';
 	@override String get diversionCustomGroupPreset => 'Preset [${_root.meta.diversionCustomGroup}]';
 	@override String get diversionCustomGroupPresetTips => 'Perhatian: item yang diaktifkan akan ditambahkan/menimpa [${_root.meta.diversionCustomGroup}] dan [${_root.meta.diversionRules}]';
 	@override String get diversionCustomGroupAddTips => 'Perhatian: setelah ditambahkan, Anda mungkin perlu menyesuaikan urutan secara manual, jika tidak routing baru mungkin tidak berlaku';
@@ -387,7 +387,7 @@ class _Translations$SettingsScreen$id implements Translations$SettingsScreen$en 
 	@override String get speedTest => 'Uji kecepatan';
 	@override String get rulesetDirectDownlad => 'Unduh Rule Set langsung';
 	@override String get hideUnusedDiversionGroup => 'Sembunyikan aturan routing yang tidak diaktifkan';
-	@override String get disableISPDiversionGroup => 'Nonaktifkan [${_root.meta.isp}]${_root.meta.diversionRules}';
+	@override String get disableISPDiversionGroup => 'Nonaktifkan [${_root.meta.isp}] ${_root.meta.diversionRules}';
 	@override String get portSettingRule => 'Berdasarkan aturan';
 	@override String get portSettingDirectAll => 'Semua langsung';
 	@override String get portSettingProxyAll => 'Semua melalui proxy';
@@ -431,7 +431,7 @@ class _Translations$SettingsScreen$id implements Translations$SettingsScreen$en 
 	@override String get autoSelectSelectedHealthCheckInterval => 'Interval pemeriksaan kesehatan server saat ini';
 	@override String get autoSelectServerReTestIfNetworkUpdate => 'Uji ulang saat jaringan berubah';
 	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'Perbarui server saat ini setelah tes latensi manual';
-	@override String get autoSelectServerIntervalTips => 'Semakin pendek interval pemeriksaan latensi, semakin cepat data latensi server diperbarui, tetapi akan menggunakan lebih banyak sumber daya dan baterai lebih cepat';
+	@override String get autoSelectServerIntervalTips => 'Semakin pendek interval pemeriksaan latensi, semakin cepat data latensi server diperbarui, tetapi akan menggunakan lebih banyak sumber daya dan menguras baterai lebih cepat';
 	@override String get autoSelectSelectedHealthCheckIntervalTips => 'Jika pemeriksaan gagal maka node akan diganti; jika saat pergantian node tidak ditemukan node yang tersedia, maka grup tersebut akan diperiksa ulang latensinya';
 	@override String get autoSelectServerFavFirst => 'Prioritaskan [Favorit saya]';
 	@override String get autoSelectServerFavFirstTips => 'Jika daftar [Favorit saya] tidak kosong, maka server di [Favorit saya] akan digunakan';
@@ -685,7 +685,7 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String updateFailed({required Object p}) => 'Pembaruan gagal:${p}';
 	@override String get samplingUnit => 'Unit waktu sampling';
 	@override String get queryResultCount => 'Jumlah hasil kueri';
-	@override String queryLimit({required Object p}) => 'Maksimal menampilkan data ${p}';
+	@override String queryLimit({required Object p}) => 'Maksimal menampilkan ${p} data';
 	@override String get none => 'Tidak ada';
 	@override String get start => 'Mulai';
 	@override String get pause => 'Jeda';
@@ -849,7 +849,7 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get profileAddUrlOrContent => 'Tambahkan tautan konfigurasi';
 	@override String get profileExists => 'Konfigurasi sudah ada, jangan tambahkan dua kali';
 	@override String get profileUrlOrContent => 'Tautan/isi konfigurasi';
-	@override String get profileUrlOrContentHit => 'Tautan/isi konfigurasi [wajib] (mendukung Clash,V2ray(mendukung batch),Stash,Karing,Sing-box,Shadowsocks,Sub,Github configuration link)';
+	@override String get profileUrlOrContentHit => 'Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)';
 	@override String get profileUrlOrContentCannotEmpty => 'Tautan konfigurasi tidak boleh kosong';
 	@override String profileAddFailedFormatException({required Object p}) => 'Format salah, silakan koreksi lalu tambahkan lagi:${p}';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Penambahan gagal:${p}, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini';
@@ -900,7 +900,7 @@ class _Translations$tls$id implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'Aktifkan fragmentasi TLS';
 	@override String get fragmentSize => 'Ukuran fragmentasi TLS';
-	@override String get fragmentSleep => 'Tidur fragmentasi TLS';
+	@override String get fragmentSleep => 'Jeda fragmentasi TLS';
 	@override String get mixedCaseSNIEnable => 'Aktifkan mixed-case SNI TLS';
 	@override String get paddingEnable => 'Aktifkan padding TLS';
 	@override String get paddingSize => 'Ukuran padding TLS';
@@ -1090,7 +1090,7 @@ extension on TranslationsId {
 			'SettingsScreen.speedTest' => 'Uji kecepatan',
 			'SettingsScreen.rulesetDirectDownlad' => 'Unduh Rule Set langsung',
 			'SettingsScreen.hideUnusedDiversionGroup' => 'Sembunyikan aturan routing yang tidak diaktifkan',
-			'SettingsScreen.disableISPDiversionGroup' => 'Nonaktifkan [${_root.meta.isp}]${_root.meta.diversionRules}',
+			'SettingsScreen.disableISPDiversionGroup' => 'Nonaktifkan [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'SettingsScreen.portSettingRule' => 'Berdasarkan aturan',
 			'SettingsScreen.portSettingDirectAll' => 'Semua langsung',
 			'SettingsScreen.portSettingProxyAll' => 'Semua melalui proxy',
@@ -1134,7 +1134,7 @@ extension on TranslationsId {
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Interval pemeriksaan kesehatan server saat ini',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'Uji ulang saat jaringan berubah',
 			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'Perbarui server saat ini setelah tes latensi manual',
-			'SettingsScreen.autoSelectServerIntervalTips' => 'Semakin pendek interval pemeriksaan latensi, semakin cepat data latensi server diperbarui, tetapi akan menggunakan lebih banyak sumber daya dan baterai lebih cepat',
+			'SettingsScreen.autoSelectServerIntervalTips' => 'Semakin pendek interval pemeriksaan latensi, semakin cepat data latensi server diperbarui, tetapi akan menggunakan lebih banyak sumber daya dan menguras baterai lebih cepat',
 			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'Jika pemeriksaan gagal maka node akan diganti; jika saat pergantian node tidak ditemukan node yang tersedia, maka grup tersebut akan diperiksa ulang latensinya',
 			'SettingsScreen.autoSelectServerFavFirst' => 'Prioritaskan [Favorit saya]',
 			'SettingsScreen.autoSelectServerFavFirstTips' => 'Jika daftar [Favorit saya] tidak kosong, maka server di [Favorit saya] akan digunakan',
@@ -1335,7 +1335,7 @@ extension on TranslationsId {
 			'meta.updateFailed' => ({required Object p}) => 'Pembaruan gagal:${p}',
 			'meta.samplingUnit' => 'Unit waktu sampling',
 			'meta.queryResultCount' => 'Jumlah hasil kueri',
-			'meta.queryLimit' => ({required Object p}) => 'Maksimal menampilkan data ${p}',
+			'meta.queryLimit' => ({required Object p}) => 'Maksimal menampilkan ${p} data',
 			'meta.none' => 'Tidak ada',
 			'meta.start' => 'Mulai',
 			'meta.pause' => 'Jeda',
@@ -1501,7 +1501,7 @@ extension on TranslationsId {
 			_ => null,
 		} ?? switch (path) {
 			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',
-			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung Clash,V2ray(mendukung batch),Stash,Karing,Sing-box,Shadowsocks,Sub,Github configuration link)',
+			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Tautan konfigurasi tidak boleh kosong',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format salah, silakan koreksi lalu tambahkan lagi:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Penambahan gagal:${p}, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini',
@@ -1509,7 +1509,7 @@ extension on TranslationsId {
 			'meta.profileAddParseFailed' => 'Gagal mengurai konfigurasi',
 			'meta.profileAddNoServerAvaliable' => 'Tidak ada server yang tersedia, pastikan tautan atau file konfigurasi valid; jika konfigurasi Anda berasal dari GitHub, gunakan alamat tautan dari tombol [Raw] di halaman',
 			'meta.profileAddWrapSuccess' => 'Konfigurasi berhasil dibuat, silakan lihat di [${_root.meta.myProfiles}]',
-			'diversionRulesKeep' => 'Pertahankan [${_root.meta.isp}]${_root.meta.diversionRules}',
+			'diversionRulesKeep' => 'Pertahankan [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'diversionCustomGroupPreset' => 'Preset [${_root.meta.diversionCustomGroup}]',
 			'diversionCustomGroupPresetTips' => 'Perhatian: item yang diaktifkan akan ditambahkan/menimpa [${_root.meta.diversionCustomGroup}] dan [${_root.meta.diversionRules}]',
 			'diversionCustomGroupAddTips' => 'Perhatian: setelah ditambahkan, Anda mungkin perlu menyesuaikan urutan secara manual, jika tidak routing baru mungkin tidak berlaku',
@@ -1532,7 +1532,7 @@ extension on TranslationsId {
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'Aktifkan fragmentasi TLS',
 			'tls.fragmentSize' => 'Ukuran fragmentasi TLS',
-			'tls.fragmentSleep' => 'Tidur fragmentasi TLS',
+			'tls.fragmentSleep' => 'Jeda fragmentasi TLS',
 			'tls.mixedCaseSNIEnable' => 'Aktifkan mixed-case SNI TLS',
 			'tls.paddingEnable' => 'Aktifkan padding TLS',
 			'tls.paddingSize' => 'Ukuran padding TLS',

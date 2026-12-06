@@ -596,7 +596,7 @@
         "affectProtocolTips": "vless, vmess, trojan",
         "fragmentEnable": "Activer le fragment TLS",
         "fragmentSize": "Taille du fragment TLS",
-        "fragmentSleep": "Sommeil du fragment TLS",
+        "fragmentSleep": "Pause du fragment TLS",
         "mixedCaseSNIEnable": "Activer le SNI mixte TLS",
         "paddingEnable": "Activer le remplissage TLS",
         "paddingSize": "Taille du remplissage TLS"

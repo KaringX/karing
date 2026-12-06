@@ -64,10 +64,10 @@ class TranslationsUk with BaseTranslations<AppLocale, Translations> implements T
 	@override String get diversionRulesKeep => 'Зберегти [${_root.meta.diversionRules}] від [${_root.meta.isp}]';
 	@override String get diversionCustomGroupPreset => 'Попередньо встановлена [${_root.meta.diversionCustomGroup}]';
 	@override String get diversionCustomGroupPresetTips => 'Примітка: Увімкнені елементи будуть додані/перезаписані в [${_root.meta.diversionCustomGroup}] та [${_root.meta.diversionRules}]';
-	@override String get diversionCustomGroupAddTips => 'Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додане відхилення може не набрати чинності';
+	@override String get diversionCustomGroupAddTips => 'Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додана маршрутизація може не набрати чинності';
 	@override String get rulesetEnableTips => 'Порада: Після ввімкнення параметрів перейдіть до [${_root.meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності';
 	@override String get ispUserAgentTips => '[${_root.meta.isp}] надсилатиме дані різних типів підписки на основі [UserAgent] у запиті [HTTP]';
-	@override String get ispDiversionTips => '[${_root.meta.isp}] надає правила відхилення трафіку; підписки типу [V2Ray] не підтримують правила відхилення трафіку';
+	@override String get ispDiversionTips => '[${_root.meta.isp}] надає правила маршрутизації трафіку; підписки типу [V2Ray] не підтримують правила маршрутизації трафіку';
 	@override late final _Translations$isp$uk isp = _Translations$isp$uk._(_root);
 	@override late final _Translations$permission$uk permission = _Translations$permission$uk._(_root);
 	@override late final _Translations$tls$uk tls = _Translations$tls$uk._(_root);
@@ -192,7 +192,7 @@ class _Translations$DiversionRuleDetectScreen$uk implements Translations$Diversi
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Виявлення правил відхилення';
+	@override String get title => 'Виявлення правил маршрутизації';
 	@override String get rule => 'Правило:';
 	@override String get outbound => 'Проксі-сервер:';
 }
@@ -241,7 +241,7 @@ class _Translations$HomeScreen$uk implements Translations$HomeScreen$en {
 	// Translations
 	@override String invalidServer({required Object p}) => '[${p}] більше не дійсний, будь ласка, виберіть сервер знову';
 	@override String disabledServer({required Object p}) => '[${p}] вимкнено, будь ласка, виберіть сервер знову';
-	@override String get expiredServer => 'Немає доступних серверів, термін дії профілів може закінчитися або вони вимкнені';
+	@override String get expiredServer => 'Немає доступних серверів, термін дії профілів міг закінчитися або вони вимкнені';
 	@override String systemProxyTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
 	@override String get myLinkEmpty => 'Будь ласка, налаштуйте [Посилання швидкого доступу] перед використанням';
 	@override String tooMuchServers({required Object p, required Object p1}) => 'Занадто багато проксі-серверів [${p}>${p1}], підключення може не вдатися через обмеження системної пам\'яті';
@@ -272,7 +272,7 @@ class _Translations$MyProfilesMergeScreen$uk implements Translations$MyProfilesM
 	@override String get profilesMerge => 'Об\'єднання профілів';
 	@override String get profilesMergeTarget => 'Цільовий профіль';
 	@override String get profilesMergeSource => 'Вихідні профілі';
-	@override String get profilesMergeTips => 'Порада: Відхилення вихідних профілів буде відкинуто';
+	@override String get profilesMergeTips => 'Порада: Маршрутизацію вихідних профілів буде відкинуто';
 }
 
 // Path: NetCheckScreen
@@ -283,7 +283,7 @@ class _Translations$NetCheckScreen$uk implements Translations$NetCheckScreen$en 
 
 	// Translations
 	@override String get title => 'Перевірка мережі';
-	@override String get warn => 'Примітка: Через вплив мережевого середовища та правил відхилення результати тесту не є повністю еквівалентними фактичним результатам.';
+	@override String get warn => 'Примітка: Через вплив мережевого середовища та правил маршрутизації результати тесту не є повністю еквівалентними фактичним результатам.';
 	@override String get invalidDomain => 'Некоректне доменне ім\'я';
 	@override String get connectivity => 'Мережеве підключення';
 	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Тест підключення Ipv4 [${p}] повністю не вдався';
@@ -301,7 +301,7 @@ class _Translations$NetCheckScreen$uk implements Translations$NetCheckScreen$en 
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'DNS-запит [${p1}] успішний\nПравило DNS:[${p2}]\nЗатримка:[${p3} мс]\nАдреса:[${p4}]';
 	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Помилка DNS-запиту [${p1}]\nПравило DNS:[${p2}]\nПомилка:[${p3}]';
 	@override String get host => 'HTTP-підключення';
-	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравилоВідхилення:[${p2}]\nПроксі-сервер:[${p3}]';
+	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравило маршрутизації:[${p2}]\nПроксі-сервер:[${p3}]';
 	@override String get hostConnectionOk => 'підключення успішне';
 	@override String hostConnectionFailed({required Object p}) => 'помилка підключення:[${p}]';
 }
@@ -327,7 +327,7 @@ class _Translations$NetConnectionsScreen$uk implements Translations$NetConnectio
 
 	// Translations
 	@override String get copyAsCSV => 'Скопійовано у формат CSV';
-	@override String get selectType => 'Виберіть тип відхилення';
+	@override String get selectType => 'Виберіть тип маршрутизації';
 	@override String get loopbackWarning => 'Можливо, виникло мережеве зациклення. Перевірте налаштування мережевого адаптера';
 }
 
@@ -340,7 +340,7 @@ class _Translations$PerAppAndroidScreen$uk implements Translations$PerAppAndroid
 	// Translations
 	@override String get title => 'Проксі для окремих програм';
 	@override String get whiteListMode => 'Режим білого списку';
-	@override String get whiteListModeTip => 'Коли увімкнено: проксі-серверами є лише позначені програми; коли вимкнено: проксі-серверами є лише непозначені програми';
+	@override String get whiteListModeTip => 'Коли увімкнено: через проксі працюють лише позначені програми; коли вимкнено: через проксі працюють лише непозначені програми';
 }
 
 // Path: RegionSettingsScreen
@@ -351,7 +351,7 @@ class _Translations$RegionSettingsScreen$uk implements Translations$RegionSettin
 
 	// Translations
 	@override String get title => 'Країна або регіон';
-	@override String get Regions => 'Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з відхиленням мережі';
+	@override String get Regions => 'Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з маршрутизацією мережі';
 }
 
 // Path: ServerSelectScreen
@@ -386,7 +386,7 @@ class _Translations$SettingsScreen$uk implements Translations$SettingsScreen$en 
 	@override String get proxyLeakDetection => 'Виявлення витоків проксі';
 	@override String get speedTest => 'Тест швидкості';
 	@override String get rulesetDirectDownlad => 'Пряме завантаження набору правил';
-	@override String get hideUnusedDiversionGroup => 'Приховати невикористані правила відхилення';
+	@override String get hideUnusedDiversionGroup => 'Приховати невикористані правила маршрутизації';
 	@override String get disableISPDiversionGroup => 'Вимкнути [${_root.meta.diversionRules}] від [${_root.meta.isp}]';
 	@override String get portSettingRule => 'На основі правил';
 	@override String get portSettingDirectAll => 'Напряму для всіх';
@@ -400,7 +400,7 @@ class _Translations$SettingsScreen$uk implements Translations$SettingsScreen$en 
 	@override String get tunAppendHttpProxyTips => 'Деякі програми обходять віртуальний пристрій NIC і підключаються безпосередньо до HTTP-проксі';
 	@override String get tunAllowBypassHttpProxy => 'Дозволити обхід HTTP-проксі';
 	@override String get tunAllowBypassHttpProxyDomain => 'Домени, яким дозволено обходити HTTP-проксі';
-	@override String get dnsEnableRule => 'Увімкнути правила відхилення DNS';
+	@override String get dnsEnableRule => 'Увімкнути правила маршрутизації DNS';
 	@override String get dnsEnableProxyResolveMode => 'Канал вирішення [${_root.meta.trafficProxy}]';
 	@override String get dnsEnableClientSubnet => 'Увімкнути ECS на [${_root.meta.trafficDirect}]';
 	@override String get dnsTestDomain => 'Тестовий домен';
@@ -409,7 +409,7 @@ class _Translations$SettingsScreen$uk implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
 	@override String get dnsTypeResolver => 'DNS-сервер';
-	@override String get dnsEnableRuleTips => 'Після увімкнення доменне ім\'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил відхилення';
+	@override String get dnsEnableRuleTips => 'Після увімкнення доменне ім\'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил маршрутизації';
 	@override String get dnsEnableFakeIpTips => 'Після увімкнення FakeIP, якщо ви відключитеся від VPN, вашу програму, можливо, доведеться перезапустити; ця функція вимагає увімкнення [режиму TUN]';
 	@override String get dnsTypeOutboundTips => 'Вирішення доменного імені для [${_root.SettingsScreen.dnsTypeOutbound}]';
 	@override String get dnsTypeDirectTips => 'Вирішення доменного імені для [${_root.meta.trafficDirect}]';
@@ -421,7 +421,7 @@ class _Translations$SettingsScreen$uk implements Translations$SettingsScreen$en 
 	@override String get dnsEnableStaticIPForResolverTips => 'Ефективно запобігти забрудненню самого DNS-сервера під час розпізнавання';
 	@override String get inboundDomainResolve => 'Вирішувати вхідні доменні імена';
 	@override String get privateDirect => 'Пряме підключення до приватної мережі';
-	@override String inboundDomainResolveTips({required Object p}) => 'Деякі доменні імена, для яких не налаштовані правила відхилення, потрібно вирішити, перш ніж вони зможуть потрапити під правила відхилення на основі IP; ця функція впливає на вхідні запити до проксі-порту [${p}]';
+	@override String inboundDomainResolveTips({required Object p}) => 'Деякі доменні імена, для яких не налаштовані правила маршрутизації, потрібно вирішити, перш ніж вони зможуть потрапити під правила маршрутизації на основі IP; ця функція впливає на вхідні запити до проксі-порту [${p}]';
 	@override String get useRomoteRes => 'Використовувати віддалені ресурси';
 	@override String get autoAppendRegion => 'Автоматично додавати основні правила';
 	@override String get autoSelect => 'Автовибір';
@@ -637,7 +637,7 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get faq => 'FAQ';
 	@override String get htmlTools => 'Набір інструментів HTML';
 	@override String get download => 'Завантажити';
-	@override String get upload => 'Завантажити';
+	@override String get upload => 'Вивантажити';
 	@override String get downloadSpeed => 'Швидкість завантаження';
 	@override String get uploadSpeed => 'Швидкість відвантаження';
 	@override String get loading => 'Завантаження...';
@@ -805,9 +805,9 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get ads => 'Реклама';
 	@override String get adsRemove => 'Видалити рекламу';
 	@override String get donate => 'Пожертвувати';
-	@override String get diversion => 'Відхилення';
-	@override String get diversionRules => 'Правила відхилення';
-	@override String get diversionCustomGroup => 'Спеціальна група відхилення';
+	@override String get diversion => 'Маршрутизація';
+	@override String get diversionRules => 'Правила маршрутизації';
+	@override String get diversionCustomGroup => 'Спеціальна група маршрутизації';
 	@override String get circularDependency => 'Циклічна залежність';
 	@override String get urlTestCustomGroup => 'Спеціальний автовибір';
 	@override String get urlTestCustomGroupPreProxyWarn => 'Увага: якщо встановити \'[${_root.SettingsScreen.frontProxy}]\' для \'[${_root.meta.urlTestCustomGroup}]\', початкова функція \'[${_root.SettingsScreen.chainProxy}]\' стане недоступною та буде вилучена в майбутній версії';
@@ -1012,7 +1012,7 @@ extension on TranslationsUk {
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Некоректний [Набір правил (вбудований)]:${p}, Формат: geosite:xxx або geoip:xxx або acl:xxx, де xxx має бути коректною назвою правила',
 			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Некоректний [${_root.meta.appPackage}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Порада: Після збереження перейдіть до [${_root.meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності',
-			'DiversionRuleDetectScreen.title' => 'Виявлення правил відхилення',
+			'DiversionRuleDetectScreen.title' => 'Виявлення правил маршрутизації',
 			'DiversionRuleDetectScreen.rule' => 'Правило:',
 			'DiversionRuleDetectScreen.outbound' => 'Проксі-сервер:',
 			'DiversionRulesScreen.diversionRulesMatchTips' => 'Порада: Спробуйте зіставити правила зверху вниз. Якщо жодне правило не збігається, використовуйте [final]',
@@ -1025,7 +1025,7 @@ extension on TranslationsUk {
 			'FileContentViewerScreen.clearFileContentTips' => 'Ви впевнені, що хочете очистити вміст файлу профілю? Очищення файлу профілю може призвести до втрати даних або порушення функцій програми, будь ласка, дійте обережно',
 			'HomeScreen.invalidServer' => ({required Object p}) => '[${p}] більше не дійсний, будь ласка, виберіть сервер знову',
 			'HomeScreen.disabledServer' => ({required Object p}) => '[${p}] вимкнено, будь ласка, виберіть сервер знову',
-			'HomeScreen.expiredServer' => 'Немає доступних серверів, термін дії профілів може закінчитися або вони вимкнені',
+			'HomeScreen.expiredServer' => 'Немає доступних серверів, термін дії профілів міг закінчитися або вони вимкнені',
 			'HomeScreen.systemProxyTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
 			'HomeScreen.myLinkEmpty' => 'Будь ласка, налаштуйте [Посилання швидкого доступу] перед використанням',
 			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'Занадто багато проксі-серверів [${p}>${p1}], підключення може не вдатися через обмеження системної пам\'яті',
@@ -1038,9 +1038,9 @@ extension on TranslationsUk {
 			'MyProfilesMergeScreen.profilesMerge' => 'Об\'єднання профілів',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'Цільовий профіль',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'Вихідні профілі',
-			'MyProfilesMergeScreen.profilesMergeTips' => 'Порада: Відхилення вихідних профілів буде відкинуто',
+			'MyProfilesMergeScreen.profilesMergeTips' => 'Порада: Маршрутизацію вихідних профілів буде відкинуто',
 			'NetCheckScreen.title' => 'Перевірка мережі',
-			'NetCheckScreen.warn' => 'Примітка: Через вплив мережевого середовища та правил відхилення результати тесту не є повністю еквівалентними фактичним результатам.',
+			'NetCheckScreen.warn' => 'Примітка: Через вплив мережевого середовища та правил маршрутизації результати тесту не є повністю еквівалентними фактичним результатам.',
 			'NetCheckScreen.invalidDomain' => 'Некоректне доменне ім\'я',
 			'NetCheckScreen.connectivity' => 'Мережеве підключення',
 			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Тест підключення Ipv4 [${p}] повністю не вдався',
@@ -1058,7 +1058,7 @@ extension on TranslationsUk {
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'DNS-запит [${p1}] успішний\nПравило DNS:[${p2}]\nЗатримка:[${p3} мс]\nАдреса:[${p4}]',
 			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Помилка DNS-запиту [${p1}]\nПравило DNS:[${p2}]\nПомилка:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-підключення',
-			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравилоВідхилення:[${p2}]\nПроксі-сервер:[${p3}]',
+			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравило маршрутизації:[${p2}]\nПроксі-сервер:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'підключення успішне',
 			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'помилка підключення:[${p}]',
 			'NetConnectionsFilterScreen.hostIp' => 'Домен/IP',
@@ -1066,13 +1066,13 @@ extension on TranslationsUk {
 			'NetConnectionsFilterScreen.rule' => 'Правило',
 			'NetConnectionsFilterScreen.chain' => 'Вихідний',
 			'NetConnectionsScreen.copyAsCSV' => 'Скопійовано у формат CSV',
-			'NetConnectionsScreen.selectType' => 'Виберіть тип відхилення',
+			'NetConnectionsScreen.selectType' => 'Виберіть тип маршрутизації',
 			'NetConnectionsScreen.loopbackWarning' => 'Можливо, виникло мережеве зациклення. Перевірте налаштування мережевого адаптера',
 			'PerAppAndroidScreen.title' => 'Проксі для окремих програм',
 			'PerAppAndroidScreen.whiteListMode' => 'Режим білого списку',
-			'PerAppAndroidScreen.whiteListModeTip' => 'Коли увімкнено: проксі-серверами є лише позначені програми; коли вимкнено: проксі-серверами є лише непозначені програми',
+			'PerAppAndroidScreen.whiteListModeTip' => 'Коли увімкнено: через проксі працюють лише позначені програми; коли вимкнено: через проксі працюють лише непозначені програми',
 			'RegionSettingsScreen.title' => 'Країна або регіон',
-			'RegionSettingsScreen.Regions' => 'Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з відхиленням мережі',
+			'RegionSettingsScreen.Regions' => 'Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з маршрутизацією мережі',
 			'ServerSelectScreen.title' => 'Вибір сервера',
 			'ServerSelectScreen.autoSelectServer' => 'Автоматично вибирати сервер з найменшою затримкою',
 			'ServerSelectScreen.recentUse' => 'Недавно використані',
@@ -1089,7 +1089,7 @@ extension on TranslationsUk {
 			'SettingsScreen.proxyLeakDetection' => 'Виявлення витоків проксі',
 			'SettingsScreen.speedTest' => 'Тест швидкості',
 			'SettingsScreen.rulesetDirectDownlad' => 'Пряме завантаження набору правил',
-			'SettingsScreen.hideUnusedDiversionGroup' => 'Приховати невикористані правила відхилення',
+			'SettingsScreen.hideUnusedDiversionGroup' => 'Приховати невикористані правила маршрутизації',
 			'SettingsScreen.disableISPDiversionGroup' => 'Вимкнути [${_root.meta.diversionRules}] від [${_root.meta.isp}]',
 			'SettingsScreen.portSettingRule' => 'На основі правил',
 			'SettingsScreen.portSettingDirectAll' => 'Напряму для всіх',
@@ -1103,7 +1103,7 @@ extension on TranslationsUk {
 			'SettingsScreen.tunAppendHttpProxyTips' => 'Деякі програми обходять віртуальний пристрій NIC і підключаються безпосередньо до HTTP-проксі',
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'Дозволити обхід HTTP-проксі',
 			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'Домени, яким дозволено обходити HTTP-проксі',
-			'SettingsScreen.dnsEnableRule' => 'Увімкнути правила відхилення DNS',
+			'SettingsScreen.dnsEnableRule' => 'Увімкнути правила маршрутизації DNS',
 			'SettingsScreen.dnsEnableProxyResolveMode' => 'Канал вирішення [${_root.meta.trafficProxy}]',
 			'SettingsScreen.dnsEnableClientSubnet' => 'Увімкнути ECS на [${_root.meta.trafficDirect}]',
 			'SettingsScreen.dnsTestDomain' => 'Тестовий домен',
@@ -1112,7 +1112,7 @@ extension on TranslationsUk {
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
 			'SettingsScreen.dnsTypeResolver' => 'DNS-сервер',
-			'SettingsScreen.dnsEnableRuleTips' => 'Після увімкнення доменне ім\'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил відхилення',
+			'SettingsScreen.dnsEnableRuleTips' => 'Після увімкнення доменне ім\'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил маршрутизації',
 			'SettingsScreen.dnsEnableFakeIpTips' => 'Після увімкнення FakeIP, якщо ви відключитеся від VPN, вашу програму, можливо, доведеться перезапустити; ця функція вимагає увімкнення [режиму TUN]',
 			'SettingsScreen.dnsTypeOutboundTips' => 'Вирішення доменного імені для [${_root.SettingsScreen.dnsTypeOutbound}]',
 			'SettingsScreen.dnsTypeDirectTips' => 'Вирішення доменного імені для [${_root.meta.trafficDirect}]',
@@ -1124,7 +1124,7 @@ extension on TranslationsUk {
 			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Ефективно запобігти забрудненню самого DNS-сервера під час розпізнавання',
 			'SettingsScreen.inboundDomainResolve' => 'Вирішувати вхідні доменні імена',
 			'SettingsScreen.privateDirect' => 'Пряме підключення до приватної мережі',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Деякі доменні імена, для яких не налаштовані правила відхилення, потрібно вирішити, перш ніж вони зможуть потрапити під правила відхилення на основі IP; ця функція впливає на вхідні запити до проксі-порту [${p}]',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Деякі доменні імена, для яких не налаштовані правила маршрутизації, потрібно вирішити, перш ніж вони зможуть потрапити під правила маршрутизації на основі IP; ця функція впливає на вхідні запити до проксі-порту [${p}]',
 			'SettingsScreen.useRomoteRes' => 'Використовувати віддалені ресурси',
 			'SettingsScreen.autoAppendRegion' => 'Автоматично додавати основні правила',
 			'SettingsScreen.autoSelect' => 'Автовибір',
@@ -1287,7 +1287,7 @@ extension on TranslationsUk {
 			'meta.faq' => 'FAQ',
 			'meta.htmlTools' => 'Набір інструментів HTML',
 			'meta.download' => 'Завантажити',
-			'meta.upload' => 'Завантажити',
+			'meta.upload' => 'Вивантажити',
 			'meta.downloadSpeed' => 'Швидкість завантаження',
 			'meta.uploadSpeed' => 'Швидкість відвантаження',
 			'meta.loading' => 'Завантаження...',
@@ -1455,9 +1455,9 @@ extension on TranslationsUk {
 			'meta.ads' => 'Реклама',
 			'meta.adsRemove' => 'Видалити рекламу',
 			'meta.donate' => 'Пожертвувати',
-			'meta.diversion' => 'Відхилення',
-			'meta.diversionRules' => 'Правила відхилення',
-			'meta.diversionCustomGroup' => 'Спеціальна група відхилення',
+			'meta.diversion' => 'Маршрутизація',
+			'meta.diversionRules' => 'Правила маршрутизації',
+			'meta.diversionCustomGroup' => 'Спеціальна група маршрутизації',
 			'meta.circularDependency' => 'Циклічна залежність',
 			'meta.urlTestCustomGroup' => 'Спеціальний автовибір',
 			'meta.urlTestCustomGroupPreProxyWarn' => 'Увага: якщо встановити \'[${_root.SettingsScreen.frontProxy}]\' для \'[${_root.meta.urlTestCustomGroup}]\', початкова функція \'[${_root.SettingsScreen.chainProxy}]\' стане недоступною та буде вилучена в майбутній версії',
@@ -1512,10 +1512,10 @@ extension on TranslationsUk {
 			'diversionRulesKeep' => 'Зберегти [${_root.meta.diversionRules}] від [${_root.meta.isp}]',
 			'diversionCustomGroupPreset' => 'Попередньо встановлена [${_root.meta.diversionCustomGroup}]',
 			'diversionCustomGroupPresetTips' => 'Примітка: Увімкнені елементи будуть додані/перезаписані в [${_root.meta.diversionCustomGroup}] та [${_root.meta.diversionRules}]',
-			'diversionCustomGroupAddTips' => 'Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додане відхилення може не набрати чинності',
+			'diversionCustomGroupAddTips' => 'Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додана маршрутизація може не набрати чинності',
 			'rulesetEnableTips' => 'Порада: Після ввімкнення параметрів перейдіть до [${_root.meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності',
 			'ispUserAgentTips' => '[${_root.meta.isp}] надсилатиме дані різних типів підписки на основі [UserAgent] у запиті [HTTP]',
-			'ispDiversionTips' => '[${_root.meta.isp}] надає правила відхилення трафіку; підписки типу [V2Ray] не підтримують правила відхилення трафіку',
+			'ispDiversionTips' => '[${_root.meta.isp}] надає правила маршрутизації трафіку; підписки типу [V2Ray] не підтримують правила маршрутизації трафіку',
 			'isp.bind' => 'Прив\'язати до [${_root.meta.isp}] ',
 			'isp.unbind' => ({required Object p}) => 'Відв\'язати[${p}]',
 			'isp.faq' => ({required Object p}) => 'FAQ[${p}]',

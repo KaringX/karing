@@ -428,7 +428,7 @@ class _Translations$SettingsScreen$es implements Translations$SettingsScreen$en 
 	@override String get tailscaleCreateConfirm => '¿Crear una configuración de Tailscale?\n\nLa configuración de Tailscale creada añadirá automáticamente reglas de enrutamiento al conectar la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignorar servidores proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Intervalo de comprobación de latencia';
-	@override String get autoSelectSelectedHealthCheckInterval => 'Intervalle de comprobación de salud del servidor actual';
+	@override String get autoSelectSelectedHealthCheckInterval => 'Intervalo de comprobación de salud del servidor actual';
 	@override String get autoSelectServerReTestIfNetworkUpdate => 'Comprobar latencia de nuevo al cambiar de red';
 	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'Actualizar el servidor actual después de la comprobación manual de latencia';
 	@override String get autoSelectServerIntervalTips => 'Cuanto más corto sea el intervalo, más actualizados estarán los datos de latencia del servidor, lo que ocupará más recursos y consumirá más energía';
@@ -483,7 +483,7 @@ class _Translations$SettingsScreen$es implements Translations$SettingsScreen$en 
 	@override String get tunDefaultRoute => 'Ruta predeterminada';
 	@override String get tunAutoRedirect => 'Redirección automática';
 	@override String get tunStrictRoute => 'Ruta estricta';
-	@override String get tunStrictRouteTips => 'Si después de activar el intercambio otros no pueden acceder a este dispositivo, intente desactivar este interruptor';
+	@override String get tunStrictRouteTips => 'Si después de activar el uso compartido otros no pueden acceder a este dispositivo, intente desactivar este interruptor';
 	@override String get tunRouteExclude => 'Excluir ruta';
 	@override String get tunRouteExcludeTips => 'El tráfico en los rangos de direcciones excluidos ya no entrará en TUN';
 	@override String get tunRouteExcludeMulticast => 'Multidifusión';
@@ -624,7 +624,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get tips => 'Información';
 	@override String get selectAll => 'Seleccionar todo';
 	@override String get copy => 'Copiar';
-	@override String get paste => 'Pasta';
+	@override String get paste => 'Pegar';
 	@override String get cut => 'Cortar';
 	@override String get save => 'Guardar';
 	@override String get ok => 'OK';
@@ -1131,7 +1131,7 @@ extension on TranslationsEs {
 			'SettingsScreen.tailscaleCreateConfirm' => '¿Crear una configuración de Tailscale?\n\nLa configuración de Tailscale creada añadirá automáticamente reglas de enrutamiento al conectar la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignorar servidores proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Intervalo de comprobación de latencia',
-			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Intervalle de comprobación de salud del servidor actual',
+			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Intervalo de comprobación de salud del servidor actual',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'Comprobar latencia de nuevo al cambiar de red',
 			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'Actualizar el servidor actual después de la comprobación manual de latencia',
 			'SettingsScreen.autoSelectServerIntervalTips' => 'Cuanto más corto sea el intervalo, más actualizados estarán los datos de latencia del servidor, lo que ocupará más recursos y consumirá más energía',
@@ -1186,7 +1186,7 @@ extension on TranslationsEs {
 			'SettingsScreen.tunDefaultRoute' => 'Ruta predeterminada',
 			'SettingsScreen.tunAutoRedirect' => 'Redirección automática',
 			'SettingsScreen.tunStrictRoute' => 'Ruta estricta',
-			'SettingsScreen.tunStrictRouteTips' => 'Si después de activar el intercambio otros no pueden acceder a este dispositivo, intente desactivar este interruptor',
+			'SettingsScreen.tunStrictRouteTips' => 'Si después de activar el uso compartido otros no pueden acceder a este dispositivo, intente desactivar este interruptor',
 			'SettingsScreen.tunRouteExclude' => 'Excluir ruta',
 			'SettingsScreen.tunRouteExcludeTips' => 'El tráfico en los rangos de direcciones excluidos ya no entrará en TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'Multidifusión',
@@ -1274,7 +1274,7 @@ extension on TranslationsEs {
 			'meta.tips' => 'Información',
 			'meta.selectAll' => 'Seleccionar todo',
 			'meta.copy' => 'Copiar',
-			'meta.paste' => 'Pasta',
+			'meta.paste' => 'Pegar',
 			'meta.cut' => 'Cortar',
 			'meta.save' => 'Guardar',
 			'meta.ok' => 'OK',

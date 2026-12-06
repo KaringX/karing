@@ -61,13 +61,13 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$CommonWidget$ar CommonWidget = _Translations$CommonWidget$ar._(_root);
 	@override late final _Translations$main$ar main = _Translations$main$ar._(_root);
 	@override late final _Translations$meta$ar meta = _Translations$meta$ar._(_root);
-	@override String get diversionRulesKeep => 'احتفظ بـ [${_root.meta.isp}]${_root.meta.diversionRules}';
+	@override String get diversionRulesKeep => 'احتفظ بـ [${_root.meta.isp}] ${_root.meta.diversionRules}';
 	@override String get diversionCustomGroupPreset => 'الإعداد المسبق [مجموعة تحويل مخصصة]';
-	@override String get diversionCustomGroupPresetTips => 'ملاحظة: ستتم إضافة/تغطية العناصر الممكّنة إلى [مجموعة التحويل المخصصة] و[قواعد التحويل]';
+	@override String get diversionCustomGroupPresetTips => 'ملاحظة: ستتم إضافة/استبدال العناصر الممكّنة في [${_root.meta.diversionCustomGroup}] و[${_root.meta.diversionRules}]';
 	@override String get diversionCustomGroupAddTips => 'ملاحظة: قد تحتاج إلى ضبط الفرز يدويًا بعد إضافته، وإلا فإن التحويل المضاف حديثًا قد لا يسري مفعوله.';
-	@override String get rulesetEnableTips => 'نصيحة: بعد تشغيل الخيارات ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة ، وإلا فلن تدخل ساري المفعول ';
+	@override String get rulesetEnableTips => 'نصيحة: بعد تشغيل الخيارات، يرجى الانتقال إلى [${_root.meta.diversionRules}] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول';
 	@override String get ispUserAgentTips => 'سيقدم [${_root.meta.isp}] أنواعًا مختلفة من بيانات الاشتراك بناءً على [UserAgent] في طلب [HTTP].';
-	@override String get ispDiversionTips => 'قواعد التفريغ التي يوفرها [${_root.meta.isp}]؛ لا تدعم الاشتراكات من النوع [V2Ray] قواعد التفريغ';
+	@override String get ispDiversionTips => 'يوفر [${_root.meta.isp}] قواعد تحويل حركة المرور؛ لا تدعم الاشتراكات من النوع [V2Ray] قواعد تحويل حركة المرور';
 	@override late final _Translations$isp$ar isp = _Translations$isp$ar._(_root);
 	@override late final _Translations$permission$ar permission = _Translations$permission$ar._(_root);
 	@override late final _Translations$tls$ar tls = _Translations$tls$ar._(_root);
@@ -77,7 +77,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$reloadReason$ar reloadReason = _Translations$reloadReason$ar._(_root);
 	@override late final _Translations$theme$ar theme = _Translations$theme$ar._(_root);
 	@override String get downloadProxyStrategy => 'قناة التنزيل';
-	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[ ${_root.dnsProxyResolveMode.fakeip}]: بواسطة الوكيل يقوم الخادم بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]';
+	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[${_root.dnsProxyResolveMode.fakeip}]: يقوم خادم الوكيل بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]';
 	@override String get routeFinal => 'أخير';
 	@override String get protocolSniff => 'الكشف عن البروتوكول';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'الرجاء استخدام [${p}]';
@@ -85,7 +85,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String targetConnectFailed({required Object p}) => 'فشل الاتصال بـ [${p}]، يرجى التأكد من وجود الجهاز في نفس الشبكة المحلية (LAN)';
 	@override String get appleTVSync => 'مزامنة التكوين الأساسي الحالي مع Apple TV - Karing';
 	@override String get appleTVSyncDone => 'اكتملت المزامنة، برجاء الانتقال إلى Apple TV - Karing لفتح/إعادة تشغيل الاتصال';
-	@override String get appleTVRemoveCoreConfig => 'إزالة Apple TV - Karing Core Configuration';
+	@override String get appleTVRemoveCoreConfig => 'حذف التكوين الأساسي لـ Apple TV - Karing';
 	@override String get appleTVRemoveCoreConfigDone => 'Apple TV - تم حذف الملف التعريفي الأساسي لـ Karing؛ وتم قطع اتصال خدمة VPN';
 	@override String get appleTVUrlInvalid => 'عنوان URL غير صالح، يرجى فتح Apple TV - Karing، ومسح رمز QR الذي يعرضه Karing';
 	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] لا يحتوي على هذه الوظيفة، يرجى الترقية والمحاولة مرة أخرى';
@@ -97,7 +97,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'لا يوجد اتصال بالإنترنت';
 	@override String get sudoPassword => 'كلمة مرور sudo (مطلوبة لوضع TUN)';
 	@override String get turnOffNetworkBeforeInstall => 'يوصى بالتبديل إلى [وضع الطيران] قبل تثبيت التحديث';
-	@override String get latencyTestResolveIP => 'أثناء الكشف اليدوي، يتم أيضًا تحليل عنوان IP الخاص بالتصدير.';
+	@override String get latencyTestResolveIP => 'أثناء الفحص اليدوي، يتم حل عنوان IP الخروج';
 	@override String get latencyTestConcurrency => 'التزامن';
 	@override String get edgeRuntimeNotInstalled => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.';
 	@override Map<String, String> get locales => {
@@ -139,20 +139,20 @@ class _Translations$AboutScreen$ar implements Translations$AboutScreen$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => 'تثبيت الرجوع';
+	@override String get installRefer => 'مصدر التثبيت';
 	@override String get installTime => 'وقت التثبيت';
-	@override String get versionChannel => 'تحديث القنوات تلقائيا';
+	@override String get versionChannel => 'قناة التحديث التلقائي';
 	@override String get checkByProxy => 'تحقق من التحديثات فقط عبر عقدة الوكيل الحالية';
 	@override String get autoDownloadPkg => 'تنزيل حزم التحديث تلقائيًا';
-	@override String get disableAppImproveData => 'تطبيق بيانات التحسين';
+	@override String get disableAppImproveData => 'بيانات تحسين التطبيق';
 	@override String get disableUAReportTip => 'تفعيل [${_root.AboutScreen.disableAppImproveData}] يساعدنا على تحسين استقرار المنتج وسهولة استخدامه؛ ولا نقوم بجمع أي بيانات شخصية. تعطيله سيمنع التطبيق من جمع أي بيانات.';
 	@override String get devOptions => 'خيارات للمطور';
 	@override String get logLevel => 'مستوى السجل';
 	@override String get viewFilsContent => 'عرض الملفات';
-	@override String get enablePprof => 'يُمكَِن pprof';
+	@override String get enablePprof => 'تمكين pprof';
 	@override String get pprofPanel => 'pprof لوحة';
 	@override String get allowRemoteAccessPprof => 'السماح بالوصول عن بعد إلى ${_root.AboutScreen.pprofPanel}';
-	@override String get allowRemoteAccessHtmlBoard => 'السماح بالوصول عن بعد${_root.SettingsScreen.htmlBoard}';
+	@override String get allowRemoteAccessHtmlBoard => 'السماح بالوصول عن بعد إلى ${_root.SettingsScreen.htmlBoard}';
 	@override String get useOriginalSBProfile => 'استخدم تكوين sing-box الأصلي';
 }
 
@@ -192,7 +192,7 @@ class _Translations$DiversionRuleDetectScreen$ar implements Translations$Diversi
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'قاعدة التحويل اكتشف';
+	@override String get title => 'اكتشاف قاعدة التحويل';
 	@override String get rule => 'قاعدة:';
 	@override String get outbound => 'مخدم بروكسي:';
 }
@@ -227,9 +227,9 @@ class _Translations$FileContentViewerScreen$ar implements Translations$FileConte
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'ملف محتوى الملف';
+	@override String get title => 'عارض محتوى الملف';
 	@override String get clearFileContent => 'هل أنت متأكد من مسح محتوى الملف؟';
-	@override String get clearFileContentTips => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟قد يتسبب تطهير ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية ، يرجى العمل بحذر';
+	@override String get clearFileContentTips => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟ قد يتسبب مسح ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية، يرجى العمل بحذر';
 }
 
 // Path: HomeScreen
@@ -243,7 +243,7 @@ class _Translations$HomeScreen$ar implements Translations$HomeScreen$en {
 	@override String disabledServer({required Object p}) => '[${p}] تم تعطيله، يرجى إعادة اختيار الخادم';
 	@override String get expiredServer => 'لا يوجد خادم متاح: قد يكون التكوين قديمًا أو معطلاً';
 	@override String systemProxyTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
-	@override String get myLinkEmpty => 'الرجاء الإعداد [الاختصار وصلة] قبل استخدامه';
+	@override String get myLinkEmpty => 'يرجى إعداد [ارتباط اختصار] قبل استخدامه';
 	@override String tooMuchServers({required Object p, required Object p1}) => 'يوجد عدد كبير جدًا من الخوادم الوكيلة [${p}>${p1}]، وقد لا يكون الاتصال ممكنًا بسبب قيود ذاكرة النظام.';
 	@override String tooMuchServers2({required Object p, required Object p1}) => 'قد يؤدي وجود عدد كبير جدًا من خوادم الوكيل [${p}>${p1}] إلى حدوث اتصالات بطيئة أو غير قابلة للوصول';
 }
@@ -295,7 +295,7 @@ class _Translations$NetCheckScreen$ar implements Translations$NetCheckScreen$en 
 	@override String get remoteRulesetsDownloadOk => 'تم تنزيل كل شيء بنجاح';
 	@override String get remoteRulesetsDownloadNotOk => 'التحميل أو فشل';
 	@override String get outbound => 'مخدم بروكسي';
-	@override String outboundOk({required Object p}) => '[${p}] نجح الاتصال ';
+	@override String outboundOk({required Object p}) => '[${p}] نجح الاتصال';
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] فشل الاتصال\nخطأ:[${p2}]';
 	@override String get dnsServer => 'DNS الخادم';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]نجح استعلام DNS\nقاعدة DNS:[${p2}]\nوقت الاستجابة:[${p3} ms]\nالعنوان:[${p4}]';
@@ -338,9 +338,9 @@ class _Translations$PerAppAndroidScreen$ar implements Translations$PerAppAndroid
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'لكل وكيل تطبيق';
+	@override String get title => 'وكيل لكل تطبيق';
 	@override String get whiteListMode => 'وضع القائمة البيضاء';
-	@override String get whiteListModeTip => 'عند التمكين: فقط التطبيقات التي تم فحصها هي وكلاء ؛عندما لا يتم تمكينها: فقط التطبيقات التي لم يتم فحصها هي وكلاء';
+	@override String get whiteListModeTip => 'عند التمكين: فقط التطبيقات المحددة تمر عبر الوكيل؛ عند عدم التمكين: فقط التطبيقات غير المحددة تمر عبر الوكيل';
 }
 
 // Path: RegionSettingsScreen
@@ -351,7 +351,7 @@ class _Translations$RegionSettingsScreen$ar implements Translations$RegionSettin
 
 	// Translations
 	@override String get title => 'الدولة او المنطقة';
-	@override String get Regions => '  نصيحة: يرجى تعيين بلدك أو منطقتك الحالية بشكل صحيح ، وإلا فقد يتسبب في مشاكل في تحويل الشبكة';
+	@override String get Regions => 'نصيحة: يرجى تعيين بلدك أو منطقتك الحالية بشكل صحيح، وإلا فقد يتسبب في مشاكل في تحويل الشبكة';
 }
 
 // Path: ServerSelectScreen
@@ -388,8 +388,8 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get rulesetDirectDownlad => 'مجموعة القواعد تحميل مباشر';
 	@override String get hideUnusedDiversionGroup => 'إخفاء قواعد تحويل حركة المرور غير النشطة';
 	@override String get disableISPDiversionGroup => 'تعطيل قواعد تحويل [${_root.meta.isp}]';
-	@override String get portSettingRule => 'القاعدة القائمة';
-	@override String get portSettingDirectAll => 'توجيه كل شيء';
+	@override String get portSettingRule => 'مبني على القواعد';
+	@override String get portSettingDirectAll => 'الكل مباشر';
 	@override String get portSettingProxyAll => 'وكيل الكل';
 	@override String get portSettingControl => 'السيطرة والمزامنة';
 	@override String get portSettingCluster => 'خدمة الكتلة';
@@ -397,11 +397,11 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get modifyPortOccupied => 'المنفذ مشغول، يرجى استخدام منفذ آخر';
 	@override String get ipStrategyTips => 'قبل التمكين ، يرجى تأكيد أن شبكتك تدعم IPv6 ، وإلا لا يمكن الوصول إلى بعض حركة المرور بشكل طبيعي.';
 	@override String get tunAppendHttpProxy => 'إلحاق وكيل HTTP إلى VPN';
-	@override String get tunAppendHttpProxyTips => 'ستجاوز بعض التطبيقات جهاز NIC الظاهري والاتصال مباشرة بوكيل HTTP';
+	@override String get tunAppendHttpProxyTips => 'ستتجاوز بعض التطبيقات جهاز NIC الظاهري وتتصل مباشرة بوكيل HTTP';
 	@override String get tunAllowBypassHttpProxy => 'السماح بتجاوز وكيل HTTP';
 	@override String get tunAllowBypassHttpProxyDomain => 'المجالات المسموح لها بتجاوز وكيل HTTP';
 	@override String get dnsEnableRule => 'تمكين قواعد تحويل DNS';
-	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] قناة الدقة';
+	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] قناة الحل';
 	@override String get dnsEnableClientSubnet => '[${_root.meta.trafficDirect}] تمكين ECS';
 	@override String get dnsTestDomain => 'مجال الاختبار';
 	@override String get dnsTestDomainInvalid => 'مجال غير صالح';
@@ -409,16 +409,16 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
 	@override String get dnsTypeResolver => 'خادم DNS';
-	@override String get dnsEnableRuleTips => 'بعد التمكين ، سيختار اسم المجال خادم DNS المقابل للدقة وفقًا لقواعد التحويل';
+	@override String get dnsEnableRuleTips => 'بعد التمكين، سيختار اسم المجال خادم DNS المقابل للحل وفقًا لقواعد التحويل';
 	@override String get dnsEnableFakeIpTips => 'بعد تمكين FakeIP، إذا تم قطع اتصال VPN، فقد يلزم إعادة تشغيل التطبيق الخاص بك؛ يجب تشغيل هذه الوظيفة [وضع TUN]';
-	@override String get dnsTypeOutboundTips => 'دقة اسم المجال لخادم الوكيل';
+	@override String get dnsTypeOutboundTips => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeOutbound}]';
 	@override String get dnsTypeDirectTips => 'حل اسم المجال لـ [${_root.meta.trafficDirect}]';
 	@override String get dnsTypeProxyTips => 'حل اسم المجال لحركة المرور الوكيل';
-	@override String get dnsTypeResolverTips => 'دقة اسم المجال لخادم DNS الآخر';
+	@override String get dnsTypeResolverTips => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'إعداد الخادم تلقائيا';
 	@override String get dnsResetServer => 'إعادة تعيين الخادم';
 	@override String get dnsEnableStaticIPForResolver => 'تفضيل حل IP الثابت';
-	@override String get dnsEnableStaticIPForResolverTips => 'منع خادم DNS نفسه من التلوث بشكل فعال أثناء الدقة';
+	@override String get dnsEnableStaticIPForResolverTips => 'منع خادم DNS نفسه من التلوث بشكل فعال أثناء الحل';
 	@override String get inboundDomainResolve => 'حل أسماء النطاقات الواردة';
 	@override String get privateDirect => 'اتصال مباشر بالشبكة الخاصة';
 	@override String inboundDomainResolveTips({required Object p}) => 'تحتاج بعض أسماء النطاقات التي لا تحتوي على قواعد تحويل تم تكوينها إلى حلها قبل أن تتمكن من الوصول إلى قواعد التحويل المستندة إلى IP؛ وتؤثر هذه الميزة على الطلبات الواردة إلى منفذ الوكيل [${p}]';
@@ -427,9 +427,9 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get autoSelect => 'اختيار آلي';
 	@override String get tailscaleCreateConfirm => 'هل تريد إنشاء تكوين Tailscale؟\n\nسيضيف تكوين Tailscale الذي تم إنشاؤه قواعد توجيه تلقائيًا عند اتصال VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'تجاهل الخوادم الوكيلة [المواجهة/المتسلسلة].';
-	@override String get autoSelectServerInterval => 'فاصل الشيكات الكمون';
+	@override String get autoSelectServerInterval => 'فاصل فحص الكمون';
 	@override String get autoSelectSelectedHealthCheckInterval => 'فترة فحص صحة الخادم الحالية';
-	@override String get autoSelectServerReTestIfNetworkUpdate => 'إعادة اكتشاف متى تتغير الشبكة';
+	@override String get autoSelectServerReTestIfNetworkUpdate => 'إعادة فحص الكمون عند تغير الشبكة';
 	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'قم بتحديث الخادم الحالي بعد الكشف اليدوي عن التأخير';
 	@override String get autoSelectServerIntervalTips => 'كلما كان الفاصل الزمني لاكتشاف التأخير أقصر، كلما تم تحديث بيانات تأخير الخادم في الوقت المناسب، ولكنها ستشغل المزيد من الموارد وتستهلك الكهرباء بشكل أسرع';
 	@override String get autoSelectSelectedHealthCheckIntervalTips => 'إذا فشل الاكتشاف، يتم تبديل العقدة؛ إذا لم يتم العثور على عقدة متاحة عند تبديل العقدة، يتم إعادة اكتشاف المجموعة مع التأخير';
@@ -441,7 +441,7 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get autoSelectServerLimitedNumTips => 'سيتم تصفية الخوادم التي تتجاوز هذا الرقم';
 	@override String get numInvalid => 'رقم غير صالح';
 	@override String get hideInvalidServer => 'إخفاء الخوادم غير الصالحة';
-	@override String get sortServer => 'خوادم الفرز';
+	@override String get sortServer => 'فرز الخوادم';
 	@override String get sortServerTips => 'فرز حسب الكمون من منخفض إلى مرتفع';
 	@override String get selectServerHideRecommand => 'إخفاء [يوصي]';
 	@override String get selectServerHideRecent => 'إخفاء [المستخدمة مؤخرًا]';
@@ -457,7 +457,7 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get automationWhitelist => 'القائمة البيضاء للأتمتة';
 	@override String get autoConnectAtBootTips => 'يجب دعم النظام؛ وقد تتطلب بعض الأنظمة أيضًا تمكين [البدء التلقائي].';
 	@override String get hideAfterLaunch => 'إخفاء النافذة بعد بدء التشغيل';
-	@override String get autoSetSystemProxy => 'وكيل نظام تعيين تلقائي عند الاتصال';
+	@override String get autoSetSystemProxy => 'تعيين وكيل النظام تلقائيًا عند الاتصال';
 	@override String get bypassSystemProxy => 'السماح بتجاوز وكيل النظام';
 	@override String get bypassSystemProxyDomain => 'أسماء النطاقات المسموح لها بتجاوز وكيل النظام';
 	@override String get disconnectWhenQuit => 'افصل عندما يخرج التطبيق';
@@ -468,8 +468,8 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get hideVpnTips => 'سيؤدي تمكين IPv6 إلى فشل هذه الوظيفة';
 	@override String get allowBypass => 'السماح للتطبيقات بتجاوز VPN';
 	@override String get overrideAndroidVPN => 'تجاوز Android VPN';
-	@override String get importSuccess => 'استيراد نجاح ';
-	@override String get rewriteConfirm => 'سيقوم هذا الملف بكتابة التكوين المحلي الحالي.هل تريد الاستمرار؟';
+	@override String get importSuccess => 'تم الاستيراد بنجاح';
+	@override String get rewriteConfirm => 'سيقوم هذا الملف باستبدال التكوين المحلي الحالي. هل تريد الاستمرار؟';
 	@override String get mergePerapp => 'دمج القوائم المحلية [${_root.PerAppAndroidScreen.title}]';
 	@override String get networkShare => 'مشاركة الشبكة';
 	@override String get chainProxy => 'وكيل متسلسل';
@@ -495,7 +495,7 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get clusterAuth => 'مصادقة مجموعة الوكيل';
 	@override String get tunMode => 'وضع TUN';
 	@override String get tuni4Address => 'عنوان IP';
-	@override String get tunModeTips => 'سيتولى وضع TUN كل حركة مرور النظام [في هذا الوضع ، يمكنك ترك وكيل النظام غير مدقلة]';
+	@override String get tunModeTips => 'سيتولى وضع TUN كل حركة مرور النظام [في هذا الوضع، يمكنك ترك وكيل النظام غير مفعل]';
 	@override String get needRunAsAdmin => 'تتطلب هذه الميزة أذونات مسؤول النظام، يرجى إعادة تشغيل التطبيق كمسؤول';
 	@override String get tunStack => 'Stack';
 	@override String get tunHijackTips => 'بعد الإغلاق، سيتم إعادة توجيه طلبات DNS من TUN مباشرة إلى خادم DNS المقابل';
@@ -511,12 +511,12 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get alwayOnVPN => 'اتصال مفتوح دائمًا';
 	@override String get disconnectAfterSleep => 'قطع الاتصال بعد سبات النظام';
 	@override String get removeSystemVPNConfig => 'حذف تكوين VPN النظام';
-	@override String get timeConnectOrDisconnect => 'المقرر يتصل/قطع الاتصال';
-	@override String get timeConnectOrDisconnectTips => 'يجب أن يكون VPN متصلاً ليصبح مفيدًا ؛بعد تشغيله ، سيتم تعطيل [النوم التلقائي]';
+	@override String get timeConnectOrDisconnect => 'اتصال/قطع اتصال مجدول';
+	@override String get timeConnectOrDisconnectTips => 'يجب أن يكون VPN متصلاً ليصبح ساري المفعول؛ بعد تشغيله، سيتم تعطيل [النوم التلقائي]';
 	@override String timeConnectAndDisconnectInterval({required Object p}) => 'لا يمكن أن يكون فاصل الاتصال/قطع الاتصال أقل من ${p} دقائق';
-	@override String get disableFontScaler => 'تعطيل تحجيم الخط(إعادة التشغيل يسري)';
+	@override String get disableFontScaler => 'تعطيل تحجيم الخط (يسري بعد إعادة التشغيل)';
 	@override String get autoOrientation => 'اتبع دوران الشاشة';
-	@override String get restartTakesEffect => 'إعادة التشغيل يسري';
+	@override String get restartTakesEffect => 'يسري بعد إعادة التشغيل';
 	@override String get reconnectTakesEffect => 'سيتم تطبيقه بعد إعادة الاتصال.';
 	@override String get resetSettings => 'اعادة الضبط';
 	@override String get cleanCache => 'مسح ذاكرة التخزين المؤقت';
@@ -599,7 +599,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get enable => 'يُمكَِن';
+	@override String get enable => 'تمكين';
 	@override String get disable => 'إبطال';
 	@override String get bydefault => 'افتراضي';
 	@override String get filter => 'فلتر';
@@ -611,7 +611,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get only => 'فقط';
 	@override String get open => 'يفتح';
 	@override String get close => 'إنهاء';
-	@override String get quit => 'يترك';
+	@override String get quit => 'خروج';
 	@override String get add => 'اضف إليه';
 	@override String get addSuccess => 'اضيف بنجاح';
 	@override String addFailed({required Object p}) => 'إضافة فشل:${p}';
@@ -619,7 +619,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get removeConfirm => 'هل انت متأكد من الحذف؟';
 	@override String get removed => 'تم الحذف';
 	@override String get edit => 'يحرر';
-	@override String get view => 'يفحص';
+	@override String get view => 'عرض';
 	@override String get more => 'أكثر';
 	@override String get tips => 'معلومات';
 	@override String get selectAll => 'تحديد الكل';
@@ -641,7 +641,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get downloadSpeed => 'سرعة التنزيل';
 	@override String get uploadSpeed => 'سرعة التحميل';
 	@override String get loading => 'تحميل...';
-	@override String get convert => 'يتحول';
+	@override String get convert => 'تحويل';
 	@override String get check => 'يفحص';
 	@override String get detect => 'يكشف';
 	@override String get cache => 'ذاكرة التخزين المؤقت';
@@ -651,7 +651,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get minutes => 'دقائق';
 	@override String get seconds => 'ثانية';
 	@override String get milliseconds => 'ميلي ثانية';
-	@override String get tolerance => 'تسامح';
+	@override String get tolerance => 'هامش التفاوت';
 	@override String get dateTimePeriod => 'الفترة الزمنية';
 	@override String get protocol => 'بروتوكول';
 	@override String get search => 'يبحث';
@@ -667,8 +667,8 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get connected => 'متصل';
 	@override String get disconnected => 'انقطع الاتصال';
 	@override String get connecting => 'توصيل';
-	@override String get connectTimeout => 'ربط مهلة';
-	@override String get timeout => 'نفذ الوقت';
+	@override String get connectTimeout => 'مهلة الاتصال';
+	@override String get timeout => 'انتهت المهلة';
 	@override String get timeoutDuration => 'مدة مهلة الانتظار';
 	@override String get runDuration => 'وقت التشغيل';
 	@override String get latency => 'تأخير';
@@ -677,7 +677,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get next => 'التالي';
 	@override String get done => 'منتهي';
 	@override String get apply => 'تطبيق';
-	@override String get refresh => 'ينعش';
+	@override String get refresh => 'تحديث';
 	@override String get retry => 'إعادة المحاولة?';
 	@override String get update => 'تجديد';
 	@override String get updateInterval => 'الفاصل الزمني للتحديث';
@@ -699,7 +699,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get preferOutboundDNS => 'فضّل استخدام DNS المضمّن في الإعدادات لتحليل أسماء نطاقات العقد';
 	@override String get required => 'مطلوب';
 	@override String get type => 'النوع';
-	@override String get path => 'طريق';
+	@override String get path => 'مسار';
 	@override String get local => 'محلي';
 	@override String get remote => 'بعيد';
 	@override String get other => 'آخر';
@@ -714,13 +714,13 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get speedTestUrl => 'URL اختبار السرعة';
 	@override String get tls => 'TLS';
 	@override String get userAgent => 'UserAgent';
-	@override String get staticIP => 'رقم تعريف حاسوب ثابت';
+	@override String get staticIP => 'عنوان IP ثابت';
 	@override String get staticIPTips => 'يجب عليك تمكين [TUN HijackDNS] أو [${_root.SettingsScreen.inboundDomainResolve}].';
 	@override String get isp => _root.loginScreen.provider;
 	@override String get domainSuffix => 'لاحقة اسم المجال';
 	@override String get domain => 'اسم النطاق';
 	@override String get domainKeyword => 'الكلمات الرئيسية لاسم المجال';
-	@override String get domainRegex => 'انتظام اسم المجال';
+	@override String get domainRegex => 'تعبير نمطي لاسم المجال';
 	@override String get ip => 'IP';
 	@override String get port => 'المنفذ';
 	@override String get portRange => 'نطاق المنافذ';
@@ -735,7 +735,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get statisticsDataDesensitize => 'إخفاء هوية البيانات';
 	@override String get statisticsDataDesensitizeTips => 'سيتم استبدال معرف العملية/الحزمة/اسم المجال المستهدف/عنوان IP المستهدف وما إلى ذلك بـ * وحفظه بعد إزالة الحساسية';
 	@override String get records => 'سِجِلّ';
-	@override String get requestRecords => 'طلب السجلات';
+	@override String get requestRecords => 'سجلات الطلبات';
 	@override String get netInterfaces => 'واجهات الشبكة';
 	@override String get netSpeed => 'سرعة';
 	@override String get memoryTrendChart => 'مخطط اتجاهات الذاكرة';
@@ -747,7 +747,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get trafficStatistics => 'إحصائيات المرور';
 	@override String get traffic => 'تدفق';
 	@override String get trafficTotal => 'إجمالي حركة المرور';
-	@override String get trafficProxy => 'وكيل حركة المرور';
+	@override String get trafficProxy => 'حركة مرور الوكيل';
 	@override String get trafficDirect => 'حركة مرور مباشرة';
 	@override String get website => 'موقع إلكتروني';
 	@override String get memory => 'ذاكرة';
@@ -787,7 +787,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String appNotifyWithReason({required Object p, required Object p1}) => 'الإجراء: ${p}\nالسبب: ${p1}';
 	@override String get sort => 'إعادة ترتيب';
 	@override String get novice => 'وضع المبتدئ';
-	@override String get willCompleteAfterRebootInstall => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت توسيع النظام';
+	@override String get willCompleteAfterRebootInstall => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام';
 	@override String get willCompleteAfterRebootUninstall => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام';
 	@override String get requestNeedsUserApproval => '١. [إعدادات النظام]-[الخصوصية والأمان] - [السماح] لـ Karing بتثبيت ملحقات النظام\n٢. [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] تمكين [karingServiceSE]\nأعد الاتصال بعد الانتهاء\n٣. [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[الملحقات] تمكين [karingServiceSE]\nأعد الاتصال بعد الانتهاء';
 	@override String get FullDiskAccessPermissionRequired => 'يرجى تمكين إذن [karingServiceSE] في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل إلى القرص] وإعادة الاتصال';
@@ -796,8 +796,8 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'خطأ داخلي: ${p}';
 	@override String get logicOperation => 'عملية منطقية';
 	@override String get share => 'يشارك';
-	@override String get candidateWord => 'كلمات المرشح';
-	@override String get keywordOrRegx => 'الكلمات الرئيسية/العادية';
+	@override String get candidateWord => 'كلمات مقترحة';
+	@override String get keywordOrRegx => 'الكلمات الرئيسية/التعبيرات النمطية';
 	@override String get matchAttribute => 'سمة المطابقة';
 	@override String get importFromClipboard => 'استيراد من الحافظة';
 	@override String get exportToClipboard => 'تصدير إلى الحافظة';
@@ -871,7 +871,7 @@ class _Translations$isp$ar implements Translations$isp$en {
 	@override String faq({required Object p}) => 'الأسئلة الشائعة[${p}]';
 	@override String customerService({required Object p}) => 'خدمة العملاء[${p}]';
 	@override String follow({required Object p}) => 'متابعة[${p}]';
-	@override String get invalidOrExpired => '[${_root.meta.isp}]غير صالح أو منتهية الصلاحية';
+	@override String get invalidOrExpired => '[${_root.meta.isp}] غير صالح أو منتهي الصلاحية';
 }
 
 // Path: permission
@@ -900,8 +900,8 @@ class _Translations$tls$ar implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'تمكين تجزئة TLS';
 	@override String get fragmentSize => 'حجم شريحة TLS';
-	@override String get fragmentSleep => 'TLS النوم المجزأ';
-	@override String get mixedCaseSNIEnable => 'تمكين TLS الهجين SNI';
+	@override String get fragmentSleep => 'تأخير تجزئة TLS';
+	@override String get mixedCaseSNIEnable => 'تمكين SNI مختلط الأحرف لـ TLS';
 	@override String get paddingEnable => 'تمكين الحشو TLS';
 	@override String get paddingSize => 'حجم الحشو TLS';
 }
@@ -975,7 +975,7 @@ class _Translations$main$tray$ar implements Translations$main$tray$en {
 
 	// Translations
 	@override String get menuOpen => 'يفتح';
-	@override String get menuExit => 'مخرج';
+	@override String get menuExit => 'خروج';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -986,20 +986,20 @@ class _Translations$main$tray$ar implements Translations$main$tray$en {
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => 'تثبيت الرجوع',
+			'AboutScreen.installRefer' => 'مصدر التثبيت',
 			'AboutScreen.installTime' => 'وقت التثبيت',
-			'AboutScreen.versionChannel' => 'تحديث القنوات تلقائيا',
+			'AboutScreen.versionChannel' => 'قناة التحديث التلقائي',
 			'AboutScreen.checkByProxy' => 'تحقق من التحديثات فقط عبر عقدة الوكيل الحالية',
 			'AboutScreen.autoDownloadPkg' => 'تنزيل حزم التحديث تلقائيًا',
-			'AboutScreen.disableAppImproveData' => 'تطبيق بيانات التحسين',
+			'AboutScreen.disableAppImproveData' => 'بيانات تحسين التطبيق',
 			'AboutScreen.disableUAReportTip' => 'تفعيل [${_root.AboutScreen.disableAppImproveData}] يساعدنا على تحسين استقرار المنتج وسهولة استخدامه؛ ولا نقوم بجمع أي بيانات شخصية. تعطيله سيمنع التطبيق من جمع أي بيانات.',
 			'AboutScreen.devOptions' => 'خيارات للمطور',
 			'AboutScreen.logLevel' => 'مستوى السجل',
 			'AboutScreen.viewFilsContent' => 'عرض الملفات',
-			'AboutScreen.enablePprof' => 'يُمكَِن pprof',
+			'AboutScreen.enablePprof' => 'تمكين pprof',
 			'AboutScreen.pprofPanel' => 'pprof لوحة',
 			'AboutScreen.allowRemoteAccessPprof' => 'السماح بالوصول عن بعد إلى ${_root.AboutScreen.pprofPanel}',
-			'AboutScreen.allowRemoteAccessHtmlBoard' => 'السماح بالوصول عن بعد${_root.SettingsScreen.htmlBoard}',
+			'AboutScreen.allowRemoteAccessHtmlBoard' => 'السماح بالوصول عن بعد إلى ${_root.SettingsScreen.htmlBoard}',
 			'AboutScreen.useOriginalSBProfile' => 'استخدم تكوين sing-box الأصلي',
 			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'عنوان URL الخادم',
 			'BackupAndSyncWebdavScreen.webdavRequired' => 'لايمكن ان يكون فارغا',
@@ -1012,7 +1012,7 @@ extension on TranslationsAr {
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'غير صالح [Rule Set(build-in)]:${p}، التنسيق هو geosite:xxx أو geoip:xxx أو acl:xxx، ويجب أن يكون xxx اسم قاعدة صالحًا',
 			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'غير صالح [${_root.meta.appPackage}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'نصيحة: بعد الحفظ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول.',
-			'DiversionRuleDetectScreen.title' => 'قاعدة التحويل اكتشف',
+			'DiversionRuleDetectScreen.title' => 'اكتشاف قاعدة التحويل',
 			'DiversionRuleDetectScreen.rule' => 'قاعدة:',
 			'DiversionRuleDetectScreen.outbound' => 'مخدم بروكسي:',
 			'DiversionRulesScreen.diversionRulesMatchTips' => 'نصيحة: حاول مطابقة القواعد من الأعلى إلى الأسفل، إذا لم تتم مطابقة أي قاعدة، استخدم [نهائي]',
@@ -1020,14 +1020,14 @@ extension on TranslationsAr {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'لا يمكن أن يكون عنوان URL فارغًا',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'نوع غير مدعوم:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر',
-			'FileContentViewerScreen.title' => 'ملف محتوى الملف',
+			'FileContentViewerScreen.title' => 'عارض محتوى الملف',
 			'FileContentViewerScreen.clearFileContent' => 'هل أنت متأكد من مسح محتوى الملف؟',
-			'FileContentViewerScreen.clearFileContentTips' => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟قد يتسبب تطهير ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية ، يرجى العمل بحذر',
+			'FileContentViewerScreen.clearFileContentTips' => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟ قد يتسبب مسح ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية، يرجى العمل بحذر',
 			'HomeScreen.invalidServer' => ({required Object p}) => '[${p}] غير صالح، يرجى إعادة اختيار الخادم',
 			'HomeScreen.disabledServer' => ({required Object p}) => '[${p}] تم تعطيله، يرجى إعادة اختيار الخادم',
 			'HomeScreen.expiredServer' => 'لا يوجد خادم متاح: قد يكون التكوين قديمًا أو معطلاً',
 			'HomeScreen.systemProxyTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
-			'HomeScreen.myLinkEmpty' => 'الرجاء الإعداد [الاختصار وصلة] قبل استخدامه',
+			'HomeScreen.myLinkEmpty' => 'يرجى إعداد [ارتباط اختصار] قبل استخدامه',
 			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'يوجد عدد كبير جدًا من الخوادم الوكيلة [${p}>${p1}]، وقد لا يكون الاتصال ممكنًا بسبب قيود ذاكرة النظام.',
 			'HomeScreen.tooMuchServers2' => ({required Object p, required Object p1}) => 'قد يؤدي وجود عدد كبير جدًا من خوادم الوكيل [${p}>${p1}] إلى حدوث اتصالات بطيئة أو غير قابلة للوصول',
 			'LaunchFailedScreen.invalidProcess' => 'فشل التطبيق في البدء [اسم عملية غير صالح] ، يرجى إعادة تثبيت التطبيق إلى دليل منفصل',
@@ -1052,7 +1052,7 @@ extension on TranslationsAr {
 			'NetCheckScreen.remoteRulesetsDownloadOk' => 'تم تنزيل كل شيء بنجاح',
 			'NetCheckScreen.remoteRulesetsDownloadNotOk' => 'التحميل أو فشل',
 			'NetCheckScreen.outbound' => 'مخدم بروكسي',
-			'NetCheckScreen.outboundOk' => ({required Object p}) => '[${p}] نجح الاتصال ',
+			'NetCheckScreen.outboundOk' => ({required Object p}) => '[${p}] نجح الاتصال',
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] فشل الاتصال\nخطأ:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS الخادم',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]نجح استعلام DNS\nقاعدة DNS:[${p2}]\nوقت الاستجابة:[${p3} ms]\nالعنوان:[${p4}]',
@@ -1068,11 +1068,11 @@ extension on TranslationsAr {
 			'NetConnectionsScreen.copyAsCSV' => 'نسخ إلى تنسيق CSV',
 			'NetConnectionsScreen.selectType' => 'حدد نوع التحويل',
 			'NetConnectionsScreen.loopbackWarning' => 'قد تكون هناك حلقة في الشبكة. يرجى التحقق من إعدادات محول الشبكة',
-			'PerAppAndroidScreen.title' => 'لكل وكيل تطبيق',
+			'PerAppAndroidScreen.title' => 'وكيل لكل تطبيق',
 			'PerAppAndroidScreen.whiteListMode' => 'وضع القائمة البيضاء',
-			'PerAppAndroidScreen.whiteListModeTip' => 'عند التمكين: فقط التطبيقات التي تم فحصها هي وكلاء ؛عندما لا يتم تمكينها: فقط التطبيقات التي لم يتم فحصها هي وكلاء',
+			'PerAppAndroidScreen.whiteListModeTip' => 'عند التمكين: فقط التطبيقات المحددة تمر عبر الوكيل؛ عند عدم التمكين: فقط التطبيقات غير المحددة تمر عبر الوكيل',
 			'RegionSettingsScreen.title' => 'الدولة او المنطقة',
-			'RegionSettingsScreen.Regions' => '  نصيحة: يرجى تعيين بلدك أو منطقتك الحالية بشكل صحيح ، وإلا فقد يتسبب في مشاكل في تحويل الشبكة',
+			'RegionSettingsScreen.Regions' => 'نصيحة: يرجى تعيين بلدك أو منطقتك الحالية بشكل صحيح، وإلا فقد يتسبب في مشاكل في تحويل الشبكة',
 			'ServerSelectScreen.title' => 'حدد الخادم',
 			'ServerSelectScreen.autoSelectServer' => 'تلقائي حدد الخادم بأقل زمن انتقال',
 			'ServerSelectScreen.recentUse' => 'مستخدم حديثا',
@@ -1091,8 +1091,8 @@ extension on TranslationsAr {
 			'SettingsScreen.rulesetDirectDownlad' => 'مجموعة القواعد تحميل مباشر',
 			'SettingsScreen.hideUnusedDiversionGroup' => 'إخفاء قواعد تحويل حركة المرور غير النشطة',
 			'SettingsScreen.disableISPDiversionGroup' => 'تعطيل قواعد تحويل [${_root.meta.isp}]',
-			'SettingsScreen.portSettingRule' => 'القاعدة القائمة',
-			'SettingsScreen.portSettingDirectAll' => 'توجيه كل شيء',
+			'SettingsScreen.portSettingRule' => 'مبني على القواعد',
+			'SettingsScreen.portSettingDirectAll' => 'الكل مباشر',
 			'SettingsScreen.portSettingProxyAll' => 'وكيل الكل',
 			'SettingsScreen.portSettingControl' => 'السيطرة والمزامنة',
 			'SettingsScreen.portSettingCluster' => 'خدمة الكتلة',
@@ -1100,11 +1100,11 @@ extension on TranslationsAr {
 			'SettingsScreen.modifyPortOccupied' => 'المنفذ مشغول، يرجى استخدام منفذ آخر',
 			'SettingsScreen.ipStrategyTips' => 'قبل التمكين ، يرجى تأكيد أن شبكتك تدعم IPv6 ، وإلا لا يمكن الوصول إلى بعض حركة المرور بشكل طبيعي.',
 			'SettingsScreen.tunAppendHttpProxy' => 'إلحاق وكيل HTTP إلى VPN',
-			'SettingsScreen.tunAppendHttpProxyTips' => 'ستجاوز بعض التطبيقات جهاز NIC الظاهري والاتصال مباشرة بوكيل HTTP',
+			'SettingsScreen.tunAppendHttpProxyTips' => 'ستتجاوز بعض التطبيقات جهاز NIC الظاهري وتتصل مباشرة بوكيل HTTP',
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'السماح بتجاوز وكيل HTTP',
 			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'المجالات المسموح لها بتجاوز وكيل HTTP',
 			'SettingsScreen.dnsEnableRule' => 'تمكين قواعد تحويل DNS',
-			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] قناة الدقة',
+			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] قناة الحل',
 			'SettingsScreen.dnsEnableClientSubnet' => '[${_root.meta.trafficDirect}] تمكين ECS',
 			'SettingsScreen.dnsTestDomain' => 'مجال الاختبار',
 			'SettingsScreen.dnsTestDomainInvalid' => 'مجال غير صالح',
@@ -1112,16 +1112,16 @@ extension on TranslationsAr {
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
 			'SettingsScreen.dnsTypeResolver' => 'خادم DNS',
-			'SettingsScreen.dnsEnableRuleTips' => 'بعد التمكين ، سيختار اسم المجال خادم DNS المقابل للدقة وفقًا لقواعد التحويل',
+			'SettingsScreen.dnsEnableRuleTips' => 'بعد التمكين، سيختار اسم المجال خادم DNS المقابل للحل وفقًا لقواعد التحويل',
 			'SettingsScreen.dnsEnableFakeIpTips' => 'بعد تمكين FakeIP، إذا تم قطع اتصال VPN، فقد يلزم إعادة تشغيل التطبيق الخاص بك؛ يجب تشغيل هذه الوظيفة [وضع TUN]',
-			'SettingsScreen.dnsTypeOutboundTips' => 'دقة اسم المجال لخادم الوكيل',
+			'SettingsScreen.dnsTypeOutboundTips' => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeOutbound}]',
 			'SettingsScreen.dnsTypeDirectTips' => 'حل اسم المجال لـ [${_root.meta.trafficDirect}]',
 			'SettingsScreen.dnsTypeProxyTips' => 'حل اسم المجال لحركة المرور الوكيل',
-			'SettingsScreen.dnsTypeResolverTips' => 'دقة اسم المجال لخادم DNS الآخر',
+			'SettingsScreen.dnsTypeResolverTips' => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'إعداد الخادم تلقائيا',
 			'SettingsScreen.dnsResetServer' => 'إعادة تعيين الخادم',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'تفضيل حل IP الثابت',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'منع خادم DNS نفسه من التلوث بشكل فعال أثناء الدقة',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'منع خادم DNS نفسه من التلوث بشكل فعال أثناء الحل',
 			'SettingsScreen.inboundDomainResolve' => 'حل أسماء النطاقات الواردة',
 			'SettingsScreen.privateDirect' => 'اتصال مباشر بالشبكة الخاصة',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'تحتاج بعض أسماء النطاقات التي لا تحتوي على قواعد تحويل تم تكوينها إلى حلها قبل أن تتمكن من الوصول إلى قواعد التحويل المستندة إلى IP؛ وتؤثر هذه الميزة على الطلبات الواردة إلى منفذ الوكيل [${p}]',
@@ -1130,9 +1130,9 @@ extension on TranslationsAr {
 			'SettingsScreen.autoSelect' => 'اختيار آلي',
 			'SettingsScreen.tailscaleCreateConfirm' => 'هل تريد إنشاء تكوين Tailscale؟\n\nسيضيف تكوين Tailscale الذي تم إنشاؤه قواعد توجيه تلقائيًا عند اتصال VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'تجاهل الخوادم الوكيلة [المواجهة/المتسلسلة].',
-			'SettingsScreen.autoSelectServerInterval' => 'فاصل الشيكات الكمون',
+			'SettingsScreen.autoSelectServerInterval' => 'فاصل فحص الكمون',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'فترة فحص صحة الخادم الحالية',
-			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'إعادة اكتشاف متى تتغير الشبكة',
+			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'إعادة فحص الكمون عند تغير الشبكة',
 			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'قم بتحديث الخادم الحالي بعد الكشف اليدوي عن التأخير',
 			'SettingsScreen.autoSelectServerIntervalTips' => 'كلما كان الفاصل الزمني لاكتشاف التأخير أقصر، كلما تم تحديث بيانات تأخير الخادم في الوقت المناسب، ولكنها ستشغل المزيد من الموارد وتستهلك الكهرباء بشكل أسرع',
 			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'إذا فشل الاكتشاف، يتم تبديل العقدة؛ إذا لم يتم العثور على عقدة متاحة عند تبديل العقدة، يتم إعادة اكتشاف المجموعة مع التأخير',
@@ -1144,7 +1144,7 @@ extension on TranslationsAr {
 			'SettingsScreen.autoSelectServerLimitedNumTips' => 'سيتم تصفية الخوادم التي تتجاوز هذا الرقم',
 			'SettingsScreen.numInvalid' => 'رقم غير صالح',
 			'SettingsScreen.hideInvalidServer' => 'إخفاء الخوادم غير الصالحة',
-			'SettingsScreen.sortServer' => 'خوادم الفرز',
+			'SettingsScreen.sortServer' => 'فرز الخوادم',
 			'SettingsScreen.sortServerTips' => 'فرز حسب الكمون من منخفض إلى مرتفع',
 			'SettingsScreen.selectServerHideRecommand' => 'إخفاء [يوصي]',
 			'SettingsScreen.selectServerHideRecent' => 'إخفاء [المستخدمة مؤخرًا]',
@@ -1160,7 +1160,7 @@ extension on TranslationsAr {
 			'SettingsScreen.automationWhitelist' => 'القائمة البيضاء للأتمتة',
 			'SettingsScreen.autoConnectAtBootTips' => 'يجب دعم النظام؛ وقد تتطلب بعض الأنظمة أيضًا تمكين [البدء التلقائي].',
 			'SettingsScreen.hideAfterLaunch' => 'إخفاء النافذة بعد بدء التشغيل',
-			'SettingsScreen.autoSetSystemProxy' => 'وكيل نظام تعيين تلقائي عند الاتصال',
+			'SettingsScreen.autoSetSystemProxy' => 'تعيين وكيل النظام تلقائيًا عند الاتصال',
 			'SettingsScreen.bypassSystemProxy' => 'السماح بتجاوز وكيل النظام',
 			'SettingsScreen.bypassSystemProxyDomain' => 'أسماء النطاقات المسموح لها بتجاوز وكيل النظام',
 			'SettingsScreen.disconnectWhenQuit' => 'افصل عندما يخرج التطبيق',
@@ -1171,8 +1171,8 @@ extension on TranslationsAr {
 			'SettingsScreen.hideVpnTips' => 'سيؤدي تمكين IPv6 إلى فشل هذه الوظيفة',
 			'SettingsScreen.allowBypass' => 'السماح للتطبيقات بتجاوز VPN',
 			'SettingsScreen.overrideAndroidVPN' => 'تجاوز Android VPN',
-			'SettingsScreen.importSuccess' => 'استيراد نجاح ',
-			'SettingsScreen.rewriteConfirm' => 'سيقوم هذا الملف بكتابة التكوين المحلي الحالي.هل تريد الاستمرار؟',
+			'SettingsScreen.importSuccess' => 'تم الاستيراد بنجاح',
+			'SettingsScreen.rewriteConfirm' => 'سيقوم هذا الملف باستبدال التكوين المحلي الحالي. هل تريد الاستمرار؟',
 			'SettingsScreen.mergePerapp' => 'دمج القوائم المحلية [${_root.PerAppAndroidScreen.title}]',
 			'SettingsScreen.networkShare' => 'مشاركة الشبكة',
 			'SettingsScreen.chainProxy' => 'وكيل متسلسل',
@@ -1198,7 +1198,7 @@ extension on TranslationsAr {
 			'SettingsScreen.clusterAuth' => 'مصادقة مجموعة الوكيل',
 			'SettingsScreen.tunMode' => 'وضع TUN',
 			'SettingsScreen.tuni4Address' => 'عنوان IP',
-			'SettingsScreen.tunModeTips' => 'سيتولى وضع TUN كل حركة مرور النظام [في هذا الوضع ، يمكنك ترك وكيل النظام غير مدقلة]',
+			'SettingsScreen.tunModeTips' => 'سيتولى وضع TUN كل حركة مرور النظام [في هذا الوضع، يمكنك ترك وكيل النظام غير مفعل]',
 			'SettingsScreen.needRunAsAdmin' => 'تتطلب هذه الميزة أذونات مسؤول النظام، يرجى إعادة تشغيل التطبيق كمسؤول',
 			'SettingsScreen.tunStack' => 'Stack',
 			'SettingsScreen.tunHijackTips' => 'بعد الإغلاق، سيتم إعادة توجيه طلبات DNS من TUN مباشرة إلى خادم DNS المقابل',
@@ -1214,12 +1214,12 @@ extension on TranslationsAr {
 			'SettingsScreen.alwayOnVPN' => 'اتصال مفتوح دائمًا',
 			'SettingsScreen.disconnectAfterSleep' => 'قطع الاتصال بعد سبات النظام',
 			'SettingsScreen.removeSystemVPNConfig' => 'حذف تكوين VPN النظام',
-			'SettingsScreen.timeConnectOrDisconnect' => 'المقرر يتصل/قطع الاتصال',
-			'SettingsScreen.timeConnectOrDisconnectTips' => 'يجب أن يكون VPN متصلاً ليصبح مفيدًا ؛بعد تشغيله ، سيتم تعطيل [النوم التلقائي]',
+			'SettingsScreen.timeConnectOrDisconnect' => 'اتصال/قطع اتصال مجدول',
+			'SettingsScreen.timeConnectOrDisconnectTips' => 'يجب أن يكون VPN متصلاً ليصبح ساري المفعول؛ بعد تشغيله، سيتم تعطيل [النوم التلقائي]',
 			'SettingsScreen.timeConnectAndDisconnectInterval' => ({required Object p}) => 'لا يمكن أن يكون فاصل الاتصال/قطع الاتصال أقل من ${p} دقائق',
-			'SettingsScreen.disableFontScaler' => 'تعطيل تحجيم الخط(إعادة التشغيل يسري)',
+			'SettingsScreen.disableFontScaler' => 'تعطيل تحجيم الخط (يسري بعد إعادة التشغيل)',
 			'SettingsScreen.autoOrientation' => 'اتبع دوران الشاشة',
-			'SettingsScreen.restartTakesEffect' => 'إعادة التشغيل يسري',
+			'SettingsScreen.restartTakesEffect' => 'يسري بعد إعادة التشغيل',
 			'SettingsScreen.reconnectTakesEffect' => 'سيتم تطبيقه بعد إعادة الاتصال.',
 			'SettingsScreen.resetSettings' => 'اعادة الضبط',
 			'SettingsScreen.cleanCache' => 'مسح ذاكرة التخزين المؤقت',
@@ -1248,8 +1248,8 @@ extension on TranslationsAr {
 			'CommonWidget.diableAlwayOnVPN' => 'إذا تم تشغيل [Always on VPN]، فيرجى إيقاف تشغيل [Always on VPN] ومحاولة الاتصال مرة أخرى.',
 			'CommonWidget.resetPort' => 'الرجاء تغيير المنفذ إلى منفذ آخر متاح أو إغلاق التطبيق الذي يشغل المنفذ.',
 			'main.tray.menuOpen' => 'يفتح',
-			'main.tray.menuExit' => 'مخرج',
-			'meta.enable' => 'يُمكَِن',
+			'main.tray.menuExit' => 'خروج',
+			'meta.enable' => 'تمكين',
 			'meta.disable' => 'إبطال',
 			'meta.bydefault' => 'افتراضي',
 			'meta.filter' => 'فلتر',
@@ -1261,7 +1261,7 @@ extension on TranslationsAr {
 			'meta.only' => 'فقط',
 			'meta.open' => 'يفتح',
 			'meta.close' => 'إنهاء',
-			'meta.quit' => 'يترك',
+			'meta.quit' => 'خروج',
 			'meta.add' => 'اضف إليه',
 			'meta.addSuccess' => 'اضيف بنجاح',
 			'meta.addFailed' => ({required Object p}) => 'إضافة فشل:${p}',
@@ -1269,7 +1269,7 @@ extension on TranslationsAr {
 			'meta.removeConfirm' => 'هل انت متأكد من الحذف؟',
 			'meta.removed' => 'تم الحذف',
 			'meta.edit' => 'يحرر',
-			'meta.view' => 'يفحص',
+			'meta.view' => 'عرض',
 			'meta.more' => 'أكثر',
 			'meta.tips' => 'معلومات',
 			'meta.selectAll' => 'تحديد الكل',
@@ -1291,7 +1291,7 @@ extension on TranslationsAr {
 			'meta.downloadSpeed' => 'سرعة التنزيل',
 			'meta.uploadSpeed' => 'سرعة التحميل',
 			'meta.loading' => 'تحميل...',
-			'meta.convert' => 'يتحول',
+			'meta.convert' => 'تحويل',
 			'meta.check' => 'يفحص',
 			'meta.detect' => 'يكشف',
 			'meta.cache' => 'ذاكرة التخزين المؤقت',
@@ -1301,7 +1301,7 @@ extension on TranslationsAr {
 			'meta.minutes' => 'دقائق',
 			'meta.seconds' => 'ثانية',
 			'meta.milliseconds' => 'ميلي ثانية',
-			'meta.tolerance' => 'تسامح',
+			'meta.tolerance' => 'هامش التفاوت',
 			'meta.dateTimePeriod' => 'الفترة الزمنية',
 			'meta.protocol' => 'بروتوكول',
 			'meta.search' => 'يبحث',
@@ -1317,8 +1317,8 @@ extension on TranslationsAr {
 			'meta.connected' => 'متصل',
 			'meta.disconnected' => 'انقطع الاتصال',
 			'meta.connecting' => 'توصيل',
-			'meta.connectTimeout' => 'ربط مهلة',
-			'meta.timeout' => 'نفذ الوقت',
+			'meta.connectTimeout' => 'مهلة الاتصال',
+			'meta.timeout' => 'انتهت المهلة',
 			'meta.timeoutDuration' => 'مدة مهلة الانتظار',
 			'meta.runDuration' => 'وقت التشغيل',
 			'meta.latency' => 'تأخير',
@@ -1327,7 +1327,7 @@ extension on TranslationsAr {
 			'meta.next' => 'التالي',
 			'meta.done' => 'منتهي',
 			'meta.apply' => 'تطبيق',
-			'meta.refresh' => 'ينعش',
+			'meta.refresh' => 'تحديث',
 			'meta.retry' => 'إعادة المحاولة?',
 			'meta.update' => 'تجديد',
 			'meta.updateInterval' => 'الفاصل الزمني للتحديث',
@@ -1349,7 +1349,7 @@ extension on TranslationsAr {
 			'meta.preferOutboundDNS' => 'فضّل استخدام DNS المضمّن في الإعدادات لتحليل أسماء نطاقات العقد',
 			'meta.required' => 'مطلوب',
 			'meta.type' => 'النوع',
-			'meta.path' => 'طريق',
+			'meta.path' => 'مسار',
 			'meta.local' => 'محلي',
 			'meta.remote' => 'بعيد',
 			'meta.other' => 'آخر',
@@ -1364,13 +1364,13 @@ extension on TranslationsAr {
 			'meta.speedTestUrl' => 'URL اختبار السرعة',
 			'meta.tls' => 'TLS',
 			'meta.userAgent' => 'UserAgent',
-			'meta.staticIP' => 'رقم تعريف حاسوب ثابت',
+			'meta.staticIP' => 'عنوان IP ثابت',
 			'meta.staticIPTips' => 'يجب عليك تمكين [TUN HijackDNS] أو [${_root.SettingsScreen.inboundDomainResolve}].',
 			'meta.isp' => _root.loginScreen.provider,
 			'meta.domainSuffix' => 'لاحقة اسم المجال',
 			'meta.domain' => 'اسم النطاق',
 			'meta.domainKeyword' => 'الكلمات الرئيسية لاسم المجال',
-			'meta.domainRegex' => 'انتظام اسم المجال',
+			'meta.domainRegex' => 'تعبير نمطي لاسم المجال',
 			'meta.ip' => 'IP',
 			'meta.port' => 'المنفذ',
 			'meta.portRange' => 'نطاق المنافذ',
@@ -1385,7 +1385,7 @@ extension on TranslationsAr {
 			'meta.statisticsDataDesensitize' => 'إخفاء هوية البيانات',
 			'meta.statisticsDataDesensitizeTips' => 'سيتم استبدال معرف العملية/الحزمة/اسم المجال المستهدف/عنوان IP المستهدف وما إلى ذلك بـ * وحفظه بعد إزالة الحساسية',
 			'meta.records' => 'سِجِلّ',
-			'meta.requestRecords' => 'طلب السجلات',
+			'meta.requestRecords' => 'سجلات الطلبات',
 			'meta.netInterfaces' => 'واجهات الشبكة',
 			'meta.netSpeed' => 'سرعة',
 			'meta.memoryTrendChart' => 'مخطط اتجاهات الذاكرة',
@@ -1397,7 +1397,7 @@ extension on TranslationsAr {
 			'meta.trafficStatistics' => 'إحصائيات المرور',
 			'meta.traffic' => 'تدفق',
 			'meta.trafficTotal' => 'إجمالي حركة المرور',
-			'meta.trafficProxy' => 'وكيل حركة المرور',
+			'meta.trafficProxy' => 'حركة مرور الوكيل',
 			'meta.trafficDirect' => 'حركة مرور مباشرة',
 			'meta.website' => 'موقع إلكتروني',
 			'meta.memory' => 'ذاكرة',
@@ -1437,7 +1437,7 @@ extension on TranslationsAr {
 			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'الإجراء: ${p}\nالسبب: ${p1}',
 			'meta.sort' => 'إعادة ترتيب',
 			'meta.novice' => 'وضع المبتدئ',
-			'meta.willCompleteAfterRebootInstall' => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت توسيع النظام',
+			'meta.willCompleteAfterRebootInstall' => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام',
 			'meta.willCompleteAfterRebootUninstall' => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام',
 			'meta.requestNeedsUserApproval' => '١. [إعدادات النظام]-[الخصوصية والأمان] - [السماح] لـ Karing بتثبيت ملحقات النظام\n٢. [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] تمكين [karingServiceSE]\nأعد الاتصال بعد الانتهاء\n٣. [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[الملحقات] تمكين [karingServiceSE]\nأعد الاتصال بعد الانتهاء',
 			'meta.FullDiskAccessPermissionRequired' => 'يرجى تمكين إذن [karingServiceSE] في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل إلى القرص] وإعادة الاتصال',
@@ -1446,8 +1446,8 @@ extension on TranslationsAr {
 			'meta.innerError' => ({required Object p}) => 'خطأ داخلي: ${p}',
 			'meta.logicOperation' => 'عملية منطقية',
 			'meta.share' => 'يشارك',
-			'meta.candidateWord' => 'كلمات المرشح',
-			'meta.keywordOrRegx' => 'الكلمات الرئيسية/العادية',
+			'meta.candidateWord' => 'كلمات مقترحة',
+			'meta.keywordOrRegx' => 'الكلمات الرئيسية/التعبيرات النمطية',
 			'meta.matchAttribute' => 'سمة المطابقة',
 			'meta.importFromClipboard' => 'استيراد من الحافظة',
 			'meta.exportToClipboard' => 'تصدير إلى الحافظة',
@@ -1509,19 +1509,19 @@ extension on TranslationsAr {
 			'meta.profileAddParseFailed' => 'فشل تحليل الملف الشخصي',
 			'meta.profileAddNoServerAvaliable' => 'لا يوجد خادم متاح، يرجى التأكد من صلاحية رابط التكوين أو ملف التكوين؛ وإذا كان التكوين الخاص بك يأتي من GitHub، فيرجى الحصول على عنوان الرابط من الزر [Raw] الموجود في الصفحة',
 			'meta.profileAddWrapSuccess' => 'تم إنشاء التكوين بنجاح، يرجى الانتقال إلى [${_root.meta.myProfiles}] للعرض',
-			'diversionRulesKeep' => 'احتفظ بـ [${_root.meta.isp}]${_root.meta.diversionRules}',
+			'diversionRulesKeep' => 'احتفظ بـ [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'diversionCustomGroupPreset' => 'الإعداد المسبق [مجموعة تحويل مخصصة]',
-			'diversionCustomGroupPresetTips' => 'ملاحظة: ستتم إضافة/تغطية العناصر الممكّنة إلى [مجموعة التحويل المخصصة] و[قواعد التحويل]',
+			'diversionCustomGroupPresetTips' => 'ملاحظة: ستتم إضافة/استبدال العناصر الممكّنة في [${_root.meta.diversionCustomGroup}] و[${_root.meta.diversionRules}]',
 			'diversionCustomGroupAddTips' => 'ملاحظة: قد تحتاج إلى ضبط الفرز يدويًا بعد إضافته، وإلا فإن التحويل المضاف حديثًا قد لا يسري مفعوله.',
-			'rulesetEnableTips' => 'نصيحة: بعد تشغيل الخيارات ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة ، وإلا فلن تدخل ساري المفعول ',
+			'rulesetEnableTips' => 'نصيحة: بعد تشغيل الخيارات، يرجى الانتقال إلى [${_root.meta.diversionRules}] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول',
 			'ispUserAgentTips' => 'سيقدم [${_root.meta.isp}] أنواعًا مختلفة من بيانات الاشتراك بناءً على [UserAgent] في طلب [HTTP].',
-			'ispDiversionTips' => 'قواعد التفريغ التي يوفرها [${_root.meta.isp}]؛ لا تدعم الاشتراكات من النوع [V2Ray] قواعد التفريغ',
+			'ispDiversionTips' => 'يوفر [${_root.meta.isp}] قواعد تحويل حركة المرور؛ لا تدعم الاشتراكات من النوع [V2Ray] قواعد تحويل حركة المرور',
 			'isp.bind' => 'الارتباط بـ [${_root.meta.isp}]',
 			'isp.unbind' => ({required Object p}) => 'فك الارتباط[${p}]',
 			'isp.faq' => ({required Object p}) => 'الأسئلة الشائعة[${p}]',
 			'isp.customerService' => ({required Object p}) => 'خدمة العملاء[${p}]',
 			'isp.follow' => ({required Object p}) => 'متابعة[${p}]',
-			'isp.invalidOrExpired' => '[${_root.meta.isp}]غير صالح أو منتهية الصلاحية',
+			'isp.invalidOrExpired' => '[${_root.meta.isp}] غير صالح أو منتهي الصلاحية',
 			'permission.camera' => 'الكاميرا',
 			'permission.screen' => 'تسجيل الشاشة',
 			'permission.appQuery' => 'الحصول على قائمة التطبيقات',
@@ -1532,8 +1532,8 @@ extension on TranslationsAr {
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'تمكين تجزئة TLS',
 			'tls.fragmentSize' => 'حجم شريحة TLS',
-			'tls.fragmentSleep' => 'TLS النوم المجزأ',
-			'tls.mixedCaseSNIEnable' => 'تمكين TLS الهجين SNI',
+			'tls.fragmentSleep' => 'تأخير تجزئة TLS',
+			'tls.mixedCaseSNIEnable' => 'تمكين SNI مختلط الأحرف لـ TLS',
 			'tls.paddingEnable' => 'تمكين الحشو TLS',
 			'tls.paddingSize' => 'حجم الحشو TLS',
 			'outboundRuleMode.currentSelected' => 'المحدد الحالي',
@@ -1553,7 +1553,7 @@ extension on TranslationsAr {
 			'theme.dark' => 'أسود',
 			'theme.auto' => 'أوتوماتيكي',
 			'downloadProxyStrategy' => 'قناة التنزيل',
-			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[ ${_root.dnsProxyResolveMode.fakeip}]: بواسطة الوكيل يقوم الخادم بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]',
+			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[${_root.dnsProxyResolveMode.fakeip}]: يقوم خادم الوكيل بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]',
 			'routeFinal' => 'أخير',
 			'protocolSniff' => 'الكشف عن البروتوكول',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'الرجاء استخدام [${p}]',
@@ -1561,7 +1561,7 @@ extension on TranslationsAr {
 			'targetConnectFailed' => ({required Object p}) => 'فشل الاتصال بـ [${p}]، يرجى التأكد من وجود الجهاز في نفس الشبكة المحلية (LAN)',
 			'appleTVSync' => 'مزامنة التكوين الأساسي الحالي مع Apple TV - Karing',
 			'appleTVSyncDone' => 'اكتملت المزامنة، برجاء الانتقال إلى Apple TV - Karing لفتح/إعادة تشغيل الاتصال',
-			'appleTVRemoveCoreConfig' => 'إزالة Apple TV - Karing Core Configuration',
+			'appleTVRemoveCoreConfig' => 'حذف التكوين الأساسي لـ Apple TV - Karing',
 			'appleTVRemoveCoreConfigDone' => 'Apple TV - تم حذف الملف التعريفي الأساسي لـ Karing؛ وتم قطع اتصال خدمة VPN',
 			'appleTVUrlInvalid' => 'عنوان URL غير صالح، يرجى فتح Apple TV - Karing، ومسح رمز QR الذي يعرضه Karing',
 			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] لا يحتوي على هذه الوظيفة، يرجى الترقية والمحاولة مرة أخرى',
@@ -1573,7 +1573,7 @@ extension on TranslationsAr {
 			'noNetworkConnect' => 'لا يوجد اتصال بالإنترنت',
 			'sudoPassword' => 'كلمة مرور sudo (مطلوبة لوضع TUN)',
 			'turnOffNetworkBeforeInstall' => 'يوصى بالتبديل إلى [وضع الطيران] قبل تثبيت التحديث',
-			'latencyTestResolveIP' => 'أثناء الكشف اليدوي، يتم أيضًا تحليل عنوان IP الخاص بالتصدير.',
+			'latencyTestResolveIP' => 'أثناء الفحص اليدوي، يتم حل عنوان IP الخروج',
 			'latencyTestConcurrency' => 'التزامن',
 			'edgeRuntimeNotInstalled' => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.',
 			'locales.en' => 'English',

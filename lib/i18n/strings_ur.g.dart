@@ -301,7 +301,7 @@ class _Translations$NetCheckScreen$ur implements Translations$NetCheckScreen$en 
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS استفسار کامیاب رہا\nDNS رول:[${p2}]\nتاخیر:[${p3} ms]\nپتہ:[${p4}]';
 	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار ناکام رہا\nDNS رول:[${p2}]\nغلطی:[${p3}]';
 	@override String get host => 'HTTP کنکشن';
-	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژنرول:[${p2}]\nپراکسی سرور:[${p3}]';
+	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژن رول:[${p2}]\nپراکسی سرور:[${p3}]';
 	@override String get hostConnectionOk => 'کنکشن کامیاب رہا';
 	@override String hostConnectionFailed({required Object p}) => 'کنکشن ناکام رہا:[${p}]';
 }
@@ -421,7 +421,7 @@ class _Translations$SettingsScreen$ur implements Translations$SettingsScreen$en 
 	@override String get dnsEnableStaticIPForResolverTips => 'ریزولیوشن کے دوران DNS سرور خود آلودہ ہونے سے موثر طریقے سے روکیں';
 	@override String get inboundDomainResolve => 'آنے والے ڈومین ناموں کو حل کریں';
 	@override String get privateDirect => 'نجی نیٹ ورک براہ راست کنکشن';
-	@override String inboundDomainResolveTips({required Object p}) => 'کچھ ڈومین نام جو ڈائیورژن رولز کے ساتھ کنفیگر نہیں کیے گئے ہیں، انہیں IP پر مبنی ڈائیورژن رولز سے ٹکرانے سے پہلے حل کرنے کی ضرورت ہے؛ یہ خصوصیت پراکسی پورٹ [${p}] پر آنے والی درخواستوں کو متاثر کرتی ہے';
+	@override String inboundDomainResolveTips({required Object p}) => 'کچھ ڈومین نام جو ڈائیورژن رولز کے ساتھ کنفیگر نہیں کیے گئے ہیں، انہیں IP پر مبنی ڈائیورژن رولز سے مماثل ہونے سے پہلے حل کرنے کی ضرورت ہے؛ یہ خصوصیت پراکسی پورٹ [${p}] پر آنے والی درخواستوں کو متاثر کرتی ہے';
 	@override String get useRomoteRes => 'ریموٹ وسائل استعمال کریں';
 	@override String get autoAppendRegion => 'بنیادی رولز خود بخود شامل کریں';
 	@override String get autoSelect => 'خودکار انتخاب';
@@ -624,7 +624,7 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get tips => 'معلومات';
 	@override String get selectAll => 'سب منتخب کریں';
 	@override String get copy => 'کاپی کریں';
-	@override String get paste => 'چسپاں کریں۔';
+	@override String get paste => 'چسپاں کریں';
 	@override String get cut => 'کاٹنا';
 	@override String get save => 'محفوظ کریں';
 	@override String get ok => 'ٹھیک ہے';
@@ -651,7 +651,7 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get minutes => 'منٹ';
 	@override String get seconds => 'سیکنڈ';
 	@override String get milliseconds => 'ملی سیکنڈ';
-	@override String get tolerance => 'رواداری';
+	@override String get tolerance => 'ٹالرنس';
 	@override String get dateTimePeriod => 'وقت کی مدت';
 	@override String get protocol => 'پروٹوکول';
 	@override String get search => 'تلاش کریں';
@@ -794,10 +794,10 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get tvMode => 'TV موڈ';
 	@override String get recommended => 'تجویز کردہ';
 	@override String innerError({required Object p}) => 'اندرونی غلطی:${p}';
-	@override String get logicOperation => 'تاریکی عمل';
+	@override String get logicOperation => 'منطقی عمل';
 	@override String get share => 'شیئر کریں';
-	@override String get candidateWord => 'امیدوار الفاظ';
-	@override String get keywordOrRegx => 'کلیدی الفاظ/باقاعدہ';
+	@override String get candidateWord => 'ممکنہ الفاظ';
+	@override String get keywordOrRegx => 'کلیدی الفاظ/ریجیکس';
 	@override String get matchAttribute => 'مماثلت کی خصوصیت';
 	@override String get importFromClipboard => 'کلپ بورڈ سے درآمد کریں';
 	@override String get exportToClipboard => 'کلپ بورڈ پر برآمد کریں';
@@ -1058,7 +1058,7 @@ extension on TranslationsUr {
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS استفسار کامیاب رہا\nDNS رول:[${p2}]\nتاخیر:[${p3} ms]\nپتہ:[${p4}]',
 			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS استفسار ناکام رہا\nDNS رول:[${p2}]\nغلطی:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP کنکشن',
-			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژنرول:[${p2}]\nپراکسی سرور:[${p3}]',
+			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nڈائیورژن رول:[${p2}]\nپراکسی سرور:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'کنکشن کامیاب رہا',
 			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'کنکشن ناکام رہا:[${p}]',
 			'NetConnectionsFilterScreen.hostIp' => 'ڈومین/IP',
@@ -1124,7 +1124,7 @@ extension on TranslationsUr {
 			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'ریزولیوشن کے دوران DNS سرور خود آلودہ ہونے سے موثر طریقے سے روکیں',
 			'SettingsScreen.inboundDomainResolve' => 'آنے والے ڈومین ناموں کو حل کریں',
 			'SettingsScreen.privateDirect' => 'نجی نیٹ ورک براہ راست کنکشن',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'کچھ ڈومین نام جو ڈائیورژن رولز کے ساتھ کنفیگر نہیں کیے گئے ہیں، انہیں IP پر مبنی ڈائیورژن رولز سے ٹکرانے سے پہلے حل کرنے کی ضرورت ہے؛ یہ خصوصیت پراکسی پورٹ [${p}] پر آنے والی درخواستوں کو متاثر کرتی ہے',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'کچھ ڈومین نام جو ڈائیورژن رولز کے ساتھ کنفیگر نہیں کیے گئے ہیں، انہیں IP پر مبنی ڈائیورژن رولز سے مماثل ہونے سے پہلے حل کرنے کی ضرورت ہے؛ یہ خصوصیت پراکسی پورٹ [${p}] پر آنے والی درخواستوں کو متاثر کرتی ہے',
 			'SettingsScreen.useRomoteRes' => 'ریموٹ وسائل استعمال کریں',
 			'SettingsScreen.autoAppendRegion' => 'بنیادی رولز خود بخود شامل کریں',
 			'SettingsScreen.autoSelect' => 'خودکار انتخاب',
@@ -1274,7 +1274,7 @@ extension on TranslationsUr {
 			'meta.tips' => 'معلومات',
 			'meta.selectAll' => 'سب منتخب کریں',
 			'meta.copy' => 'کاپی کریں',
-			'meta.paste' => 'چسپاں کریں۔',
+			'meta.paste' => 'چسپاں کریں',
 			'meta.cut' => 'کاٹنا',
 			'meta.save' => 'محفوظ کریں',
 			'meta.ok' => 'ٹھیک ہے',
@@ -1301,7 +1301,7 @@ extension on TranslationsUr {
 			'meta.minutes' => 'منٹ',
 			'meta.seconds' => 'سیکنڈ',
 			'meta.milliseconds' => 'ملی سیکنڈ',
-			'meta.tolerance' => 'رواداری',
+			'meta.tolerance' => 'ٹالرنس',
 			'meta.dateTimePeriod' => 'وقت کی مدت',
 			'meta.protocol' => 'پروٹوکول',
 			'meta.search' => 'تلاش کریں',
@@ -1444,10 +1444,10 @@ extension on TranslationsUr {
 			'meta.tvMode' => 'TV موڈ',
 			'meta.recommended' => 'تجویز کردہ',
 			'meta.innerError' => ({required Object p}) => 'اندرونی غلطی:${p}',
-			'meta.logicOperation' => 'تاریکی عمل',
+			'meta.logicOperation' => 'منطقی عمل',
 			'meta.share' => 'شیئر کریں',
-			'meta.candidateWord' => 'امیدوار الفاظ',
-			'meta.keywordOrRegx' => 'کلیدی الفاظ/باقاعدہ',
+			'meta.candidateWord' => 'ممکنہ الفاظ',
+			'meta.keywordOrRegx' => 'کلیدی الفاظ/ریجیکس',
 			'meta.matchAttribute' => 'مماثلت کی خصوصیت',
 			'meta.importFromClipboard' => 'کلپ بورڈ سے درآمد کریں',
 			'meta.exportToClipboard' => 'کلپ بورڈ پر برآمد کریں',

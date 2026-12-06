@@ -64,7 +64,7 @@
         "invalidProfile": "Die App konnte nicht gestartet werden [Zugriff auf das Profil fehlgeschlagen], bitte installieren Sie die App neu",
         "invalidVersion": "Die App konnte nicht gestartet werden [Ungültige Version], bitte installieren Sie die App neu",
         "systemVersionLow": "Die App konnte nicht gestartet werden [Systemversion zu niedrig]",
-        "invalidInstallPath": "Der Installationspfad ist ungültig, bitte installieren Sie ihn an einem gültigen Pfad neu"
+        "invalidInstallPath": "Der Installationspfad ist ungültig, bitte installieren Sie die App an einem gültigen Pfad neu"
     },
     "MyProfilesMergeScreen": {
         "profilesMerge": "Profile zusammenführen",
@@ -212,7 +212,7 @@
         "disconnectWhenQuit": "Trennen, wenn die App beendet wird",
         "autoAddToFirewall": "Firewall-Regeln automatisch hinzufügen",
         "excludeFromRecent": "In [Letzte Aufgaben] ausblenden",
-        "wakeLock": "Wach-Sperre",
+        "wakeLock": "Wake Lock",
         "hideVpn": "VPN-Symbol ausblenden",
         "hideVpnTips": "Das Aktivieren von IPv6 führt dazu, dass diese Funktion fehlschlägt",
         "allowBypass": "Apps erlauben, VPN zu umgehen",
@@ -335,7 +335,7 @@
         "selectAll": "Alle auswählen",
         "copy": "Kopieren",
         "paste": "Einfügen",
-        "cut": "Schneiden",
+        "cut": "Ausschneiden",
         "save": "Speichern",
         "ok": "Ok",
         "cancel": "Abbrechen",
@@ -577,7 +577,7 @@
     "ispDiversionTips": "[@:{meta.isp}] bietet Verkehrs-Umleitungsregeln; [V2Ray]-Abonnements unterstützen keine Verkehrs-Umleitungsregeln",
     "isp": {
         "bind": "An [@:{meta.isp}] binden",
-        "unbind": "Entbinden[$p]",
+        "unbind": "Bindung aufheben[$p]",
         "faq": "FAQ[$p]",
         "customerService": "Telegram[$p]",
         "follow": "Folgen[$p]",
@@ -648,7 +648,7 @@
     "noNetworkConnect": "Keine Internetverbindung",
     "sudoPassword": "sudo-Passwort (erforderlich für den TUN-Modus)",
     "turnOffNetworkBeforeInstall": "Es wird empfohlen, vor der Installation des Updates in den [Flugmodus] zu wechseln",
-    "latencyTestResolveIP": "Bei manueller Prüfung die Outlet-IP auflösen",
+    "latencyTestResolveIP": "Bei manueller Prüfung die Ausgangs-IP auflösen",
     "latencyTestConcurrency": "Gleichzeitigkeit",
     "edgeRuntimeNotInstalled": "Das aktuelle Gerät hat die Edge WebView2-Laufzeitumgebung nicht installiert, daher kann die Seite nicht angezeigt werden. Bitte laden Sie die Edge WebView2-Laufzeitumgebung (x64) herunter und installieren Sie sie, starten Sie die App neu und versuchen Sie es erneut.",
     "locales(map)": {

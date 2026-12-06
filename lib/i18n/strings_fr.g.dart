@@ -900,7 +900,7 @@ class _Translations$tls$fr implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'Activer le fragment TLS';
 	@override String get fragmentSize => 'Taille du fragment TLS';
-	@override String get fragmentSleep => 'Sommeil du fragment TLS';
+	@override String get fragmentSleep => 'Pause du fragment TLS';
 	@override String get mixedCaseSNIEnable => 'Activer le SNI mixte TLS';
 	@override String get paddingEnable => 'Activer le remplissage TLS';
 	@override String get paddingSize => 'Taille du remplissage TLS';
@@ -1532,7 +1532,7 @@ extension on TranslationsFr {
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'Activer le fragment TLS',
 			'tls.fragmentSize' => 'Taille du fragment TLS',
-			'tls.fragmentSleep' => 'Sommeil du fragment TLS',
+			'tls.fragmentSleep' => 'Pause du fragment TLS',
 			'tls.mixedCaseSNIEnable' => 'Activer le SNI mixte TLS',
 			'tls.paddingEnable' => 'Activer le remplissage TLS',
 			'tls.paddingSize' => 'Taille du remplissage TLS',

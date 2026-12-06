@@ -105,7 +105,7 @@
     "NetConnectionsScreen": {
         "copyAsCSV": "Kopierat till CSV-format",
         "selectType": "Välj omledningstyp",
-        "loopbackWarning": "Ett nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern"
+        "loopbackWarning": "En nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern"
     },
     "PerAppAndroidScreen": {
         "title": "Proxy per app",
@@ -166,7 +166,7 @@
         "dnsTypeResolverTips": "Domännamnsupplösning för [@:{SettingsScreen.dnsTypeResolver}]",
         "dnsAutoSetServer": "Ställ in server automatiskt",
         "dnsResetServer": "Återställ server",
-        "dnsEnableStaticIPForResolver": "Föredrar statisk IP-lösning",
+        "dnsEnableStaticIPForResolver": "Föredra statisk IP-upplösning",
         "dnsEnableStaticIPForResolverTips": "Effektivt förhindra att DNS-servern själv blir förorenad under upplösningen",
         "inboundDomainResolve": "Lös inkommande domännamn",
         "privateDirect": "Direktanslutning till privat nätverk",
@@ -334,8 +334,8 @@
         "tips": "Info",
         "selectAll": "Markera alla",
         "copy": "Kopiera",
-        "paste": "Klistra",
-        "cut": "Skära",
+        "paste": "Klistra in",
+        "cut": "Klipp ut",
         "save": "Spara",
         "ok": "Ok",
         "cancel": "Avbryt",
@@ -416,7 +416,7 @@
         "dns": "DNS",
         "url": "URL",
         "urlInvalid": "Ogiltig URL",
-        "urlCannotEmpty": "Länk får inte vara tomt",
+        "urlCannotEmpty": "Länk får inte vara tom",
         "urlTooLong": "URL är för lång (>8182)",
         "copyUrl": "Kopiera länk",
         "openUrl": "Öppna länk",
@@ -560,7 +560,7 @@
         "profileExists": "Profilen finns redan, lägg inte till den flera gånger",
         "profileUrlOrContent": "Profillänk/Innehåll",
         "profileUrlOrContentHit": "Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)",
-        "profileUrlOrContentCannotEmpty": "Profillänk får inte vara tomt",
+        "profileUrlOrContentCannotEmpty": "Profillänk får inte vara tom",
         "profileAddFailedFormatException": "Formatet är felaktigt, korrigera det och försök lägga till igen:$p",
         "profileAddFailedThenDownloadAndImport": "Misslyckades med att lägga till: $p, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen",
         "profileAddFailedHandshakeException": "Misslyckades med att lägga till: $p, slå på proxyn eller ändra den aktuella proxynoden och försök igen",

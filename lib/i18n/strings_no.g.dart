@@ -89,12 +89,12 @@ class TranslationsNo with BaseTranslations<AppLocale, Translations> implements T
 	@override String get appleTVRemoveCoreConfigDone => 'Kjernekonfigurasjon for Apple TV - Karing slettet; VPN-tjeneste frakoblet';
 	@override String get appleTVUrlInvalid => 'Ugyldig URL, vennligst åpne Apple TV - Karing og skann QR-koden som vises av Karing';
 	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] har ikke denne funksjonen, vennligst oppdater og prøv på nytt';
-	@override String appleCoreVersionNotMatch({required Object p}) => 'Kjerneversjonen stemmer ikke overens, vennligst oppdater [${p}] og prøv på nytt';
+	@override String appleCoreVersionNotMatch({required Object p}) => 'Hovedversjonen av kjernen stemmer ikke overens, vennligst oppdater [${p}] og prøv på nytt';
 	@override String get remoteProfileEditConfirm => 'Etter at profilen er oppdatert, vil nodeendringene bli gjenopprettet. Fortsette?';
 	@override String get continueConnectConfirm => 'Vil du fortsette å koble til?';
 	@override String get mustBeValidHttpsURL => 'Må være en gyldig https-URL';
 	@override String fileNotExistReinstall({required Object p}) => 'Fil mangler [${p}], vennligst installer på nytt';
-	@override String get noNetworkConnect => 'Ingen internetttilkobling';
+	@override String get noNetworkConnect => 'Ingen internettilkobling';
 	@override String get sudoPassword => 'sudo-passord (påkrevd for TUN-modus)';
 	@override String get turnOffNetworkBeforeInstall => 'Det anbefales å bytte til [Flymodus] før du installerer oppdateringen';
 	@override String get latencyTestResolveIP => 'Ved manuell sjekk, løs utgående IP';
@@ -339,7 +339,7 @@ class _Translations$PerAppAndroidScreen$no implements Translations$PerAppAndroid
 
 	// Translations
 	@override String get title => 'Proxy per app';
-	@override String get whiteListMode => 'Hvitelist-modus';
+	@override String get whiteListMode => 'Hvitelistemodus';
 	@override String get whiteListModeTip => 'Når aktivert: bare de merkede appene bruker proxy; når ikke aktivert: bare de umerkede appene bruker proxy';
 }
 
@@ -418,7 +418,7 @@ class _Translations$SettingsScreen$no implements Translations$SettingsScreen$en 
 	@override String get dnsAutoSetServer => 'Sett opp server automatisk';
 	@override String get dnsResetServer => 'Tilbakestill server';
 	@override String get dnsEnableStaticIPForResolver => 'Foretrekk statisk IP-oppløsning';
-	@override String get dnsEnableStaticIPForResolverTips => 'Effektivt forhindra at DNS-server selv blir forurenet under oppløsning';
+	@override String get dnsEnableStaticIPForResolverTips => 'Forhindrer effektivt at selve DNS-serveren blir forurenset under oppløsning';
 	@override String get inboundDomainResolve => 'Løs inngående domenenavn';
 	@override String get privateDirect => 'Direkte tilkobling til privat nettverk';
 	@override String inboundDomainResolveTips({required Object p}) => 'Noen domenenavn som ikke er konfigurert med omledningsregler, må løses før de kan treffe de IP-baserte omledningsreglene; denne funksjonen påvirker inngående forespørsler til proxyporten [${p}]';
@@ -625,7 +625,7 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get selectAll => 'Velg alle';
 	@override String get copy => 'Kopier';
 	@override String get paste => 'Lim inn';
-	@override String get cut => 'Kutt';
+	@override String get cut => 'Klipp ut';
 	@override String get save => 'Lagre';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Avbryt';
@@ -1069,7 +1069,7 @@ extension on TranslationsNo {
 			'NetConnectionsScreen.selectType' => 'Velg omledningstype',
 			'NetConnectionsScreen.loopbackWarning' => 'En nettverksløkke kan ha oppstått. Kontroller innstillingene for nettverksadapteret',
 			'PerAppAndroidScreen.title' => 'Proxy per app',
-			'PerAppAndroidScreen.whiteListMode' => 'Hvitelist-modus',
+			'PerAppAndroidScreen.whiteListMode' => 'Hvitelistemodus',
 			'PerAppAndroidScreen.whiteListModeTip' => 'Når aktivert: bare de merkede appene bruker proxy; når ikke aktivert: bare de umerkede appene bruker proxy',
 			'RegionSettingsScreen.title' => 'Land eller region',
 			'RegionSettingsScreen.Regions' => 'Tips: Vennligst still inn ditt nåværende land eller region riktig, ellers kan det føre til problemer med nettverksomledning',
@@ -1121,7 +1121,7 @@ extension on TranslationsNo {
 			'SettingsScreen.dnsAutoSetServer' => 'Sett opp server automatisk',
 			'SettingsScreen.dnsResetServer' => 'Tilbakestill server',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Foretrekk statisk IP-oppløsning',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Effektivt forhindra at DNS-server selv blir forurenet under oppløsning',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Forhindrer effektivt at selve DNS-serveren blir forurenset under oppløsning',
 			'SettingsScreen.inboundDomainResolve' => 'Løs inngående domenenavn',
 			'SettingsScreen.privateDirect' => 'Direkte tilkobling til privat nettverk',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Noen domenenavn som ikke er konfigurert med omledningsregler, må løses før de kan treffe de IP-baserte omledningsreglene; denne funksjonen påvirker inngående forespørsler til proxyporten [${p}]',
@@ -1275,7 +1275,7 @@ extension on TranslationsNo {
 			'meta.selectAll' => 'Velg alle',
 			'meta.copy' => 'Kopier',
 			'meta.paste' => 'Lim inn',
-			'meta.cut' => 'Kutt',
+			'meta.cut' => 'Klipp ut',
 			'meta.save' => 'Lagre',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Avbryt',
@@ -1565,12 +1565,12 @@ extension on TranslationsNo {
 			'appleTVRemoveCoreConfigDone' => 'Kjernekonfigurasjon for Apple TV - Karing slettet; VPN-tjeneste frakoblet',
 			'appleTVUrlInvalid' => 'Ugyldig URL, vennligst åpne Apple TV - Karing og skann QR-koden som vises av Karing',
 			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] har ikke denne funksjonen, vennligst oppdater og prøv på nytt',
-			'appleCoreVersionNotMatch' => ({required Object p}) => 'Kjerneversjonen stemmer ikke overens, vennligst oppdater [${p}] og prøv på nytt',
+			'appleCoreVersionNotMatch' => ({required Object p}) => 'Hovedversjonen av kjernen stemmer ikke overens, vennligst oppdater [${p}] og prøv på nytt',
 			'remoteProfileEditConfirm' => 'Etter at profilen er oppdatert, vil nodeendringene bli gjenopprettet. Fortsette?',
 			'continueConnectConfirm' => 'Vil du fortsette å koble til?',
 			'mustBeValidHttpsURL' => 'Må være en gyldig https-URL',
 			'fileNotExistReinstall' => ({required Object p}) => 'Fil mangler [${p}], vennligst installer på nytt',
-			'noNetworkConnect' => 'Ingen internetttilkobling',
+			'noNetworkConnect' => 'Ingen internettilkobling',
 			'sudoPassword' => 'sudo-passord (påkrevd for TUN-modus)',
 			'turnOffNetworkBeforeInstall' => 'Det anbefales å bytte til [Flymodus] før du installerer oppdateringen',
 			'latencyTestResolveIP' => 'Ved manuell sjekk, løs utgående IP',

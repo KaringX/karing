@@ -301,7 +301,7 @@ class _Translations$NetCheckScreen$bn implements Translations$NetCheckScreen$en 
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\nDNS রুল:[${p2}]\nল্যাটেন্সি:[${p3} ms]\nঠিকানা:[${p4}]';
 	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি ব্যর্থ হয়েছে\nDNS রুল:[${p2}]\nত্রুটি:[${p3}]';
 	@override String get host => 'HTTP সংযোগ';
-	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশনরুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]';
+	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশন রুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]';
 	@override String get hostConnectionOk => 'সংযোগ সফল হয়েছে';
 	@override String hostConnectionFailed({required Object p}) => 'সংযোগ ব্যর্থ হয়েছে:[${p}]';
 }
@@ -421,7 +421,7 @@ class _Translations$SettingsScreen$bn implements Translations$SettingsScreen$en 
 	@override String get dnsEnableStaticIPForResolverTips => 'রেজোলিউশনের সময় DNS সার্ভার নিজেই দূষিত হতে কার্যকরভাবে প্রতিরোধ করুন';
 	@override String get inboundDomainResolve => 'ইনকামিং ডোমেইন নাম রেজলভ করুন';
 	@override String get privateDirect => 'প্রাইভেট নেটওয়ার্ক সরাসরি সংযোগ';
-	@override String inboundDomainResolveTips({required Object p}) => 'কিছু ডোমেইন নাম যা ডাইভারশন রুল দিয়ে কনফিগার করা নেই, সেগুলি IP-ভিত্তিক ডাইভারশন রুলের সাথে সংঘর্ষের আগে রেজলভ করা প্রয়োজন; এই ফিচারটি প্রক্সি পোর্ট [${p}]-এ ইনকামিং রিকোয়েস্টগুলিকে প্রভাবিত করে';
+	@override String inboundDomainResolveTips({required Object p}) => 'কিছু ডোমেইন নাম যা ডাইভারশন রুল দিয়ে কনফিগার করা নেই, সেগুলি IP-ভিত্তিক ডাইভারশন রুলের সাথে মেলার আগে রেজলভ করা প্রয়োজন; এই ফিচারটি প্রক্সি পোর্ট [${p}]-এ ইনকামিং রিকোয়েস্টগুলিকে প্রভাবিত করে';
 	@override String get useRomoteRes => 'রিমোট রিসোর্স ব্যবহার করুন';
 	@override String get autoAppendRegion => 'স্বয়ংক্রিয়ভাবে বেস রুল যুক্ত করুন';
 	@override String get autoSelect => 'স্বয়ংক্রিয় নির্বাচন';
@@ -624,7 +624,7 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get tips => 'তথ্য';
 	@override String get selectAll => 'সব নির্বাচন করুন';
 	@override String get copy => 'কপি করুন';
-	@override String get paste => 'আটকান';
+	@override String get paste => 'পেস্ট করুন';
 	@override String get cut => 'কাটা';
 	@override String get save => 'সেভ করুন';
 	@override String get ok => 'ঠিক আছে';
@@ -669,7 +669,7 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get connecting => 'সংযোগ হচ্ছে';
 	@override String get connectTimeout => 'সংযোগের সময় শেষ';
 	@override String get timeout => 'সময় শেষ';
-	@override String get timeoutDuration => 'সময়কাল';
+	@override String get timeoutDuration => 'টাইমআউট সময়কাল';
 	@override String get runDuration => 'চালানোর সময়কাল';
 	@override String get latency => 'ল্যাটেন্সি';
 	@override String get latencyTest => 'ল্যাটেন্সি চেক';
@@ -796,8 +796,8 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'অভ্যন্তরীণ ত্রুটি:${p}';
 	@override String get logicOperation => 'লজিক্যাল অপারেশন';
 	@override String get share => 'শেয়ার করুন';
-	@override String get candidateWord => 'প্রার্থী শব্দ';
-	@override String get keywordOrRegx => 'কিওয়ার্ড/নিয়মিত';
+	@override String get candidateWord => 'সম্ভাব্য শব্দ';
+	@override String get keywordOrRegx => 'কিওয়ার্ড/Regex';
 	@override String get matchAttribute => 'মিলের বৈশিষ্ট্য';
 	@override String get importFromClipboard => 'ক্লিপবোর্ড থেকে আমদানি করুন';
 	@override String get exportToClipboard => 'ক্লিপবোর্ডে রপ্তানি করুন';
@@ -1058,7 +1058,7 @@ extension on TranslationsBn {
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS কুয়েরি সফল হয়েছে\nDNS রুল:[${p2}]\nল্যাটেন্সি:[${p3} ms]\nঠিকানা:[${p4}]',
 			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS কুয়েরি ব্যর্থ হয়েছে\nDNS রুল:[${p2}]\nত্রুটি:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP সংযোগ',
-			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশনরুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]',
+			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nডাইভারশন রুল:[${p2}]\nপ্রক্সি সার্ভার:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'সংযোগ সফল হয়েছে',
 			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'সংযোগ ব্যর্থ হয়েছে:[${p}]',
 			'NetConnectionsFilterScreen.hostIp' => 'ডোমেইন/IP',
@@ -1124,7 +1124,7 @@ extension on TranslationsBn {
 			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'রেজোলিউশনের সময় DNS সার্ভার নিজেই দূষিত হতে কার্যকরভাবে প্রতিরোধ করুন',
 			'SettingsScreen.inboundDomainResolve' => 'ইনকামিং ডোমেইন নাম রেজলভ করুন',
 			'SettingsScreen.privateDirect' => 'প্রাইভেট নেটওয়ার্ক সরাসরি সংযোগ',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'কিছু ডোমেইন নাম যা ডাইভারশন রুল দিয়ে কনফিগার করা নেই, সেগুলি IP-ভিত্তিক ডাইভারশন রুলের সাথে সংঘর্ষের আগে রেজলভ করা প্রয়োজন; এই ফিচারটি প্রক্সি পোর্ট [${p}]-এ ইনকামিং রিকোয়েস্টগুলিকে প্রভাবিত করে',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'কিছু ডোমেইন নাম যা ডাইভারশন রুল দিয়ে কনফিগার করা নেই, সেগুলি IP-ভিত্তিক ডাইভারশন রুলের সাথে মেলার আগে রেজলভ করা প্রয়োজন; এই ফিচারটি প্রক্সি পোর্ট [${p}]-এ ইনকামিং রিকোয়েস্টগুলিকে প্রভাবিত করে',
 			'SettingsScreen.useRomoteRes' => 'রিমোট রিসোর্স ব্যবহার করুন',
 			'SettingsScreen.autoAppendRegion' => 'স্বয়ংক্রিয়ভাবে বেস রুল যুক্ত করুন',
 			'SettingsScreen.autoSelect' => 'স্বয়ংক্রিয় নির্বাচন',
@@ -1274,7 +1274,7 @@ extension on TranslationsBn {
 			'meta.tips' => 'তথ্য',
 			'meta.selectAll' => 'সব নির্বাচন করুন',
 			'meta.copy' => 'কপি করুন',
-			'meta.paste' => 'আটকান',
+			'meta.paste' => 'পেস্ট করুন',
 			'meta.cut' => 'কাটা',
 			'meta.save' => 'সেভ করুন',
 			'meta.ok' => 'ঠিক আছে',
@@ -1319,7 +1319,7 @@ extension on TranslationsBn {
 			'meta.connecting' => 'সংযোগ হচ্ছে',
 			'meta.connectTimeout' => 'সংযোগের সময় শেষ',
 			'meta.timeout' => 'সময় শেষ',
-			'meta.timeoutDuration' => 'সময়কাল',
+			'meta.timeoutDuration' => 'টাইমআউট সময়কাল',
 			'meta.runDuration' => 'চালানোর সময়কাল',
 			'meta.latency' => 'ল্যাটেন্সি',
 			'meta.latencyTest' => 'ল্যাটেন্সি চেক',
@@ -1446,8 +1446,8 @@ extension on TranslationsBn {
 			'meta.innerError' => ({required Object p}) => 'অভ্যন্তরীণ ত্রুটি:${p}',
 			'meta.logicOperation' => 'লজিক্যাল অপারেশন',
 			'meta.share' => 'শেয়ার করুন',
-			'meta.candidateWord' => 'প্রার্থী শব্দ',
-			'meta.keywordOrRegx' => 'কিওয়ার্ড/নিয়মিত',
+			'meta.candidateWord' => 'সম্ভাব্য শব্দ',
+			'meta.keywordOrRegx' => 'কিওয়ার্ড/Regex',
 			'meta.matchAttribute' => 'মিলের বৈশিষ্ট্য',
 			'meta.importFromClipboard' => 'ক্লিপবোর্ড থেকে আমদানি করুন',
 			'meta.exportToClipboard' => 'ক্লিপবোর্ডে রপ্তানি করুন',

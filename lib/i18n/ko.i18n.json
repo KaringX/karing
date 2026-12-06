@@ -247,7 +247,7 @@
         "tunModeTips": "TUN 모드는 시스템의 모든 트래픽을 처리합니다 [이 모드에서는 시스템 프록시를 끈 상태로 둘 수 있습니다]",
         "needRunAsAdmin": "이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하십시오",
         "tunStack": "스택",
-        "tunHijackTips": "종료 후 TUN의 DNS 요청은 해당 DNS 서버로 직접 전달됩니다",
+        "tunHijackTips": "끄면 TUN의 DNS 요청이 해당 DNS 서버로 직접 전달됩니다",
         "launchAtStartup": "시작 시 실행",
         "quitWhenSwitchSystemUser": "시스템 사용자 전환 시 앱 종료",
         "handleScheme": "시스템 스킴 호출",
@@ -334,8 +334,8 @@
         "tips": "정보",
         "selectAll": "모두 선택",
         "copy": "복사",
-        "paste": "반죽",
-        "cut": "자르다",
+        "paste": "붙여넣기",
+        "cut": "잘라내기",
         "save": "저장",
         "ok": "확인",
         "cancel": "취소",
@@ -615,8 +615,8 @@
     "proxyStrategy": {
         "perferProxy": "@:{meta.prefer} @:{outboundRuleMode.currentSelected}",
         "perferDirect": "@:{meta.prefer} @:{outboundRuleMode.direct}",
-        "onlyProxy": "@:{meta.only} @:{outboundRuleMode.currentSelected}",
-        "onlyDirect": "@:{meta.only} @:{outboundRuleMode.direct}"
+        "onlyProxy": "@:{outboundRuleMode.currentSelected} @:{meta.only}",
+        "onlyDirect": "@:{outboundRuleMode.direct} @:{meta.only}"
     },
     "reloadReason": {
         "latencyTest": "@:{meta.latencyTest}-@:{meta.profileEditTestLatencyAutoRemove}",
@@ -640,7 +640,7 @@
     "appleTVRemoveCoreConfigDone": "Apple TV - Karing 코어 구성 삭제됨. VPN 서비스 연결 끊김",
     "appleTVUrlInvalid": "유효하지 않은 URL입니다. Apple TV - Karing을 열고 Karing에 표시된 QR 코드를 스캔하십시오",
     "appleTV404": "AppleTV: Karing[$p]에 이 기능이 없습니다. 업그레이드 후 다시 시도하십시오",
-    "appleCoreVersionNotMatch": "코어 주 버전이 일치하지 않습니다. [$p]로 업그레이드 후 다시 시도하십시오",
+    "appleCoreVersionNotMatch": "코어 주 버전이 일치하지 않습니다. [$p] 업그레이드 후 다시 시도하십시오",
     "remoteProfileEditConfirm": "프로필 업데이트 후 노드 변경 사항이 복원됩니다. 계속하시겠습니까?",
     "continueConnectConfirm": "연결을 계속하시겠습니까?",
     "mustBeValidHttpsURL": "유효한 https URL이어야 합니다",
@@ -648,7 +648,7 @@
     "noNetworkConnect": "인터넷 연결 없음",
     "sudoPassword": "sudo 비밀번호 (TUN 모드에 필요)",
     "turnOffNetworkBeforeInstall": "업데이트를 설치하기 전에 [비행기 모드]로 전환하는 것이 좋습니다",
-    "latencyTestResolveIP": "수동 확인 시 출력 IP 확인",
+    "latencyTestResolveIP": "수동 확인 시 출구 IP 확인",
     "latencyTestConcurrency": "병렬성",
     "edgeRuntimeNotInstalled": "현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오.",
     "locales(map)": {

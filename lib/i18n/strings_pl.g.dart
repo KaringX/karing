@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$pl implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'ISP nie może być pusty';
 	@override String get urlCanNotEmpty => 'Adres URL nie może być pusty';
 	@override String error({required Object p}) => 'Nieobsługiwany typ:${p}';
-	@override String get dnsDesc => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie';
+	@override String get dnsDesc => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim';
 }
 
 // Path: FileContentViewerScreen
@@ -417,8 +417,8 @@ class _Translations$SettingsScreen$pl implements Translations$SettingsScreen$en 
 	@override String get dnsTypeResolverTips => 'Rozwiązywanie nazw domen dla [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'Automatyczna konfiguracja serwera';
 	@override String get dnsResetServer => 'Resetuj serwer';
-	@override String get dnsEnableStaticIPForResolver => 'Preferuj rozdzielczość statycznego IP';
-	@override String get dnsEnableStaticIPForResolverTips => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozdzielczości';
+	@override String get dnsEnableStaticIPForResolver => 'Preferuj rozwiązywanie statycznego IP';
+	@override String get dnsEnableStaticIPForResolverTips => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozwiązywania';
 	@override String get inboundDomainResolve => 'Rozwiązywanie przychodzących nazw domen';
 	@override String get privateDirect => 'Bezpośrednie połączenie z siecią prywatną';
 	@override String inboundDomainResolveTips({required Object p}) => 'Niektóre nazwy domen, które nie są skonfigurowane z regułami przekierowania, muszą zostać rozwiązane przed dopasowaniem do reguł przekierowania opartych na IP; ta funkcja wpływa na przychodzące żądania do portu proxy [${p}]';
@@ -488,7 +488,7 @@ class _Translations$SettingsScreen$pl implements Translations$SettingsScreen$en 
 	@override String get tunRouteExcludeTips => 'Ruch w wykluczonych zakresach adresów nie będzie już trafiał do TUN';
 	@override String get tunRouteExcludeMulticast => 'Multicast';
 	@override String get tunRouteExcludeTUN => 'TUN';
-	@override String get loopbackAddress => 'Adres zwrotny';
+	@override String get loopbackAddress => 'Adres pętli zwrotnej';
 	@override String get enableCluster => 'Włącz klaster proxy Socks/Http';
 	@override String get clusterAllowOtherHostsConnect => 'Zezwalaj innym na łączenie się z klastrem';
 	@override String clusterAllowOtherHostsConnectTips({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies';
@@ -624,8 +624,8 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get tips => 'Info';
 	@override String get selectAll => 'Zaznacz wszystko';
 	@override String get copy => 'Kopiuj';
-	@override String get paste => 'Pasta';
-	@override String get cut => 'Cięcie';
+	@override String get paste => 'Wklej';
+	@override String get cut => 'Wytnij';
 	@override String get save => 'Zapisz';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Anuluj';
@@ -797,7 +797,7 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get logicOperation => 'Operacja logiczna';
 	@override String get share => 'Udostępnij';
 	@override String get candidateWord => 'Słowa kandydackie';
-	@override String get keywordOrRegx => 'Słowa kluczowe/Reguła';
+	@override String get keywordOrRegx => 'Słowa kluczowe/Regex';
 	@override String get matchAttribute => 'Atrybut dopasowania';
 	@override String get importFromClipboard => 'Importuj ze schowka';
 	@override String get exportToClipboard => 'Eksportuj do schowka';
@@ -1019,7 +1019,7 @@ extension on TranslationsPl {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP nie może być pusty',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'Adres URL nie może być pusty',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Nieobsługiwany typ:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie',
+			'DnsSettingsScreen.dnsDesc' => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim',
 			'FileContentViewerScreen.title' => 'Przeglądarka zawartości plików',
 			'FileContentViewerScreen.clearFileContent' => 'Czy na pewno chcesz wyczyścić zawartość pliku?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Czy na pewno chcesz wyczyścić zawartość pliku profilu? Wyczyszczenie pliku profilu może spowodować utratę danych lub nieprawidłowe działanie aplikacji, prosimy o ostrożność',
@@ -1120,8 +1120,8 @@ extension on TranslationsPl {
 			'SettingsScreen.dnsTypeResolverTips' => 'Rozwiązywanie nazw domen dla [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'Automatyczna konfiguracja serwera',
 			'SettingsScreen.dnsResetServer' => 'Resetuj serwer',
-			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Preferuj rozdzielczość statycznego IP',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozdzielczości',
+			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Preferuj rozwiązywanie statycznego IP',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozwiązywania',
 			'SettingsScreen.inboundDomainResolve' => 'Rozwiązywanie przychodzących nazw domen',
 			'SettingsScreen.privateDirect' => 'Bezpośrednie połączenie z siecią prywatną',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Niektóre nazwy domen, które nie są skonfigurowane z regułami przekierowania, muszą zostać rozwiązane przed dopasowaniem do reguł przekierowania opartych na IP; ta funkcja wpływa na przychodzące żądania do portu proxy [${p}]',
@@ -1191,7 +1191,7 @@ extension on TranslationsPl {
 			'SettingsScreen.tunRouteExcludeTips' => 'Ruch w wykluczonych zakresach adresów nie będzie już trafiał do TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'Multicast',
 			'SettingsScreen.tunRouteExcludeTUN' => 'TUN',
-			'SettingsScreen.loopbackAddress' => 'Adres zwrotny',
+			'SettingsScreen.loopbackAddress' => 'Adres pętli zwrotnej',
 			'SettingsScreen.enableCluster' => 'Włącz klaster proxy Socks/Http',
 			'SettingsScreen.clusterAllowOtherHostsConnect' => 'Zezwalaj innym na łączenie się z klastrem',
 			'SettingsScreen.clusterAllowOtherHostsConnectTips' => ({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies',
@@ -1274,8 +1274,8 @@ extension on TranslationsPl {
 			'meta.tips' => 'Info',
 			'meta.selectAll' => 'Zaznacz wszystko',
 			'meta.copy' => 'Kopiuj',
-			'meta.paste' => 'Pasta',
-			'meta.cut' => 'Cięcie',
+			'meta.paste' => 'Wklej',
+			'meta.cut' => 'Wytnij',
 			'meta.save' => 'Zapisz',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Anuluj',
@@ -1447,7 +1447,7 @@ extension on TranslationsPl {
 			'meta.logicOperation' => 'Operacja logiczna',
 			'meta.share' => 'Udostępnij',
 			'meta.candidateWord' => 'Słowa kandydackie',
-			'meta.keywordOrRegx' => 'Słowa kluczowe/Reguła',
+			'meta.keywordOrRegx' => 'Słowa kluczowe/Regex',
 			'meta.matchAttribute' => 'Atrybut dopasowania',
 			'meta.importFromClipboard' => 'Importuj ze schowka',
 			'meta.exportToClipboard' => 'Eksportuj do schowka',

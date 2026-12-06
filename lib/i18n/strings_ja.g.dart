@@ -79,7 +79,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get downloadProxyStrategy => 'ダウンロードチャネル';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: プロキシサーバー経由で DNS サーバーに接続し、ドメイン名を解決します\n[${_root.dnsProxyResolveMode.direct}]: DNS サーバーに直接接続し、ドメイン名を解決します\n[${_root.dnsProxyResolveMode.fakeip}]: プロキシサーバーがあなたに代わってドメイン名を解決します。VPN 接続を切断すると、アプリの再起動が必要になる場合があります。[TUN] の着信トラフィックにのみ有効です';
 	@override String get routeFinal => 'final';
-	@override String get protocolSniff => 'プロトコル嗅ぎ取り';
+	@override String get protocolSniff => 'プロトコル検出';
 	@override String sendOrReceiveNotMatch({required Object p}) => '[${p}] を使用してください';
 	@override String get turnOffPrivateDirect => '最初に [プライベートネットワークの直接接続] を有効にしてください';
 	@override String targetConnectFailed({required Object p}) => '[${p}] への接続に失敗しました。デバイスが同じ LAN 内にあることを確認してください';
@@ -89,7 +89,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get appleTVRemoveCoreConfigDone => 'Apple TV - Karing コア構成が削除されました。VPN サービスが切断されました';
 	@override String get appleTVUrlInvalid => 'URL が無効です。Apple TV - Karing を開き、Karing に表示されている QR コードをスキャンしてください';
 	@override String appleTV404({required Object p}) => 'AppleTV: Karing[${p}] にはこの機能がありません。アップグレードして再試行してください';
-	@override String appleCoreVersionNotMatch({required Object p}) => 'コアのメジャーバージョンが一致しません。[${p}] にアップグレードして再試行してください';
+	@override String appleCoreVersionNotMatch({required Object p}) => 'コアのメジャーバージョンが一致しません。[${p}] をアップグレードして再試行してください';
 	@override String get remoteProfileEditConfirm => 'プロファイル更新後、ノードの変更は復元されます。続行しますか？';
 	@override String get continueConnectConfirm => '接続を続行しますか？';
 	@override String get mustBeValidHttpsURL => '有効な https URL である必要があります';
@@ -97,7 +97,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'インターネット接続がありません';
 	@override String get sudoPassword => 'sudo パスワード (TUN モードで必要)';
 	@override String get turnOffNetworkBeforeInstall => '更新プログラムをインストールする前に [機内モード] に切り替えることをお勧めします';
-	@override String get latencyTestResolveIP => '手動チェック時に、出力 IP を解決する';
+	@override String get latencyTestResolveIP => '手動チェック時に、出口 IP を解決する';
 	@override String get latencyTestConcurrency => '並行性';
 	@override String get edgeRuntimeNotInstalled => '現在のデバイスに Edge WebView2 ランタイムがインストールされていないため、ページを表示できません。Edge WebView2 ランタイム (x64) をダウンロードしてインストールし、アプリを再起動してからもう一度お試しください。';
 	@override Map<String, String> get locales => {
@@ -498,7 +498,7 @@ class _Translations$SettingsScreen$ja implements Translations$SettingsScreen$en 
 	@override String get tunModeTips => 'TUN モードはシステムのすべてのトラフィックを引き受けます [このモードでは、システムプロキシを無効のままにできます]';
 	@override String get needRunAsAdmin => 'この機能にはシステム管理者権限が必要です。アプリを管理者として再起動してください';
 	@override String get tunStack => 'スタック';
-	@override String get tunHijackTips => '終了後、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます';
+	@override String get tunHijackTips => 'オフにすると、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます';
 	@override String get launchAtStartup => '起動時に実行する';
 	@override String get quitWhenSwitchSystemUser => 'システムユーザー切り替え時にアプリを終了する';
 	@override String get handleScheme => 'システムスキームの呼び出し';
@@ -940,8 +940,8 @@ class _Translations$proxyStrategy$ja implements Translations$proxyStrategy$en {
 	// Translations
 	@override String get perferProxy => '${_root.meta.prefer} ${_root.outboundRuleMode.currentSelected}';
 	@override String get perferDirect => '${_root.meta.prefer} ${_root.outboundRuleMode.direct}';
-	@override String get onlyProxy => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}';
-	@override String get onlyDirect => '${_root.meta.only} ${_root.outboundRuleMode.direct}';
+	@override String get onlyProxy => '${_root.outboundRuleMode.currentSelected} ${_root.meta.only}';
+	@override String get onlyDirect => '${_root.outboundRuleMode.direct} ${_root.meta.only}';
 }
 
 // Path: reloadReason
@@ -1201,7 +1201,7 @@ extension on TranslationsJa {
 			'SettingsScreen.tunModeTips' => 'TUN モードはシステムのすべてのトラフィックを引き受けます [このモードでは、システムプロキシを無効のままにできます]',
 			'SettingsScreen.needRunAsAdmin' => 'この機能にはシステム管理者権限が必要です。アプリを管理者として再起動してください',
 			'SettingsScreen.tunStack' => 'スタック',
-			'SettingsScreen.tunHijackTips' => '終了後、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます',
+			'SettingsScreen.tunHijackTips' => 'オフにすると、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます',
 			'SettingsScreen.launchAtStartup' => '起動時に実行する',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'システムユーザー切り替え時にアプリを終了する',
 			'SettingsScreen.handleScheme' => 'システムスキームの呼び出し',
@@ -1545,8 +1545,8 @@ extension on TranslationsJa {
 			'dnsProxyResolveMode.fakeip' => 'FakeIP',
 			'proxyStrategy.perferProxy' => '${_root.meta.prefer} ${_root.outboundRuleMode.currentSelected}',
 			'proxyStrategy.perferDirect' => '${_root.meta.prefer} ${_root.outboundRuleMode.direct}',
-			'proxyStrategy.onlyProxy' => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}',
-			'proxyStrategy.onlyDirect' => '${_root.meta.only} ${_root.outboundRuleMode.direct}',
+			'proxyStrategy.onlyProxy' => '${_root.outboundRuleMode.currentSelected} ${_root.meta.only}',
+			'proxyStrategy.onlyDirect' => '${_root.outboundRuleMode.direct} ${_root.meta.only}',
 			'reloadReason.latencyTest' => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}',
 			'reloadReason.profileUpdate' => 'プロファイル更新',
 			'theme.light' => 'ライト',
@@ -1555,7 +1555,7 @@ extension on TranslationsJa {
 			'downloadProxyStrategy' => 'ダウンロードチャネル',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: プロキシサーバー経由で DNS サーバーに接続し、ドメイン名を解決します\n[${_root.dnsProxyResolveMode.direct}]: DNS サーバーに直接接続し、ドメイン名を解決します\n[${_root.dnsProxyResolveMode.fakeip}]: プロキシサーバーがあなたに代わってドメイン名を解決します。VPN 接続を切断すると、アプリの再起動が必要になる場合があります。[TUN] の着信トラフィックにのみ有効です',
 			'routeFinal' => 'final',
-			'protocolSniff' => 'プロトコル嗅ぎ取り',
+			'protocolSniff' => 'プロトコル検出',
 			'sendOrReceiveNotMatch' => ({required Object p}) => '[${p}] を使用してください',
 			'turnOffPrivateDirect' => '最初に [プライベートネットワークの直接接続] を有効にしてください',
 			'targetConnectFailed' => ({required Object p}) => '[${p}] への接続に失敗しました。デバイスが同じ LAN 内にあることを確認してください',
@@ -1565,7 +1565,7 @@ extension on TranslationsJa {
 			'appleTVRemoveCoreConfigDone' => 'Apple TV - Karing コア構成が削除されました。VPN サービスが切断されました',
 			'appleTVUrlInvalid' => 'URL が無効です。Apple TV - Karing を開き、Karing に表示されている QR コードをスキャンしてください',
 			'appleTV404' => ({required Object p}) => 'AppleTV: Karing[${p}] にはこの機能がありません。アップグレードして再試行してください',
-			'appleCoreVersionNotMatch' => ({required Object p}) => 'コアのメジャーバージョンが一致しません。[${p}] にアップグレードして再試行してください',
+			'appleCoreVersionNotMatch' => ({required Object p}) => 'コアのメジャーバージョンが一致しません。[${p}] をアップグレードして再試行してください',
 			'remoteProfileEditConfirm' => 'プロファイル更新後、ノードの変更は復元されます。続行しますか？',
 			'continueConnectConfirm' => '接続を続行しますか？',
 			'mustBeValidHttpsURL' => '有効な https URL である必要があります',
@@ -1573,7 +1573,7 @@ extension on TranslationsJa {
 			'noNetworkConnect' => 'インターネット接続がありません',
 			'sudoPassword' => 'sudo パスワード (TUN モードで必要)',
 			'turnOffNetworkBeforeInstall' => '更新プログラムをインストールする前に [機内モード] に切り替えることをお勧めします',
-			'latencyTestResolveIP' => '手動チェック時に、出力 IP を解決する',
+			'latencyTestResolveIP' => '手動チェック時に、出口 IP を解決する',
 			'latencyTestConcurrency' => '並行性',
 			'edgeRuntimeNotInstalled' => '現在のデバイスに Edge WebView2 ランタイムがインストールされていないため、ページを表示できません。Edge WebView2 ランタイム (x64) をダウンロードしてインストールし、アプリを再起動してからもう一度お試しください。',
 			'locales.en' => 'English',

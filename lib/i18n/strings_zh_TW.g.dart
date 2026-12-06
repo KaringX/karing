@@ -139,7 +139,7 @@ class Translations$AboutScreen$zh_TW implements Translations$AboutScreen$en {
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => '安裝參考';
+	@override String get installRefer => '安裝來源';
 	@override String get installTime => '安裝時間';
 	@override String get versionChannel => '自動更新通道';
 	@override String get checkByProxy => '僅經由目前代理節點檢查更新';
@@ -214,7 +214,7 @@ class Translations$DnsSettingsScreen$zh_TW implements Translations$DnsSettingsSc
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
-	@override String get ispCanNotEmpty => '機場不能為空';
+	@override String get ispCanNotEmpty => 'ISP 不能為空';
 	@override String get urlCanNotEmpty => 'URL 不能為空';
 	@override String error({required Object p}) => '不支援的類型:${p}';
 	@override String get dnsDesc => '第一列延遲數據為直連查詢延遲;\n第二列: 開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為通過當前代理伺服器轉發的查詢延遲; 未開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為直連查詢延遲';
@@ -483,7 +483,7 @@ class Translations$SettingsScreen$zh_TW implements Translations$SettingsScreen$e
 	@override String get tunDefaultRoute => '預設路由';
 	@override String get tunAutoRedirect => '自動重新導向';
 	@override String get tunStrictRoute => '嚴格路由';
-	@override String get tunStrictRouteTips => '如果開啟共享後, 其他無法接入此設備, 請嘗試關閉此開關';
+	@override String get tunStrictRouteTips => '如果開啟共享後, 其他設備無法接入此設備, 請嘗試關閉此開關';
 	@override String get tunRouteExclude => '排除路由';
 	@override String get tunRouteExcludeTips => '排除位址範圍的流量將不再進入 TUN';
 	@override String get tunRouteExcludeMulticast => '組播';
@@ -986,7 +986,7 @@ class Translations$main$tray$zh_TW implements Translations$main$tray$en {
 extension on TranslationsZhTw {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => '安裝參考',
+			'AboutScreen.installRefer' => '安裝來源',
 			'AboutScreen.installTime' => '安裝時間',
 			'AboutScreen.versionChannel' => '自動更新通道',
 			'AboutScreen.checkByProxy' => '僅經由目前代理節點檢查更新',
@@ -1016,7 +1016,7 @@ extension on TranslationsZhTw {
 			'DiversionRuleDetectScreen.rule' => '規則:',
 			'DiversionRuleDetectScreen.outbound' => '代理伺服器:',
 			'DiversionRulesScreen.diversionRulesMatchTips' => '提示: 從上到下依次嘗試匹配規則, 如果沒有匹配到規則, 則使用 [final]',
-			'DnsSettingsScreen.ispCanNotEmpty' => '機場不能為空',
+			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP 不能為空',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL 不能為空',
 			'DnsSettingsScreen.error' => ({required Object p}) => '不支援的類型:${p}',
 			'DnsSettingsScreen.dnsDesc' => '第一列延遲數據為直連查詢延遲;\n第二列: 開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為通過當前代理伺服器轉發的查詢延遲; 未開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為直連查詢延遲',
@@ -1186,7 +1186,7 @@ extension on TranslationsZhTw {
 			'SettingsScreen.tunDefaultRoute' => '預設路由',
 			'SettingsScreen.tunAutoRedirect' => '自動重新導向',
 			'SettingsScreen.tunStrictRoute' => '嚴格路由',
-			'SettingsScreen.tunStrictRouteTips' => '如果開啟共享後, 其他無法接入此設備, 請嘗試關閉此開關',
+			'SettingsScreen.tunStrictRouteTips' => '如果開啟共享後, 其他設備無法接入此設備, 請嘗試關閉此開關',
 			'SettingsScreen.tunRouteExclude' => '排除路由',
 			'SettingsScreen.tunRouteExcludeTips' => '排除位址範圍的流量將不再進入 TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => '組播',

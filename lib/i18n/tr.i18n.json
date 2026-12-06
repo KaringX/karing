@@ -12,8 +12,8 @@
         "viewFilsContent": "Dosyaları Görüntüle",
         "enablePprof": "pprof'u Etkinleştir",
         "pprofPanel": "pprof Paneli",
-        "allowRemoteAccessPprof": "@:{AboutScreen.pprofPanel} paneline uzaktan erişime izin ver",
-        "allowRemoteAccessHtmlBoard": "@:{SettingsScreen.htmlBoard} paneline uzaktan erişime izin ver",
+        "allowRemoteAccessPprof": "@:{AboutScreen.pprofPanel} için uzaktan erişime izin ver",
+        "allowRemoteAccessHtmlBoard": "@:{SettingsScreen.htmlBoard} için uzaktan erişime izin ver",
         "useOriginalSBProfile": "Orijinal sing-box Profilini kullan"
     },
     "BackupAndSyncWebdavScreen": {
@@ -127,7 +127,7 @@
         "error404": "Gecikme tespiti bir hatayla karşılaştı, lütfen aynı içeriğe sahip bir yapılandırma olup olmadığını kontrol edin"
     },
     "SettingsScreen": {
-        "getTranffic": "Trafik Bilgisi Al",
+        "getTranffic": "Trafik Al",
         "tutorial": "Eğitici",
         "commonlyUsedRulesets": "Sık Kullanılan Kural Kümesi",
         "htmlBoard": "Çevrimiçi Panel",
@@ -167,7 +167,7 @@
         "dnsAutoSetServer": "Otomatik Sunucu Kurulumu",
         "dnsResetServer": "Sunucuyu Sıfırla",
         "dnsEnableStaticIPForResolver": "Statik IP Çözümlemesini Tercih Et",
-        "dnsEnableStaticIPForResolverTips": "Çözümleme sırasında DNS sunucusu kendisinin kirletilmesini etkili bir şekilde önleyin",
+        "dnsEnableStaticIPForResolverTips": "Çözümleme sırasında DNS sunucusunun kendisinin kirletilmesini etkili bir şekilde önleyin",
         "inboundDomainResolve": "Gelen Alan Adlarını Çözümle",
         "privateDirect": "Özel Ağ Doğrudan Bağlantısı",
         "inboundDomainResolveTips": "Yönlendirme kurallarıyla yapılandırılmamış bazı alan adlarının, IP tabanlı yönlendirme kurallarına ulaşabilmesi için çözümlenmesi gerekir; bu özellik proxy bağlantı noktasına [$p] gelen istekleri etkiler",
@@ -335,7 +335,7 @@
         "selectAll": "Tümünü seç",
         "copy": "Kopyala",
         "paste": "Yapıştır",
-        "cut": "Kesmek",
+        "cut": "Kes",
         "save": "Kaydet",
         "ok": "Tamam",
         "cancel": "İptal",
@@ -576,7 +576,7 @@
     "ispUserAgentTips": "[@:{meta.isp}], [HTTP] isteğindeki [UserAgent] değerine göre farklı abonelik türlerinde veriler gönderecektir",
     "ispDiversionTips": "[@:{meta.isp}] trafik yönlendirme kuralları sağlar; [V2Ray] türü abonelikler trafik yönlendirme kurallarını desteklemez",
     "isp": {
-        "bind": "[@:{meta.isp}]'e Bağla",
+        "bind": "[@:{meta.isp}] ile Bağla",
         "unbind": "Bağlantıyı Kes [$p]",
         "faq": "SSS [$p]",
         "customerService": "Telegram [$p]",

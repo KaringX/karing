@@ -78,8 +78,8 @@ class TranslationsVi with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$theme$vi theme = _Translations$theme$vi._(_root);
 	@override String get downloadProxyStrategy => 'Kênh tải xuống';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: Kết nối với máy chủ DNS thông qua máy chủ proxy để giải quyết tên miền\n[${_root.dnsProxyResolveMode.direct}]: Kết nối trực tiếp với máy chủ DNS để giải quyết tên miền\n[${_root.dnsProxyResolveMode.fakeip}]: Máy chủ proxy thay mặt bạn giải quyết tên miền; nếu bạn ngắt kết nối VPN, ứng dụng của bạn có thể cần được khởi động lại; chỉ hiệu quả cho lưu lượng đến [TUN]';
-	@override String get routeFinal => 'cuối cùng';
-	@override String get protocolSniff => 'Đánh hơi giao thức';
+	@override String get routeFinal => 'final';
+	@override String get protocolSniff => 'Phát hiện giao thức';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Vui lòng sử dụng [${p}]';
 	@override String get turnOffPrivateDirect => 'Vui lòng bật [Kết nối trực tiếp mạng nội bộ] trước';
 	@override String targetConnectFailed({required Object p}) => 'Kết nối với [${p}] thất bại. Vui lòng đảm bảo các thiết bị đang ở cùng mạng LAN';
@@ -204,7 +204,7 @@ class _Translations$DiversionRulesScreen$vi implements Translations$DiversionRul
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get diversionRulesMatchTips => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [mặc định]';
+	@override String get diversionRulesMatchTips => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [final]';
 }
 
 // Path: DnsSettingsScreen
@@ -498,7 +498,7 @@ class _Translations$SettingsScreen$vi implements Translations$SettingsScreen$en 
 	@override String get tunModeTips => 'Chế độ TUN sẽ tiếp nhận toàn bộ lưu lượng của hệ thống [Trong chế độ này, bạn có thể để proxy hệ thống không bật]';
 	@override String get needRunAsAdmin => 'Tính năng này yêu cầu quyền quản trị viên hệ thống, vui lòng khởi động lại ứng dụng với tư cách quản trị viên';
 	@override String get tunStack => 'Ngăn xếp mạng';
-	@override String get tunHijackTips => 'Sau khi đóng, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng';
+	@override String get tunHijackTips => 'Sau khi tắt, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng';
 	@override String get launchAtStartup => 'Khởi chạy cùng hệ thống';
 	@override String get quitWhenSwitchSystemUser => 'Thoát ứng dụng khi chuyển người dùng hệ thống';
 	@override String get handleScheme => 'Gọi Scheme hệ thống';
@@ -664,7 +664,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get connect => 'Kết nối';
 	@override String get disconnect => 'Ngắt kết nối';
 	@override String get reconnect => 'Kết nối lại';
-	@override String get connected => ' Đã kết nối';
+	@override String get connected => 'Đã kết nối';
 	@override String get disconnected => 'Đã ngắt kết nối';
 	@override String get connecting => 'Đang kết nối';
 	@override String get connectTimeout => 'Kết nối quá hạn';
@@ -796,7 +796,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'Lỗi nội bộ: ${p}';
 	@override String get logicOperation => 'Thao tác logic';
 	@override String get share => 'Chia sẻ';
-	@override String get candidateWord => 'Từ ứng cử';
+	@override String get candidateWord => 'Từ gợi ý';
 	@override String get keywordOrRegx => 'Từ khóa/Regex';
 	@override String get matchAttribute => 'Thuộc tính khớp';
 	@override String get importFromClipboard => 'Nhập từ Clipboard';
@@ -1015,7 +1015,7 @@ extension on TranslationsVi {
 			'DiversionRuleDetectScreen.title' => 'Phát hiện quy tắc phân luồng',
 			'DiversionRuleDetectScreen.rule' => 'Quy tắc:',
 			'DiversionRuleDetectScreen.outbound' => 'Máy chủ Proxy:',
-			'DiversionRulesScreen.diversionRulesMatchTips' => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [mặc định]',
+			'DiversionRulesScreen.diversionRulesMatchTips' => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [final]',
 			'DnsSettingsScreen.ispCanNotEmpty' => 'Nhà cung cấp không được để trống',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL không được để trống',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Loại không hỗ trợ: ${p}',
@@ -1201,7 +1201,7 @@ extension on TranslationsVi {
 			'SettingsScreen.tunModeTips' => 'Chế độ TUN sẽ tiếp nhận toàn bộ lưu lượng của hệ thống [Trong chế độ này, bạn có thể để proxy hệ thống không bật]',
 			'SettingsScreen.needRunAsAdmin' => 'Tính năng này yêu cầu quyền quản trị viên hệ thống, vui lòng khởi động lại ứng dụng với tư cách quản trị viên',
 			'SettingsScreen.tunStack' => 'Ngăn xếp mạng',
-			'SettingsScreen.tunHijackTips' => 'Sau khi đóng, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng',
+			'SettingsScreen.tunHijackTips' => 'Sau khi tắt, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng',
 			'SettingsScreen.launchAtStartup' => 'Khởi chạy cùng hệ thống',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'Thoát ứng dụng khi chuyển người dùng hệ thống',
 			'SettingsScreen.handleScheme' => 'Gọi Scheme hệ thống',
@@ -1314,7 +1314,7 @@ extension on TranslationsVi {
 			'meta.connect' => 'Kết nối',
 			'meta.disconnect' => 'Ngắt kết nối',
 			'meta.reconnect' => 'Kết nối lại',
-			'meta.connected' => ' Đã kết nối',
+			'meta.connected' => 'Đã kết nối',
 			'meta.disconnected' => 'Đã ngắt kết nối',
 			'meta.connecting' => 'Đang kết nối',
 			'meta.connectTimeout' => 'Kết nối quá hạn',
@@ -1446,7 +1446,7 @@ extension on TranslationsVi {
 			'meta.innerError' => ({required Object p}) => 'Lỗi nội bộ: ${p}',
 			'meta.logicOperation' => 'Thao tác logic',
 			'meta.share' => 'Chia sẻ',
-			'meta.candidateWord' => 'Từ ứng cử',
+			'meta.candidateWord' => 'Từ gợi ý',
 			'meta.keywordOrRegx' => 'Từ khóa/Regex',
 			'meta.matchAttribute' => 'Thuộc tính khớp',
 			'meta.importFromClipboard' => 'Nhập từ Clipboard',
@@ -1554,8 +1554,8 @@ extension on TranslationsVi {
 			'theme.auto' => 'Tự động',
 			'downloadProxyStrategy' => 'Kênh tải xuống',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: Kết nối với máy chủ DNS thông qua máy chủ proxy để giải quyết tên miền\n[${_root.dnsProxyResolveMode.direct}]: Kết nối trực tiếp với máy chủ DNS để giải quyết tên miền\n[${_root.dnsProxyResolveMode.fakeip}]: Máy chủ proxy thay mặt bạn giải quyết tên miền; nếu bạn ngắt kết nối VPN, ứng dụng của bạn có thể cần được khởi động lại; chỉ hiệu quả cho lưu lượng đến [TUN]',
-			'routeFinal' => 'cuối cùng',
-			'protocolSniff' => 'Đánh hơi giao thức',
+			'routeFinal' => 'final',
+			'protocolSniff' => 'Phát hiện giao thức',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Vui lòng sử dụng [${p}]',
 			'turnOffPrivateDirect' => 'Vui lòng bật [Kết nối trực tiếp mạng nội bộ] trước',
 			'targetConnectFailed' => ({required Object p}) => 'Kết nối với [${p}] thất bại. Vui lòng đảm bảo các thiết bị đang ở cùng mạng LAN',

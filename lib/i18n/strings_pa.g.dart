@@ -612,9 +612,9 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get open => 'ਖੋਲ੍ਹੋ';
 	@override String get close => 'ਬੰਦ ਕਰੋ';
 	@override String get quit => 'ਬਾਹਰ ਨਿਕਲੋ';
-	@override String get add => 'ਸ਼ਾਮਲ ਕਰੋ';
-	@override String get addSuccess => 'ਸਫਲਤਾਪੂਰਵਕ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ';
-	@override String addFailed({required Object p}) => 'ਸ਼ਾਮਲ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ:${p}';
+	@override String get add => 'ਜੋੜੋ';
+	@override String get addSuccess => 'ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ';
+	@override String addFailed({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ:${p}';
 	@override String get remove => 'ਹਟਾਓ';
 	@override String get removeConfirm => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
 	@override String get removed => 'ਮਿਟਾਇਆ ਗਿਆ';
@@ -651,7 +651,7 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get minutes => 'ਮਿੰਟ';
 	@override String get seconds => 'ਸਕਿੰਟ';
 	@override String get milliseconds => 'ਮਿਲੀਸਕਿੰਟ';
-	@override String get tolerance => 'ਸਹਿਣਸ਼ੀਲਤਾ';
+	@override String get tolerance => 'ਟੌਲਰੈਂਸ';
 	@override String get dateTimePeriod => 'ਸਮਾਂ ਅਵਧੀ';
 	@override String get protocol => 'ਪ੍ਰੋਟੋਕੋਲ';
 	@override String get search => 'ਖੋਜੋ';
@@ -707,7 +707,7 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get url => 'URL';
 	@override String get urlInvalid => 'ਅਵੈਧ URL';
 	@override String get urlCannotEmpty => 'ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
-	@override String get urlTooLong => 'URL ਬਹੁਤ ਲੰਬਾ ਹੈ (>8182)';
+	@override String get urlTooLong => 'URL ਬਹੁਤ ਲੰਮਾ ਹੈ (>8182)';
 	@override String get copyUrl => 'ਲਿੰਕ ਕਾਪੀ ਕਰੋ';
 	@override String get openUrl => 'ਲਿੰਕ ਖੋਲ੍ਹੋ';
 	@override String get shareUrl => 'ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ';
@@ -786,7 +786,7 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get notice => 'ਸੂਚਨਾ';
 	@override String appNotifyWithReason({required Object p, required Object p1}) => 'ਕਾਰਵਾਈ:${p}\nਕਾਰਨ:${p1}';
 	@override String get sort => 'ਮੁੜ-ਕ੍ਰਮਬੱਧ ਕਰੋ';
-	@override String get novice => 'ਨਵੇਂ ਵਰਤੋਂਕਾਰ ਮੋਡ';
+	@override String get novice => 'ਨੌਸਿਖੀਆ ਮੋਡ';
 	@override String get willCompleteAfterRebootInstall => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ';
 	@override String get willCompleteAfterRebootUninstall => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਅਨਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ';
 	@override String get requestNeedsUserApproval => '1. ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ] ਵਿੱਚ Karing ਨੂੰ ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰਨ ਦੀ [ਇਜਾਜ਼ਤ] ਦਿਓ\n2. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਨੈੱਟਵਰਕ ਐਕਸਟੈਂਸ਼ਨ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ\n3. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਐਕਸਟੈਂਸ਼ਨਾਂ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ';
@@ -796,7 +796,7 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'ਅੰਦਰੂਨੀ ਗਲਤੀ:${p}';
 	@override String get logicOperation => 'ਲਾਜਿਕ ਕਾਰਵਾਈ';
 	@override String get share => 'ਸਾਂਝਾ ਕਰੋ';
-	@override String get candidateWord => 'ਉਮੀਦਵਾਰ ਸ਼ਬਦ';
+	@override String get candidateWord => 'ਸੰਭਾਵੀ ਸ਼ਬਦ';
 	@override String get keywordOrRegx => 'ਕੀਵਰਡ/ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ';
 	@override String get matchAttribute => 'ਮੇਲ ਵਿਸ਼ੇਸ਼ਤਾ';
 	@override String get importFromClipboard => 'ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਆਯਾਤ ਕਰੋ';
@@ -1262,9 +1262,9 @@ extension on TranslationsPa {
 			'meta.open' => 'ਖੋਲ੍ਹੋ',
 			'meta.close' => 'ਬੰਦ ਕਰੋ',
 			'meta.quit' => 'ਬਾਹਰ ਨਿਕਲੋ',
-			'meta.add' => 'ਸ਼ਾਮਲ ਕਰੋ',
-			'meta.addSuccess' => 'ਸਫਲਤਾਪੂਰਵਕ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ',
-			'meta.addFailed' => ({required Object p}) => 'ਸ਼ਾਮਲ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ:${p}',
+			'meta.add' => 'ਜੋੜੋ',
+			'meta.addSuccess' => 'ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ',
+			'meta.addFailed' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ:${p}',
 			'meta.remove' => 'ਹਟਾਓ',
 			'meta.removeConfirm' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?',
 			'meta.removed' => 'ਮਿਟਾਇਆ ਗਿਆ',
@@ -1301,7 +1301,7 @@ extension on TranslationsPa {
 			'meta.minutes' => 'ਮਿੰਟ',
 			'meta.seconds' => 'ਸਕਿੰਟ',
 			'meta.milliseconds' => 'ਮਿਲੀਸਕਿੰਟ',
-			'meta.tolerance' => 'ਸਹਿਣਸ਼ੀਲਤਾ',
+			'meta.tolerance' => 'ਟੌਲਰੈਂਸ',
 			'meta.dateTimePeriod' => 'ਸਮਾਂ ਅਵਧੀ',
 			'meta.protocol' => 'ਪ੍ਰੋਟੋਕੋਲ',
 			'meta.search' => 'ਖੋਜੋ',
@@ -1357,7 +1357,7 @@ extension on TranslationsPa {
 			'meta.url' => 'URL',
 			'meta.urlInvalid' => 'ਅਵੈਧ URL',
 			'meta.urlCannotEmpty' => 'ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
-			'meta.urlTooLong' => 'URL ਬਹੁਤ ਲੰਬਾ ਹੈ (>8182)',
+			'meta.urlTooLong' => 'URL ਬਹੁਤ ਲੰਮਾ ਹੈ (>8182)',
 			'meta.copyUrl' => 'ਲਿੰਕ ਕਾਪੀ ਕਰੋ',
 			'meta.openUrl' => 'ਲਿੰਕ ਖੋਲ੍ਹੋ',
 			'meta.shareUrl' => 'ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ',
@@ -1436,7 +1436,7 @@ extension on TranslationsPa {
 			'meta.notice' => 'ਸੂਚਨਾ',
 			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'ਕਾਰਵਾਈ:${p}\nਕਾਰਨ:${p1}',
 			'meta.sort' => 'ਮੁੜ-ਕ੍ਰਮਬੱਧ ਕਰੋ',
-			'meta.novice' => 'ਨਵੇਂ ਵਰਤੋਂਕਾਰ ਮੋਡ',
+			'meta.novice' => 'ਨੌਸਿਖੀਆ ਮੋਡ',
 			'meta.willCompleteAfterRebootInstall' => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ',
 			'meta.willCompleteAfterRebootUninstall' => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਅਨਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ',
 			'meta.requestNeedsUserApproval' => '1. ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ] ਵਿੱਚ Karing ਨੂੰ ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰਨ ਦੀ [ਇਜਾਜ਼ਤ] ਦਿਓ\n2. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਨੈੱਟਵਰਕ ਐਕਸਟੈਂਸ਼ਨ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ\n3. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਐਕਸਟੈਂਸ਼ਨਾਂ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ',
@@ -1446,7 +1446,7 @@ extension on TranslationsPa {
 			'meta.innerError' => ({required Object p}) => 'ਅੰਦਰੂਨੀ ਗਲਤੀ:${p}',
 			'meta.logicOperation' => 'ਲਾਜਿਕ ਕਾਰਵਾਈ',
 			'meta.share' => 'ਸਾਂਝਾ ਕਰੋ',
-			'meta.candidateWord' => 'ਉਮੀਦਵਾਰ ਸ਼ਬਦ',
+			'meta.candidateWord' => 'ਸੰਭਾਵੀ ਸ਼ਬਦ',
 			'meta.keywordOrRegx' => 'ਕੀਵਰਡ/ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ',
 			'meta.matchAttribute' => 'ਮੇਲ ਵਿਸ਼ੇਸ਼ਤਾ',
 			'meta.importFromClipboard' => 'ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਆਯਾਤ ਕਰੋ',

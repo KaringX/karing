@@ -328,7 +328,7 @@ class _Translations$NetConnectionsScreen$sv implements Translations$NetConnectio
 	// Translations
 	@override String get copyAsCSV => 'Kopierat till CSV-format';
 	@override String get selectType => 'Välj omledningstyp';
-	@override String get loopbackWarning => 'Ett nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern';
+	@override String get loopbackWarning => 'En nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern';
 }
 
 // Path: PerAppAndroidScreen
@@ -417,7 +417,7 @@ class _Translations$SettingsScreen$sv implements Translations$SettingsScreen$en 
 	@override String get dnsTypeResolverTips => 'Domännamnsupplösning för [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'Ställ in server automatiskt';
 	@override String get dnsResetServer => 'Återställ server';
-	@override String get dnsEnableStaticIPForResolver => 'Föredrar statisk IP-lösning';
+	@override String get dnsEnableStaticIPForResolver => 'Föredra statisk IP-upplösning';
 	@override String get dnsEnableStaticIPForResolverTips => 'Effektivt förhindra att DNS-servern själv blir förorenad under upplösningen';
 	@override String get inboundDomainResolve => 'Lös inkommande domännamn';
 	@override String get privateDirect => 'Direktanslutning till privat nätverk';
@@ -624,8 +624,8 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get tips => 'Info';
 	@override String get selectAll => 'Markera alla';
 	@override String get copy => 'Kopiera';
-	@override String get paste => 'Klistra';
-	@override String get cut => 'Skära';
+	@override String get paste => 'Klistra in';
+	@override String get cut => 'Klipp ut';
 	@override String get save => 'Spara';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Avbryt';
@@ -706,7 +706,7 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get dns => 'DNS';
 	@override String get url => 'URL';
 	@override String get urlInvalid => 'Ogiltig URL';
-	@override String get urlCannotEmpty => 'Länk får inte vara tomt';
+	@override String get urlCannotEmpty => 'Länk får inte vara tom';
 	@override String get urlTooLong => 'URL är för lång (>8182)';
 	@override String get copyUrl => 'Kopiera länk';
 	@override String get openUrl => 'Öppna länk';
@@ -850,7 +850,7 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get profileExists => 'Profilen finns redan, lägg inte till den flera gånger';
 	@override String get profileUrlOrContent => 'Profillänk/Innehåll';
 	@override String get profileUrlOrContentHit => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)';
-	@override String get profileUrlOrContentCannotEmpty => 'Profillänk får inte vara tomt';
+	@override String get profileUrlOrContentCannotEmpty => 'Profillänk får inte vara tom';
 	@override String profileAddFailedFormatException({required Object p}) => 'Formatet är felaktigt, korrigera det och försök lägga till igen:${p}';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Misslyckades med att lägga till: ${p}, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Misslyckades med att lägga till: ${p}, slå på proxyn eller ändra den aktuella proxynoden och försök igen';
@@ -1067,7 +1067,7 @@ extension on TranslationsSv {
 			'NetConnectionsFilterScreen.chain' => 'Utgående',
 			'NetConnectionsScreen.copyAsCSV' => 'Kopierat till CSV-format',
 			'NetConnectionsScreen.selectType' => 'Välj omledningstyp',
-			'NetConnectionsScreen.loopbackWarning' => 'Ett nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern',
+			'NetConnectionsScreen.loopbackWarning' => 'En nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern',
 			'PerAppAndroidScreen.title' => 'Proxy per app',
 			'PerAppAndroidScreen.whiteListMode' => 'Whitelist-läge',
 			'PerAppAndroidScreen.whiteListModeTip' => 'När aktiverat: endast de markerade apparna använder proxy; när inte aktiverat: endast de omarkerade apparna använder proxy',
@@ -1120,7 +1120,7 @@ extension on TranslationsSv {
 			'SettingsScreen.dnsTypeResolverTips' => 'Domännamnsupplösning för [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'Ställ in server automatiskt',
 			'SettingsScreen.dnsResetServer' => 'Återställ server',
-			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Föredrar statisk IP-lösning',
+			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Föredra statisk IP-upplösning',
 			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Effektivt förhindra att DNS-servern själv blir förorenad under upplösningen',
 			'SettingsScreen.inboundDomainResolve' => 'Lös inkommande domännamn',
 			'SettingsScreen.privateDirect' => 'Direktanslutning till privat nätverk',
@@ -1274,8 +1274,8 @@ extension on TranslationsSv {
 			'meta.tips' => 'Info',
 			'meta.selectAll' => 'Markera alla',
 			'meta.copy' => 'Kopiera',
-			'meta.paste' => 'Klistra',
-			'meta.cut' => 'Skära',
+			'meta.paste' => 'Klistra in',
+			'meta.cut' => 'Klipp ut',
 			'meta.save' => 'Spara',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Avbryt',
@@ -1356,7 +1356,7 @@ extension on TranslationsSv {
 			'meta.dns' => 'DNS',
 			'meta.url' => 'URL',
 			'meta.urlInvalid' => 'Ogiltig URL',
-			'meta.urlCannotEmpty' => 'Länk får inte vara tomt',
+			'meta.urlCannotEmpty' => 'Länk får inte vara tom',
 			'meta.urlTooLong' => 'URL är för lång (>8182)',
 			'meta.copyUrl' => 'Kopiera länk',
 			'meta.openUrl' => 'Öppna länk',
@@ -1502,7 +1502,7 @@ extension on TranslationsSv {
 		} ?? switch (path) {
 			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',
 			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',
-			'meta.profileUrlOrContentCannotEmpty' => 'Profillänk får inte vara tomt',
+			'meta.profileUrlOrContentCannotEmpty' => 'Profillänk får inte vara tom',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Formatet är felaktigt, korrigera det och försök lägga till igen:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Misslyckades med att lägga till: ${p}, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Misslyckades med att lägga till: ${p}, slå på proxyn eller ändra den aktuella proxynoden och försök igen',

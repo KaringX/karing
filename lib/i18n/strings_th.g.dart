@@ -77,8 +77,8 @@ class TranslationsTh with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$reloadReason$th reloadReason = _Translations$reloadReason$th._(_root);
 	@override late final _Translations$theme$th theme = _Translations$theme$th._(_root);
 	@override String get downloadProxyStrategy => 'ช่องทางดาวน์โหลด';
-	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: เชื่อมต่อกับเซิร์ฟเวอร์ DNS ผ่านเซิร์ฟเวอร์พร็อกซีเพื่อแก้ไขชื่อโดเมน\n[${_root.dnsProxyResolveMode.direct}]: เชื่อมต่อโดยตรงกับเซิร์ฟเวอร์ DNS เพื่อแก้ไขชื่อโดเมน\n[${_root.dnsProxyResolveMode.fakeip}]: เซิร์ฟเวอร์พร็อกซีแก้ไขชื่อโดเมนแทนคุณ หากคุณตัดการเชื่อมต่อ VPN แอปของคุณอาจต้องเริ่มต้นใหม่ มีผลเฉพาะ [TUN] การรับส่งข้อมูลขาเข้า';
-	@override String get routeFinal => 'ขั้นสุดท้าย';
+	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: เชื่อมต่อกับเซิร์ฟเวอร์ DNS ผ่านเซิร์ฟเวอร์พร็อกซีเพื่อแปลงชื่อโดเมน\n[${_root.dnsProxyResolveMode.direct}]: เชื่อมต่อโดยตรงกับเซิร์ฟเวอร์ DNS เพื่อแปลงชื่อโดเมน\n[${_root.dnsProxyResolveMode.fakeip}]: เซิร์ฟเวอร์พร็อกซีแปลงชื่อโดเมนแทนคุณ หากคุณตัดการเชื่อมต่อ VPN แอปของคุณอาจต้องเริ่มต้นใหม่ มีผลเฉพาะ [TUN] การรับส่งข้อมูลขาเข้า';
+	@override String get routeFinal => 'final';
 	@override String get protocolSniff => 'Protocol Sniff';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'โปรดใช้ [${p}]';
 	@override String get turnOffPrivateDirect => 'โปรดเปิดใช้ [การเชื่อมต่อเครือข่ายส่วนตัวโดยตรง] ก่อน';
@@ -96,9 +96,9 @@ class TranslationsTh with BaseTranslations<AppLocale, Translations> implements T
 	@override String fileNotExistReinstall({required Object p}) => 'ไฟล์ที่หายไป [${p}] โปรดติดตั้งใหม่';
 	@override String get noNetworkConnect => 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต';
 	@override String get sudoPassword => 'รหัสผ่าน sudo (จำเป็นสำหรับโหมด TUN)';
-	@override String get turnOffNetworkBeforeInstall => 'ขอแนะนำให้เปลี่ยนไปเป็น [Airplane Mode] ก่อนติดตั้งอัปเดต';
-	@override String get latencyTestResolveIP => 'เมื่อตรวจสอบด้วยตนเอง ให้แก้ IP เอาท์เล็ต';
-	@override String get latencyTestConcurrency => 'ความพร้อมใช้งานพร้อมกัน';
+	@override String get turnOffNetworkBeforeInstall => 'ขอแนะนำให้เปลี่ยนเป็น [โหมดเครื่องบิน] ก่อนติดตั้งอัปเดต';
+	@override String get latencyTestResolveIP => 'เมื่อตรวจสอบด้วยตนเอง ให้แปลง IP ขาออก';
+	@override String get latencyTestConcurrency => 'การทำงานพร้อมกัน';
 	@override String get edgeRuntimeNotInstalled => 'อุปกรณ์ปัจจุบันยังไม่ได้ติดตั้งรันไทม์ Edge WebView2 ดังนั้นหน้าจึงไม่สามารถแสดงผลได้ โปรดดาวน์โหลดและติดตั้ง Edge WebView2 runtime (x64) รีสตาร์ทแอปและลองใหม่';
 	@override Map<String, String> get locales => {
 		'en': 'English',
@@ -139,11 +139,11 @@ class _Translations$AboutScreen$th implements Translations$AboutScreen$en {
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => 'ลิงก์การติดตั้ง';
+	@override String get installRefer => 'แหล่งที่มาของการติดตั้ง';
 	@override String get installTime => 'เวลาติดตั้ง';
 	@override String get versionChannel => 'ช่องอัปเดตอัตโนมัติ';
 	@override String get checkByProxy => 'ตรวจสอบอัปเดตผ่านโหนดพร็อกซีปัจจุบันเท่านั้น';
-	@override String get autoDownloadPkg => 'ดาวน์โหลดแพ็คเก็จอัปเดตอัตโนมัติ';
+	@override String get autoDownloadPkg => 'ดาวน์โหลดแพ็กเกจอัปเดตอัตโนมัติ';
 	@override String get disableAppImproveData => 'ข้อมูลการปรับปรุงแอปพลิเคชัน';
 	@override String get disableUAReportTip => 'การเปิดใช้ [${_root.AboutScreen.disableAppImproveData}] ช่วยให้เราปรับปรุงความเสถียรและการใช้งานของผลิตภัณฑ์ เราไม่เก็บข้อมูลส่วนตัว การปิดใช้งานจะป้องกันแอปจากการเก็บข้อมูลใดๆ';
 	@override String get devOptions => 'ตัวเลือกนักพัฒนา';
@@ -283,7 +283,7 @@ class _Translations$NetCheckScreen$th implements Translations$NetCheckScreen$en 
 
 	// Translations
 	@override String get title => 'ตรวจสอบเครือข่าย';
-	@override String get warn => 'หมายเหตุ: เนื่องจากอิทธิพลของสภาพแวดล้อมเครือข่ายและกฎการเปลี่ยนเส้นทาง ผลการทดสอบไม่เทียบเท่าอย่างสมบูรณ์';
+	@override String get warn => 'หมายเหตุ: เนื่องจากอิทธิพลของสภาพแวดล้อมเครือข่ายและกฎการเปลี่ยนเส้นทาง ผลการทดสอบจึงอาจไม่เทียบเท่ากับผลลัพธ์จริงอย่างสมบูรณ์';
 	@override String get invalidDomain => 'ชื่อโดเมนไม่ถูกต้อง';
 	@override String get connectivity => 'การเชื่อมต่อเครือข่าย';
 	@override String connectivityTestIpv4AllFailed({required Object p}) => 'การทดสอบการเชื่อมต่อ Ipv4 [${p}] ล้มเหลวทั้งหมด';
@@ -340,7 +340,7 @@ class _Translations$PerAppAndroidScreen$th implements Translations$PerAppAndroid
 	// Translations
 	@override String get title => 'พร็อกซีต่อแอป';
 	@override String get whiteListMode => 'โหมดรายการอนุญาต';
-	@override String get whiteListModeTip => 'เมื่อเปิดใช้งาน: เฉพาะแอปที่ได้ตรวจสอบเท่านั้นจะใช้พร็อกซี เมื่อไม่เปิดใช้งาน: เฉพาะแอปที่ไม่ได้ตรวจสอบเท่านั้นจะใช้พร็อกซี';
+	@override String get whiteListModeTip => 'เมื่อเปิดใช้งาน: เฉพาะแอปที่เลือกเท่านั้นที่จะใช้พร็อกซี เมื่อไม่เปิดใช้งาน: เฉพาะแอปที่ไม่ได้เลือกเท่านั้นที่จะใช้พร็อกซี';
 }
 
 // Path: RegionSettingsScreen
@@ -401,7 +401,7 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get tunAllowBypassHttpProxy => 'อนุญาตให้ข้าม HTTP proxy';
 	@override String get tunAllowBypassHttpProxyDomain => 'โดเมนที่อนุญาตให้ข้าม HTTP proxy';
 	@override String get dnsEnableRule => 'เปิดใช้งานกฎการเปลี่ยนเส้นทาง DNS';
-	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] ช่องสัญญาณแก้ไข';
+	@override String get dnsEnableProxyResolveMode => 'ช่องทางการแปลงชื่อโดเมน [${_root.meta.trafficProxy}]';
 	@override String get dnsEnableClientSubnet => '[${_root.meta.trafficDirect}] เปิดใช้งาน ECS';
 	@override String get dnsTestDomain => 'โดเมนทดสอบ';
 	@override String get dnsTestDomainInvalid => 'โดเมนไม่ถูกต้อง';
@@ -409,21 +409,21 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
 	@override String get dnsTypeResolver => 'เซิร์ฟเวอร์ DNS';
-	@override String get dnsEnableRuleTips => 'หลังจากเปิดใช้งาน ชื่อโดเมนจะเลือกเซิร์ฟเวอร์ DNS ที่ตรงกันเพื่อแก้ไขตามกฎการเปลี่ยนเส้นทาง';
+	@override String get dnsEnableRuleTips => 'หลังจากเปิดใช้งาน ชื่อโดเมนจะเลือกเซิร์ฟเวอร์ DNS ที่ตรงกันเพื่อแปลงตามกฎการเปลี่ยนเส้นทาง';
 	@override String get dnsEnableFakeIpTips => 'หลังจากเปิดใช้งาน FakeIP หากคุณตัดการเชื่อมต่อจาก VPN แอปของคุณอาจต้องเริ่มต้นใหม่ คุณสมบัตินี้จำเป็นต้อง [เปิดใช้งานโหมด TUN]';
-	@override String get dnsTypeOutboundTips => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeOutbound}]';
-	@override String get dnsTypeDirectTips => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.meta.trafficDirect}]';
-	@override String get dnsTypeProxyTips => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.meta.trafficProxy}]';
-	@override String get dnsTypeResolverTips => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeResolver}]';
+	@override String get dnsTypeOutboundTips => 'การแปลงชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeOutbound}]';
+	@override String get dnsTypeDirectTips => 'การแปลงชื่อโดเมนสำหรับ [${_root.meta.trafficDirect}]';
+	@override String get dnsTypeProxyTips => 'การแปลงชื่อโดเมนสำหรับ [${_root.meta.trafficProxy}]';
+	@override String get dnsTypeResolverTips => 'การแปลงชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'ตั้งค่าเซิร์ฟเวอร์อัตโนมัติ';
 	@override String get dnsResetServer => 'รีเซ็ตเซิร์ฟเวอร์';
-	@override String get dnsEnableStaticIPForResolver => 'ส่วนแบบสถิตสำหรับ IP';
-	@override String get dnsEnableStaticIPForResolverTips => 'ป้องกันเซิร์ฟเวอร์ DNS เองจากการปนเปื้อนในระหว่างการแก้ไข';
-	@override String get inboundDomainResolve => 'แก้ไขชื่อโดเมนขาเข้า';
+	@override String get dnsEnableStaticIPForResolver => 'ให้ความสำคัญกับการแปลงเป็น IP คงที่';
+	@override String get dnsEnableStaticIPForResolverTips => 'ป้องกันเซิร์ฟเวอร์ DNS เองจากการปนเปื้อนในระหว่างการแปลงชื่อโดเมน';
+	@override String get inboundDomainResolve => 'แปลงชื่อโดเมนขาเข้า';
 	@override String get privateDirect => 'การเชื่อมต่อเครือข่ายส่วนตัวโดยตรง';
-	@override String inboundDomainResolveTips({required Object p}) => 'ชื่อโดเมนบางชื่อที่ไม่มีกฎการเปลี่ยนเส้นทางที่กำหนดค่าไว้จำเป็นต้องแก้ไขก่อนจึงจะสามารถโจมตีกฎการเปลี่ยนเส้นทางที่ใช้ IP ได้ คุณสมบัตินี้ส่งผลกระทบต่อคำขอขาเข้าไปยังพอร์ตพร็อกซี [${p}]';
+	@override String inboundDomainResolveTips({required Object p}) => 'ชื่อโดเมนบางชื่อที่ไม่ได้กำหนดกฎการเปลี่ยนเส้นทางไว้จำเป็นต้องแปลงเป็น IP ก่อนจึงจะตรงกับกฎการเปลี่ยนเส้นทางตาม IP ได้ คุณสมบัตินี้ส่งผลต่อคำขอขาเข้าไปยังพอร์ตพร็อกซี [${p}]';
 	@override String get useRomoteRes => 'ใช้ทรัพยากรระยะไกล';
-	@override String get autoAppendRegion => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ';
+	@override String get autoAppendRegion => 'แนบกฎพื้นฐานโดยอัตโนมัติ';
 	@override String get autoSelect => 'เลือกอัตโนมัติ';
 	@override String get tailscaleCreateConfirm => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'ละเว้น [Front/Chain] เซิร์ฟเวอร์พร็อกซี';
@@ -497,7 +497,7 @@ class _Translations$SettingsScreen$th implements Translations$SettingsScreen$en 
 	@override String get tuni4Address => 'ที่อยู่ IP';
 	@override String get tunModeTips => 'โหมด TUN จะเข้าครอบครองปริมาณการใช้ข้อมูลทั้งหมดของระบบ [ในโหมดนี้ คุณสามารถปล่อยให้พร็อกซีของระบบไม่เปิดใช้งาน]';
 	@override String get needRunAsAdmin => 'ฟีเจอร์นี้ต้องการสิทธิ์ผู้ดูแลระบบ โปรดรีสตาร์ทแอปพลิเคชันเป็นผู้ดูแลระบบ';
-	@override String get tunStack => 'แล้งเข้า';
+	@override String get tunStack => 'Stack';
 	@override String get tunHijackTips => 'หลังจากปิด คำขอ DNS จาก TUN จะถูกส่งต่อโดยตรงไปยังเซิร์ฟเวอร์ DNS ที่ตรงกัน';
 	@override String get launchAtStartup => 'เปิดใช้งานเมื่อเริ่มต้น';
 	@override String get quitWhenSwitchSystemUser => 'ออกจากแอปเมื่อสลับผู้ใช้ระบบ';
@@ -607,8 +607,8 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get include => 'รวม';
 	@override String get exclude => 'ยกเว้น';
 	@override String get all => 'ทั้งหมด';
-	@override String get prefer => 'ตั้งค่าที่ต้องการ';
-	@override String get only => 'เพียงอย่างไร';
+	@override String get prefer => 'เน้น';
+	@override String get only => 'เฉพาะ';
 	@override String get open => 'เปิด';
 	@override String get close => 'ปิด';
 	@override String get quit => 'ออก';
@@ -651,7 +651,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get minutes => 'นาที';
 	@override String get seconds => 'วินาที';
 	@override String get milliseconds => 'มิลลิวินาที';
-	@override String get tolerance => 'ความอดทน';
+	@override String get tolerance => 'ค่าเผื่อความคลาดเคลื่อน';
 	@override String get dateTimePeriod => 'ช่วงเวลา';
 	@override String get protocol => 'โปรโตคอล';
 	@override String get search => 'ค้นหา';
@@ -667,7 +667,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get connected => 'เชื่อมต่อแล้ว';
 	@override String get disconnected => 'ตัดการเชื่อมต่อแล้ว';
 	@override String get connecting => 'กำลังเชื่อมต่อ';
-	@override String get connectTimeout => 'ไม่สามารถเชื่อมต่อได้';
+	@override String get connectTimeout => 'หมดเวลาการเชื่อมต่อ';
 	@override String get timeout => 'หมดเวลา';
 	@override String get timeoutDuration => 'ระยะเวลาหมดเวลา';
 	@override String get runDuration => 'ระยะเวลาการทำงาน';
@@ -685,7 +685,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String updateFailed({required Object p}) => 'อัปเดตล้มเหลว:${p}';
 	@override String get samplingUnit => 'หน่วยเวลาการสุ่มตัวอย่าง';
 	@override String get queryResultCount => 'จำนวนผลการค้นหา';
-	@override String queryLimit({required Object p}) => 'แสดงข้อมูล ${p} อย่างไรก็ตาม';
+	@override String queryLimit({required Object p}) => 'แสดงข้อมูลสูงสุด ${p} รายการ';
 	@override String get none => 'ไม่มี';
 	@override String get start => 'เริ่ม';
 	@override String get pause => 'หยุดชั่วคราว';
@@ -724,7 +724,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'พอร์ต';
 	@override String get portRange => 'ช่วงพอร์ต';
-	@override String get appPackage => 'ID แพ็คเก็จแอป';
+	@override String get appPackage => 'ID แพ็กเกจแอป';
 	@override String get processName => 'ชื่อกระบวนการ';
 	@override String get processPath => 'เส้นทางกระบวนการ';
 	@override String get processDir => 'ไดเรกทอรีกระบวนการ';
@@ -732,8 +732,8 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get percentage => 'เปอร์เซ็นต์';
 	@override String get statistics => 'สถิติ';
 	@override String get statisticsAndAnalysis => 'สถิติและการวิเคราะห์';
-	@override String get statisticsDataDesensitize => 'การปลอมตัวข้อมูล';
-	@override String get statisticsDataDesensitizeTips => 'ID กระบวนการ/แพ็คเก็จ/ชื่อโดเมนเป้าหมาย/IP เป้าหมาย เป็นต้น จะถูกแทนที่ด้วย * และถูกบันทึกหลังการปลอมตัว';
+	@override String get statisticsDataDesensitize => 'การปกปิดข้อมูล';
+	@override String get statisticsDataDesensitizeTips => 'กระบวนการ/ID แพ็กเกจ/ชื่อโดเมนเป้าหมาย/IP เป้าหมาย เป็นต้น จะถูกแทนที่ด้วย * และบันทึกหลังการปกปิดข้อมูล';
 	@override String get records => 'บันทึก';
 	@override String get requestRecords => 'บันทึกคำขอ';
 	@override String get netInterfaces => 'อินเทอร์เฟซเครือข่าย';
@@ -747,7 +747,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get trafficStatistics => 'สถิติการรับส่งข้อมูล';
 	@override String get traffic => 'ปริมาณการใช้ข้อมูล';
 	@override String get trafficTotal => 'ปริมาณการใช้ข้อมูลทั้งหมด';
-	@override String get trafficProxy => 'พร็อกซีการรับส่งข้อมูล';
+	@override String get trafficProxy => 'ทราฟฟิกพร็อกซี';
 	@override String get trafficDirect => 'ปริมาณการใช้ข้อมูลโดยตรง';
 	@override String get website => 'เว็บไซต์';
 	@override String get memory => 'หน่วยความจำ';
@@ -790,14 +790,14 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get willCompleteAfterRebootInstall => 'โปรดรีสตาร์ทอุปกรณ์ของคุณเพื่อให้การติดตั้งส่วนขยายระบบสำเร็จ';
 	@override String get willCompleteAfterRebootUninstall => 'โปรดรีสตาร์ทอุปกรณ์ของคุณเพื่อให้การถอนการติดตั้งส่วนขยายของระบบสำเร็จ';
 	@override String get requestNeedsUserApproval => '1. กรุณา[อนุญาต] Karing ติดตั้งส่วนขยายระบบใน[การตั้งค่าระบบ]-[ความเป็นส่วนตัวและความปลอดภัย]\n2. [การตั้งค่าระบบ]-[ทั่วไป]-[รายการเข้าสู่ระบบและส่วนขยาย]-[ส่วนขยายเครือข่าย] เปิดใช้งาน [karingServiceSE]\nเชื่อมต่อใหม่หลังจากเสร็จสิ้น\n3. [การตั้งค่าระบบ]-[ทั่วไป]-[รายการเข้าสู่ระบบและส่วนขยาย]-[ส่วนขยาย] เปิดใช้งาน [karingServiceSE]\nเชื่อมต่อใหม่หลังจากเสร็จสิ้น';
-	@override String get FullDiskAccessPermissionRequired => 'โปรดเปิดใช้งานสิทธิ์ [karingServiceSE] ใน [System Settings]-[Privacy and Security]-[Full Disk Access Permission] และเชื่อมต่อใหม่';
+	@override String get FullDiskAccessPermissionRequired => 'โปรดเปิดใช้งานสิทธิ์ [karingServiceSE] ใน [การตั้งค่าระบบ]-[ความเป็นส่วนตัวและความปลอดภัย]-[สิทธิ์การเข้าถึงดิสก์ทั้งหมด] และเชื่อมต่อใหม่';
 	@override String get tvMode => 'โหมด TV';
 	@override String get recommended => 'แนะนำ';
 	@override String innerError({required Object p}) => 'ข้อผิดพลาดภายใน:${p}';
 	@override String get logicOperation => 'การดำเนินการเชิงตรรกะ';
 	@override String get share => 'แบ่งปัน';
-	@override String get candidateWord => 'คำผู้สมัคร';
-	@override String get keywordOrRegx => 'คำหลัก/ปกติ';
+	@override String get candidateWord => 'คำแนะนำ';
+	@override String get keywordOrRegx => 'คำหลัก/Regex';
 	@override String get matchAttribute => 'แอตทริบิวต์การจับคู่';
 	@override String get importFromClipboard => 'นำเข้าจากคลิปบอร์ด';
 	@override String get exportToClipboard => 'ส่งออกไปยังคลิปบอร์ด';
@@ -807,7 +807,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get donate => 'บริจาค';
 	@override String get diversion => 'การเปลี่ยนเส้นทาง';
 	@override String get diversionRules => 'กฎการเปลี่ยนเส้นทาง';
-	@override String get diversionCustomGroup => 'กลุ่มปลี่ยนเส้นทางแบบกำหนดเอง';
+	@override String get diversionCustomGroup => 'กลุ่มเปลี่ยนเส้นทางแบบกำหนดเอง';
 	@override String get circularDependency => 'การพึ่งพาแบบวนซ้ำ';
 	@override String get urlTestCustomGroup => 'เลือกอัตโนมัติแบบกำหนดเอง';
 	@override String get urlTestCustomGroupPreProxyWarn => 'หมายเหตุ: หากตั้งค่า \'[${_root.SettingsScreen.frontProxy}]\' สำหรับ \'[${_root.meta.urlTestCustomGroup}]\' ฟังก์ชัน \'[${_root.SettingsScreen.chainProxy}]\' แบบเดิมจะใช้งานไม่ได้ และจะถูกยกเลิกในเวอร์ชันถัดไป';
@@ -884,8 +884,8 @@ class _Translations$permission$th implements Translations$permission$en {
 	@override String get camera => 'กล้อง';
 	@override String get screen => 'การบันทึกหน้าจอ';
 	@override String get appQuery => 'รับรายการแอปพลิเคชัน';
-	@override String request({required Object p}) => 'เปิดใช้งาน [${p}] สิทธิ์';
-	@override String requestNeed({required Object p}) => 'โปรดเปิดใช้งาน [${p}] สิทธิ์';
+	@override String request({required Object p}) => 'เปิดใช้งานสิทธิ์ [${p}]';
+	@override String requestNeed({required Object p}) => 'โปรดเปิดใช้งานสิทธิ์ [${p}]';
 }
 
 // Path: tls
@@ -915,7 +915,7 @@ class _Translations$outboundRuleMode$th implements Translations$outboundRuleMode
 	// Translations
 	@override String get currentSelected => 'เลือกปัจจุบัน';
 	@override String get urltest => 'เลือกอัตโนมัติ';
-	@override String get direct => 'ตรง';
+	@override String get direct => 'โดยตรง';
 	@override String get block => 'บล็อก';
 }
 
@@ -986,11 +986,11 @@ class _Translations$main$tray$th implements Translations$main$tray$en {
 extension on TranslationsTh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => 'ลิงก์การติดตั้ง',
+			'AboutScreen.installRefer' => 'แหล่งที่มาของการติดตั้ง',
 			'AboutScreen.installTime' => 'เวลาติดตั้ง',
 			'AboutScreen.versionChannel' => 'ช่องอัปเดตอัตโนมัติ',
 			'AboutScreen.checkByProxy' => 'ตรวจสอบอัปเดตผ่านโหนดพร็อกซีปัจจุบันเท่านั้น',
-			'AboutScreen.autoDownloadPkg' => 'ดาวน์โหลดแพ็คเก็จอัปเดตอัตโนมัติ',
+			'AboutScreen.autoDownloadPkg' => 'ดาวน์โหลดแพ็กเกจอัปเดตอัตโนมัติ',
 			'AboutScreen.disableAppImproveData' => 'ข้อมูลการปรับปรุงแอปพลิเคชัน',
 			'AboutScreen.disableUAReportTip' => 'การเปิดใช้ [${_root.AboutScreen.disableAppImproveData}] ช่วยให้เราปรับปรุงความเสถียรและการใช้งานของผลิตภัณฑ์ เราไม่เก็บข้อมูลส่วนตัว การปิดใช้งานจะป้องกันแอปจากการเก็บข้อมูลใดๆ',
 			'AboutScreen.devOptions' => 'ตัวเลือกนักพัฒนา',
@@ -1040,7 +1040,7 @@ extension on TranslationsTh {
 			'MyProfilesMergeScreen.profilesMergeSource' => 'โปรไฟล์ต้นทาง',
 			'MyProfilesMergeScreen.profilesMergeTips' => 'เคล็ดลับ: การเปลี่ยนเส้นทางของโปรไฟล์ต้นทางจะถูกยกเลิก',
 			'NetCheckScreen.title' => 'ตรวจสอบเครือข่าย',
-			'NetCheckScreen.warn' => 'หมายเหตุ: เนื่องจากอิทธิพลของสภาพแวดล้อมเครือข่ายและกฎการเปลี่ยนเส้นทาง ผลการทดสอบไม่เทียบเท่าอย่างสมบูรณ์',
+			'NetCheckScreen.warn' => 'หมายเหตุ: เนื่องจากอิทธิพลของสภาพแวดล้อมเครือข่ายและกฎการเปลี่ยนเส้นทาง ผลการทดสอบจึงอาจไม่เทียบเท่ากับผลลัพธ์จริงอย่างสมบูรณ์',
 			'NetCheckScreen.invalidDomain' => 'ชื่อโดเมนไม่ถูกต้อง',
 			'NetCheckScreen.connectivity' => 'การเชื่อมต่อเครือข่าย',
 			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'การทดสอบการเชื่อมต่อ Ipv4 [${p}] ล้มเหลวทั้งหมด',
@@ -1070,7 +1070,7 @@ extension on TranslationsTh {
 			'NetConnectionsScreen.loopbackWarning' => 'อาจเกิดลูปเครือข่าย โปรดตรวจสอบการตั้งค่าอะแดปเตอร์เครือข่าย',
 			'PerAppAndroidScreen.title' => 'พร็อกซีต่อแอป',
 			'PerAppAndroidScreen.whiteListMode' => 'โหมดรายการอนุญาต',
-			'PerAppAndroidScreen.whiteListModeTip' => 'เมื่อเปิดใช้งาน: เฉพาะแอปที่ได้ตรวจสอบเท่านั้นจะใช้พร็อกซี เมื่อไม่เปิดใช้งาน: เฉพาะแอปที่ไม่ได้ตรวจสอบเท่านั้นจะใช้พร็อกซี',
+			'PerAppAndroidScreen.whiteListModeTip' => 'เมื่อเปิดใช้งาน: เฉพาะแอปที่เลือกเท่านั้นที่จะใช้พร็อกซี เมื่อไม่เปิดใช้งาน: เฉพาะแอปที่ไม่ได้เลือกเท่านั้นที่จะใช้พร็อกซี',
 			'RegionSettingsScreen.title' => 'ประเทศหรือภูมิภาค',
 			'RegionSettingsScreen.Regions' => 'เคล็ดลับ: โปรดตั้งค่าประเทศหรือภูมิภาคปัจจุบันของคุณให้ถูกต้อง มิฉะนั้นอาจทำให้เกิดปัญหาการเปลี่ยนเส้นทางเครือข่าย',
 			'ServerSelectScreen.title' => 'เลือกเซิร์ฟเวอร์',
@@ -1104,7 +1104,7 @@ extension on TranslationsTh {
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'อนุญาตให้ข้าม HTTP proxy',
 			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'โดเมนที่อนุญาตให้ข้าม HTTP proxy',
 			'SettingsScreen.dnsEnableRule' => 'เปิดใช้งานกฎการเปลี่ยนเส้นทาง DNS',
-			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] ช่องสัญญาณแก้ไข',
+			'SettingsScreen.dnsEnableProxyResolveMode' => 'ช่องทางการแปลงชื่อโดเมน [${_root.meta.trafficProxy}]',
 			'SettingsScreen.dnsEnableClientSubnet' => '[${_root.meta.trafficDirect}] เปิดใช้งาน ECS',
 			'SettingsScreen.dnsTestDomain' => 'โดเมนทดสอบ',
 			'SettingsScreen.dnsTestDomainInvalid' => 'โดเมนไม่ถูกต้อง',
@@ -1112,21 +1112,21 @@ extension on TranslationsTh {
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
 			'SettingsScreen.dnsTypeResolver' => 'เซิร์ฟเวอร์ DNS',
-			'SettingsScreen.dnsEnableRuleTips' => 'หลังจากเปิดใช้งาน ชื่อโดเมนจะเลือกเซิร์ฟเวอร์ DNS ที่ตรงกันเพื่อแก้ไขตามกฎการเปลี่ยนเส้นทาง',
+			'SettingsScreen.dnsEnableRuleTips' => 'หลังจากเปิดใช้งาน ชื่อโดเมนจะเลือกเซิร์ฟเวอร์ DNS ที่ตรงกันเพื่อแปลงตามกฎการเปลี่ยนเส้นทาง',
 			'SettingsScreen.dnsEnableFakeIpTips' => 'หลังจากเปิดใช้งาน FakeIP หากคุณตัดการเชื่อมต่อจาก VPN แอปของคุณอาจต้องเริ่มต้นใหม่ คุณสมบัตินี้จำเป็นต้อง [เปิดใช้งานโหมด TUN]',
-			'SettingsScreen.dnsTypeOutboundTips' => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeOutbound}]',
-			'SettingsScreen.dnsTypeDirectTips' => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.meta.trafficDirect}]',
-			'SettingsScreen.dnsTypeProxyTips' => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.meta.trafficProxy}]',
-			'SettingsScreen.dnsTypeResolverTips' => 'การแก้ไขชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeResolver}]',
+			'SettingsScreen.dnsTypeOutboundTips' => 'การแปลงชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeOutbound}]',
+			'SettingsScreen.dnsTypeDirectTips' => 'การแปลงชื่อโดเมนสำหรับ [${_root.meta.trafficDirect}]',
+			'SettingsScreen.dnsTypeProxyTips' => 'การแปลงชื่อโดเมนสำหรับ [${_root.meta.trafficProxy}]',
+			'SettingsScreen.dnsTypeResolverTips' => 'การแปลงชื่อโดเมนสำหรับ [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'ตั้งค่าเซิร์ฟเวอร์อัตโนมัติ',
 			'SettingsScreen.dnsResetServer' => 'รีเซ็ตเซิร์ฟเวอร์',
-			'SettingsScreen.dnsEnableStaticIPForResolver' => 'ส่วนแบบสถิตสำหรับ IP',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'ป้องกันเซิร์ฟเวอร์ DNS เองจากการปนเปื้อนในระหว่างการแก้ไข',
-			'SettingsScreen.inboundDomainResolve' => 'แก้ไขชื่อโดเมนขาเข้า',
+			'SettingsScreen.dnsEnableStaticIPForResolver' => 'ให้ความสำคัญกับการแปลงเป็น IP คงที่',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'ป้องกันเซิร์ฟเวอร์ DNS เองจากการปนเปื้อนในระหว่างการแปลงชื่อโดเมน',
+			'SettingsScreen.inboundDomainResolve' => 'แปลงชื่อโดเมนขาเข้า',
 			'SettingsScreen.privateDirect' => 'การเชื่อมต่อเครือข่ายส่วนตัวโดยตรง',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'ชื่อโดเมนบางชื่อที่ไม่มีกฎการเปลี่ยนเส้นทางที่กำหนดค่าไว้จำเป็นต้องแก้ไขก่อนจึงจะสามารถโจมตีกฎการเปลี่ยนเส้นทางที่ใช้ IP ได้ คุณสมบัตินี้ส่งผลกระทบต่อคำขอขาเข้าไปยังพอร์ตพร็อกซี [${p}]',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'ชื่อโดเมนบางชื่อที่ไม่ได้กำหนดกฎการเปลี่ยนเส้นทางไว้จำเป็นต้องแปลงเป็น IP ก่อนจึงจะตรงกับกฎการเปลี่ยนเส้นทางตาม IP ได้ คุณสมบัตินี้ส่งผลต่อคำขอขาเข้าไปยังพอร์ตพร็อกซี [${p}]',
 			'SettingsScreen.useRomoteRes' => 'ใช้ทรัพยากรระยะไกล',
-			'SettingsScreen.autoAppendRegion' => 'อัปเปนด์กฎพื้นฐานโดยอัตโนมัติ',
+			'SettingsScreen.autoAppendRegion' => 'แนบกฎพื้นฐานโดยอัตโนมัติ',
 			'SettingsScreen.autoSelect' => 'เลือกอัตโนมัติ',
 			'SettingsScreen.tailscaleCreateConfirm' => 'สร้างการกำหนดค่า Tailscale หรือไม่\n\nการกำหนดค่า Tailscale ที่สร้างจะเพิ่มกฎเส้นทางโดยอัตโนมัติเมื่อเชื่อมต่อ VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'ละเว้น [Front/Chain] เซิร์ฟเวอร์พร็อกซี',
@@ -1200,7 +1200,7 @@ extension on TranslationsTh {
 			'SettingsScreen.tuni4Address' => 'ที่อยู่ IP',
 			'SettingsScreen.tunModeTips' => 'โหมด TUN จะเข้าครอบครองปริมาณการใช้ข้อมูลทั้งหมดของระบบ [ในโหมดนี้ คุณสามารถปล่อยให้พร็อกซีของระบบไม่เปิดใช้งาน]',
 			'SettingsScreen.needRunAsAdmin' => 'ฟีเจอร์นี้ต้องการสิทธิ์ผู้ดูแลระบบ โปรดรีสตาร์ทแอปพลิเคชันเป็นผู้ดูแลระบบ',
-			'SettingsScreen.tunStack' => 'แล้งเข้า',
+			'SettingsScreen.tunStack' => 'Stack',
 			'SettingsScreen.tunHijackTips' => 'หลังจากปิด คำขอ DNS จาก TUN จะถูกส่งต่อโดยตรงไปยังเซิร์ฟเวอร์ DNS ที่ตรงกัน',
 			'SettingsScreen.launchAtStartup' => 'เปิดใช้งานเมื่อเริ่มต้น',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'ออกจากแอปเมื่อสลับผู้ใช้ระบบ',
@@ -1257,8 +1257,8 @@ extension on TranslationsTh {
 			'meta.include' => 'รวม',
 			'meta.exclude' => 'ยกเว้น',
 			'meta.all' => 'ทั้งหมด',
-			'meta.prefer' => 'ตั้งค่าที่ต้องการ',
-			'meta.only' => 'เพียงอย่างไร',
+			'meta.prefer' => 'เน้น',
+			'meta.only' => 'เฉพาะ',
 			'meta.open' => 'เปิด',
 			'meta.close' => 'ปิด',
 			'meta.quit' => 'ออก',
@@ -1301,7 +1301,7 @@ extension on TranslationsTh {
 			'meta.minutes' => 'นาที',
 			'meta.seconds' => 'วินาที',
 			'meta.milliseconds' => 'มิลลิวินาที',
-			'meta.tolerance' => 'ความอดทน',
+			'meta.tolerance' => 'ค่าเผื่อความคลาดเคลื่อน',
 			'meta.dateTimePeriod' => 'ช่วงเวลา',
 			'meta.protocol' => 'โปรโตคอล',
 			'meta.search' => 'ค้นหา',
@@ -1317,7 +1317,7 @@ extension on TranslationsTh {
 			'meta.connected' => 'เชื่อมต่อแล้ว',
 			'meta.disconnected' => 'ตัดการเชื่อมต่อแล้ว',
 			'meta.connecting' => 'กำลังเชื่อมต่อ',
-			'meta.connectTimeout' => 'ไม่สามารถเชื่อมต่อได้',
+			'meta.connectTimeout' => 'หมดเวลาการเชื่อมต่อ',
 			'meta.timeout' => 'หมดเวลา',
 			'meta.timeoutDuration' => 'ระยะเวลาหมดเวลา',
 			'meta.runDuration' => 'ระยะเวลาการทำงาน',
@@ -1335,7 +1335,7 @@ extension on TranslationsTh {
 			'meta.updateFailed' => ({required Object p}) => 'อัปเดตล้มเหลว:${p}',
 			'meta.samplingUnit' => 'หน่วยเวลาการสุ่มตัวอย่าง',
 			'meta.queryResultCount' => 'จำนวนผลการค้นหา',
-			'meta.queryLimit' => ({required Object p}) => 'แสดงข้อมูล ${p} อย่างไรก็ตาม',
+			'meta.queryLimit' => ({required Object p}) => 'แสดงข้อมูลสูงสุด ${p} รายการ',
 			'meta.none' => 'ไม่มี',
 			'meta.start' => 'เริ่ม',
 			'meta.pause' => 'หยุดชั่วคราว',
@@ -1374,7 +1374,7 @@ extension on TranslationsTh {
 			'meta.ip' => 'IP',
 			'meta.port' => 'พอร์ต',
 			'meta.portRange' => 'ช่วงพอร์ต',
-			'meta.appPackage' => 'ID แพ็คเก็จแอป',
+			'meta.appPackage' => 'ID แพ็กเกจแอป',
 			'meta.processName' => 'ชื่อกระบวนการ',
 			'meta.processPath' => 'เส้นทางกระบวนการ',
 			'meta.processDir' => 'ไดเรกทอรีกระบวนการ',
@@ -1382,8 +1382,8 @@ extension on TranslationsTh {
 			'meta.percentage' => 'เปอร์เซ็นต์',
 			'meta.statistics' => 'สถิติ',
 			'meta.statisticsAndAnalysis' => 'สถิติและการวิเคราะห์',
-			'meta.statisticsDataDesensitize' => 'การปลอมตัวข้อมูล',
-			'meta.statisticsDataDesensitizeTips' => 'ID กระบวนการ/แพ็คเก็จ/ชื่อโดเมนเป้าหมาย/IP เป้าหมาย เป็นต้น จะถูกแทนที่ด้วย * และถูกบันทึกหลังการปลอมตัว',
+			'meta.statisticsDataDesensitize' => 'การปกปิดข้อมูล',
+			'meta.statisticsDataDesensitizeTips' => 'กระบวนการ/ID แพ็กเกจ/ชื่อโดเมนเป้าหมาย/IP เป้าหมาย เป็นต้น จะถูกแทนที่ด้วย * และบันทึกหลังการปกปิดข้อมูล',
 			'meta.records' => 'บันทึก',
 			'meta.requestRecords' => 'บันทึกคำขอ',
 			'meta.netInterfaces' => 'อินเทอร์เฟซเครือข่าย',
@@ -1397,7 +1397,7 @@ extension on TranslationsTh {
 			'meta.trafficStatistics' => 'สถิติการรับส่งข้อมูล',
 			'meta.traffic' => 'ปริมาณการใช้ข้อมูล',
 			'meta.trafficTotal' => 'ปริมาณการใช้ข้อมูลทั้งหมด',
-			'meta.trafficProxy' => 'พร็อกซีการรับส่งข้อมูล',
+			'meta.trafficProxy' => 'ทราฟฟิกพร็อกซี',
 			'meta.trafficDirect' => 'ปริมาณการใช้ข้อมูลโดยตรง',
 			'meta.website' => 'เว็บไซต์',
 			'meta.memory' => 'หน่วยความจำ',
@@ -1440,14 +1440,14 @@ extension on TranslationsTh {
 			'meta.willCompleteAfterRebootInstall' => 'โปรดรีสตาร์ทอุปกรณ์ของคุณเพื่อให้การติดตั้งส่วนขยายระบบสำเร็จ',
 			'meta.willCompleteAfterRebootUninstall' => 'โปรดรีสตาร์ทอุปกรณ์ของคุณเพื่อให้การถอนการติดตั้งส่วนขยายของระบบสำเร็จ',
 			'meta.requestNeedsUserApproval' => '1. กรุณา[อนุญาต] Karing ติดตั้งส่วนขยายระบบใน[การตั้งค่าระบบ]-[ความเป็นส่วนตัวและความปลอดภัย]\n2. [การตั้งค่าระบบ]-[ทั่วไป]-[รายการเข้าสู่ระบบและส่วนขยาย]-[ส่วนขยายเครือข่าย] เปิดใช้งาน [karingServiceSE]\nเชื่อมต่อใหม่หลังจากเสร็จสิ้น\n3. [การตั้งค่าระบบ]-[ทั่วไป]-[รายการเข้าสู่ระบบและส่วนขยาย]-[ส่วนขยาย] เปิดใช้งาน [karingServiceSE]\nเชื่อมต่อใหม่หลังจากเสร็จสิ้น',
-			'meta.FullDiskAccessPermissionRequired' => 'โปรดเปิดใช้งานสิทธิ์ [karingServiceSE] ใน [System Settings]-[Privacy and Security]-[Full Disk Access Permission] และเชื่อมต่อใหม่',
+			'meta.FullDiskAccessPermissionRequired' => 'โปรดเปิดใช้งานสิทธิ์ [karingServiceSE] ใน [การตั้งค่าระบบ]-[ความเป็นส่วนตัวและความปลอดภัย]-[สิทธิ์การเข้าถึงดิสก์ทั้งหมด] และเชื่อมต่อใหม่',
 			'meta.tvMode' => 'โหมด TV',
 			'meta.recommended' => 'แนะนำ',
 			'meta.innerError' => ({required Object p}) => 'ข้อผิดพลาดภายใน:${p}',
 			'meta.logicOperation' => 'การดำเนินการเชิงตรรกะ',
 			'meta.share' => 'แบ่งปัน',
-			'meta.candidateWord' => 'คำผู้สมัคร',
-			'meta.keywordOrRegx' => 'คำหลัก/ปกติ',
+			'meta.candidateWord' => 'คำแนะนำ',
+			'meta.keywordOrRegx' => 'คำหลัก/Regex',
 			'meta.matchAttribute' => 'แอตทริบิวต์การจับคู่',
 			'meta.importFromClipboard' => 'นำเข้าจากคลิปบอร์ด',
 			'meta.exportToClipboard' => 'ส่งออกไปยังคลิปบอร์ด',
@@ -1457,7 +1457,7 @@ extension on TranslationsTh {
 			'meta.donate' => 'บริจาค',
 			'meta.diversion' => 'การเปลี่ยนเส้นทาง',
 			'meta.diversionRules' => 'กฎการเปลี่ยนเส้นทาง',
-			'meta.diversionCustomGroup' => 'กลุ่มปลี่ยนเส้นทางแบบกำหนดเอง',
+			'meta.diversionCustomGroup' => 'กลุ่มเปลี่ยนเส้นทางแบบกำหนดเอง',
 			'meta.circularDependency' => 'การพึ่งพาแบบวนซ้ำ',
 			'meta.urlTestCustomGroup' => 'เลือกอัตโนมัติแบบกำหนดเอง',
 			'meta.urlTestCustomGroupPreProxyWarn' => 'หมายเหตุ: หากตั้งค่า \'[${_root.SettingsScreen.frontProxy}]\' สำหรับ \'[${_root.meta.urlTestCustomGroup}]\' ฟังก์ชัน \'[${_root.SettingsScreen.chainProxy}]\' แบบเดิมจะใช้งานไม่ได้ และจะถูกยกเลิกในเวอร์ชันถัดไป',
@@ -1525,8 +1525,8 @@ extension on TranslationsTh {
 			'permission.camera' => 'กล้อง',
 			'permission.screen' => 'การบันทึกหน้าจอ',
 			'permission.appQuery' => 'รับรายการแอปพลิเคชัน',
-			'permission.request' => ({required Object p}) => 'เปิดใช้งาน [${p}] สิทธิ์',
-			'permission.requestNeed' => ({required Object p}) => 'โปรดเปิดใช้งาน [${p}] สิทธิ์',
+			'permission.request' => ({required Object p}) => 'เปิดใช้งานสิทธิ์ [${p}]',
+			'permission.requestNeed' => ({required Object p}) => 'โปรดเปิดใช้งานสิทธิ์ [${p}]',
 			'tls.insecure' => 'ข้ามการตรวจสอบใบรับรอง',
 			'tls.ignoreBadCertificate' => 'ละเว้นข้อผิดพลาดของใบรับรอง',
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
@@ -1538,7 +1538,7 @@ extension on TranslationsTh {
 			'tls.paddingSize' => 'ขนาด TLS Padding',
 			'outboundRuleMode.currentSelected' => 'เลือกปัจจุบัน',
 			'outboundRuleMode.urltest' => 'เลือกอัตโนมัติ',
-			'outboundRuleMode.direct' => 'ตรง',
+			'outboundRuleMode.direct' => 'โดยตรง',
 			'outboundRuleMode.block' => 'บล็อก',
 			'dnsProxyResolveMode.proxy' => _root.outboundRuleMode.currentSelected,
 			'dnsProxyResolveMode.direct' => _root.outboundRuleMode.direct,
@@ -1553,8 +1553,8 @@ extension on TranslationsTh {
 			'theme.dark' => 'มืด',
 			'theme.auto' => 'อัตโนมัติ',
 			'downloadProxyStrategy' => 'ช่องทางดาวน์โหลด',
-			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: เชื่อมต่อกับเซิร์ฟเวอร์ DNS ผ่านเซิร์ฟเวอร์พร็อกซีเพื่อแก้ไขชื่อโดเมน\n[${_root.dnsProxyResolveMode.direct}]: เชื่อมต่อโดยตรงกับเซิร์ฟเวอร์ DNS เพื่อแก้ไขชื่อโดเมน\n[${_root.dnsProxyResolveMode.fakeip}]: เซิร์ฟเวอร์พร็อกซีแก้ไขชื่อโดเมนแทนคุณ หากคุณตัดการเชื่อมต่อ VPN แอปของคุณอาจต้องเริ่มต้นใหม่ มีผลเฉพาะ [TUN] การรับส่งข้อมูลขาเข้า',
-			'routeFinal' => 'ขั้นสุดท้าย',
+			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: เชื่อมต่อกับเซิร์ฟเวอร์ DNS ผ่านเซิร์ฟเวอร์พร็อกซีเพื่อแปลงชื่อโดเมน\n[${_root.dnsProxyResolveMode.direct}]: เชื่อมต่อโดยตรงกับเซิร์ฟเวอร์ DNS เพื่อแปลงชื่อโดเมน\n[${_root.dnsProxyResolveMode.fakeip}]: เซิร์ฟเวอร์พร็อกซีแปลงชื่อโดเมนแทนคุณ หากคุณตัดการเชื่อมต่อ VPN แอปของคุณอาจต้องเริ่มต้นใหม่ มีผลเฉพาะ [TUN] การรับส่งข้อมูลขาเข้า',
+			'routeFinal' => 'final',
 			'protocolSniff' => 'Protocol Sniff',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'โปรดใช้ [${p}]',
 			'turnOffPrivateDirect' => 'โปรดเปิดใช้ [การเชื่อมต่อเครือข่ายส่วนตัวโดยตรง] ก่อน',
@@ -1572,9 +1572,9 @@ extension on TranslationsTh {
 			'fileNotExistReinstall' => ({required Object p}) => 'ไฟล์ที่หายไป [${p}] โปรดติดตั้งใหม่',
 			'noNetworkConnect' => 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต',
 			'sudoPassword' => 'รหัสผ่าน sudo (จำเป็นสำหรับโหมด TUN)',
-			'turnOffNetworkBeforeInstall' => 'ขอแนะนำให้เปลี่ยนไปเป็น [Airplane Mode] ก่อนติดตั้งอัปเดต',
-			'latencyTestResolveIP' => 'เมื่อตรวจสอบด้วยตนเอง ให้แก้ IP เอาท์เล็ต',
-			'latencyTestConcurrency' => 'ความพร้อมใช้งานพร้อมกัน',
+			'turnOffNetworkBeforeInstall' => 'ขอแนะนำให้เปลี่ยนเป็น [โหมดเครื่องบิน] ก่อนติดตั้งอัปเดต',
+			'latencyTestResolveIP' => 'เมื่อตรวจสอบด้วยตนเอง ให้แปลง IP ขาออก',
+			'latencyTestConcurrency' => 'การทำงานพร้อมกัน',
 			'edgeRuntimeNotInstalled' => 'อุปกรณ์ปัจจุบันยังไม่ได้ติดตั้งรันไทม์ Edge WebView2 ดังนั้นหน้าจึงไม่สามารถแสดงผลได้ โปรดดาวน์โหลดและติดตั้ง Edge WebView2 runtime (x64) รีสตาร์ทแอปและลองใหม่',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',

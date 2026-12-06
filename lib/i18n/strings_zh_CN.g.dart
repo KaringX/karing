@@ -139,7 +139,7 @@ class Translations$AboutScreen$zh_CN implements Translations$AboutScreen$en {
 	final TranslationsZhCn _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => '安装参考';
+	@override String get installRefer => '安装来源';
 	@override String get installTime => '安装时间';
 	@override String get versionChannel => '自动更新通道';
 	@override String get checkByProxy => '仅经由当前代理节点检查更新';
@@ -285,7 +285,7 @@ class Translations$NetCheckScreen$zh_CN implements Translations$NetCheckScreen$e
 	@override String get title => '网络检测';
 	@override String get warn => '注意:由于受网络环境及分流规则等影响,测试结果并不完全等价实际中使用的效果';
 	@override String get invalidDomain => '无效域名';
-	@override String get connectivity => '网络联通性';
+	@override String get connectivity => '网络连通性';
 	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Ipv4 连接测试[${p}]全部失败';
 	@override String get connectivityTestIpv4Ok => 'Ipv4 连接成功';
 	@override String connectivityTestIpv6AllFailed({required Object p}) => 'Ipv6 连接测试[${p}]全部失败, 你的网络可能不支持ipv6';
@@ -483,7 +483,7 @@ class Translations$SettingsScreen$zh_CN implements Translations$SettingsScreen$e
 	@override String get tunDefaultRoute => '默认路由';
 	@override String get tunAutoRedirect => '自动重定向';
 	@override String get tunStrictRoute => '严格路由';
-	@override String get tunStrictRouteTips => '如果开启共享后,其他无法接入此设备,请尝试关闭此开关';
+	@override String get tunStrictRouteTips => '如果开启共享后,其他设备无法接入此设备,请尝试关闭此开关';
 	@override String get tunRouteExclude => '排除路由';
 	@override String get tunRouteExcludeTips => '排除地址段的流量将不再进入TUN';
 	@override String get tunRouteExcludeMulticast => '组播';
@@ -986,7 +986,7 @@ class Translations$main$tray$zh_CN implements Translations$main$tray$en {
 extension on TranslationsZhCn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => '安装参考',
+			'AboutScreen.installRefer' => '安装来源',
 			'AboutScreen.installTime' => '安装时间',
 			'AboutScreen.versionChannel' => '自动更新通道',
 			'AboutScreen.checkByProxy' => '仅经由当前代理节点检查更新',
@@ -1042,7 +1042,7 @@ extension on TranslationsZhCn {
 			'NetCheckScreen.title' => '网络检测',
 			'NetCheckScreen.warn' => '注意:由于受网络环境及分流规则等影响,测试结果并不完全等价实际中使用的效果',
 			'NetCheckScreen.invalidDomain' => '无效域名',
-			'NetCheckScreen.connectivity' => '网络联通性',
+			'NetCheckScreen.connectivity' => '网络连通性',
 			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Ipv4 连接测试[${p}]全部失败',
 			'NetCheckScreen.connectivityTestIpv4Ok' => 'Ipv4 连接成功',
 			'NetCheckScreen.connectivityTestIpv6AllFailed' => ({required Object p}) => 'Ipv6 连接测试[${p}]全部失败, 你的网络可能不支持ipv6',
@@ -1186,7 +1186,7 @@ extension on TranslationsZhCn {
 			'SettingsScreen.tunDefaultRoute' => '默认路由',
 			'SettingsScreen.tunAutoRedirect' => '自动重定向',
 			'SettingsScreen.tunStrictRoute' => '严格路由',
-			'SettingsScreen.tunStrictRouteTips' => '如果开启共享后,其他无法接入此设备,请尝试关闭此开关',
+			'SettingsScreen.tunStrictRouteTips' => '如果开启共享后,其他设备无法接入此设备,请尝试关闭此开关',
 			'SettingsScreen.tunRouteExclude' => '排除路由',
 			'SettingsScreen.tunRouteExcludeTips' => '排除地址段的流量将不再进入TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => '组播',

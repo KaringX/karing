@@ -259,7 +259,7 @@ class _Translations$LaunchFailedScreen$nl implements Translations$LaunchFailedSc
 	@override String get invalidProfile => 'De app kon niet worden gestart [Geen toegang tot het profiel], installeer de app opnieuw';
 	@override String get invalidVersion => 'De app kon niet worden gestart [Ongeldige versie], installeer de app opnieuw';
 	@override String get systemVersionLow => 'De app kon niet worden gestart [systeemversie te laag]';
-	@override String get invalidInstallPath => 'Het installatiepad is ongeldig, installeer het opnieuw in een geldig pad';
+	@override String get invalidInstallPath => 'Het installatiepad is ongeldig, installeer de app opnieuw in een geldig pad';
 }
 
 // Path: MyProfilesMergeScreen
@@ -413,7 +413,7 @@ class _Translations$SettingsScreen$nl implements Translations$SettingsScreen$en 
 	@override String get dnsEnableFakeIpTips => 'Na het inschakelen van FakeIP moet uw app mogelijk opnieuw worden opgestart als u de VPN-verbinding verbreekt; deze functie vereist dat [TUN-modus] is ingeschakeld';
 	@override String get dnsTypeOutboundTips => 'Domeinnaamoplossing voor [${_root.SettingsScreen.dnsTypeOutbound}]';
 	@override String get dnsTypeDirectTips => 'Domeinnaamoplossing voor [${_root.meta.trafficDirect}]';
-	@override String get dnsTypeProxyTips => 'Domeinnaamoplossing for [${_root.meta.trafficProxy}]';
+	@override String get dnsTypeProxyTips => 'Domeinnaamoplossing voor [${_root.meta.trafficProxy}]';
 	@override String get dnsTypeResolverTips => 'Domeinnaamoplossing voor [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'Server automatisch instellen';
 	@override String get dnsResetServer => 'Server resetten';
@@ -625,7 +625,7 @@ class _Translations$meta$nl implements Translations$meta$en {
 	@override String get selectAll => 'Alles selecteren';
 	@override String get copy => 'Kopiëren';
 	@override String get paste => 'Plakken';
-	@override String get cut => 'Snee';
+	@override String get cut => 'Knippen';
 	@override String get save => 'Opslaan';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annuleren';
@@ -900,7 +900,7 @@ class _Translations$tls$nl implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'TLS Fragment inschakelen';
 	@override String get fragmentSize => 'TLS Fragment grootte';
-	@override String get fragmentSleep => 'TLS Fragment slaap';
+	@override String get fragmentSleep => 'TLS Fragment wachttijd';
 	@override String get mixedCaseSNIEnable => 'TLS Mixed SNI inschakelen';
 	@override String get paddingEnable => 'TLS Padding inschakelen';
 	@override String get paddingSize => 'TLS Padding grootte';
@@ -1034,7 +1034,7 @@ extension on TranslationsNl {
 			'LaunchFailedScreen.invalidProfile' => 'De app kon niet worden gestart [Geen toegang tot het profiel], installeer de app opnieuw',
 			'LaunchFailedScreen.invalidVersion' => 'De app kon niet worden gestart [Ongeldige versie], installeer de app opnieuw',
 			'LaunchFailedScreen.systemVersionLow' => 'De app kon niet worden gestart [systeemversie te laag]',
-			'LaunchFailedScreen.invalidInstallPath' => 'Het installatiepad is ongeldig, installeer het opnieuw in een geldig pad',
+			'LaunchFailedScreen.invalidInstallPath' => 'Het installatiepad is ongeldig, installeer de app opnieuw in een geldig pad',
 			'MyProfilesMergeScreen.profilesMerge' => 'Profielen samenvoegen',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'Doelprofiel',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'Bronprofielen',
@@ -1116,7 +1116,7 @@ extension on TranslationsNl {
 			'SettingsScreen.dnsEnableFakeIpTips' => 'Na het inschakelen van FakeIP moet uw app mogelijk opnieuw worden opgestart als u de VPN-verbinding verbreekt; deze functie vereist dat [TUN-modus] is ingeschakeld',
 			'SettingsScreen.dnsTypeOutboundTips' => 'Domeinnaamoplossing voor [${_root.SettingsScreen.dnsTypeOutbound}]',
 			'SettingsScreen.dnsTypeDirectTips' => 'Domeinnaamoplossing voor [${_root.meta.trafficDirect}]',
-			'SettingsScreen.dnsTypeProxyTips' => 'Domeinnaamoplossing for [${_root.meta.trafficProxy}]',
+			'SettingsScreen.dnsTypeProxyTips' => 'Domeinnaamoplossing voor [${_root.meta.trafficProxy}]',
 			'SettingsScreen.dnsTypeResolverTips' => 'Domeinnaamoplossing voor [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'Server automatisch instellen',
 			'SettingsScreen.dnsResetServer' => 'Server resetten',
@@ -1275,7 +1275,7 @@ extension on TranslationsNl {
 			'meta.selectAll' => 'Alles selecteren',
 			'meta.copy' => 'Kopiëren',
 			'meta.paste' => 'Plakken',
-			'meta.cut' => 'Snee',
+			'meta.cut' => 'Knippen',
 			'meta.save' => 'Opslaan',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annuleren',
@@ -1532,7 +1532,7 @@ extension on TranslationsNl {
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'TLS Fragment inschakelen',
 			'tls.fragmentSize' => 'TLS Fragment grootte',
-			'tls.fragmentSleep' => 'TLS Fragment slaap',
+			'tls.fragmentSleep' => 'TLS Fragment wachttijd',
 			'tls.mixedCaseSNIEnable' => 'TLS Mixed SNI inschakelen',
 			'tls.paddingEnable' => 'TLS Padding inschakelen',
 			'tls.paddingSize' => 'TLS Padding grootte',

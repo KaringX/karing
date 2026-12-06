@@ -463,7 +463,7 @@ class _Translations$SettingsScreen$it implements Translations$SettingsScreen$en 
 	@override String get disconnectWhenQuit => 'Disconnetti all\'Uscita dell\'App';
 	@override String get autoAddToFirewall => 'Aggiungi Automaticamente Regole Firewall';
 	@override String get excludeFromRecent => 'Nascondi da [Attività Recenti]';
-	@override String get wakeLock => 'Blocco Risveglio';
+	@override String get wakeLock => 'Wake Lock';
 	@override String get hideVpn => 'Nascondi Icona VPN';
 	@override String get hideVpnTips => 'L\'abilitazione di IPv6 farà fallire questa funzione';
 	@override String get allowBypass => 'Consenti alle App di Bypassare la VPN';
@@ -624,8 +624,8 @@ class _Translations$meta$it implements Translations$meta$en {
 	@override String get tips => 'Info';
 	@override String get selectAll => 'Seleziona tutto';
 	@override String get copy => 'Copia';
-	@override String get paste => 'Impasto';
-	@override String get cut => 'Taglio';
+	@override String get paste => 'Incolla';
+	@override String get cut => 'Taglia';
 	@override String get save => 'Salva';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annulla';
@@ -1166,7 +1166,7 @@ extension on TranslationsIt {
 			'SettingsScreen.disconnectWhenQuit' => 'Disconnetti all\'Uscita dell\'App',
 			'SettingsScreen.autoAddToFirewall' => 'Aggiungi Automaticamente Regole Firewall',
 			'SettingsScreen.excludeFromRecent' => 'Nascondi da [Attività Recenti]',
-			'SettingsScreen.wakeLock' => 'Blocco Risveglio',
+			'SettingsScreen.wakeLock' => 'Wake Lock',
 			'SettingsScreen.hideVpn' => 'Nascondi Icona VPN',
 			'SettingsScreen.hideVpnTips' => 'L\'abilitazione di IPv6 farà fallire questa funzione',
 			'SettingsScreen.allowBypass' => 'Consenti alle App di Bypassare la VPN',
@@ -1274,8 +1274,8 @@ extension on TranslationsIt {
 			'meta.tips' => 'Info',
 			'meta.selectAll' => 'Seleziona tutto',
 			'meta.copy' => 'Copia',
-			'meta.paste' => 'Impasto',
-			'meta.cut' => 'Taglio',
+			'meta.paste' => 'Incolla',
+			'meta.cut' => 'Taglia',
 			'meta.save' => 'Salva',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annulla',

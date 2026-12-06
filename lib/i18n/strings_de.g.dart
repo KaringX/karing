@@ -97,7 +97,7 @@ class TranslationsDe with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'Keine Internetverbindung';
 	@override String get sudoPassword => 'sudo-Passwort (erforderlich für den TUN-Modus)';
 	@override String get turnOffNetworkBeforeInstall => 'Es wird empfohlen, vor der Installation des Updates in den [Flugmodus] zu wechseln';
-	@override String get latencyTestResolveIP => 'Bei manueller Prüfung die Outlet-IP auflösen';
+	@override String get latencyTestResolveIP => 'Bei manueller Prüfung die Ausgangs-IP auflösen';
 	@override String get latencyTestConcurrency => 'Gleichzeitigkeit';
 	@override String get edgeRuntimeNotInstalled => 'Das aktuelle Gerät hat die Edge WebView2-Laufzeitumgebung nicht installiert, daher kann die Seite nicht angezeigt werden. Bitte laden Sie die Edge WebView2-Laufzeitumgebung (x64) herunter und installieren Sie sie, starten Sie die App neu und versuchen Sie es erneut.';
 	@override Map<String, String> get locales => {
@@ -259,7 +259,7 @@ class _Translations$LaunchFailedScreen$de implements Translations$LaunchFailedSc
 	@override String get invalidProfile => 'Die App konnte nicht gestartet werden [Zugriff auf das Profil fehlgeschlagen], bitte installieren Sie die App neu';
 	@override String get invalidVersion => 'Die App konnte nicht gestartet werden [Ungültige Version], bitte installieren Sie die App neu';
 	@override String get systemVersionLow => 'Die App konnte nicht gestartet werden [Systemversion zu niedrig]';
-	@override String get invalidInstallPath => 'Der Installationspfad ist ungültig, bitte installieren Sie ihn an einem gültigen Pfad neu';
+	@override String get invalidInstallPath => 'Der Installationspfad ist ungültig, bitte installieren Sie die App an einem gültigen Pfad neu';
 }
 
 // Path: MyProfilesMergeScreen
@@ -463,7 +463,7 @@ class _Translations$SettingsScreen$de implements Translations$SettingsScreen$en 
 	@override String get disconnectWhenQuit => 'Trennen, wenn die App beendet wird';
 	@override String get autoAddToFirewall => 'Firewall-Regeln automatisch hinzufügen';
 	@override String get excludeFromRecent => 'In [Letzte Aufgaben] ausblenden';
-	@override String get wakeLock => 'Wach-Sperre';
+	@override String get wakeLock => 'Wake Lock';
 	@override String get hideVpn => 'VPN-Symbol ausblenden';
 	@override String get hideVpnTips => 'Das Aktivieren von IPv6 führt dazu, dass diese Funktion fehlschlägt';
 	@override String get allowBypass => 'Apps erlauben, VPN zu umgehen';
@@ -625,7 +625,7 @@ class _Translations$meta$de implements Translations$meta$en {
 	@override String get selectAll => 'Alle auswählen';
 	@override String get copy => 'Kopieren';
 	@override String get paste => 'Einfügen';
-	@override String get cut => 'Schneiden';
+	@override String get cut => 'Ausschneiden';
 	@override String get save => 'Speichern';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Abbrechen';
@@ -867,7 +867,7 @@ class _Translations$isp$de implements Translations$isp$en {
 
 	// Translations
 	@override String get bind => 'An [${_root.meta.isp}] binden';
-	@override String unbind({required Object p}) => 'Entbinden[${p}]';
+	@override String unbind({required Object p}) => 'Bindung aufheben[${p}]';
 	@override String faq({required Object p}) => 'FAQ[${p}]';
 	@override String customerService({required Object p}) => 'Telegram[${p}]';
 	@override String follow({required Object p}) => 'Folgen[${p}]';
@@ -1034,7 +1034,7 @@ extension on TranslationsDe {
 			'LaunchFailedScreen.invalidProfile' => 'Die App konnte nicht gestartet werden [Zugriff auf das Profil fehlgeschlagen], bitte installieren Sie die App neu',
 			'LaunchFailedScreen.invalidVersion' => 'Die App konnte nicht gestartet werden [Ungültige Version], bitte installieren Sie die App neu',
 			'LaunchFailedScreen.systemVersionLow' => 'Die App konnte nicht gestartet werden [Systemversion zu niedrig]',
-			'LaunchFailedScreen.invalidInstallPath' => 'Der Installationspfad ist ungültig, bitte installieren Sie ihn an einem gültigen Pfad neu',
+			'LaunchFailedScreen.invalidInstallPath' => 'Der Installationspfad ist ungültig, bitte installieren Sie die App an einem gültigen Pfad neu',
 			'MyProfilesMergeScreen.profilesMerge' => 'Profile zusammenführen',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'Zielprofil',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'Quellprofile',
@@ -1166,7 +1166,7 @@ extension on TranslationsDe {
 			'SettingsScreen.disconnectWhenQuit' => 'Trennen, wenn die App beendet wird',
 			'SettingsScreen.autoAddToFirewall' => 'Firewall-Regeln automatisch hinzufügen',
 			'SettingsScreen.excludeFromRecent' => 'In [Letzte Aufgaben] ausblenden',
-			'SettingsScreen.wakeLock' => 'Wach-Sperre',
+			'SettingsScreen.wakeLock' => 'Wake Lock',
 			'SettingsScreen.hideVpn' => 'VPN-Symbol ausblenden',
 			'SettingsScreen.hideVpnTips' => 'Das Aktivieren von IPv6 führt dazu, dass diese Funktion fehlschlägt',
 			'SettingsScreen.allowBypass' => 'Apps erlauben, VPN zu umgehen',
@@ -1275,7 +1275,7 @@ extension on TranslationsDe {
 			'meta.selectAll' => 'Alle auswählen',
 			'meta.copy' => 'Kopieren',
 			'meta.paste' => 'Einfügen',
-			'meta.cut' => 'Schneiden',
+			'meta.cut' => 'Ausschneiden',
 			'meta.save' => 'Speichern',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Abbrechen',
@@ -1517,7 +1517,7 @@ extension on TranslationsDe {
 			'ispUserAgentTips' => '[${_root.meta.isp}] sendet Daten verschiedener Abonnementtypen basierend auf dem [UserAgent] in der [HTTP]-Anfrage',
 			'ispDiversionTips' => '[${_root.meta.isp}] bietet Verkehrs-Umleitungsregeln; [V2Ray]-Abonnements unterstützen keine Verkehrs-Umleitungsregeln',
 			'isp.bind' => 'An [${_root.meta.isp}] binden',
-			'isp.unbind' => ({required Object p}) => 'Entbinden[${p}]',
+			'isp.unbind' => ({required Object p}) => 'Bindung aufheben[${p}]',
 			'isp.faq' => ({required Object p}) => 'FAQ[${p}]',
 			'isp.customerService' => ({required Object p}) => 'Telegram[${p}]',
 			'isp.follow' => ({required Object p}) => 'Folgen[${p}]',
@@ -1573,7 +1573,7 @@ extension on TranslationsDe {
 			'noNetworkConnect' => 'Keine Internetverbindung',
 			'sudoPassword' => 'sudo-Passwort (erforderlich für den TUN-Modus)',
 			'turnOffNetworkBeforeInstall' => 'Es wird empfohlen, vor der Installation des Updates in den [Flugmodus] zu wechseln',
-			'latencyTestResolveIP' => 'Bei manueller Prüfung die Outlet-IP auflösen',
+			'latencyTestResolveIP' => 'Bei manueller Prüfung die Ausgangs-IP auflösen',
 			'latencyTestConcurrency' => 'Gleichzeitigkeit',
 			'edgeRuntimeNotInstalled' => 'Das aktuelle Gerät hat die Edge WebView2-Laufzeitumgebung nicht installiert, daher kann die Seite nicht angezeigt werden. Bitte laden Sie die Edge WebView2-Laufzeitumgebung (x64) herunter und installieren Sie sie, starten Sie die App neu und versuchen Sie es erneut.',
 			'locales.en' => 'English',

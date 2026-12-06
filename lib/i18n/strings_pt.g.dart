@@ -463,7 +463,7 @@ class _Translations$SettingsScreen$pt implements Translations$SettingsScreen$en 
 	@override String get disconnectWhenQuit => 'Desligar quando a Aplicação Sair';
 	@override String get autoAddToFirewall => 'Adicionar Regras de Firewall Automaticamente';
 	@override String get excludeFromRecent => 'Ocultar de [Tarefas Recentes]';
-	@override String get wakeLock => 'Bloqueio de Despertar';
+	@override String get wakeLock => 'Wake Lock';
 	@override String get hideVpn => 'Ocultar Ícone de VPN';
 	@override String get hideVpnTips => 'Ativar IPv6 fará com que esta função falhe';
 	@override String get allowBypass => 'Permitir que Aplicações Ignorem a VPN';
@@ -625,7 +625,7 @@ class _Translations$meta$pt implements Translations$meta$en {
 	@override String get selectAll => 'Selecionar tudo';
 	@override String get copy => 'Copiar';
 	@override String get paste => 'Colar';
-	@override String get cut => 'Corte';
+	@override String get cut => 'Cortar';
 	@override String get save => 'Guardar';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Cancelar';
@@ -732,8 +732,8 @@ class _Translations$meta$pt implements Translations$meta$en {
 	@override String get percentage => 'Percentagem';
 	@override String get statistics => 'Estatísticas';
 	@override String get statisticsAndAnalysis => 'Estatísticas e Análise';
-	@override String get statisticsDataDesensitize => 'Desensibilização de Dados';
-	@override String get statisticsDataDesensitizeTips => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a desensibilização';
+	@override String get statisticsDataDesensitize => 'Dessensibilização de Dados';
+	@override String get statisticsDataDesensitizeTips => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a dessensibilização';
 	@override String get records => 'Registos';
 	@override String get requestRecords => 'Registos de Pedidos';
 	@override String get netInterfaces => 'Interfaces de Rede';
@@ -1166,7 +1166,7 @@ extension on TranslationsPt {
 			'SettingsScreen.disconnectWhenQuit' => 'Desligar quando a Aplicação Sair',
 			'SettingsScreen.autoAddToFirewall' => 'Adicionar Regras de Firewall Automaticamente',
 			'SettingsScreen.excludeFromRecent' => 'Ocultar de [Tarefas Recentes]',
-			'SettingsScreen.wakeLock' => 'Bloqueio de Despertar',
+			'SettingsScreen.wakeLock' => 'Wake Lock',
 			'SettingsScreen.hideVpn' => 'Ocultar Ícone de VPN',
 			'SettingsScreen.hideVpnTips' => 'Ativar IPv6 fará com que esta função falhe',
 			'SettingsScreen.allowBypass' => 'Permitir que Aplicações Ignorem a VPN',
@@ -1275,7 +1275,7 @@ extension on TranslationsPt {
 			'meta.selectAll' => 'Selecionar tudo',
 			'meta.copy' => 'Copiar',
 			'meta.paste' => 'Colar',
-			'meta.cut' => 'Corte',
+			'meta.cut' => 'Cortar',
 			'meta.save' => 'Guardar',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Cancelar',
@@ -1382,8 +1382,8 @@ extension on TranslationsPt {
 			'meta.percentage' => 'Percentagem',
 			'meta.statistics' => 'Estatísticas',
 			'meta.statisticsAndAnalysis' => 'Estatísticas e Análise',
-			'meta.statisticsDataDesensitize' => 'Desensibilização de Dados',
-			'meta.statisticsDataDesensitizeTips' => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a desensibilização',
+			'meta.statisticsDataDesensitize' => 'Dessensibilização de Dados',
+			'meta.statisticsDataDesensitizeTips' => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a dessensibilização',
 			'meta.records' => 'Registos',
 			'meta.requestRecords' => 'Registos de Pedidos',
 			'meta.netInterfaces' => 'Interfaces de Rede',

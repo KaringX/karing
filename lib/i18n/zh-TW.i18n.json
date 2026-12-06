@@ -1,6 +1,6 @@
 ﻿{
     "AboutScreen": {
-        "installRefer": "安裝參考",
+        "installRefer": "安裝來源",
         "installTime": "安裝時間",
         "versionChannel": "自動更新通道",
         "checkByProxy": "僅經由目前代理節點檢查更新",
@@ -40,7 +40,7 @@
         "diversionRulesMatchTips": "提示: 從上到下依次嘗試匹配規則, 如果沒有匹配到規則, 則使用 [final]"
     },
     "DnsSettingsScreen": {
-        "ispCanNotEmpty": "機場不能為空",
+        "ispCanNotEmpty": "ISP 不能為空",
         "urlCanNotEmpty": "URL 不能為空",
         "error": "不支援的類型:$p",
         "dnsDesc": "第一列延遲數據為直連查詢延遲;\n第二列: 開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為通過當前代理伺服器轉發的查詢延遲; 未開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為直連查詢延遲"
@@ -232,7 +232,7 @@
         "tunDefaultRoute": "預設路由",
         "tunAutoRedirect": "自動重新導向",
         "tunStrictRoute": "嚴格路由",
-        "tunStrictRouteTips": "如果開啟共享後, 其他無法接入此設備, 請嘗試關閉此開關",
+        "tunStrictRouteTips": "如果開啟共享後, 其他設備無法接入此設備, 請嘗試關閉此開關",
         "tunRouteExclude": "排除路由",
         "tunRouteExcludeTips": "排除位址範圍的流量將不再進入 TUN",
         "tunRouteExcludeMulticast": "組播",

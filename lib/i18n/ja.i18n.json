@@ -247,7 +247,7 @@
         "tunModeTips": "TUN モードはシステムのすべてのトラフィックを引き受けます [このモードでは、システムプロキシを無効のままにできます]",
         "needRunAsAdmin": "この機能にはシステム管理者権限が必要です。アプリを管理者として再起動してください",
         "tunStack": "スタック",
-        "tunHijackTips": "終了後、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます",
+        "tunHijackTips": "オフにすると、TUN からの DNS リクエストは対応する DNS サーバーに直接転送されます",
         "launchAtStartup": "起動時に実行する",
         "quitWhenSwitchSystemUser": "システムユーザー切り替え時にアプリを終了する",
         "handleScheme": "システムスキームの呼び出し",
@@ -615,8 +615,8 @@
     "proxyStrategy": {
         "perferProxy": "@:{meta.prefer} @:{outboundRuleMode.currentSelected}",
         "perferDirect": "@:{meta.prefer} @:{outboundRuleMode.direct}",
-        "onlyProxy": "@:{meta.only} @:{outboundRuleMode.currentSelected}",
-        "onlyDirect": "@:{meta.only} @:{outboundRuleMode.direct}"
+        "onlyProxy": "@:{outboundRuleMode.currentSelected} @:{meta.only}",
+        "onlyDirect": "@:{outboundRuleMode.direct} @:{meta.only}"
     },
     "reloadReason": {
         "latencyTest": "@:{meta.latencyTest}-@:{meta.profileEditTestLatencyAutoRemove}",
@@ -630,7 +630,7 @@
     "downloadProxyStrategy": "ダウンロードチャネル",
     "dnsProxyResolveModeTips": "[@:{dnsProxyResolveMode.proxy}]: プロキシサーバー経由で DNS サーバーに接続し、ドメイン名を解決します\n[@:{dnsProxyResolveMode.direct}]: DNS サーバーに直接接続し、ドメイン名を解決します\n[@:{dnsProxyResolveMode.fakeip}]: プロキシサーバーがあなたに代わってドメイン名を解決します。VPN 接続を切断すると、アプリの再起動が必要になる場合があります。[TUN] の着信トラフィックにのみ有効です",
     "routeFinal": "final",
-    "protocolSniff": "プロトコル嗅ぎ取り",
+    "protocolSniff": "プロトコル検出",
     "sendOrReceiveNotMatch": "[$p] を使用してください",
     "turnOffPrivateDirect": "最初に [プライベートネットワークの直接接続] を有効にしてください",
     "targetConnectFailed": "[$p] への接続に失敗しました。デバイスが同じ LAN 内にあることを確認してください",
@@ -640,7 +640,7 @@
     "appleTVRemoveCoreConfigDone": "Apple TV - Karing コア構成が削除されました。VPN サービスが切断されました",
     "appleTVUrlInvalid": "URL が無効です。Apple TV - Karing を開き、Karing に表示されている QR コードをスキャンしてください",
     "appleTV404": "AppleTV: Karing[$p] にはこの機能がありません。アップグレードして再試行してください",
-    "appleCoreVersionNotMatch": "コアのメジャーバージョンが一致しません。[$p] にアップグレードして再試行してください",
+    "appleCoreVersionNotMatch": "コアのメジャーバージョンが一致しません。[$p] をアップグレードして再試行してください",
     "remoteProfileEditConfirm": "プロファイル更新後、ノードの変更は復元されます。続行しますか？",
     "continueConnectConfirm": "接続を続行しますか？",
     "mustBeValidHttpsURL": "有効な https URL である必要があります",
@@ -648,7 +648,7 @@
     "noNetworkConnect": "インターネット接続がありません",
     "sudoPassword": "sudo パスワード (TUN モードで必要)",
     "turnOffNetworkBeforeInstall": "更新プログラムをインストールする前に [機内モード] に切り替えることをお勧めします",
-    "latencyTestResolveIP": "手動チェック時に、出力 IP を解決する",
+    "latencyTestResolveIP": "手動チェック時に、出口 IP を解決する",
     "latencyTestConcurrency": "並行性",
     "edgeRuntimeNotInstalled": "現在のデバイスに Edge WebView2 ランタイムがインストールされていないため、ページを表示できません。Edge WebView2 ランタイム (x64) をダウンロードしてインストールし、アプリを再起動してからもう一度お試しください。",
     "locales(map)": {
