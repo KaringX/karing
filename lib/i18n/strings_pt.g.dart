@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$pt implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Ligação [${p1}] falhou\nErro:[${p2}]';
 	@override String get dnsServer => 'Servidor DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS [${p1}] bem-sucedida\nRegra DNS:[${p2}]\nLatência:[${p3} ms]\nEndereço:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS [${p1}] bem-sucedida\n nRegra DNS:[${p2}]\nErro:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS [${p1}] falhou\nRegra DNS:[${p2}]\nErro:[${p3}]';
 	@override String get host => 'Ligação HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegra de Desvio:[${p2}]\nServidor Proxy:[${p3}]';
 	@override String get hostConnectionOk => 'ligação bem-sucedida';
@@ -463,7 +463,7 @@ class _Translations$SettingsScreen$pt implements Translations$SettingsScreen$en 
 	@override String get disconnectWhenQuit => 'Desligar quando a Aplicação Sair';
 	@override String get autoAddToFirewall => 'Adicionar Regras de Firewall Automaticamente';
 	@override String get excludeFromRecent => 'Ocultar de [Tarefas Recentes]';
-	@override String get wakeLock => 'Bloqueio de Despertar';
+	@override String get wakeLock => 'Wake Lock';
 	@override String get hideVpn => 'Ocultar Ícone de VPN';
 	@override String get hideVpnTips => 'Ativar IPv6 fará com que esta função falhe';
 	@override String get allowBypass => 'Permitir que Aplicações Ignorem a VPN';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$pt implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'provedor de VPN';
-	@override String get providerName => 'Codigo/alias/URL do ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Insira o codigo/alias/URL do ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => '${_root.loginScreen.provider} nao suportado';
-	@override String get unsupportedProviderType => 'Tipo de ${_root.loginScreen.provider} nao suportado';
+	@override String get providerName => 'Código/alias/URL do ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Insira o código/alias/URL do ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => '${_root.loginScreen.provider} não suportado';
+	@override String get unsupportedProviderType => 'Tipo de ${_root.loginScreen.provider} não suportado';
 	@override String get unActivedProvider => 'A vinculação do provedor não está ativada';
-	@override String providerLoginSupportRequired({required Object p}) => 'Para codigo/alias, contate seu ${_root.loginScreen.provider}\nPara integracao de ${_root.loginScreen.provider}, consulte: ${p}';
-	@override String get providerDisclaimer => 'Aviso legal: ${_root.loginScreen.provider} e um servico de terceiros e nao tem relacao com este app';
+	@override String providerLoginSupportRequired({required Object p}) => 'Para código/alias, contate seu ${_root.loginScreen.provider}\nPara integração de ${_root.loginScreen.provider}, consulte: ${p}';
+	@override String get providerDisclaimer => 'Aviso legal: ${_root.loginScreen.provider} é um serviço de terceiros e não tem relação com este app';
 }
 
 // Path: CommonWidget
@@ -626,7 +626,7 @@ class _Translations$meta$pt implements Translations$meta$en {
 	@override String get selectAll => 'Selecionar tudo';
 	@override String get copy => 'Copiar';
 	@override String get paste => 'Colar';
-	@override String get cut => 'Corte';
+	@override String get cut => 'Cortar';
 	@override String get save => 'Guardar';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Cancelar';
@@ -733,8 +733,8 @@ class _Translations$meta$pt implements Translations$meta$en {
 	@override String get percentage => 'Percentagem';
 	@override String get statistics => 'Estatísticas';
 	@override String get statisticsAndAnalysis => 'Estatísticas e Análise';
-	@override String get statisticsDataDesensitize => 'Desensibilização de Dados';
-	@override String get statisticsDataDesensitizeTips => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a desensibilização';
+	@override String get statisticsDataDesensitize => 'Dessensibilização de Dados';
+	@override String get statisticsDataDesensitizeTips => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a dessensibilização';
 	@override String get records => 'Registos';
 	@override String get requestRecords => 'Registos de Pedidos';
 	@override String get netInterfaces => 'Interfaces de Rede';
@@ -1057,7 +1057,7 @@ extension on TranslationsPt {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Ligação [${p1}] falhou\nErro:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'Servidor DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS [${p1}] bem-sucedida\nRegra DNS:[${p2}]\nLatência:[${p3} ms]\nEndereço:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS [${p1}] bem-sucedida\n nRegra DNS:[${p2}]\nErro:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS [${p1}] falhou\nRegra DNS:[${p2}]\nErro:[${p3}]',
 			'NetCheckScreen.host' => 'Ligação HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegra de Desvio:[${p2}]\nServidor Proxy:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'ligação bem-sucedida',
@@ -1167,7 +1167,7 @@ extension on TranslationsPt {
 			'SettingsScreen.disconnectWhenQuit' => 'Desligar quando a Aplicação Sair',
 			'SettingsScreen.autoAddToFirewall' => 'Adicionar Regras de Firewall Automaticamente',
 			'SettingsScreen.excludeFromRecent' => 'Ocultar de [Tarefas Recentes]',
-			'SettingsScreen.wakeLock' => 'Bloqueio de Despertar',
+			'SettingsScreen.wakeLock' => 'Wake Lock',
 			'SettingsScreen.hideVpn' => 'Ocultar Ícone de VPN',
 			'SettingsScreen.hideVpnTips' => 'Ativar IPv6 fará com que esta função falhe',
 			'SettingsScreen.allowBypass' => 'Permitir que Aplicações Ignorem a VPN',
@@ -1239,13 +1239,13 @@ extension on TranslationsPt {
 			'VersionUpdateScreen.update' => 'Reiniciar para Atualizar',
 			'VersionUpdateScreen.cancel' => 'Agora Não',
 			'loginScreen.provider' => 'provedor de VPN',
-			'loginScreen.providerName' => 'Codigo/alias/URL do ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Insira o codigo/alias/URL do ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} nao suportado',
-			'loginScreen.unsupportedProviderType' => 'Tipo de ${_root.loginScreen.provider} nao suportado',
+			'loginScreen.providerName' => 'Código/alias/URL do ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Insira o código/alias/URL do ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} não suportado',
+			'loginScreen.unsupportedProviderType' => 'Tipo de ${_root.loginScreen.provider} não suportado',
 			'loginScreen.unActivedProvider' => 'A vinculação do provedor não está ativada',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para codigo/alias, contate seu ${_root.loginScreen.provider}\nPara integracao de ${_root.loginScreen.provider}, consulte: ${p}',
-			'loginScreen.providerDisclaimer' => 'Aviso legal: ${_root.loginScreen.provider} e um servico de terceiros e nao tem relacao com este app',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para código/alias, contate seu ${_root.loginScreen.provider}\nPara integração de ${_root.loginScreen.provider}, consulte: ${p}',
+			'loginScreen.providerDisclaimer' => 'Aviso legal: ${_root.loginScreen.provider} é um serviço de terceiros e não tem relação com este app',
 			'CommonWidget.diableAlwayOnVPN' => 'Se a [VPN sempre ligada] estiver ativada, por favor desligue a [VPN sempre ligada] e tente ligar-se novamente',
 			'CommonWidget.resetPort' => 'Por favor mude a porta para outra porta disponível ou feche a aplicação que está a ocupar a porta.',
 			'main.tray.menuOpen' => 'Abrir',
@@ -1277,7 +1277,7 @@ extension on TranslationsPt {
 			'meta.selectAll' => 'Selecionar tudo',
 			'meta.copy' => 'Copiar',
 			'meta.paste' => 'Colar',
-			'meta.cut' => 'Corte',
+			'meta.cut' => 'Cortar',
 			'meta.save' => 'Guardar',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Cancelar',
@@ -1384,8 +1384,8 @@ extension on TranslationsPt {
 			'meta.percentage' => 'Percentagem',
 			'meta.statistics' => 'Estatísticas',
 			'meta.statisticsAndAnalysis' => 'Estatísticas e Análise',
-			'meta.statisticsDataDesensitize' => 'Desensibilização de Dados',
-			'meta.statisticsDataDesensitizeTips' => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a desensibilização',
+			'meta.statisticsDataDesensitize' => 'Dessensibilização de Dados',
+			'meta.statisticsDataDesensitizeTips' => 'Processo/id do pacote/nome do domínio de destino/IP de destino etc. serão substituídos por * e guardados após a dessensibilização',
 			'meta.records' => 'Registos',
 			'meta.requestRecords' => 'Registos de Pedidos',
 			'meta.netInterfaces' => 'Interfaces de Rede',

@@ -299,9 +299,9 @@ class _Translations$NetCheckScreen$hi implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]';
 	@override String get dnsServer => 'DNS सर्वर';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी विफल रही\nDNS नियम:[${p2}]\nत्रुटि:[${p3}]';
 	@override String get host => 'HTTP कनेक्शन';
-	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]';
+	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलन नियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]';
 	@override String get hostConnectionOk => 'कनेक्शन सफल रहा';
 	@override String hostConnectionFailed({required Object p}) => 'कनेक्शन विफल रहा:[${p}]';
 }
@@ -418,10 +418,10 @@ class _Translations$SettingsScreen$hi implements Translations$SettingsScreen$en 
 	@override String get dnsAutoSetServer => 'स्वचालित रूप से सर्वर सेट करें';
 	@override String get dnsResetServer => 'सर्वर रीसेट करें';
 	@override String get dnsEnableStaticIPForResolver => 'स्थिर IP समाधान को प्राथमिकता दें';
-	@override String get dnsEnableStaticIPForResolverTips => 'समाधान के दौरान DNS सर्वर को स्वयं को प्रदूषित होने से प्रभावी ढंग से रोकें';
+	@override String get dnsEnableStaticIPForResolverTips => 'समाधान के दौरान DNS सर्वर को स्वयं प्रदूषित होने से प्रभावी ढंग से रोकें';
 	@override String get inboundDomainResolve => 'आने वाले डोमेन नामों को हल करें';
 	@override String get privateDirect => 'निजी नेटवर्क सीधा कनेक्शन';
-	@override String inboundDomainResolveTips({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से टकराने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है';
+	@override String inboundDomainResolveTips({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से मेल खाने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है';
 	@override String get useRomoteRes => 'रिमोट संसाधनों का उपयोग करें';
 	@override String get autoAppendRegion => 'स्वचालित रूप से मूल नियम जोड़ें';
 	@override String get autoSelect => 'स्वचालित चयन';
@@ -652,7 +652,7 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String get minutes => 'मिनट';
 	@override String get seconds => 'सेकंड';
 	@override String get milliseconds => 'मिलीसेकंड';
-	@override String get tolerance => 'सहिष्णुता';
+	@override String get tolerance => 'टॉलरेंस';
 	@override String get dateTimePeriod => 'समय अवधि';
 	@override String get protocol => 'प्रोटोकॉल';
 	@override String get search => 'खोजें';
@@ -797,8 +797,8 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'आंतरिक त्रुटि:${p}';
 	@override String get logicOperation => 'तार्किक संचालन';
 	@override String get share => 'साझा करें';
-	@override String get candidateWord => 'उम्मीदवार शब्द';
-	@override String get keywordOrRegx => 'कीवर्ड/नियमित';
+	@override String get candidateWord => 'संभावित शब्द';
+	@override String get keywordOrRegx => 'कीवर्ड/Regex';
 	@override String get matchAttribute => 'मिलान विशेषता';
 	@override String get importFromClipboard => 'क्लिपबोर्ड से आयात करें';
 	@override String get exportToClipboard => 'क्लिपबोर्ड पर निर्यात करें';
@@ -867,7 +867,7 @@ class _Translations$isp$hi implements Translations$isp$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get bind => '[${_root.meta.isp}] से बांधें ';
+	@override String get bind => '[${_root.meta.isp}] से बाइंड करें ';
 	@override String unbind({required Object p}) => 'अनबाइंड करें[${p}]';
 	@override String faq({required Object p}) => 'FAQ[${p}]';
 	@override String customerService({required Object p}) => 'Telegram[${p}]';
@@ -1057,9 +1057,9 @@ extension on TranslationsHi {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS सर्वर',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी विफल रही\nDNS नियम:[${p2}]\nत्रुटि:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP कनेक्शन',
-			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]',
+			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलन नियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'कनेक्शन सफल रहा',
 			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'कनेक्शन विफल रहा:[${p}]',
 			'NetConnectionsFilterScreen.hostIp' => 'डोमेन/IP',
@@ -1122,10 +1122,10 @@ extension on TranslationsHi {
 			'SettingsScreen.dnsAutoSetServer' => 'स्वचालित रूप से सर्वर सेट करें',
 			'SettingsScreen.dnsResetServer' => 'सर्वर रीसेट करें',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'स्थिर IP समाधान को प्राथमिकता दें',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'समाधान के दौरान DNS सर्वर को स्वयं को प्रदूषित होने से प्रभावी ढंग से रोकें',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'समाधान के दौरान DNS सर्वर को स्वयं प्रदूषित होने से प्रभावी ढंग से रोकें',
 			'SettingsScreen.inboundDomainResolve' => 'आने वाले डोमेन नामों को हल करें',
 			'SettingsScreen.privateDirect' => 'निजी नेटवर्क सीधा कनेक्शन',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से टकराने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से मेल खाने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है',
 			'SettingsScreen.useRomoteRes' => 'रिमोट संसाधनों का उपयोग करें',
 			'SettingsScreen.autoAppendRegion' => 'स्वचालित रूप से मूल नियम जोड़ें',
 			'SettingsScreen.autoSelect' => 'स्वचालित चयन',
@@ -1303,7 +1303,7 @@ extension on TranslationsHi {
 			'meta.minutes' => 'मिनट',
 			'meta.seconds' => 'सेकंड',
 			'meta.milliseconds' => 'मिलीसेकंड',
-			'meta.tolerance' => 'सहिष्णुता',
+			'meta.tolerance' => 'टॉलरेंस',
 			'meta.dateTimePeriod' => 'समय अवधि',
 			'meta.protocol' => 'प्रोटोकॉल',
 			'meta.search' => 'खोजें',
@@ -1448,8 +1448,8 @@ extension on TranslationsHi {
 			'meta.innerError' => ({required Object p}) => 'आंतरिक त्रुटि:${p}',
 			'meta.logicOperation' => 'तार्किक संचालन',
 			'meta.share' => 'साझा करें',
-			'meta.candidateWord' => 'उम्मीदवार शब्द',
-			'meta.keywordOrRegx' => 'कीवर्ड/नियमित',
+			'meta.candidateWord' => 'संभावित शब्द',
+			'meta.keywordOrRegx' => 'कीवर्ड/Regex',
 			'meta.matchAttribute' => 'मिलान विशेषता',
 			'meta.importFromClipboard' => 'क्लिपबोर्ड से आयात करें',
 			'meta.exportToClipboard' => 'क्लिपबोर्ड पर निर्यात करें',
@@ -1518,7 +1518,7 @@ extension on TranslationsHi {
 			'rulesetEnableTips' => 'टिप: विकल्पों को चालू करने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे',
 			'ispUserAgentTips' => '[${_root.meta.isp}] [HTTP] अनुरोध में [UserAgent] के आधार पर विभिन्न सदस्यता प्रकारों का डेटा भेजेगा',
 			'ispDiversionTips' => '[${_root.meta.isp}] ट्रैफ़िक विचलन नियम प्रदान करता है; [V2Ray] प्रकार की सदस्यता ट्रैफ़िक विचलन नियमों का समर्थन नहीं करती है',
-			'isp.bind' => '[${_root.meta.isp}] से बांधें ',
+			'isp.bind' => '[${_root.meta.isp}] से बाइंड करें ',
 			'isp.unbind' => ({required Object p}) => 'अनबाइंड करें[${p}]',
 			'isp.faq' => ({required Object p}) => 'FAQ[${p}]',
 			'isp.customerService' => ({required Object p}) => 'Telegram[${p}]',

@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$es implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Error al conectar con [${p1}]\nError: [${p2}]';
 	@override String get dnsServer => 'Servidor DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nLatencia: [${p3} ms]\nDirección: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nError: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] fallida\nRegla DNS: [${p2}]\nError: [${p3}]';
 	@override String get host => 'Conexión HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegla de desvío: [${p2}]\nServidor Proxy: [${p3}]';
 	@override String get hostConnectionOk => 'Conexión exitosa';
@@ -428,7 +428,7 @@ class _Translations$SettingsScreen$es implements Translations$SettingsScreen$en 
 	@override String get tailscaleCreateConfirm => '¿Crear una configuración de Tailscale?\n\nLa configuración de Tailscale creada añadirá automáticamente reglas de enrutamiento al conectar la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 	@override String get autoSelectServerIgnorePerProxyServer => 'Ignorar servidores proxy [Front/Chain]';
 	@override String get autoSelectServerInterval => 'Intervalo de comprobación de latencia';
-	@override String get autoSelectSelectedHealthCheckInterval => 'Intervalle de comprobación de salud del servidor actual';
+	@override String get autoSelectSelectedHealthCheckInterval => 'Intervalo de comprobación de salud del servidor actual';
 	@override String get autoSelectServerReTestIfNetworkUpdate => 'Comprobar latencia de nuevo al cambiar de red';
 	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'Actualizar el servidor actual después de la comprobación manual de latencia';
 	@override String get autoSelectServerIntervalTips => 'Cuanto más corto sea el intervalo, más actualizados estarán los datos de latencia del servidor, lo que ocupará más recursos y consumirá más energía';
@@ -483,7 +483,7 @@ class _Translations$SettingsScreen$es implements Translations$SettingsScreen$en 
 	@override String get tunDefaultRoute => 'Ruta predeterminada';
 	@override String get tunAutoRedirect => 'Redirección automática';
 	@override String get tunStrictRoute => 'Ruta estricta';
-	@override String get tunStrictRouteTips => 'Si después de activar el intercambio otros no pueden acceder a este dispositivo, intente desactivar este interruptor';
+	@override String get tunStrictRouteTips => 'Si después de activar el uso compartido otros no pueden acceder a este dispositivo, intente desactivar este interruptor';
 	@override String get tunRouteExclude => 'Excluir ruta';
 	@override String get tunRouteExcludeTips => 'El tráfico en los rangos de direcciones excluidos ya no entrará en TUN';
 	@override String get tunRouteExcludeMulticast => 'Multidifusión';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$es implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'proveedor de VPN';
-	@override String get providerName => 'Codigo/alias/URL de ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Introduce el codigo/alias/URL de ${_root.loginScreen.provider}';
+	@override String get providerName => 'Código/alias/URL de ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Introduce el código/alias/URL de ${_root.loginScreen.provider}';
 	@override String get unsupportedProvider => '${_root.loginScreen.provider} no compatible';
 	@override String get unsupportedProviderType => 'Tipo de ${_root.loginScreen.provider} no compatible';
 	@override String get unActivedProvider => 'La vinculación del proveedor no está activada';
-	@override String providerLoginSupportRequired({required Object p}) => 'Para codigo/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}';
-	@override String get providerDisclaimer => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no esta relacionado con esta app';
+	@override String providerLoginSupportRequired({required Object p}) => 'Para código/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}';
+	@override String get providerDisclaimer => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta app';
 }
 
 // Path: CommonWidget
@@ -625,7 +625,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get tips => 'Información';
 	@override String get selectAll => 'Seleccionar todo';
 	@override String get copy => 'Copiar';
-	@override String get paste => 'Pasta';
+	@override String get paste => 'Pegar';
 	@override String get cut => 'Cortar';
 	@override String get save => 'Guardar';
 	@override String get ok => 'OK';
@@ -1057,7 +1057,7 @@ extension on TranslationsEs {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Error al conectar con [${p1}]\nError: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'Servidor DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nLatencia: [${p3} ms]\nDirección: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] exitosa\nRegla DNS: [${p2}]\nError: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Consulta DNS para [${p1}] fallida\nRegla DNS: [${p2}]\nError: [${p3}]',
 			'NetCheckScreen.host' => 'Conexión HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegla de desvío: [${p2}]\nServidor Proxy: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Conexión exitosa',
@@ -1132,7 +1132,7 @@ extension on TranslationsEs {
 			'SettingsScreen.tailscaleCreateConfirm' => '¿Crear una configuración de Tailscale?\n\nLa configuración de Tailscale creada añadirá automáticamente reglas de enrutamiento al conectar la VPN\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
 			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignorar servidores proxy [Front/Chain]',
 			'SettingsScreen.autoSelectServerInterval' => 'Intervalo de comprobación de latencia',
-			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Intervalle de comprobación de salud del servidor actual',
+			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Intervalo de comprobación de salud del servidor actual',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'Comprobar latencia de nuevo al cambiar de red',
 			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'Actualizar el servidor actual después de la comprobación manual de latencia',
 			'SettingsScreen.autoSelectServerIntervalTips' => 'Cuanto más corto sea el intervalo, más actualizados estarán los datos de latencia del servidor, lo que ocupará más recursos y consumirá más energía',
@@ -1187,7 +1187,7 @@ extension on TranslationsEs {
 			'SettingsScreen.tunDefaultRoute' => 'Ruta predeterminada',
 			'SettingsScreen.tunAutoRedirect' => 'Redirección automática',
 			'SettingsScreen.tunStrictRoute' => 'Ruta estricta',
-			'SettingsScreen.tunStrictRouteTips' => 'Si después de activar el intercambio otros no pueden acceder a este dispositivo, intente desactivar este interruptor',
+			'SettingsScreen.tunStrictRouteTips' => 'Si después de activar el uso compartido otros no pueden acceder a este dispositivo, intente desactivar este interruptor',
 			'SettingsScreen.tunRouteExclude' => 'Excluir ruta',
 			'SettingsScreen.tunRouteExcludeTips' => 'El tráfico en los rangos de direcciones excluidos ya no entrará en TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'Multidifusión',
@@ -1239,13 +1239,13 @@ extension on TranslationsEs {
 			'VersionUpdateScreen.update' => 'Reiniciar para actualizar',
 			'VersionUpdateScreen.cancel' => 'Ahora no',
 			'loginScreen.provider' => 'proveedor de VPN',
-			'loginScreen.providerName' => 'Codigo/alias/URL de ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Introduce el codigo/alias/URL de ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Código/alias/URL de ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Introduce el código/alias/URL de ${_root.loginScreen.provider}',
 			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} no compatible',
 			'loginScreen.unsupportedProviderType' => 'Tipo de ${_root.loginScreen.provider} no compatible',
 			'loginScreen.unActivedProvider' => 'La vinculación del proveedor no está activada',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para codigo/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}',
-			'loginScreen.providerDisclaimer' => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no esta relacionado con esta app',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Para código/alias, contacta con tu ${_root.loginScreen.provider}\nPara integrar ${_root.loginScreen.provider}, consulta: ${p}',
+			'loginScreen.providerDisclaimer' => 'Aviso: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta app',
 			'CommonWidget.diableAlwayOnVPN' => 'Si [VPN siempre activa] está activada, desactívela e intente conectar de nuevo',
 			'CommonWidget.resetPort' => 'Cambie el puerto a otro disponible o cierre la aplicación que ocupa el puerto.',
 			'main.tray.menuOpen' => 'Abrir',
@@ -1276,7 +1276,7 @@ extension on TranslationsEs {
 			'meta.tips' => 'Información',
 			'meta.selectAll' => 'Seleccionar todo',
 			'meta.copy' => 'Copiar',
-			'meta.paste' => 'Pasta',
+			'meta.paste' => 'Pegar',
 			'meta.cut' => 'Cortar',
 			'meta.save' => 'Guardar',
 			'meta.ok' => 'OK',

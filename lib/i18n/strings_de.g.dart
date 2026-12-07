@@ -97,7 +97,7 @@ class TranslationsDe with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'Keine Internetverbindung';
 	@override String get sudoPassword => 'sudo-Passwort (erforderlich für den TUN-Modus)';
 	@override String get turnOffNetworkBeforeInstall => 'Es wird empfohlen, vor der Installation des Updates in den [Flugmodus] zu wechseln';
-	@override String get latencyTestResolveIP => 'Bei manueller Prüfung die Outlet-IP auflösen';
+	@override String get latencyTestResolveIP => 'Bei manueller Prüfung die Ausgangs-IP auflösen';
 	@override String get latencyTestConcurrency => 'Gleichzeitigkeit';
 	@override String get edgeRuntimeNotInstalled => 'Das aktuelle Gerät hat die Edge WebView2-Laufzeitumgebung nicht installiert, daher kann die Seite nicht angezeigt werden. Bitte laden Sie die Edge WebView2-Laufzeitumgebung (x64) herunter und installieren Sie sie, starten Sie die App neu und versuchen Sie es erneut.';
 	@override Map<String, String> get locales => {
@@ -259,7 +259,7 @@ class _Translations$LaunchFailedScreen$de implements Translations$LaunchFailedSc
 	@override String get invalidProfile => 'Die App konnte nicht gestartet werden [Zugriff auf das Profil fehlgeschlagen], bitte installieren Sie die App neu';
 	@override String get invalidVersion => 'Die App konnte nicht gestartet werden [Ungültige Version], bitte installieren Sie die App neu';
 	@override String get systemVersionLow => 'Die App konnte nicht gestartet werden [Systemversion zu niedrig]';
-	@override String get invalidInstallPath => 'Der Installationspfad ist ungültig, bitte installieren Sie ihn an einem gültigen Pfad neu';
+	@override String get invalidInstallPath => 'Der Installationspfad ist ungültig, bitte installieren Sie die App an einem gültigen Pfad neu';
 }
 
 // Path: MyProfilesMergeScreen
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$de implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] Verbindung fehlgeschlagen\nFehler:[${p2}]';
 	@override String get dnsServer => 'DNS-Server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS-Abfrage erfolgreich\nDNS-Regel:[${p2}]\nLatenz:[${p3} ms]\nAdresse:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS-Abfrage erfolgreich\n nDNS-Regel:[${p2}]\nFehler:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS-Abfrage fehlgeschlagen\nDNS-Regel:[${p2}]\nFehler:[${p3}]';
 	@override String get host => 'HTTP-Verbindung';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nUmleitungsregel:[${p2}]\nProxy-Server:[${p3}]';
 	@override String get hostConnectionOk => 'Verbindung erfolgreich';
@@ -463,7 +463,7 @@ class _Translations$SettingsScreen$de implements Translations$SettingsScreen$en 
 	@override String get disconnectWhenQuit => 'Trennen, wenn die App beendet wird';
 	@override String get autoAddToFirewall => 'Firewall-Regeln automatisch hinzufügen';
 	@override String get excludeFromRecent => 'In [Letzte Aufgaben] ausblenden';
-	@override String get wakeLock => 'Wach-Sperre';
+	@override String get wakeLock => 'Wake Lock';
 	@override String get hideVpn => 'VPN-Symbol ausblenden';
 	@override String get hideVpnTips => 'Das Aktivieren von IPv6 führt dazu, dass diese Funktion fehlschlägt';
 	@override String get allowBypass => 'Apps erlauben, VPN zu umgehen';
@@ -564,10 +564,10 @@ class _Translations$loginScreen$de implements Translations$loginScreen$en {
 	@override String get provider => 'VPN-Anbieter';
 	@override String get providerName => '${_root.loginScreen.provider}-Code/Alias/URL';
 	@override String get providerNameRequired => 'Bitte ${_root.loginScreen.provider}-Code/Alias/URL eingeben';
-	@override String get unsupportedProvider => 'Nicht unterstuetzter ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Nicht unterstuetzter ${_root.loginScreen.provider}-Typ';
+	@override String get unsupportedProvider => 'Nicht unterstützter ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Nicht unterstützter ${_root.loginScreen.provider}-Typ';
 	@override String get unActivedProvider => 'Die Anbieterbindung ist nicht aktiviert';
-	@override String providerLoginSupportRequired({required Object p}) => 'Code/Alias erhalten Sie bei Ihrem ${_root.loginScreen.provider}\nFuer die ${_root.loginScreen.provider}-Anbindung siehe: ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'Code/Alias erhalten Sie bei Ihrem ${_root.loginScreen.provider}\nFür die ${_root.loginScreen.provider}-Anbindung siehe: ${p}';
 	@override String get providerDisclaimer => 'Hinweis: ${_root.loginScreen.provider} ist ein Drittanbieter und hat nichts mit dieser App zu tun';
 }
 
@@ -625,8 +625,8 @@ class _Translations$meta$de implements Translations$meta$en {
 	@override String get tips => 'Info';
 	@override String get selectAll => 'Alle auswählen';
 	@override String get copy => 'Kopieren';
-	@override String get paste => 'Paste';
-	@override String get cut => 'Schneiden';
+	@override String get paste => 'Einfügen';
+	@override String get cut => 'Ausschneiden';
 	@override String get save => 'Speichern';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Abbrechen';
@@ -868,7 +868,7 @@ class _Translations$isp$de implements Translations$isp$en {
 
 	// Translations
 	@override String get bind => 'An [${_root.meta.isp}] binden';
-	@override String unbind({required Object p}) => 'Entbinden[${p}]';
+	@override String unbind({required Object p}) => 'Bindung aufheben[${p}]';
 	@override String faq({required Object p}) => 'FAQ[${p}]';
 	@override String customerService({required Object p}) => 'Telegram[${p}]';
 	@override String follow({required Object p}) => 'Folgen[${p}]';
@@ -1035,7 +1035,7 @@ extension on TranslationsDe {
 			'LaunchFailedScreen.invalidProfile' => 'Die App konnte nicht gestartet werden [Zugriff auf das Profil fehlgeschlagen], bitte installieren Sie die App neu',
 			'LaunchFailedScreen.invalidVersion' => 'Die App konnte nicht gestartet werden [Ungültige Version], bitte installieren Sie die App neu',
 			'LaunchFailedScreen.systemVersionLow' => 'Die App konnte nicht gestartet werden [Systemversion zu niedrig]',
-			'LaunchFailedScreen.invalidInstallPath' => 'Der Installationspfad ist ungültig, bitte installieren Sie ihn an einem gültigen Pfad neu',
+			'LaunchFailedScreen.invalidInstallPath' => 'Der Installationspfad ist ungültig, bitte installieren Sie die App an einem gültigen Pfad neu',
 			'MyProfilesMergeScreen.profilesMerge' => 'Profile zusammenführen',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'Zielprofil',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'Quellprofile',
@@ -1057,7 +1057,7 @@ extension on TranslationsDe {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] Verbindung fehlgeschlagen\nFehler:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-Server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS-Abfrage erfolgreich\nDNS-Regel:[${p2}]\nLatenz:[${p3} ms]\nAdresse:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS-Abfrage erfolgreich\n nDNS-Regel:[${p2}]\nFehler:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS-Abfrage fehlgeschlagen\nDNS-Regel:[${p2}]\nFehler:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-Verbindung',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nUmleitungsregel:[${p2}]\nProxy-Server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Verbindung erfolgreich',
@@ -1167,7 +1167,7 @@ extension on TranslationsDe {
 			'SettingsScreen.disconnectWhenQuit' => 'Trennen, wenn die App beendet wird',
 			'SettingsScreen.autoAddToFirewall' => 'Firewall-Regeln automatisch hinzufügen',
 			'SettingsScreen.excludeFromRecent' => 'In [Letzte Aufgaben] ausblenden',
-			'SettingsScreen.wakeLock' => 'Wach-Sperre',
+			'SettingsScreen.wakeLock' => 'Wake Lock',
 			'SettingsScreen.hideVpn' => 'VPN-Symbol ausblenden',
 			'SettingsScreen.hideVpnTips' => 'Das Aktivieren von IPv6 führt dazu, dass diese Funktion fehlschlägt',
 			'SettingsScreen.allowBypass' => 'Apps erlauben, VPN zu umgehen',
@@ -1241,10 +1241,10 @@ extension on TranslationsDe {
 			'loginScreen.provider' => 'VPN-Anbieter',
 			'loginScreen.providerName' => '${_root.loginScreen.provider}-Code/Alias/URL',
 			'loginScreen.providerNameRequired' => 'Bitte ${_root.loginScreen.provider}-Code/Alias/URL eingeben',
-			'loginScreen.unsupportedProvider' => 'Nicht unterstuetzter ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Nicht unterstuetzter ${_root.loginScreen.provider}-Typ',
+			'loginScreen.unsupportedProvider' => 'Nicht unterstützter ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Nicht unterstützter ${_root.loginScreen.provider}-Typ',
 			'loginScreen.unActivedProvider' => 'Die Anbieterbindung ist nicht aktiviert',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Code/Alias erhalten Sie bei Ihrem ${_root.loginScreen.provider}\nFuer die ${_root.loginScreen.provider}-Anbindung siehe: ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Code/Alias erhalten Sie bei Ihrem ${_root.loginScreen.provider}\nFür die ${_root.loginScreen.provider}-Anbindung siehe: ${p}',
 			'loginScreen.providerDisclaimer' => 'Hinweis: ${_root.loginScreen.provider} ist ein Drittanbieter und hat nichts mit dieser App zu tun',
 			'CommonWidget.diableAlwayOnVPN' => 'Wenn [Immer an VPN] eingeschaltet ist, schalten Sie bitte [Immer an VPN] aus und versuchen Sie erneut, eine Verbindung herzustellen',
 			'CommonWidget.resetPort' => 'Bitte ändern Sie den Port auf einen anderen verfügbaren Port oder schließen Sie die Anwendung, die den Port belegt.',
@@ -1276,8 +1276,8 @@ extension on TranslationsDe {
 			'meta.tips' => 'Info',
 			'meta.selectAll' => 'Alle auswählen',
 			'meta.copy' => 'Kopieren',
-			'meta.paste' => 'Paste',
-			'meta.cut' => 'Schneiden',
+			'meta.paste' => 'Einfügen',
+			'meta.cut' => 'Ausschneiden',
 			'meta.save' => 'Speichern',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Abbrechen',
@@ -1519,7 +1519,7 @@ extension on TranslationsDe {
 			'ispUserAgentTips' => '[${_root.meta.isp}] sendet Daten verschiedener Abonnementtypen basierend auf dem [UserAgent] in der [HTTP]-Anfrage',
 			'ispDiversionTips' => '[${_root.meta.isp}] bietet Verkehrs-Umleitungsregeln; [V2Ray]-Abonnements unterstützen keine Verkehrs-Umleitungsregeln',
 			'isp.bind' => 'An [${_root.meta.isp}] binden',
-			'isp.unbind' => ({required Object p}) => 'Entbinden[${p}]',
+			'isp.unbind' => ({required Object p}) => 'Bindung aufheben[${p}]',
 			'isp.faq' => ({required Object p}) => 'FAQ[${p}]',
 			'isp.customerService' => ({required Object p}) => 'Telegram[${p}]',
 			'isp.follow' => ({required Object p}) => 'Folgen[${p}]',
@@ -1575,7 +1575,7 @@ extension on TranslationsDe {
 			'noNetworkConnect' => 'Keine Internetverbindung',
 			'sudoPassword' => 'sudo-Passwort (erforderlich für den TUN-Modus)',
 			'turnOffNetworkBeforeInstall' => 'Es wird empfohlen, vor der Installation des Updates in den [Flugmodus] zu wechseln',
-			'latencyTestResolveIP' => 'Bei manueller Prüfung die Outlet-IP auflösen',
+			'latencyTestResolveIP' => 'Bei manueller Prüfung die Ausgangs-IP auflösen',
 			'latencyTestConcurrency' => 'Gleichzeitigkeit',
 			'edgeRuntimeNotInstalled' => 'Das aktuelle Gerät hat die Edge WebView2-Laufzeitumgebung nicht installiert, daher kann die Seite nicht angezeigt werden. Bitte laden Sie die Edge WebView2-Laufzeitumgebung (x64) herunter und installieren Sie sie, starten Sie die App neu und versuchen Sie es erneut.',
 			'locales.en' => 'English',

@@ -78,8 +78,8 @@ class TranslationsVi with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$theme$vi theme = _Translations$theme$vi._(_root);
 	@override String get downloadProxyStrategy => 'Kênh tải xuống';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: Kết nối với máy chủ DNS thông qua máy chủ proxy để giải quyết tên miền\n[${_root.dnsProxyResolveMode.direct}]: Kết nối trực tiếp với máy chủ DNS để giải quyết tên miền\n[${_root.dnsProxyResolveMode.fakeip}]: Máy chủ proxy thay mặt bạn giải quyết tên miền; nếu bạn ngắt kết nối VPN, ứng dụng của bạn có thể cần được khởi động lại; chỉ hiệu quả cho lưu lượng đến [TUN]';
-	@override String get routeFinal => 'cuối cùng';
-	@override String get protocolSniff => 'Đánh hơi giao thức';
+	@override String get routeFinal => 'final';
+	@override String get protocolSniff => 'Phát hiện giao thức';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Vui lòng sử dụng [${p}]';
 	@override String get turnOffPrivateDirect => 'Vui lòng bật [Kết nối trực tiếp mạng nội bộ] trước';
 	@override String targetConnectFailed({required Object p}) => 'Kết nối với [${p}] thất bại. Vui lòng đảm bảo các thiết bị đang ở cùng mạng LAN';
@@ -204,7 +204,7 @@ class _Translations$DiversionRulesScreen$vi implements Translations$DiversionRul
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get diversionRulesMatchTips => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [mặc định]';
+	@override String get diversionRulesMatchTips => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [final]';
 }
 
 // Path: DnsSettingsScreen
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$vi implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Kết nối với [${p1}] thất bại\nLỗi: [${p2}]';
 	@override String get dnsServer => 'Máy chủ DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nĐộ trễ: [${p3} ms]\nĐịa chỉ: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thất bại\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]';
 	@override String get host => 'Kết nối HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nQuy tắc phân luồng: [${p2}]\nMáy chủ Proxy: [${p3}]';
 	@override String get hostConnectionOk => 'Kết nối thành công';
@@ -475,7 +475,7 @@ class _Translations$SettingsScreen$vi implements Translations$SettingsScreen$en 
 	@override String get chainProxy => 'Proxy chuỗi';
 	@override String get frontProxy => 'Proxy Front/Chain';
 	@override String frontProxyTips({required Object p}) => 'Dữ liệu -> Máy chủ Proxy Front/Chain [Nhiều máy chủ: Từ trên xuống dưới] -> Máy chủ Proxy [${p}] -> Máy chủ đích';
-	@override String postProxyTips({required Object p}) => 'Du lieu->May chu proxy[${p}]->May chu proxy chuoi[Nhieu may chu proxy: tu tren xuong duoi]->May chu dich';
+	@override String postProxyTips({required Object p}) => 'Dữ liệu->Máy chủ proxy[${p}]->Máy chủ proxy chuỗi[Nhiều máy chủ proxy: từ trên xuống dưới]->Máy chủ đích';
 	@override String get allowOtherHostsConnect => 'Cho phép thiết bị khác kết nối';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}';
 	@override String get allowOtherHostsConnectWarn => 'Do giới hạn của hệ thống, sau khi bật tính năng này, các ứng dụng trên thiết bị này sử dụng http để truy cập mạng có thể không kết nối được mạng bình thường.';
@@ -498,7 +498,7 @@ class _Translations$SettingsScreen$vi implements Translations$SettingsScreen$en 
 	@override String get tunModeTips => 'Chế độ TUN sẽ tiếp nhận toàn bộ lưu lượng của hệ thống [Trong chế độ này, bạn có thể để proxy hệ thống không bật]';
 	@override String get needRunAsAdmin => 'Tính năng này yêu cầu quyền quản trị viên hệ thống, vui lòng khởi động lại ứng dụng với tư cách quản trị viên';
 	@override String get tunStack => 'Ngăn xếp mạng';
-	@override String get tunHijackTips => 'Sau khi đóng, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng';
+	@override String get tunHijackTips => 'Sau khi tắt, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng';
 	@override String get launchAtStartup => 'Khởi chạy cùng hệ thống';
 	@override String get quitWhenSwitchSystemUser => 'Thoát ứng dụng khi chuyển người dùng hệ thống';
 	@override String get handleScheme => 'Gọi Scheme hệ thống';
@@ -561,14 +561,14 @@ class _Translations$loginScreen$vi implements Translations$loginScreen$en {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get provider => 'nha cung cap VPN';
-	@override String get providerName => 'Ma/bi danh/URL cua ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Vui long nhap ma/bi danh/URL cua ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => '${_root.loginScreen.provider} khong duoc ho tro';
-	@override String get unsupportedProviderType => 'Loai ${_root.loginScreen.provider} khong duoc ho tro';
+	@override String get provider => 'nhà cung cấp VPN';
+	@override String get providerName => 'Mã/bí danh/URL của ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Vui lòng nhập mã/bí danh/URL của ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => '${_root.loginScreen.provider} không được hỗ trợ';
+	@override String get unsupportedProviderType => 'Loại ${_root.loginScreen.provider} không được hỗ trợ';
 	@override String get unActivedProvider => 'Tính năng ràng buộc nhà cung cấp chưa được kích hoạt';
-	@override String providerLoginSupportRequired({required Object p}) => 'De lay ma/bi danh, hay lien he ${_root.loginScreen.provider} cua ban\nDe tich hop ${_root.loginScreen.provider}, xem: ${p}';
-	@override String get providerDisclaimer => 'Tuyen bo: ${_root.loginScreen.provider} la dich vu ben thu ba va khong lien quan den ung dung nay';
+	@override String providerLoginSupportRequired({required Object p}) => 'Để lấy mã/bí danh, hãy liên hệ ${_root.loginScreen.provider} của bạn\nĐể tích hợp ${_root.loginScreen.provider}, xem: ${p}';
+	@override String get providerDisclaimer => 'Tuyên bố miễn trừ trách nhiệm: ${_root.loginScreen.provider} là dịch vụ bên thứ ba và không liên quan đến ứng dụng này';
 }
 
 // Path: CommonWidget
@@ -665,7 +665,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get connect => 'Kết nối';
 	@override String get disconnect => 'Ngắt kết nối';
 	@override String get reconnect => 'Kết nối lại';
-	@override String get connected => ' Đã kết nối';
+	@override String get connected => 'Đã kết nối';
 	@override String get disconnected => 'Đã ngắt kết nối';
 	@override String get connecting => 'Đang kết nối';
 	@override String get connectTimeout => 'Kết nối quá hạn';
@@ -797,7 +797,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String innerError({required Object p}) => 'Lỗi nội bộ: ${p}';
 	@override String get logicOperation => 'Thao tác logic';
 	@override String get share => 'Chia sẻ';
-	@override String get candidateWord => 'Từ ứng cử';
+	@override String get candidateWord => 'Từ gợi ý';
 	@override String get keywordOrRegx => 'Từ khóa/Regex';
 	@override String get matchAttribute => 'Thuộc tính khớp';
 	@override String get importFromClipboard => 'Nhập từ Clipboard';
@@ -1016,7 +1016,7 @@ extension on TranslationsVi {
 			'DiversionRuleDetectScreen.title' => 'Phát hiện quy tắc phân luồng',
 			'DiversionRuleDetectScreen.rule' => 'Quy tắc:',
 			'DiversionRuleDetectScreen.outbound' => 'Máy chủ Proxy:',
-			'DiversionRulesScreen.diversionRulesMatchTips' => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [mặc định]',
+			'DiversionRulesScreen.diversionRulesMatchTips' => 'Mẹo: Thử khớp các quy tắc từ trên xuống dưới. Nếu không có quy tắc nào khớp, hãy sử dụng [final]',
 			'DnsSettingsScreen.ispCanNotEmpty' => 'Nhà cung cấp không được để trống',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL không được để trống',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Loại không hỗ trợ: ${p}',
@@ -1057,7 +1057,7 @@ extension on TranslationsVi {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Kết nối với [${p1}] thất bại\nLỗi: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'Máy chủ DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nĐộ trễ: [${p3} ms]\nĐịa chỉ: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thành công\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Truy vấn DNS cho [${p1}] thất bại\nQuy tắc DNS: [${p2}]\nLỗi: [${p3}]',
 			'NetCheckScreen.host' => 'Kết nối HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nQuy tắc phân luồng: [${p2}]\nMáy chủ Proxy: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Kết nối thành công',
@@ -1179,7 +1179,7 @@ extension on TranslationsVi {
 			'SettingsScreen.chainProxy' => 'Proxy chuỗi',
 			'SettingsScreen.frontProxy' => 'Proxy Front/Chain',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Dữ liệu -> Máy chủ Proxy Front/Chain [Nhiều máy chủ: Từ trên xuống dưới] -> Máy chủ Proxy [${p}] -> Máy chủ đích',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Du lieu->May chu proxy[${p}]->May chu proxy chuoi[Nhieu may chu proxy: tu tren xuong duoi]->May chu dich',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Dữ liệu->Máy chủ proxy[${p}]->Máy chủ proxy chuỗi[Nhiều máy chủ proxy: từ trên xuống dưới]->Máy chủ đích',
 			'SettingsScreen.allowOtherHostsConnect' => 'Cho phép thiết bị khác kết nối',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'Do giới hạn của hệ thống, sau khi bật tính năng này, các ứng dụng trên thiết bị này sử dụng http để truy cập mạng có thể không kết nối được mạng bình thường.',
@@ -1202,7 +1202,7 @@ extension on TranslationsVi {
 			'SettingsScreen.tunModeTips' => 'Chế độ TUN sẽ tiếp nhận toàn bộ lưu lượng của hệ thống [Trong chế độ này, bạn có thể để proxy hệ thống không bật]',
 			'SettingsScreen.needRunAsAdmin' => 'Tính năng này yêu cầu quyền quản trị viên hệ thống, vui lòng khởi động lại ứng dụng với tư cách quản trị viên',
 			'SettingsScreen.tunStack' => 'Ngăn xếp mạng',
-			'SettingsScreen.tunHijackTips' => 'Sau khi đóng, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng',
+			'SettingsScreen.tunHijackTips' => 'Sau khi tắt, các yêu cầu DNS từ TUN sẽ được chuyển tiếp trực tiếp đến máy chủ DNS tương ứng',
 			'SettingsScreen.launchAtStartup' => 'Khởi chạy cùng hệ thống',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'Thoát ứng dụng khi chuyển người dùng hệ thống',
 			'SettingsScreen.handleScheme' => 'Gọi Scheme hệ thống',
@@ -1238,14 +1238,14 @@ extension on TranslationsVi {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Phiên bản mới [${p}] đã sẵn sàng',
 			'VersionUpdateScreen.update' => 'Khởi động lại để cập nhật',
 			'VersionUpdateScreen.cancel' => 'Để sau',
-			'loginScreen.provider' => 'nha cung cap VPN',
-			'loginScreen.providerName' => 'Ma/bi danh/URL cua ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Vui long nhap ma/bi danh/URL cua ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} khong duoc ho tro',
-			'loginScreen.unsupportedProviderType' => 'Loai ${_root.loginScreen.provider} khong duoc ho tro',
+			'loginScreen.provider' => 'nhà cung cấp VPN',
+			'loginScreen.providerName' => 'Mã/bí danh/URL của ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Vui lòng nhập mã/bí danh/URL của ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} không được hỗ trợ',
+			'loginScreen.unsupportedProviderType' => 'Loại ${_root.loginScreen.provider} không được hỗ trợ',
 			'loginScreen.unActivedProvider' => 'Tính năng ràng buộc nhà cung cấp chưa được kích hoạt',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'De lay ma/bi danh, hay lien he ${_root.loginScreen.provider} cua ban\nDe tich hop ${_root.loginScreen.provider}, xem: ${p}',
-			'loginScreen.providerDisclaimer' => 'Tuyen bo: ${_root.loginScreen.provider} la dich vu ben thu ba va khong lien quan den ung dung nay',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Để lấy mã/bí danh, hãy liên hệ ${_root.loginScreen.provider} của bạn\nĐể tích hợp ${_root.loginScreen.provider}, xem: ${p}',
+			'loginScreen.providerDisclaimer' => 'Tuyên bố miễn trừ trách nhiệm: ${_root.loginScreen.provider} là dịch vụ bên thứ ba và không liên quan đến ứng dụng này',
 			'CommonWidget.diableAlwayOnVPN' => 'Nếu [VPN luôn bật] đang bật, vui lòng tắt nó và thử kết nối lại',
 			'CommonWidget.resetPort' => 'Vui lòng đổi cổng sang cổng khác khả dụng hoặc đóng ứng dụng đang chiếm cổng.',
 			'main.tray.menuOpen' => 'Mở',
@@ -1316,7 +1316,7 @@ extension on TranslationsVi {
 			'meta.connect' => 'Kết nối',
 			'meta.disconnect' => 'Ngắt kết nối',
 			'meta.reconnect' => 'Kết nối lại',
-			'meta.connected' => ' Đã kết nối',
+			'meta.connected' => 'Đã kết nối',
 			'meta.disconnected' => 'Đã ngắt kết nối',
 			'meta.connecting' => 'Đang kết nối',
 			'meta.connectTimeout' => 'Kết nối quá hạn',
@@ -1448,7 +1448,7 @@ extension on TranslationsVi {
 			'meta.innerError' => ({required Object p}) => 'Lỗi nội bộ: ${p}',
 			'meta.logicOperation' => 'Thao tác logic',
 			'meta.share' => 'Chia sẻ',
-			'meta.candidateWord' => 'Từ ứng cử',
+			'meta.candidateWord' => 'Từ gợi ý',
 			'meta.keywordOrRegx' => 'Từ khóa/Regex',
 			'meta.matchAttribute' => 'Thuộc tính khớp',
 			'meta.importFromClipboard' => 'Nhập từ Clipboard',
@@ -1556,8 +1556,8 @@ extension on TranslationsVi {
 			'theme.auto' => 'Tự động',
 			'downloadProxyStrategy' => 'Kênh tải xuống',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: Kết nối với máy chủ DNS thông qua máy chủ proxy để giải quyết tên miền\n[${_root.dnsProxyResolveMode.direct}]: Kết nối trực tiếp với máy chủ DNS để giải quyết tên miền\n[${_root.dnsProxyResolveMode.fakeip}]: Máy chủ proxy thay mặt bạn giải quyết tên miền; nếu bạn ngắt kết nối VPN, ứng dụng của bạn có thể cần được khởi động lại; chỉ hiệu quả cho lưu lượng đến [TUN]',
-			'routeFinal' => 'cuối cùng',
-			'protocolSniff' => 'Đánh hơi giao thức',
+			'routeFinal' => 'final',
+			'protocolSniff' => 'Phát hiện giao thức',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Vui lòng sử dụng [${p}]',
 			'turnOffPrivateDirect' => 'Vui lòng bật [Kết nối trực tiếp mạng nội bộ] trước',
 			'targetConnectFailed' => ({required Object p}) => 'Kết nối với [${p}] thất bại. Vui lòng đảm bảo các thiết bị đang ở cùng mạng LAN',

@@ -64,7 +64,7 @@
         "invalidProfile": "De app kon niet worden gestart [Geen toegang tot het profiel], installeer de app opnieuw",
         "invalidVersion": "De app kon niet worden gestart [Ongeldige versie], installeer de app opnieuw",
         "systemVersionLow": "De app kon niet worden gestart [systeemversie te laag]",
-        "invalidInstallPath": "Het installatiepad is ongeldig, installeer het opnieuw in een geldig pad"
+        "invalidInstallPath": "Het installatiepad is ongeldig, installeer de app opnieuw in een geldig pad"
     },
     "MyProfilesMergeScreen": {
         "profilesMerge": "Profielen samenvoegen",
@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] verbinding mislukt\nFout:[$p2]",
         "dnsServer": "DNS-server",
         "dnsOk": "[$p1] DNS-query geslaagd\nDNS-regel:[$p2]\nVertraging:[$p3 ms]\nAdres:[$p4]",
-        "dnsFailed": "[$p1] DNS-query geslaagd\n nDNS-regel:[$p2]\nFout:[$p3]",
+        "dnsFailed": "[$p1] DNS-query mislukt\nDNS-regel:[$p2]\nFout:[$p3]",
         "host": "HTTP-verbinding",
         "hostConnection": "[$p1]\nOmleidingsregel:[$p2]\nProxy-server:[$p3]",
         "hostConnectionOk": "verbinding geslaagd",
@@ -162,7 +162,7 @@
         "dnsEnableFakeIpTips": "Na het inschakelen van FakeIP moet uw app mogelijk opnieuw worden opgestart als u de VPN-verbinding verbreekt; deze functie vereist dat [TUN-modus] is ingeschakeld",
         "dnsTypeOutboundTips": "Domeinnaamoplossing voor [@:{SettingsScreen.dnsTypeOutbound}]",
         "dnsTypeDirectTips": "Domeinnaamoplossing voor [@:{meta.trafficDirect}]",
-        "dnsTypeProxyTips": "Domeinnaamoplossing for [@:{meta.trafficProxy}]",
+        "dnsTypeProxyTips": "Domeinnaamoplossing voor [@:{meta.trafficProxy}]",
         "dnsTypeResolverTips": "Domeinnaamoplossing voor [@:{SettingsScreen.dnsTypeResolver}]",
         "dnsAutoSetServer": "Server automatisch instellen",
         "dnsResetServer": "Server resetten",
@@ -336,7 +336,7 @@
         "selectAll": "Alles selecteren",
         "copy": "Kopiëren",
         "paste": "Plakken",
-        "cut": "Snee",
+        "cut": "Knippen",
         "save": "Opslaan",
         "ok": "Ok",
         "cancel": "Annuleren",
@@ -597,7 +597,7 @@
         "affectProtocolTips": "vless, vmess, trojan",
         "fragmentEnable": "TLS Fragment inschakelen",
         "fragmentSize": "TLS Fragment grootte",
-        "fragmentSleep": "TLS Fragment slaap",
+        "fragmentSleep": "TLS Fragment wachttijd",
         "mixedCaseSNIEnable": "TLS Mixed SNI inschakelen",
         "paddingEnable": "TLS Padding inschakelen",
         "paddingSize": "TLS Padding grootte"

@@ -12,8 +12,8 @@
         "viewFilsContent": "Dosyaları Görüntüle",
         "enablePprof": "pprof'u Etkinleştir",
         "pprofPanel": "pprof Paneli",
-        "allowRemoteAccessPprof": "@:{AboutScreen.pprofPanel} paneline uzaktan erişime izin ver",
-        "allowRemoteAccessHtmlBoard": "@:{SettingsScreen.htmlBoard} paneline uzaktan erişime izin ver",
+        "allowRemoteAccessPprof": "@:{AboutScreen.pprofPanel} için uzaktan erişime izin ver",
+        "allowRemoteAccessHtmlBoard": "@:{SettingsScreen.htmlBoard} için uzaktan erişime izin ver",
         "useOriginalSBProfile": "Orijinal sing-box Profilini kullan"
     },
     "BackupAndSyncWebdavScreen": {
@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] bağlantısı başarısız oldu\nHata: [$p2]",
         "dnsServer": "DNS Sunucusu",
         "dnsOk": "[$p1] DNS sorgusu başarılı\nDNS Kuralı: [$p2]\nGecikme: [$p3 ms]\nAdres: [$p4]",
-        "dnsFailed": "[$p1] DNS sorgusu başarılı\nDNS Kuralı: [$p2]\nHata: [$p3]",
+        "dnsFailed": "[$p1] DNS sorgusu başarısız oldu\nDNS Kuralı: [$p2]\nHata: [$p3]",
         "host": "HTTP Bağlantısı",
         "hostConnection": "[$p1]\nYönlendirme Kuralı: [$p2]\nProxy Sunucusu: [$p3]",
         "hostConnectionOk": "bağlantı başarılı",
@@ -127,7 +127,7 @@
         "error404": "Gecikme tespiti bir hatayla karşılaştı, lütfen aynı içeriğe sahip bir yapılandırma olup olmadığını kontrol edin"
     },
     "SettingsScreen": {
-        "getTranffic": "Trafik Bilgisi Al",
+        "getTranffic": "Trafik Al",
         "tutorial": "Eğitici",
         "commonlyUsedRulesets": "Sık Kullanılan Kural Kümesi",
         "htmlBoard": "Çevrimiçi Panel",
@@ -167,7 +167,7 @@
         "dnsAutoSetServer": "Otomatik Sunucu Kurulumu",
         "dnsResetServer": "Sunucuyu Sıfırla",
         "dnsEnableStaticIPForResolver": "Statik IP Çözümlemesini Tercih Et",
-        "dnsEnableStaticIPForResolverTips": "Çözümleme sırasında DNS sunucusu kendisinin kirletilmesini etkili bir şekilde önleyin",
+        "dnsEnableStaticIPForResolverTips": "Çözümleme sırasında DNS sunucusunun kendisinin kirletilmesini etkili bir şekilde önleyin",
         "inboundDomainResolve": "Gelen Alan Adlarını Çözümle",
         "privateDirect": "Özel Ağ Doğrudan Bağlantısı",
         "inboundDomainResolveTips": "Yönlendirme kurallarıyla yapılandırılmamış bazı alan adlarının, IP tabanlı yönlendirme kurallarına ulaşabilmesi için çözümlenmesi gerekir; bu özellik proxy bağlantı noktasına [$p] gelen istekleri etkiler",
@@ -224,7 +224,7 @@
         "chainProxy": "Zincir Proxy",
         "frontProxy": "Ön/Zincir Proxy",
         "frontProxyTips": "Veri -> Ön/Zincir Proxy Sunucusu [Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya] -> Proxy Sunucusu [$p] -> Hedef Sunucu",
-        "postProxyTips": "Veri->Proxy Sunucusu[$p]->Zincir Proxy Sunucusu[Bircok Proxy Sunucusu: Yukaridan Asagiya]->Hedef Sunucu",
+        "postProxyTips": "Veri->Proxy Sunucusu[$p]->Zincir Proxy Sunucusu[Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya]->Hedef Sunucu",
         "allowOtherHostsConnect": "Diğerlerinin Bağlanmasına İzin Ver",
         "allowOtherHostsConnectTips": "socks: $sp, http(s): $hp",
         "allowOtherHostsConnectWarn": "Sistem kısıtlamaları nedeniyle, bu etkinleştirildikten sonra bu cihazdaki ağa erişmek için http kullanan uygulamalar ağa düzgün şekilde bağlanamayabilir.",
@@ -291,12 +291,12 @@
     "loginScreen": {
         "provider": "VPN sağlayıcısı",
         "providerName": "@:{loginScreen.provider} kod/takma ad/URL",
-        "providerNameRequired": "Lutfen @:{loginScreen.provider} kod/takma ad/URL girin",
+        "providerNameRequired": "Lütfen @:{loginScreen.provider} kod/takma ad/URL girin",
         "unsupportedProvider": "Desteklenmeyen @:{loginScreen.provider}",
-        "unsupportedProviderType": "Desteklenmeyen @:{loginScreen.provider} turu",
+        "unsupportedProviderType": "Desteklenmeyen @:{loginScreen.provider} türü",
         "unActivedProvider": "Sağlayıcı bağlama özelliği etkin değil",
-        "providerLoginSupportRequired": "Kod/takma ad icin @:{loginScreen.provider} ile iletisime gecin\n@:{loginScreen.provider} entegrasyonu icin bkz: $p",
-        "providerDisclaimer": "Yasal uyari: @:{loginScreen.provider} ucuncu taraf bir hizmettir ve bu uygulama ile ilgili degildir"
+        "providerLoginSupportRequired": "Kod/takma ad için @:{loginScreen.provider} ile iletişime geçin\n@:{loginScreen.provider} entegrasyonu için bkz: $p",
+        "providerDisclaimer": "Yasal uyarı: @:{loginScreen.provider} üçüncü taraf bir hizmettir ve bu uygulama ile ilgili değildir"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "[Her Zaman Açık VPN] açıksa lütfen kapatın ve tekrar bağlanmayı deneyin",
@@ -336,7 +336,7 @@
         "selectAll": "Tümünü seç",
         "copy": "Kopyala",
         "paste": "Yapıştır",
-        "cut": "Kesmek",
+        "cut": "Kes",
         "save": "Kaydet",
         "ok": "Tamam",
         "cancel": "İptal",
@@ -577,7 +577,7 @@
     "ispUserAgentTips": "[@:{meta.isp}], [HTTP] isteğindeki [UserAgent] değerine göre farklı abonelik türlerinde veriler gönderecektir",
     "ispDiversionTips": "[@:{meta.isp}] trafik yönlendirme kuralları sağlar; [V2Ray] türü abonelikler trafik yönlendirme kurallarını desteklemez",
     "isp": {
-        "bind": "[@:{meta.isp}]'e Bağla",
+        "bind": "[@:{meta.isp}] ile Bağla",
         "unbind": "Bağlantıyı Kes [$p]",
         "faq": "SSS [$p]",
         "customerService": "Telegram [$p]",
