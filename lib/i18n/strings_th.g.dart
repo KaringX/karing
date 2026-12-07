@@ -618,6 +618,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get remove => 'ลบ';
 	@override String get removeConfirm => 'คุณแน่ใจไหมว่าต้องการลบ?';
 	@override String get removed => 'ลบแล้ว';
+	@override String get support => 'รองรับ';
 	@override String get edit => 'แก้ไข';
 	@override String get view => 'มุมมอง';
 	@override String get more => 'เพิ่มเติม';
@@ -1268,6 +1269,7 @@ extension on TranslationsTh {
 			'meta.remove' => 'ลบ',
 			'meta.removeConfirm' => 'คุณแน่ใจไหมว่าต้องการลบ?',
 			'meta.removed' => 'ลบแล้ว',
+			'meta.support' => 'รองรับ',
 			'meta.edit' => 'แก้ไข',
 			'meta.view' => 'มุมมอง',
 			'meta.more' => 'เพิ่มเติม',
@@ -1497,9 +1499,9 @@ extension on TranslationsTh {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ลองสูงสุด 3 ครั้ง',
 			'meta.profileImport' => 'นำเข้าไฟล์โปรไฟล์',
 			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
-			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
 			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',
 			'meta.profileUrlOrContentHit' => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)',
 			'meta.profileUrlOrContentCannotEmpty' => 'ลิงก์โปรไฟล์ไม่สามารถว่างเปล่า',

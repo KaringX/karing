@@ -618,6 +618,7 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get remove => 'Видалити';
 	@override String get removeConfirm => 'Ви впевнені, що хочете видалити?';
 	@override String get removed => 'Видалено';
+	@override String get support => 'Підтримка';
 	@override String get edit => 'Редагувати';
 	@override String get view => 'Перегляд';
 	@override String get more => 'Більше';
@@ -1268,6 +1269,7 @@ extension on TranslationsUk {
 			'meta.remove' => 'Видалити',
 			'meta.removeConfirm' => 'Ви впевнені, що хочете видалити?',
 			'meta.removed' => 'Видалено',
+			'meta.support' => 'Підтримка',
 			'meta.edit' => 'Редагувати',
 			'meta.view' => 'Перегляд',
 			'meta.more' => 'Більше',
@@ -1497,9 +1499,9 @@ extension on TranslationsUk {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Спробуйте до 3 разів',
 			'meta.profileImport' => 'Імпортувати файл профілю',
 			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
-			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
 			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',
 			'meta.profileUrlOrContentHit' => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Посилання на профіль не може бути порожнім',

@@ -618,6 +618,7 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get remove => 'Fjern';
 	@override String get removeConfirm => 'Er du sikker på at du vil slette?';
 	@override String get removed => 'Slettet';
+	@override String get support => 'Støtte';
 	@override String get edit => 'Rediger';
 	@override String get view => 'Vis';
 	@override String get more => 'Mer';
@@ -1268,6 +1269,7 @@ extension on TranslationsNo {
 			'meta.remove' => 'Fjern',
 			'meta.removeConfirm' => 'Er du sikker på at du vil slette?',
 			'meta.removed' => 'Slettet',
+			'meta.support' => 'Støtte',
 			'meta.edit' => 'Rediger',
 			'meta.view' => 'Vis',
 			'meta.more' => 'Mer',
@@ -1497,9 +1499,9 @@ extension on TranslationsNo {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Opptil 3 forsøk',
 			'meta.profileImport' => 'Importer profilfil',
 			'meta.profileAddUrlOrContent' => 'Legg til profilkobling',
-			'meta.profileExists' => 'Profilen eksisterer allerede, vennligst ikke legg den til flere ganger',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Profilen eksisterer allerede, vennligst ikke legg den til flere ganger',
 			'meta.profileUrlOrContent' => 'Profilkobling/Innhold',
 			'meta.profileUrlOrContentHit' => 'Profilkobling/Innhold [Påkrevd] (Støtter Clash, V2ray (støttes i grupper), Stash, Karing, Sing-box, Shadowsocks, Sub-profilkoblinger)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profilkobling kan ikke være tomt',

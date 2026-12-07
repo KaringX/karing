@@ -618,6 +618,7 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get remove => 'Hapus';
 	@override String get removeConfirm => 'Konfirmasi hapus?';
 	@override String get removed => 'Telah dihapus';
+	@override String get support => 'Dukungan';
 	@override String get edit => 'Edit';
 	@override String get view => 'Lihat';
 	@override String get more => 'Lainnya';
@@ -1268,6 +1269,7 @@ extension on TranslationsId {
 			'meta.remove' => 'Hapus',
 			'meta.removeConfirm' => 'Konfirmasi hapus?',
 			'meta.removed' => 'Telah dihapus',
+			'meta.support' => 'Dukungan',
 			'meta.edit' => 'Edit',
 			'meta.view' => 'Lihat',
 			'meta.more' => 'Lainnya',
@@ -1497,9 +1499,9 @@ extension on TranslationsId {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maksimal coba 3 kali',
 			'meta.profileImport' => 'Impor file konfigurasi',
 			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
-			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
 			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',
 			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung Clash,V2ray(mendukung batch),Stash,Karing,Sing-box,Shadowsocks,Sub,Github configuration link)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Tautan konfigurasi tidak boleh kosong',

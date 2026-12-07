@@ -618,6 +618,7 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get remove => 'সরিয়ে দিন';
 	@override String get removeConfirm => 'আপনি কি নিশ্চিত যে আপনি মুছতে চান?';
 	@override String get removed => 'মুছে ফেলা হয়েছে';
+	@override String get support => 'সমর্থন';
 	@override String get edit => 'সম্পাদনা করুন';
 	@override String get view => 'দেখুন';
 	@override String get more => 'আরও';
@@ -1268,6 +1269,7 @@ extension on TranslationsBn {
 			'meta.remove' => 'সরিয়ে দিন',
 			'meta.removeConfirm' => 'আপনি কি নিশ্চিত যে আপনি মুছতে চান?',
 			'meta.removed' => 'মুছে ফেলা হয়েছে',
+			'meta.support' => 'সমর্থন',
 			'meta.edit' => 'সম্পাদনা করুন',
 			'meta.view' => 'দেখুন',
 			'meta.more' => 'আরও',
@@ -1497,9 +1499,9 @@ extension on TranslationsBn {
 			'meta.profileEditTestLatencyAutoRemoveTips' => '৩ বার পর্যন্ত চেষ্টা করুন',
 			'meta.profileImport' => 'প্রোফাইল ফাইল আমদানি করুন',
 			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
-			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
 			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',
 			'meta.profileUrlOrContentHit' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)',
 			'meta.profileUrlOrContentCannotEmpty' => 'প্রোফাইল লিঙ্ক খালি রাখা যাবে না',

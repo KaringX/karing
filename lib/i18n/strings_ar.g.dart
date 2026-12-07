@@ -618,6 +618,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get remove => 'يمسح';
 	@override String get removeConfirm => 'هل انت متأكد من الحذف؟';
 	@override String get removed => 'تم الحذف';
+	@override String get support => 'دعم';
 	@override String get edit => 'يحرر';
 	@override String get view => 'يفحص';
 	@override String get more => 'أكثر';
@@ -1268,6 +1269,7 @@ extension on TranslationsAr {
 			'meta.remove' => 'يمسح',
 			'meta.removeConfirm' => 'هل انت متأكد من الحذف؟',
 			'meta.removed' => 'تم الحذف',
+			'meta.support' => 'دعم',
 			'meta.edit' => 'يحرر',
 			'meta.view' => 'يفحص',
 			'meta.more' => 'أكثر',
@@ -1497,9 +1499,9 @@ extension on TranslationsAr {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'جرب ما يصل إلى 3 مرات',
 			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
 			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
-			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
 			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',
 			'meta.profileUrlOrContentHit' => 'ارتباط ملف التعريف/المحتوى [مطلوب] (دعم الدعم ، V2Ray (مدعوم الدفعة) ، خبأ ، karing ، sing-box ، shadowsocks ، روابط الملف الشخصي الفرعي)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا',

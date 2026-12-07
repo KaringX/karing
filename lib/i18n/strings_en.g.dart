@@ -1246,6 +1246,9 @@ class Translations$meta$en {
 	/// en: 'Deleted'
 	String get removed => 'Deleted';
 
+	/// en: 'Support'
+	String get support => 'Support';
+
 	/// en: 'Edit'
 	String get edit => 'Edit';
 
@@ -2449,6 +2452,7 @@ extension on Translations {
 			'meta.remove' => 'Remove',
 			'meta.removeConfirm' => 'Are you sure to delete?',
 			'meta.removed' => 'Deleted',
+			'meta.support' => 'Support',
 			'meta.edit' => 'Edit',
 			'meta.view' => 'View',
 			'meta.more' => 'More',
@@ -2678,9 +2682,9 @@ extension on Translations {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Try up to 3 times',
 			'meta.profileImport' => 'Import Profile File',
 			'meta.profileAddUrlOrContent' => 'Add Profile Link',
-			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
 			'meta.profileUrlOrContent' => 'Profile Link/Content',
 			'meta.profileUrlOrContentHit' => 'Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',

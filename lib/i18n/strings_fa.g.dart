@@ -618,6 +618,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get remove => 'حذف';
 	@override String get removeConfirm => 'آیا از حذف اطمینان دارین؟';
 	@override String get removed => 'حذف شد';
+	@override String get support => 'پشتیبانی';
 	@override String get edit => 'ویرایش کنید';
 	@override String get view => 'بررسی';
 	@override String get more => 'بیشتر';
@@ -1268,6 +1269,7 @@ extension on TranslationsFa {
 			'meta.remove' => 'حذف',
 			'meta.removeConfirm' => 'آیا از حذف اطمینان دارین؟',
 			'meta.removed' => 'حذف شد',
+			'meta.support' => 'پشتیبانی',
 			'meta.edit' => 'ویرایش کنید',
 			'meta.view' => 'بررسی',
 			'meta.more' => 'بیشتر',
@@ -1497,9 +1499,9 @@ extension on TranslationsFa {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'تا سه بار امتحان کنید',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
-			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید',
 			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',
 			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از کلش، V2ray(پشتیبانی به‌صورت دسته‌ای)، لینک‌های پروفایل فرعی)، استش، کارینگ، سینگ‌باکس، شدوساکس، لینک‌های پروفایل فرعی)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',

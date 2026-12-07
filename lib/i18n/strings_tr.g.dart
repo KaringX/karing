@@ -618,6 +618,7 @@ class _Translations$meta$tr implements Translations$meta$en {
 	@override String get remove => 'Kaldır';
 	@override String get removeConfirm => 'Silmek istediğinizden emin misiniz?';
 	@override String get removed => 'Silindi';
+	@override String get support => 'Destek';
 	@override String get edit => 'Düzenle';
 	@override String get view => 'Görüntüle';
 	@override String get more => 'Daha Fazla';
@@ -1268,6 +1269,7 @@ extension on TranslationsTr {
 			'meta.remove' => 'Kaldır',
 			'meta.removeConfirm' => 'Silmek istediğinizden emin misiniz?',
 			'meta.removed' => 'Silindi',
+			'meta.support' => 'Destek',
 			'meta.edit' => 'Düzenle',
 			'meta.view' => 'Görüntüle',
 			'meta.more' => 'Daha Fazla',
@@ -1497,9 +1499,9 @@ extension on TranslationsTr {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'En fazla 3 kez dene',
 			'meta.profileImport' => 'Profil Dosyasını İçe Aktar',
 			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
-			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
 			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',
 			'meta.profileUrlOrContentHit' => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profil Bağlantısı boş olamaz',

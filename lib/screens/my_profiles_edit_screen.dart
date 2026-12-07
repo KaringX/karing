@@ -49,7 +49,7 @@ class _MyProfilesEditScreenState
   bool _testLatencyAfterProfileUpdate = false;
   bool _testLatencyAutoRemove = false;
   bool _preferOutboundDns = true;
-  bool _removeRealityX25519MLKEM768 = true;
+  bool _supportX25519MLKEM768 = false;
 
   @override
   void initState() {
@@ -76,7 +76,7 @@ class _MyProfilesEditScreenState
       _decryptPasswordAES = item.decryptPasswordAES;
       _decryptPasswordAGE = item.decryptPasswordAGE;
       _preferOutboundDns = item.preferOutboundDns;
-      _removeRealityX25519MLKEM768 = item.removeRealityX25519MLKEM768;
+      _supportX25519MLKEM768 = item.supportX25519MLKEM768;
     }
   }
 
@@ -226,7 +226,7 @@ class _MyProfilesEditScreenState
         item.decryptPasswordAES == _decryptPasswordAES &&
         item.decryptPasswordAGE == _decryptPasswordAGE &&
         item.preferOutboundDns == _preferOutboundDns &&
-        item.removeRealityX25519MLKEM768 == _removeRealityX25519MLKEM768) {
+        item.supportX25519MLKEM768 == _supportX25519MLKEM768) {
       Navigator.pop(context);
       return;
     }
@@ -256,7 +256,7 @@ class _MyProfilesEditScreenState
     item.decryptPasswordAES = _decryptPasswordAES;
     item.decryptPasswordAGE = _decryptPasswordAGE;
     item.preferOutboundDns = _preferOutboundDns;
-    item.removeRealityX25519MLKEM768 = _removeRealityX25519MLKEM768;
+    item.supportX25519MLKEM768 = _supportX25519MLKEM768;
     ServerManager.modifyRemark(item.groupid, remarkText);
     ServerManager.modifyUrl(item.groupid, urlText);
 
@@ -499,12 +499,12 @@ class _MyProfilesEditScreenState
       ),
       GroupItemOptions(
         switchOptions: GroupItemSwitchOptions(
-          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
-          switchValue: _removeRealityX25519MLKEM768,
+          name: "${tcontext.meta.support} [Reality-X25519MLKEM768]",
+          switchValue: _supportX25519MLKEM768,
           tips:
-              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+              "If the server requires Xray-core >= v26.9.8, please turn on this switch.",
           onSwitch: (bool value) async {
-            _removeRealityX25519MLKEM768 = value;
+            _supportX25519MLKEM768 = value;
             ServerManager.setDirty(true);
             setState(() {});
           },

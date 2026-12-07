@@ -618,6 +618,7 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get remove => '删除';
 	@override String get removeConfirm => '确认删除?';
 	@override String get removed => '已删除';
+	@override String get support => '支持';
 	@override String get edit => '编辑';
 	@override String get view => '查看';
 	@override String get more => '更多';
@@ -1268,6 +1269,7 @@ extension on TranslationsZhCn {
 			'meta.remove' => '删除',
 			'meta.removeConfirm' => '确认删除?',
 			'meta.removed' => '已删除',
+			'meta.support' => '支持',
 			'meta.edit' => '编辑',
 			'meta.view' => '查看',
 			'meta.more' => '更多',
@@ -1497,9 +1499,9 @@ extension on TranslationsZhCn {
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最多尝试3次',
 			'meta.profileImport' => '导入配置文件',
 			'meta.profileAddUrlOrContent' => '添加配置链接',
-			'meta.profileExists' => '配置已存在,请勿重复添加',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => '配置已存在,请勿重复添加',
 			'meta.profileUrlOrContent' => '配置链接/内容',
 			'meta.profileUrlOrContentHit' => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)',
 			'meta.profileUrlOrContentCannotEmpty' => '配置链接不能为空',

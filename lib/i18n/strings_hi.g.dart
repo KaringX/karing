@@ -618,6 +618,7 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String get remove => 'हटाएं';
 	@override String get removeConfirm => 'क्या आप वाकई हटाना चाहते हैं?';
 	@override String get removed => 'हटाया गया';
+	@override String get support => 'समर्थन';
 	@override String get edit => 'संपादित करें';
 	@override String get view => 'देखें';
 	@override String get more => 'अधिक';
@@ -1268,6 +1269,7 @@ extension on TranslationsHi {
 			'meta.remove' => 'हटाएं',
 			'meta.removeConfirm' => 'क्या आप वाकई हटाना चाहते हैं?',
 			'meta.removed' => 'हटाया गया',
+			'meta.support' => 'समर्थन',
 			'meta.edit' => 'संपादित करें',
 			'meta.view' => 'देखें',
 			'meta.more' => 'अधिक',
@@ -1497,9 +1499,9 @@ extension on TranslationsHi {
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 बार तक प्रयास करें',
 			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
 			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
-			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
 			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',
 			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',
 			'meta.profileUrlOrContentCannotEmpty' => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता',

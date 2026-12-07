@@ -618,6 +618,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get remove => '削除';
 	@override String get removeConfirm => '本当に削除しますか？';
 	@override String get removed => '削除しました';
+	@override String get support => 'サポート';
 	@override String get edit => '編集';
 	@override String get view => '表示';
 	@override String get more => 'もっと見る';
@@ -1268,6 +1269,7 @@ extension on TranslationsJa {
 			'meta.remove' => '削除',
 			'meta.removeConfirm' => '本当に削除しますか？',
 			'meta.removed' => '削除しました',
+			'meta.support' => 'サポート',
 			'meta.edit' => '編集',
 			'meta.view' => '表示',
 			'meta.more' => 'もっと見る',
@@ -1497,9 +1499,9 @@ extension on TranslationsJa {
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最大3回試行します',
 			'meta.profileImport' => 'プロファイルファイルをインポート',
 			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
-			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
 			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',
 			'meta.profileUrlOrContentHit' => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)',
 			'meta.profileUrlOrContentCannotEmpty' => 'プロファイルリンクを空にすることはできません',

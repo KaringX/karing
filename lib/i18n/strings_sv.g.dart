@@ -618,6 +618,7 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get remove => 'Ta bort';
 	@override String get removeConfirm => 'Är du säker på att du vill ta bort?';
 	@override String get removed => 'Borttagen';
+	@override String get support => 'Support';
 	@override String get edit => 'Redigera';
 	@override String get view => 'Visa';
 	@override String get more => 'Mer';
@@ -1268,6 +1269,7 @@ extension on TranslationsSv {
 			'meta.remove' => 'Ta bort',
 			'meta.removeConfirm' => 'Är du säker på att du vill ta bort?',
 			'meta.removed' => 'Borttagen',
+			'meta.support' => 'Support',
 			'meta.edit' => 'Redigera',
 			'meta.view' => 'Visa',
 			'meta.more' => 'Mer',
@@ -1497,9 +1499,9 @@ extension on TranslationsSv {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Upp till 3 försök',
 			'meta.profileImport' => 'Importera profilfil',
 			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
-			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
 			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',
 			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profillänk får inte vara tomt',

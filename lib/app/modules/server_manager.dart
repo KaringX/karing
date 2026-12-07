@@ -614,7 +614,7 @@ class ServerManager {
               decryptPasswordAGE: item.decryptPasswordAGE,
               outboundDns: item.outboundDns,
               preferOutboundDns: item.preferOutboundDns,
-              removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
+              supportX25519MLKEM768: item.supportX25519MLKEM768,
             );
           } catch (err, _) {
             Log.w(
@@ -1606,7 +1606,7 @@ class ServerManager {
     String decryptPasswordAGE = "",
     List<String> outboundDns = const [],
     bool preferOutboundDns = false,
-    bool removeRealityX25519MLKEM768 = true,
+    bool supportX25519MLKEM768 = false,
   }) async {
     ServerConfigGroupItem item = ServerConfigGroupItem();
     ServerDiversionGroupItem diversionGroupItem = ServerDiversionGroupItem();
@@ -1637,7 +1637,7 @@ class ServerManager {
     item.decryptPasswordAGE = decryptPasswordAGE;
     //item.outboundDns = outboundDns.toList();
     item.preferOutboundDns = preferOutboundDns;
-    item.removeRealityX25519MLKEM768 = removeRealityX25519MLKEM768;
+    item.supportX25519MLKEM768 = supportX25519MLKEM768;
     item.updateDuration = duration;
 
     diversionGroupItem.groupid = item.groupid;
@@ -1704,7 +1704,7 @@ class ServerManager {
         exist.outboundDns = item.outboundDns.isNotEmpty
             ? item.outboundDns.toList()
             : outboundDns.toList();
-        exist.removeRealityX25519MLKEM768 = item.removeRealityX25519MLKEM768;
+        exist.supportX25519MLKEM768 = item.supportX25519MLKEM768;
         if (duration != null) {
           exist.updateDuration = duration;
         }
@@ -1822,7 +1822,7 @@ class ServerManager {
     SubscriptionLinkType type,
     ProxyFilter filter,
     bool preferOutboundDns,
-    bool removeRealityX25519MLKEM768,
+    bool supportX25519MLKEM768,
     bool keepDiversionRules,
     bool testLatencyAutoRemove,
   ) async {
@@ -1854,7 +1854,7 @@ class ServerManager {
       null,
       null,
       preferOutboundDns: preferOutboundDns,
-      removeRealityX25519MLKEM768: removeRealityX25519MLKEM768,
+      supportX25519MLKEM768: supportX25519MLKEM768,
     );
 
     return result.error;
@@ -1885,7 +1885,7 @@ class ServerManager {
     String decryptPasswordAGE = "",
     List<String> outboundDns = const [],
     bool preferOutboundDns = false,
-    bool removeRealityX25519MLKEM768 = true,
+    bool supportX25519MLKEM768 = false,
   }) async {
     ReturnResult<ServerConfigGroupItem> result = await loadFrom(
       type,
@@ -1913,7 +1913,7 @@ class ServerManager {
       decryptPasswordAGE: decryptPasswordAGE,
       outboundDns: outboundDns,
       preferOutboundDns: preferOutboundDns,
-      removeRealityX25519MLKEM768: removeRealityX25519MLKEM768,
+      supportX25519MLKEM768: supportX25519MLKEM768,
     );
 
     return result;
@@ -2304,7 +2304,7 @@ class ServerManager {
       decryptPasswordAGE: item.decryptPasswordAGE,
       outboundDns: item.outboundDns,
       preferOutboundDns: item.preferOutboundDns,
-      removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
+      supportX25519MLKEM768: item.supportX25519MLKEM768,
     );
     _remoteReloading.remove(groupid);
     if (result.error != null) {
@@ -2389,7 +2389,7 @@ class ServerManager {
         decryptPasswordAGE: item.decryptPasswordAGE,
         outboundDns: item.outboundDns,
         preferOutboundDns: item.preferOutboundDns,
-        removeRealityX25519MLKEM768: item.removeRealityX25519MLKEM768,
+        supportX25519MLKEM768: item.supportX25519MLKEM768,
       );
       _remoteReloading.remove(groupid);
       if (result.error != null) {

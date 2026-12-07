@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/utils/file_utils.dart';
 import 'package:karing/app/utils/path_utils.dart';
-import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/share_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
@@ -35,12 +34,16 @@ class FileContentViewerScreenState
   final String _tip = t.meta.fileChoose;
   String _fileName = "";
   String _fileSize = "";
-  String _fileContent = "";
   final _editController = TextEditingController();
   final _scrollController = ScrollController();
   @override
   void initState() {
     super.initState();
+  }
+
+  Future<void> _loadContent() async {
+    _editController.text = await loadContent();
+    setState(() {});
   }
 
   Future<String> loadContent() async {
@@ -59,17 +62,13 @@ class FileContentViewerScreenState
         20 * 1024,
         true,
       );
-      _fileContent = result == null ? "" : result.item1;
-    } else {
-      var file = File(filePath);
-      if (await file.exists()) {
-        _fileContent = await file.readAsString();
-      } else {
-        _fileContent = "";
-      }
+      return result == null ? "" : result.item1;
     }
-
-    return _fileContent;
+    var file = File(filePath);
+    if (await file.exists()) {
+      return await file.readAsString();
+    }
+    return "";
   }
 
   Map<String, bool> getFileTupleList() {
@@ -195,6 +194,7 @@ class FileContentViewerScreenState
                           } else {
                             _fileSize = "";
                           }
+                          _loadContent();
                           setState(() {});
                         },
                       ),
@@ -236,28 +236,14 @@ class FileContentViewerScreenState
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-                  child: FutureBuilder(
-                    future: loadContent(),
-                    builder:
-                        (BuildContext context, AsyncSnapshot<String> snapshot) {
-                          _editController.value = _editController.value
-                              .copyWith(
-                                text: snapshot.hasData ? snapshot.data! : "",
-                              );
-                          return Expanded(
-                            child: TextField(
-                              readOnly: true,
-                              expands: true,
-                              maxLines: null,
-                              minLines: null,
-                              controller: _editController,
-                              scrollController: _scrollController,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          );
-                        },
+                  child: TextField(
+                    readOnly: true,
+                    expands: true,
+                    maxLines: null,
+                    minLines: null,
+                    controller: _editController,
+                    scrollController: _scrollController,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
                   ),
                 ),
               ),
@@ -307,7 +293,9 @@ class FileContentViewerScreenState
           onTap: () async {
             Navigator.pop(context);
             try {
-              await Clipboard.setData(ClipboardData(text: _fileContent));
+              await Clipboard.setData(
+                ClipboardData(text: _editController.text),
+              );
             } catch (e) {}
           },
         ),
@@ -401,6 +389,7 @@ class FileContentViewerScreenState
         }
         DialogUtils.showExceptionDialog(context, err, stacktrace);
       }
+      _editController.clear();
       setState(() {});
     }
   }

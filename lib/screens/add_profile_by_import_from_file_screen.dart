@@ -43,7 +43,7 @@ class _AddProfileByImportFromFileScreenState
   final _textControllerRemark = TextEditingController();
   bool _loading = false;
   bool _preferOutboundDns = true;
-  bool _removeRealityX25519MLKEM768 = true;
+  bool _supportX25519MLKEM768 = true;
   bool _keepDiversionRules = false;
   bool _testLatencyAutoRemove = false;
   ProxyFilter _proxyFilter = ProxyFilter();
@@ -89,7 +89,7 @@ class _AddProfileByImportFromFileScreenState
       _preferOutboundDns,
       _keepDiversionRules,
       _testLatencyAutoRemove,
-      _removeRealityX25519MLKEM768,
+      _supportX25519MLKEM768,
     );
     if (error == null) {
       ServerManager.setDirty(true);
@@ -337,12 +337,12 @@ class _AddProfileByImportFromFileScreenState
       ),
       GroupItemOptions(
         switchOptions: GroupItemSwitchOptions(
-          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
-          switchValue: _removeRealityX25519MLKEM768,
+          name: "${tcontext.meta.support} [Reality-X25519MLKEM768]",
+          switchValue: _supportX25519MLKEM768,
           tips:
-              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+              "If the server requires Xray-core >= v26.9.8, please turn on this switch.",
           onSwitch: (bool value) async {
-            _removeRealityX25519MLKEM768 = value;
+            _supportX25519MLKEM768 = value;
             setState(() {});
           },
         ),

@@ -618,6 +618,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get remove => '삭제';
 	@override String get removeConfirm => '정말로 삭제하시겠습니까?';
 	@override String get removed => '삭제됨';
+	@override String get support => '지원';
 	@override String get edit => '편집';
 	@override String get view => '보기';
 	@override String get more => '더 보기';
@@ -1268,6 +1269,7 @@ extension on TranslationsKo {
 			'meta.remove' => '삭제',
 			'meta.removeConfirm' => '정말로 삭제하시겠습니까?',
 			'meta.removed' => '삭제됨',
+			'meta.support' => '지원',
 			'meta.edit' => '편집',
 			'meta.view' => '보기',
 			'meta.more' => '더 보기',
@@ -1497,9 +1499,9 @@ extension on TranslationsKo {
 			'meta.profileEditTestLatencyAutoRemoveTips' => '최대 3회 시도',
 			'meta.profileImport' => '프로필 파일 가져오기',
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
-			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
 			'meta.profileUrlOrContent' => '프로필 링크/내용',
 			'meta.profileUrlOrContentHit' => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',

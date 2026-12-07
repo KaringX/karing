@@ -79,18 +79,21 @@ class GroupHelper {
     final tcontext = Translations.of(context);
     var remoteConfig = RemoteConfigManager.getConfig();
     var provider = BoardProviderManager.getBindedProvider();
+    if (provider != null) {
+      final item = ServerManager.getByProviderId(provider.id);
+      if (item == null) {
+        provider = null;
+      }
+    }
     String getTranffic = remoteConfig.getTranffic;
     bool isp = false;
     if (provider != null) {
-      final item = ServerManager.getByProviderId(provider.id);
-      if (item != null) {
-        isp = true;
-        if (provider.planUrl.isNotEmpty) {
-          getTranffic = provider.planUrl;
-        } else {
-          if (provider.hideRecommendMenu) {
-            getTranffic = "";
-          }
+      isp = true;
+      if (provider.planUrl.isNotEmpty) {
+        getTranffic = provider.planUrl;
+      } else {
+        if (provider.hideRecommendMenu) {
+          getTranffic = "";
         }
       }
     }

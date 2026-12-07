@@ -618,6 +618,7 @@ class _Translations$meta$el implements Translations$meta$en {
 	@override String get remove => 'Κατάργηση';
 	@override String get removeConfirm => 'Είστε βέβαιοι ότι θέλετε να διαγράψετε;';
 	@override String get removed => 'Διαγράφηκε';
+	@override String get support => 'Υποστήριξη';
 	@override String get edit => 'Επεξεργασία';
 	@override String get view => 'Προβολή';
 	@override String get more => 'Περισσότερα';
@@ -1268,6 +1269,7 @@ extension on TranslationsEl {
 			'meta.remove' => 'Κατάργηση',
 			'meta.removeConfirm' => 'Είστε βέβαιοι ότι θέλετε να διαγράψετε;',
 			'meta.removed' => 'Διαγράφηκε',
+			'meta.support' => 'Υποστήριξη',
 			'meta.edit' => 'Επεξεργασία',
 			'meta.view' => 'Προβολή',
 			'meta.more' => 'Περισσότερα',
@@ -1497,9 +1499,9 @@ extension on TranslationsEl {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Έως 3 προσπάθειες',
 			'meta.profileImport' => 'Εισαγωγή αρχείου προφίλ',
 			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
-			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
 			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',
 			'meta.profileUrlOrContentHit' => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ο σύνδεσμος προφίλ δεν μπορεί να είναι κενός',

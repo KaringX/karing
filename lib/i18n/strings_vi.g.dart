@@ -618,6 +618,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get remove => 'Xóa';
 	@override String get removeConfirm => 'Bạn có chắc chắn muốn xóa không?';
 	@override String get removed => 'Đã xóa';
+	@override String get support => 'Hỗ trợ';
 	@override String get edit => 'Sửa';
 	@override String get view => 'Xem';
 	@override String get more => 'Thêm';
@@ -1268,6 +1269,7 @@ extension on TranslationsVi {
 			'meta.remove' => 'Xóa',
 			'meta.removeConfirm' => 'Bạn có chắc chắn muốn xóa không?',
 			'meta.removed' => 'Đã xóa',
+			'meta.support' => 'Hỗ trợ',
 			'meta.edit' => 'Sửa',
 			'meta.view' => 'Xem',
 			'meta.more' => 'Thêm',
@@ -1497,9 +1499,9 @@ extension on TranslationsVi {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Thử tối đa 3 lần',
 			'meta.profileImport' => 'Nhập tệp cấu hình',
 			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
-			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
 			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',
 			'meta.profileUrlOrContentHit' => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Liên kết cấu hình không được để trống',

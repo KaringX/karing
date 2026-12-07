@@ -618,6 +618,7 @@ class _Translations$meta$nl implements Translations$meta$en {
 	@override String get remove => 'Verwijderen';
 	@override String get removeConfirm => 'Weet u zeker dat u wilt verwijderen?';
 	@override String get removed => 'Verwijderd';
+	@override String get support => 'Ondersteuning';
 	@override String get edit => 'Bewerken';
 	@override String get view => 'Bekijken';
 	@override String get more => 'Meer';
@@ -1268,6 +1269,7 @@ extension on TranslationsNl {
 			'meta.remove' => 'Verwijderen',
 			'meta.removeConfirm' => 'Weet u zeker dat u wilt verwijderen?',
 			'meta.removed' => 'Verwijderd',
+			'meta.support' => 'Ondersteuning',
 			'meta.edit' => 'Bewerken',
 			'meta.view' => 'Bekijken',
 			'meta.more' => 'Meer',
@@ -1497,9 +1499,9 @@ extension on TranslationsNl {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maximaal 3 pogingen',
 			'meta.profileImport' => 'Profielbestand importeren',
 			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
-			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
 			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',
 			'meta.profileUrlOrContentHit' => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profiellink mag niet leeg zijn',

@@ -618,6 +618,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get remove => 'Удалить';
 	@override String get removeConfirm => 'Подтверждаете удаление?';
 	@override String get removed => 'Удалено';
+	@override String get support => 'Поддержка';
 	@override String get edit => 'Редактировать';
 	@override String get view => 'Просмотр';
 	@override String get more => 'Больше';
@@ -1268,6 +1269,7 @@ extension on TranslationsRu {
 			'meta.remove' => 'Удалить',
 			'meta.removeConfirm' => 'Подтверждаете удаление?',
 			'meta.removed' => 'Удалено',
+			'meta.support' => 'Поддержка',
 			'meta.edit' => 'Редактировать',
 			'meta.view' => 'Просмотр',
 			'meta.more' => 'Больше',
@@ -1497,9 +1499,9 @@ extension on TranslationsRu {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'До 3 попыток',
 			'meta.profileImport' => 'Импорт файла конфигурации',
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
-			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',
 			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',

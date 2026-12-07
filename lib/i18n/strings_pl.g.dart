@@ -618,6 +618,7 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get remove => 'Usuń';
 	@override String get removeConfirm => 'Czy na pewno chcesz usunąć?';
 	@override String get removed => 'Usunięto';
+	@override String get support => 'Obsługa';
 	@override String get edit => 'Edytuj';
 	@override String get view => 'Widok';
 	@override String get more => 'Więcej';
@@ -1268,6 +1269,7 @@ extension on TranslationsPl {
 			'meta.remove' => 'Usuń',
 			'meta.removeConfirm' => 'Czy na pewno chcesz usunąć?',
 			'meta.removed' => 'Usunięto',
+			'meta.support' => 'Obsługa',
 			'meta.edit' => 'Edytuj',
 			'meta.view' => 'Widok',
 			'meta.more' => 'Więcej',
@@ -1497,9 +1499,9 @@ extension on TranslationsPl {
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Próbuj do 3 razy',
 			'meta.profileImport' => 'Importuj plik profilu',
 			'meta.profileAddUrlOrContent' => 'Dodaj link do profilu',
-			'meta.profileExists' => 'Profil już istnieje, nie dodawaj go wielokrotnie',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileExists' => 'Profil już istnieje, nie dodawaj go wielokrotnie',
 			'meta.profileUrlOrContent' => 'Link/Zawartość profilu',
 			'meta.profileUrlOrContentHit' => 'Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Link do profilu nie może być pusty',

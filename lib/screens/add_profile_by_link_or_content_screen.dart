@@ -64,7 +64,7 @@ class _AddProfileByLinkOrContentScreenState
   List<String> _compatible = [];
   bool _xhwid = false;
   bool _preferOutboundDns = true;
-  bool _removeRealityX25519MLKEM768 = true;
+  bool _supportX25519MLKEM768 = false;
   List<String> outboundDns = [];
   String _website = "";
   String _decryptPasswordAES = "";
@@ -283,7 +283,7 @@ class _AddProfileByLinkOrContentScreenState
       decryptPasswordAGE: _decryptPasswordAGE,
       outboundDns: outboundDns,
       preferOutboundDns: _preferOutboundDns,
-      removeRealityX25519MLKEM768: _removeRealityX25519MLKEM768,
+      supportX25519MLKEM768: _supportX25519MLKEM768,
     );
     if (!mounted) {
       return;
@@ -674,12 +674,12 @@ class _AddProfileByLinkOrContentScreenState
       ),
       GroupItemOptions(
         switchOptions: GroupItemSwitchOptions(
-          name: "${tcontext.meta.remove} [Reality-X25519MLKEM768]",
-          switchValue: _removeRealityX25519MLKEM768,
+          name: "${tcontext.meta.support} [Reality-X25519MLKEM768]",
+          switchValue: _supportX25519MLKEM768,
           tips:
-              "If the server requires Xray-core >= v26.9.8, please turn off this switch.",
+              "If the server requires Xray-core >= v26.9.8, please turn on this switch.",
           onSwitch: (bool value) async {
-            _removeRealityX25519MLKEM768 = value;
+            _supportX25519MLKEM768 = value;
             setState(() {});
           },
         ),

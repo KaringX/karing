@@ -231,9 +231,8 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
         break;
       }
     }
-    for (var notice in providerNotices) {
-      var provider = BoardProviderManager.getBindedProvider();
-      if (provider != null) {
+    if (provider != null) {
+      for (var notice in providerNotices) {
         providerNoticeItem = notice.getFirstUnread(provider.id);
         if (providerNoticeItem != null) {
           break;
@@ -1493,6 +1492,12 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
         }
       }
       var provider = BoardProviderManager.getBindedProvider();
+      if (provider != null) {
+        final item = ServerManager.getByProviderId(provider.id);
+        if (item == null) {
+          provider = null;
+        }
+      }
       if (provider != null) {
         for (var notice in providerNotices) {
           for (var item in notice.items) {
