@@ -86,7 +86,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get appleTVSync => 'همگام سازی پیکربندی هسته فعلی با Apple TV - Karing';
 	@override String get appleTVSyncDone => 'همگام سازی کامل شد، لطفاً برای باز کردن/راه اندازی مجدد اتصال به Apple TV - Karing بروید';
 	@override String get appleTVRemoveCoreConfig => 'حذف پیکربندی هسته Apple TV - Karing';
-	@override String get appleTVRemoveCoreConfigDone => 'پیکربندی اصلی Apple TV - Karing حذف شد؛ سرویس VPN قطع شد';
+	@override String get appleTVRemoveCoreConfigDone => 'پیکربندی هسته Apple TV - Karing حذف شد؛ سرویس VPN قطع شد';
 	@override String get appleTVUrlInvalid => 'URL نامعتبر است، لطفاً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید';
 	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفا ارتقا دهید و دوباره امتحان کنید';
 	@override String appleCoreVersionNotMatch({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاً [${p}] را ارتقا دهید و دوباره امتحان کنید';
@@ -1564,7 +1564,7 @@ extension on TranslationsFa {
 			'appleTVSync' => 'همگام سازی پیکربندی هسته فعلی با Apple TV - Karing',
 			'appleTVSyncDone' => 'همگام سازی کامل شد، لطفاً برای باز کردن/راه اندازی مجدد اتصال به Apple TV - Karing بروید',
 			'appleTVRemoveCoreConfig' => 'حذف پیکربندی هسته Apple TV - Karing',
-			'appleTVRemoveCoreConfigDone' => 'پیکربندی اصلی Apple TV - Karing حذف شد؛ سرویس VPN قطع شد',
+			'appleTVRemoveCoreConfigDone' => 'پیکربندی هسته Apple TV - Karing حذف شد؛ سرویس VPN قطع شد',
 			'appleTVUrlInvalid' => 'URL نامعتبر است، لطفاً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید',
 			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفا ارتقا دهید و دوباره امتحان کنید',
 			'appleCoreVersionNotMatch' => ({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاً [${p}] را ارتقا دهید و دوباره امتحان کنید',

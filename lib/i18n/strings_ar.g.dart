@@ -78,7 +78,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$theme$ar theme = _Translations$theme$ar._(_root);
 	@override String get downloadProxyStrategy => 'قناة التنزيل';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[${_root.dnsProxyResolveMode.fakeip}]: يقوم خادم الوكيل بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]';
-	@override String get routeFinal => 'أخير';
+	@override String get routeFinal => 'نهائي';
 	@override String get protocolSniff => 'الكشف عن البروتوكول';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'الرجاء استخدام [${p}]';
 	@override String get turnOffPrivateDirect => 'يرجى تمكين [الاتصال المباشر بالشبكة الخاصة] أولاً';
@@ -97,7 +97,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'لا يوجد اتصال بالإنترنت';
 	@override String get sudoPassword => 'كلمة مرور sudo (مطلوبة لوضع TUN)';
 	@override String get turnOffNetworkBeforeInstall => 'يوصى بالتبديل إلى [وضع الطيران] قبل تثبيت التحديث';
-	@override String get latencyTestResolveIP => 'أثناء الفحص اليدوي، يتم حل عنوان IP الخروج';
+	@override String get latencyTestResolveIP => 'أثناء الفحص اليدوي، يتم حل عنوان IP للخروج';
 	@override String get latencyTestConcurrency => 'التزامن';
 	@override String get edgeRuntimeNotInstalled => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.';
 	@override Map<String, String> get locales => {
@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$ar implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'لا يمكن أن يكون ISP فارغًا';
 	@override String get urlCanNotEmpty => 'لا يمكن أن يكون عنوان URL فارغًا';
 	@override String error({required Object p}) => 'نوع غير مدعوم:${p}';
-	@override String get dnsDesc => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر';
+	@override String get dnsDesc => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر';
 }
 
 // Path: FileContentViewerScreen
@@ -413,7 +413,7 @@ class _Translations$SettingsScreen$ar implements Translations$SettingsScreen$en 
 	@override String get dnsEnableFakeIpTips => 'بعد تمكين FakeIP، إذا تم قطع اتصال VPN، فقد يلزم إعادة تشغيل التطبيق الخاص بك؛ يجب تشغيل هذه الوظيفة [وضع TUN]';
 	@override String get dnsTypeOutboundTips => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeOutbound}]';
 	@override String get dnsTypeDirectTips => 'حل اسم المجال لـ [${_root.meta.trafficDirect}]';
-	@override String get dnsTypeProxyTips => 'حل اسم المجال لحركة المرور الوكيل';
+	@override String get dnsTypeProxyTips => 'حل اسم المجال لـ [${_root.meta.trafficProxy}]';
 	@override String get dnsTypeResolverTips => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'إعداد الخادم تلقائيا';
 	@override String get dnsResetServer => 'إعادة تعيين الخادم';
@@ -669,7 +669,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get disconnected => 'انقطع الاتصال';
 	@override String get connecting => 'توصيل';
 	@override String get connectTimeout => 'مهلة الاتصال';
-	@override String get timeout => 'انتهت المهلة';
+	@override String get timeout => 'مهلة';
 	@override String get timeoutDuration => 'مدة مهلة الانتظار';
 	@override String get runDuration => 'وقت التشغيل';
 	@override String get latency => 'تأخير';
@@ -1020,7 +1020,7 @@ extension on TranslationsAr {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'لا يمكن أن يكون ISP فارغًا',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'لا يمكن أن يكون عنوان URL فارغًا',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'نوع غير مدعوم:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر',
+			'DnsSettingsScreen.dnsDesc' => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر',
 			'FileContentViewerScreen.title' => 'عارض محتوى الملف',
 			'FileContentViewerScreen.clearFileContent' => 'هل أنت متأكد من مسح محتوى الملف؟',
 			'FileContentViewerScreen.clearFileContentTips' => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟ قد يتسبب مسح ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية، يرجى العمل بحذر',
@@ -1117,7 +1117,7 @@ extension on TranslationsAr {
 			'SettingsScreen.dnsEnableFakeIpTips' => 'بعد تمكين FakeIP، إذا تم قطع اتصال VPN، فقد يلزم إعادة تشغيل التطبيق الخاص بك؛ يجب تشغيل هذه الوظيفة [وضع TUN]',
 			'SettingsScreen.dnsTypeOutboundTips' => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeOutbound}]',
 			'SettingsScreen.dnsTypeDirectTips' => 'حل اسم المجال لـ [${_root.meta.trafficDirect}]',
-			'SettingsScreen.dnsTypeProxyTips' => 'حل اسم المجال لحركة المرور الوكيل',
+			'SettingsScreen.dnsTypeProxyTips' => 'حل اسم المجال لـ [${_root.meta.trafficProxy}]',
 			'SettingsScreen.dnsTypeResolverTips' => 'حل اسم المجال لـ [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'إعداد الخادم تلقائيا',
 			'SettingsScreen.dnsResetServer' => 'إعادة تعيين الخادم',
@@ -1320,7 +1320,7 @@ extension on TranslationsAr {
 			'meta.disconnected' => 'انقطع الاتصال',
 			'meta.connecting' => 'توصيل',
 			'meta.connectTimeout' => 'مهلة الاتصال',
-			'meta.timeout' => 'انتهت المهلة',
+			'meta.timeout' => 'مهلة',
 			'meta.timeoutDuration' => 'مدة مهلة الانتظار',
 			'meta.runDuration' => 'وقت التشغيل',
 			'meta.latency' => 'تأخير',
@@ -1556,7 +1556,7 @@ extension on TranslationsAr {
 			'theme.auto' => 'أوتوماتيكي',
 			'downloadProxyStrategy' => 'قناة التنزيل',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[${_root.dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[${_root.dnsProxyResolveMode.fakeip}]: يقوم خادم الوكيل بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]',
-			'routeFinal' => 'أخير',
+			'routeFinal' => 'نهائي',
 			'protocolSniff' => 'الكشف عن البروتوكول',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'الرجاء استخدام [${p}]',
 			'turnOffPrivateDirect' => 'يرجى تمكين [الاتصال المباشر بالشبكة الخاصة] أولاً',
@@ -1575,7 +1575,7 @@ extension on TranslationsAr {
 			'noNetworkConnect' => 'لا يوجد اتصال بالإنترنت',
 			'sudoPassword' => 'كلمة مرور sudo (مطلوبة لوضع TUN)',
 			'turnOffNetworkBeforeInstall' => 'يوصى بالتبديل إلى [وضع الطيران] قبل تثبيت التحديث',
-			'latencyTestResolveIP' => 'أثناء الفحص اليدوي، يتم حل عنوان IP الخروج',
+			'latencyTestResolveIP' => 'أثناء الفحص اليدوي، يتم حل عنوان IP للخروج',
 			'latencyTestConcurrency' => 'التزامن',
 			'edgeRuntimeNotInstalled' => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.',
 			'locales.en' => 'English',

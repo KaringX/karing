@@ -43,7 +43,7 @@
         "ispCanNotEmpty": "لا يمكن أن يكون ISP فارغًا",
         "urlCanNotEmpty": "لا يمكن أن يكون عنوان URL فارغًا",
         "error": "نوع غير مدعوم:$p",
-        "dnsDesc": "العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر"
+        "dnsDesc": "العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر"
     },
     "FileContentViewerScreen": {
         "title": "عارض محتوى الملف",
@@ -162,7 +162,7 @@
         "dnsEnableFakeIpTips": "بعد تمكين FakeIP، إذا تم قطع اتصال VPN، فقد يلزم إعادة تشغيل التطبيق الخاص بك؛ يجب تشغيل هذه الوظيفة [وضع TUN]",
         "dnsTypeOutboundTips": "حل اسم المجال لـ [@:{SettingsScreen.dnsTypeOutbound}]",
         "dnsTypeDirectTips": "حل اسم المجال لـ [@:{meta.trafficDirect}]",
-        "dnsTypeProxyTips": "حل اسم المجال لحركة المرور الوكيل",
+        "dnsTypeProxyTips": "حل اسم المجال لـ [@:{meta.trafficProxy}]",
         "dnsTypeResolverTips": "حل اسم المجال لـ [@:{SettingsScreen.dnsTypeResolver}]",
         "dnsAutoSetServer": "إعداد الخادم تلقائيا",
         "dnsResetServer": "إعادة تعيين الخادم",
@@ -379,7 +379,7 @@
         "disconnected": "انقطع الاتصال",
         "connecting": "توصيل",
         "connectTimeout": "مهلة الاتصال",
-        "timeout": "انتهت المهلة",
+        "timeout": "مهلة",
         "timeoutDuration": "مدة مهلة الانتظار",
         "runDuration": "وقت التشغيل",
         "latency": "تأخير",
@@ -630,7 +630,7 @@
     },
     "downloadProxyStrategy": "قناة التنزيل",
     "dnsProxyResolveModeTips": "[@:{dnsProxyResolveMode.proxy}]: الاتصال بخادم DNS من خلال خادم الوكيل لحل اسم المجال\n[@:{dnsProxyResolveMode.direct}]: الاتصال مباشرة بخادم DNS لحل اسم المجال\n[@:{dnsProxyResolveMode.fakeip}]: يقوم خادم الوكيل بحل اسم المجال نيابةً عنك؛ إذا انفصلت عن شبكة VPN، فقد يلزم إعادة تشغيل تطبيقك؛ ينطبق فقط على حركة المرور الواردة من [TUN]",
-    "routeFinal": "أخير",
+    "routeFinal": "نهائي",
     "protocolSniff": "الكشف عن البروتوكول",
     "sendOrReceiveNotMatch": "الرجاء استخدام [$p]",
     "turnOffPrivateDirect": "يرجى تمكين [الاتصال المباشر بالشبكة الخاصة] أولاً",
@@ -649,7 +649,7 @@
     "noNetworkConnect": "لا يوجد اتصال بالإنترنت",
     "sudoPassword": "كلمة مرور sudo (مطلوبة لوضع TUN)",
     "turnOffNetworkBeforeInstall": "يوصى بالتبديل إلى [وضع الطيران] قبل تثبيت التحديث",
-    "latencyTestResolveIP": "أثناء الفحص اليدوي، يتم حل عنوان IP الخروج",
+    "latencyTestResolveIP": "أثناء الفحص اليدوي، يتم حل عنوان IP للخروج",
     "latencyTestConcurrency": "التزامن",
     "edgeRuntimeNotInstalled": "لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.",
     "locales(map)": {

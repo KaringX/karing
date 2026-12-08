@@ -78,7 +78,7 @@ class TranslationsIt with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$theme$it theme = _Translations$theme$it._(_root);
 	@override String get downloadProxyStrategy => 'Canale Download';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: connettiti al server DNS tramite il server proxy per risolvere il nome di dominio\n[${_root.dnsProxyResolveMode.direct}]: connettiti direttamente al server DNS per risolvere il nome di dominio\n[${_root.dnsProxyResolveMode.fakeip}]: il server proxy risolve il nome di dominio per tuo conto; se disconnetti la connessione VPN, l\'applicazione potrebbe dover essere riavviata; efficace solo per il traffico in entrata [TUN]';
-	@override String get routeFinal => 'finale';
+	@override String get routeFinal => 'final';
 	@override String get protocolSniff => 'Sniff Protocollo';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Usa [${p}]';
 	@override String get turnOffPrivateDirect => 'Attiva prima [Connessione diretta rete privata]';
@@ -1556,7 +1556,7 @@ extension on TranslationsIt {
 			'theme.auto' => 'Automatico',
 			'downloadProxyStrategy' => 'Canale Download',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: connettiti al server DNS tramite il server proxy per risolvere il nome di dominio\n[${_root.dnsProxyResolveMode.direct}]: connettiti direttamente al server DNS per risolvere il nome di dominio\n[${_root.dnsProxyResolveMode.fakeip}]: il server proxy risolve il nome di dominio per tuo conto; se disconnetti la connessione VPN, l\'applicazione potrebbe dover essere riavviata; efficace solo per il traffico in entrata [TUN]',
-			'routeFinal' => 'finale',
+			'routeFinal' => 'final',
 			'protocolSniff' => 'Sniff Protocollo',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Usa [${p}]',
 			'turnOffPrivateDirect' => 'Attiva prima [Connessione diretta rete privata]',

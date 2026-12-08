@@ -472,10 +472,10 @@ class _Translations$SettingsScreen$pa implements Translations$SettingsScreen$en 
 	@override String get rewriteConfirm => 'ਇਹ ਫ਼ਾਈਲ ਮੌਜੂਦਾ ਸਥਾਨਕ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦੇਵੇਗੀ. ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
 	@override String get mergePerapp => 'ਸਥਾਨਕ [${_root.PerAppAndroidScreen.title}] ਸੂਚੀਆਂ ਨੂੰ ਮਰਜ ਕਰੋ';
 	@override String get networkShare => 'ਨੈੱਟਵਰਕ ਸ਼ੇਅਰਿੰਗ';
-	@override String get chainProxy => 'ਚੇਨ ਪ੍ਰਾਕਸੀ';
+	@override String get chainProxy => 'ਚੇਨ ਪ੍ਰੌਕਸੀ';
 	@override String get frontProxy => 'Front/Chain ਪ੍ਰੌਕਸੀ';
 	@override String frontProxyTips({required Object p}) => 'ਡੇਟਾ->Front/Chain ਪ੍ਰੌਕਸੀ ਸਰਵਰ [ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}]->ਟੀਚਾ ਸਰਵਰ';
-	@override String postProxyTips({required Object p}) => 'ਡਾਟਾ->ਪ੍ਰਾਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰਾਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰਾਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ';
+	@override String postProxyTips({required Object p}) => 'ਡੇਟਾ->ਪ੍ਰੌਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰੌਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ';
 	@override String get allowOtherHostsConnect => 'ਹੋਰਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
 	@override String get allowOtherHostsConnectWarn => 'ਸਿਸਟਮ ਦੀਆਂ ਸੀਮਾਵਾਂ ਕਾਰਨ, ਇਸਨੂੰ ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਉਹ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜੋ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਲਈ http ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਸ਼ਾਇਦ ਨੈੱਟਵਰਕ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਕਨੈਕਟ ਨਾ ਹੋ ਸਕਣ.';
@@ -1176,10 +1176,10 @@ extension on TranslationsPa {
 			'SettingsScreen.rewriteConfirm' => 'ਇਹ ਫ਼ਾਈਲ ਮੌਜੂਦਾ ਸਥਾਨਕ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦੇਵੇਗੀ. ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?',
 			'SettingsScreen.mergePerapp' => 'ਸਥਾਨਕ [${_root.PerAppAndroidScreen.title}] ਸੂਚੀਆਂ ਨੂੰ ਮਰਜ ਕਰੋ',
 			'SettingsScreen.networkShare' => 'ਨੈੱਟਵਰਕ ਸ਼ੇਅਰਿੰਗ',
-			'SettingsScreen.chainProxy' => 'ਚੇਨ ਪ੍ਰਾਕਸੀ',
+			'SettingsScreen.chainProxy' => 'ਚੇਨ ਪ੍ਰੌਕਸੀ',
 			'SettingsScreen.frontProxy' => 'Front/Chain ਪ੍ਰੌਕਸੀ',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'ਡੇਟਾ->Front/Chain ਪ੍ਰੌਕਸੀ ਸਰਵਰ [ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}]->ਟੀਚਾ ਸਰਵਰ',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'ਡਾਟਾ->ਪ੍ਰਾਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰਾਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰਾਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'ਡੇਟਾ->ਪ੍ਰੌਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰੌਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ',
 			'SettingsScreen.allowOtherHostsConnect' => 'ਹੋਰਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'ਸਿਸਟਮ ਦੀਆਂ ਸੀਮਾਵਾਂ ਕਾਰਨ, ਇਸਨੂੰ ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਉਹ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜੋ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਲਈ http ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਸ਼ਾਇਦ ਨੈੱਟਵਰਕ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਕਨੈਕਟ ਨਾ ਹੋ ਸਕਣ.',

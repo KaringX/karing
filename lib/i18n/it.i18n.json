@@ -630,7 +630,7 @@
     },
     "downloadProxyStrategy": "Canale Download",
     "dnsProxyResolveModeTips": "[@:{dnsProxyResolveMode.proxy}]: connettiti al server DNS tramite il server proxy per risolvere il nome di dominio\n[@:{dnsProxyResolveMode.direct}]: connettiti direttamente al server DNS per risolvere il nome di dominio\n[@:{dnsProxyResolveMode.fakeip}]: il server proxy risolve il nome di dominio per tuo conto; se disconnetti la connessione VPN, l'applicazione potrebbe dover essere riavviata; efficace solo per il traffico in entrata [TUN]",
-    "routeFinal": "finale",
+    "routeFinal": "final",
     "protocolSniff": "Sniff Protocollo",
     "sendOrReceiveNotMatch": "Usa [$p]",
     "turnOffPrivateDirect": "Attiva prima [Connessione diretta rete privata]",
