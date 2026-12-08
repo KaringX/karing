@@ -687,7 +687,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get samplingUnit => 'Единица времени выборки';
 	@override String get queryResultCount => 'Количество результатов запроса';
 	@override String queryLimit({required Object p}) => 'Отображение данных до ${p}';
-	@override String get none => 'Нет';
+	@override String get none => 'Ничего не делать';
 	@override String get start => 'Начать';
 	@override String get pause => 'Пауза';
 	@override String get reset => 'Сбросить';
@@ -1338,7 +1338,7 @@ extension on TranslationsRu {
 			'meta.samplingUnit' => 'Единица времени выборки',
 			'meta.queryResultCount' => 'Количество результатов запроса',
 			'meta.queryLimit' => ({required Object p}) => 'Отображение данных до ${p}',
-			'meta.none' => 'Нет',
+			'meta.none' => 'Ничего не делать',
 			'meta.start' => 'Начать',
 			'meta.pause' => 'Пауза',
 			'meta.reset' => 'Сбросить',
