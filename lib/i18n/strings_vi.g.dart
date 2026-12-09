@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$vi implements Translations$Di
 	@override String invalidDomain({required Object p}) => '[Tên miền] không hợp lệ: ${p}';
 	@override String invalidIpCidr({required Object p}) => '[IP Cidr] không hợp lệ: ${p}';
 	@override String invalid({required Object p0, required Object p}) => '[${p0}] không hợp lệ: ${p}';
-	@override String invalidRuleSet({required Object p}) => '[Rule Set] không hợp lệ: ${p}, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs/.json';
+	@override String invalidRuleSet({required Object p}) => '[Rule Set] không hợp lệ: ${p}, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => '[Rule Set (tích hợp)] không hợp lệ: ${p}, định dạng là geosite:xxx hoặc geoip:xxx hoặc acl:xxx, và xxx phải là tên quy tắc hợp lệ';
-	@override String invalidPackageId({required Object p}) => '[${_root.meta.appPackage}] không hợp lệ: ${p}';
+	@override String invalidPackageId({required Object p}) => '[${_root.meta.packageName}] không hợp lệ: ${p}';
 	@override String get setDiversionRule => 'Mẹo: Sau khi lưu, vui lòng đi tới [${_root.meta.diversionRules}] để thiết lập các quy tắc liên quan, nếu không chúng sẽ không có hiệu lực';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get ip => 'Địa chỉ IP';
 	@override String get port => 'Cổng';
 	@override String get portRange => 'Khoảng cổng';
-	@override String get appPackage => 'ID gói ứng dụng';
+	@override String get packageName => 'ID gói ứng dụng';
+	@override String get packageNameRegex => 'Regex ID gói ứng dụng';
 	@override String get processName => 'Tên tiến trình';
 	@override String get processPath => 'Đường dẫn tiến trình';
 	@override String get processDir => 'Thư mục tiến trình';
@@ -1009,9 +1010,9 @@ extension on TranslationsVi {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => '[Tên miền] không hợp lệ: ${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '[IP Cidr] không hợp lệ: ${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '[${p0}] không hợp lệ: ${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '[Rule Set] không hợp lệ: ${p}, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '[Rule Set] không hợp lệ: ${p}, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '[Rule Set (tích hợp)] không hợp lệ: ${p}, định dạng là geosite:xxx hoặc geoip:xxx hoặc acl:xxx, và xxx phải là tên quy tắc hợp lệ',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.appPackage}] không hợp lệ: ${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.packageName}] không hợp lệ: ${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Mẹo: Sau khi lưu, vui lòng đi tới [${_root.meta.diversionRules}] để thiết lập các quy tắc liên quan, nếu không chúng sẽ không có hiệu lực',
 			'DiversionRuleDetectScreen.title' => 'Phát hiện quy tắc phân luồng',
 			'DiversionRuleDetectScreen.rule' => 'Quy tắc:',
@@ -1376,7 +1377,8 @@ extension on TranslationsVi {
 			'meta.ip' => 'Địa chỉ IP',
 			'meta.port' => 'Cổng',
 			'meta.portRange' => 'Khoảng cổng',
-			'meta.appPackage' => 'ID gói ứng dụng',
+			'meta.packageName' => 'ID gói ứng dụng',
+			'meta.packageNameRegex' => 'Regex ID gói ứng dụng',
 			'meta.processName' => 'Tên tiến trình',
 			'meta.processPath' => 'Đường dẫn tiến trình',
 			'meta.processDir' => 'Thư mục tiến trình',
@@ -1498,9 +1500,9 @@ extension on TranslationsVi {
 			'meta.profileEditTestLatencyAutoRemove' => 'Tự động loại bỏ máy chủ kiểm tra độ trễ thất bại',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Thử tối đa 3 lần',
 			'meta.profileImport' => 'Nhập tệp cấu hình',
-			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
 			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
 			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',
 			'meta.profileUrlOrContentHit' => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)',

@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$tr implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Geçersiz [Alan Adı]: ${p}';
 	@override String invalidIpCidr({required Object p}) => 'Geçersiz [IP Cidr]: ${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Geçersiz [${p0}]: ${p}';
-	@override String invalidRuleSet({required Object p}) => 'Geçersiz [Kural Kümesi]: ${p}, URL geçerli bir https URL\'si ve .srs/.json dosya uzantısına sahip bir ikili dosya olmalıdır';
+	@override String invalidRuleSet({required Object p}) => 'Geçersiz [Kural Kümesi]: ${p}, URL geçerli bir https URL\'si ve .srs dosya uzantısına sahip bir ikili dosya olmalıdır';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Geçersiz [Yerleşik Kural Kümesi]: ${p}, format geosite:xxx veya geoip:xxx veya acl:xxx olmalıdır ve xxx geçerli bir kural adı olmalıdır';
-	@override String invalidPackageId({required Object p}) => 'Geçersiz [${_root.meta.appPackage}]: ${p}';
+	@override String invalidPackageId({required Object p}) => 'Geçersiz [${_root.meta.packageName}]: ${p}';
 	@override String get setDiversionRule => 'İpucu: Kaydettikten sonra, ilgili kuralları ayarlamak için lütfen [${_root.meta.diversionRules}] bölümüne gidin, aksi takdirde etkili olmayacaktır';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$tr implements Translations$meta$en {
 	@override String get ip => 'IP Adresi';
 	@override String get port => 'Bağlantı Noktası';
 	@override String get portRange => 'Bağlantı noktası aralığı';
-	@override String get appPackage => 'Uygulama Paket Kimliği';
+	@override String get packageName => 'Uygulama Paket Kimliği';
+	@override String get packageNameRegex => 'Uygulama Paket Kimliği düzenli ifadesi';
 	@override String get processName => 'İşlem Adı';
 	@override String get processPath => 'İşlem Yolu';
 	@override String get processDir => 'İşlem Dizini';
@@ -1009,9 +1010,9 @@ extension on TranslationsTr {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Geçersiz [Alan Adı]: ${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Geçersiz [IP Cidr]: ${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Geçersiz [${p0}]: ${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Geçersiz [Kural Kümesi]: ${p}, URL geçerli bir https URL\'si ve .srs/.json dosya uzantısına sahip bir ikili dosya olmalıdır',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Geçersiz [Kural Kümesi]: ${p}, URL geçerli bir https URL\'si ve .srs dosya uzantısına sahip bir ikili dosya olmalıdır',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Geçersiz [Yerleşik Kural Kümesi]: ${p}, format geosite:xxx veya geoip:xxx veya acl:xxx olmalıdır ve xxx geçerli bir kural adı olmalıdır',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Geçersiz [${_root.meta.appPackage}]: ${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Geçersiz [${_root.meta.packageName}]: ${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'İpucu: Kaydettikten sonra, ilgili kuralları ayarlamak için lütfen [${_root.meta.diversionRules}] bölümüne gidin, aksi takdirde etkili olmayacaktır',
 			'DiversionRuleDetectScreen.title' => 'Yönlendirme Kuralı Tespiti',
 			'DiversionRuleDetectScreen.rule' => 'Kural:',
@@ -1376,7 +1377,8 @@ extension on TranslationsTr {
 			'meta.ip' => 'IP Adresi',
 			'meta.port' => 'Bağlantı Noktası',
 			'meta.portRange' => 'Bağlantı noktası aralığı',
-			'meta.appPackage' => 'Uygulama Paket Kimliği',
+			'meta.packageName' => 'Uygulama Paket Kimliği',
+			'meta.packageNameRegex' => 'Uygulama Paket Kimliği düzenli ifadesi',
 			'meta.processName' => 'İşlem Adı',
 			'meta.processPath' => 'İşlem Yolu',
 			'meta.processDir' => 'İşlem Dizini',
@@ -1498,9 +1500,9 @@ extension on TranslationsTr {
 			'meta.profileEditTestLatencyAutoRemove' => 'Gecikme testlerinde başarısız olan sunucuları otomatik olarak kaldır',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'En fazla 3 kez dene',
 			'meta.profileImport' => 'Profil Dosyasını İçe Aktar',
-			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
 			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
 			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',
 			'meta.profileUrlOrContentHit' => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)',

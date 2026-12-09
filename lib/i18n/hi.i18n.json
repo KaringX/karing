@@ -26,9 +26,9 @@
         "invalidDomain": "अमान्य [डोमेन]:$p",
         "invalidIpCidr": "अमान्य [IP Cidr]:$p",
         "invalid": "अमान्य [$p0]:$p",
-        "invalidRuleSet": "अमान्य [नियम सेट]:$p, URL एक मान्य https URL होना चाहिए और .srs/.json एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए",
+        "invalidRuleSet": "अमान्य [नियम सेट]:$p, URL एक मान्य https URL होना चाहिए और .srs एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए",
         "invalidRuleSetBuildIn": "अमान्य [नियम सेट (इनबिल्ट)]:$p, प्रारूप geosite:xxx या geoip:xxx या acl:xxx है, और xxx एक मान्य नियम नाम होना चाहिए",
-        "invalidPackageId": "अमान्य [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "अमान्य [@:{meta.packageName}]:$p",
         "setDiversionRule": "टिप: सहेजने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [@:{meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "पोर्ट",
         "portRange": "पोर्ट रेंज",
-        "appPackage": "ऐप पैकेज ID",
+        "packageName": "ऐप पैकेज ID",
+        "packageNameRegex": "ऐप पैकेज ID रेगुलर एक्सप्रेशन",
         "processName": "प्रक्रिया नाम",
         "processPath": "प्रक्रिया पथ",
         "processDir": "प्रक्रिया निर्देशिका",

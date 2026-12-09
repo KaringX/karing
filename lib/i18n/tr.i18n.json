@@ -26,9 +26,9 @@
         "invalidDomain": "Geçersiz [Alan Adı]: $p",
         "invalidIpCidr": "Geçersiz [IP Cidr]: $p",
         "invalid": "Geçersiz [$p0]: $p",
-        "invalidRuleSet": "Geçersiz [Kural Kümesi]: $p, URL geçerli bir https URL'si ve .srs/.json dosya uzantısına sahip bir ikili dosya olmalıdır",
+        "invalidRuleSet": "Geçersiz [Kural Kümesi]: $p, URL geçerli bir https URL'si ve .srs dosya uzantısına sahip bir ikili dosya olmalıdır",
         "invalidRuleSetBuildIn": "Geçersiz [Yerleşik Kural Kümesi]: $p, format geosite:xxx veya geoip:xxx veya acl:xxx olmalıdır ve xxx geçerli bir kural adı olmalıdır",
-        "invalidPackageId": "Geçersiz [@:{meta.appPackage}]: $p",
+        "invalidPackageId": "Geçersiz [@:{meta.packageName}]: $p",
         "setDiversionRule": "İpucu: Kaydettikten sonra, ilgili kuralları ayarlamak için lütfen [@:{meta.diversionRules}] bölümüne gidin, aksi takdirde etkili olmayacaktır"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP Adresi",
         "port": "Bağlantı Noktası",
         "portRange": "Bağlantı noktası aralığı",
-        "appPackage": "Uygulama Paket Kimliği",
+        "packageName": "Uygulama Paket Kimliği",
+        "packageNameRegex": "Uygulama Paket Kimliği düzenli ifadesi",
         "processName": "İşlem Adı",
         "processPath": "İşlem Yolu",
         "processDir": "İşlem Dizini",

@@ -181,7 +181,7 @@ class Translations$DiversionGroupCustomEditScreen$zh_CN implements Translations$
 	@override String invalid({required Object p0, required Object p}) => '无效的 [${p0}]:${p}';
 	@override String invalidRuleSet({required Object p}) => '无效的 [Rule Set]:${p}, URL必须是有效的https URL,并且文件扩展名为.srs/.json的binary文件';
 	@override String invalidRuleSetBuildIn({required Object p}) => '无效的 [Rule Set(build-in)]:${p}, 格式为geosite:xxx 或 geoip:xxx 或 acl:xxx,并且xxx应为有效的规则名';
-	@override String invalidPackageId({required Object p}) => '无效的 [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => '无效的 [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => '提示:保存后,请到[${_root.meta.diversionRules}]设置相关规则,否则不会生效';
 }
 
@@ -725,7 +725,8 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => '端口';
 	@override String get portRange => '端口范围';
-	@override String get appPackage => '应用包Id';
+	@override String get packageName => '应用包Id';
+	@override String get packageNameRegex => '应用包Id正则';
 	@override String get processName => '进程名称';
 	@override String get processPath => '进程路径';
 	@override String get processDir => '进程目录';
@@ -1011,7 +1012,7 @@ extension on TranslationsZhCn {
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '无效的 [${p0}]:${p}',
 			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '无效的 [Rule Set]:${p}, URL必须是有效的https URL,并且文件扩展名为.srs/.json的binary文件',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '无效的 [Rule Set(build-in)]:${p}, 格式为geosite:xxx 或 geoip:xxx 或 acl:xxx,并且xxx应为有效的规则名',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '无效的 [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '无效的 [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => '提示:保存后,请到[${_root.meta.diversionRules}]设置相关规则,否则不会生效',
 			'DiversionRuleDetectScreen.title' => '分流规则探测',
 			'DiversionRuleDetectScreen.rule' => '规则:',
@@ -1376,7 +1377,8 @@ extension on TranslationsZhCn {
 			'meta.ip' => 'IP',
 			'meta.port' => '端口',
 			'meta.portRange' => '端口范围',
-			'meta.appPackage' => '应用包Id',
+			'meta.packageName' => '应用包Id',
+			'meta.packageNameRegex' => '应用包Id正则',
 			'meta.processName' => '进程名称',
 			'meta.processPath' => '进程路径',
 			'meta.processDir' => '进程目录',
@@ -1498,9 +1500,9 @@ extension on TranslationsZhCn {
 			'meta.profileEditTestLatencyAutoRemove' => '自动移除延迟检测失败的服务器',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最多尝试3次',
 			'meta.profileImport' => '导入配置文件',
-			'meta.profileAddUrlOrContent' => '添加配置链接',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => '添加配置链接',
 			'meta.profileExists' => '配置已存在,请勿重复添加',
 			'meta.profileUrlOrContent' => '配置链接/内容',
 			'meta.profileUrlOrContentHit' => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)',

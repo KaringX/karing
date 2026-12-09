@@ -28,7 +28,7 @@
         "invalid": "无效的 [$p0]:$p",
         "invalidRuleSet": "无效的 [Rule Set]:$p, URL必须是有效的https URL,并且文件扩展名为.srs/.json的binary文件",
         "invalidRuleSetBuildIn": "无效的 [Rule Set(build-in)]:$p, 格式为geosite:xxx 或 geoip:xxx 或 acl:xxx,并且xxx应为有效的规则名",
-        "invalidPackageId": "无效的 [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "无效的 [@:{meta.packageName}]:$p",
         "setDiversionRule": "提示:保存后,请到[@:{meta.diversionRules}]设置相关规则,否则不会生效"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "端口",
         "portRange": "端口范围",
-        "appPackage": "应用包Id",
+        "packageName": "应用包Id",
+        "packageNameRegex": "应用包Id正则",
         "processName": "进程名称",
         "processPath": "进程路径",
         "processDir": "进程目录",

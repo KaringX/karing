@@ -26,9 +26,9 @@
         "invalidDomain": "유효하지 않은 [도메인]: $p",
         "invalidIpCidr": "유효하지 않은 [IP Cidr]: $p",
         "invalid": "유효하지 않은 [$p0]: $p",
-        "invalidRuleSet": "유효하지 않은 [규칙 세트]: $p. URL은 유효한 https URL이어야 하며 .srs/.json 확장자를 가진 바이너리 파일이어야 합니다",
+        "invalidRuleSet": "유효하지 않은 [규칙 세트]: $p. URL은 유효한 https URL이어야 하며 .srs 확장자를 가진 바이너리 파일이어야 합니다",
         "invalidRuleSetBuildIn": "유효하지 않은 [규칙 세트(내장)]: $p. 형식은 geosite:xxx, geoip:xxx 또는 acl:xxx여야 하며 xxx는 유효한 규칙 이름이어야 합니다",
-        "invalidPackageId": "유효하지 않은 [@:{meta.appPackage}]: $p",
+        "invalidPackageId": "유효하지 않은 [@:{meta.packageName}]: $p",
         "setDiversionRule": "팁: 저장 후 [@:{meta.diversionRules}]로 이동하여 관련 규칙을 설정하십시오. 그렇지 않으면 적용되지 않습니다."
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP 주소",
         "port": "포트",
         "portRange": "포트 범위",
-        "appPackage": "앱 패키지 ID",
+        "packageName": "앱 패키지 ID",
+        "packageNameRegex": "앱 패키지 ID 정규식",
         "processName": "프로세스 이름",
         "processPath": "프로세스 경로",
         "processDir": "프로세스 디렉토리",

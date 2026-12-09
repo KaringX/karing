@@ -26,9 +26,9 @@
         "invalidDomain": "Ongeldig [Domein]:$p",
         "invalidIpCidr": "Ongeldig [IP Cidr]:$p",
         "invalid": "Ongeldig [$p0]:$p",
-        "invalidRuleSet": "Ongeldige [Regelset]:$p, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs/.json",
+        "invalidRuleSet": "Ongeldige [Regelset]:$p, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs",
         "invalidRuleSetBuildIn": "Ongeldige [Regelset (ingebouwd)]:$p, Het formaat is geosite:xxx of geoip:xxx of acl:xxx, en xxx moet een geldige regelnaam zijn",
-        "invalidPackageId": "Ongeldige [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Ongeldige [@:{meta.packageName}]:$p",
         "setDiversionRule": "Tip: Ga na het opslaan naar [@:{meta.diversionRules}] om relevante regels in te stellen, anders treden ze niet in werking"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Poort",
         "portRange": "Poortbereik",
-        "appPackage": "App pakket-ID",
+        "packageName": "App pakket-ID",
+        "packageNameRegex": "Regex voor app-pakket-ID",
         "processName": "Procesnaam",
         "processPath": "Procespad",
         "processDir": "Procesmap",

@@ -26,9 +26,9 @@
         "invalidDomain": "Некоректний [Домен]:$p",
         "invalidIpCidr": "Некоректний [IP Cidr]:$p",
         "invalid": "Некоректно [$p0]:$p",
-        "invalidRuleSet": "Некоректний [Набір правил]:$p, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs/.json",
+        "invalidRuleSet": "Некоректний [Набір правил]:$p, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs",
         "invalidRuleSetBuildIn": "Некоректний [Набір правил (вбудований)]:$p, Формат: geosite:xxx або geoip:xxx або acl:xxx, де xxx має бути коректною назвою правила",
-        "invalidPackageId": "Некоректний [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Некоректний [@:{meta.packageName}]:$p",
         "setDiversionRule": "Порада: Після збереження перейдіть до [@:{meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Порт",
         "portRange": "Діапазон портів",
-        "appPackage": "Id пакета програми",
+        "packageName": "Id пакета програми",
+        "packageNameRegex": "Регулярний вираз ідентифікатора пакета програми",
         "processName": "Назва процесу",
         "processPath": "Шлях до процесу",
         "processDir": "Директорія процесу",

@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$hi implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'अमान्य [डोमेन]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'अमान्य [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'अमान्य [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs/.json एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए';
+	@override String invalidRuleSet({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'अमान्य [नियम सेट (इनबिल्ट)]:${p}, प्रारूप geosite:xxx या geoip:xxx या acl:xxx है, और xxx एक मान्य नियम नाम होना चाहिए';
-	@override String invalidPackageId({required Object p}) => 'अमान्य [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'अमान्य [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'टिप: सहेजने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'पोर्ट';
 	@override String get portRange => 'पोर्ट रेंज';
-	@override String get appPackage => 'ऐप पैकेज ID';
+	@override String get packageName => 'ऐप पैकेज ID';
+	@override String get packageNameRegex => 'ऐप पैकेज ID रेगुलर एक्सप्रेशन';
 	@override String get processName => 'प्रक्रिया नाम';
 	@override String get processPath => 'प्रक्रिया पथ';
 	@override String get processDir => 'प्रक्रिया निर्देशिका';
@@ -1009,9 +1010,9 @@ extension on TranslationsHi {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'अमान्य [डोमेन]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'अमान्य [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'अमान्य [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs/.json एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'अमान्य [नियम सेट (इनबिल्ट)]:${p}, प्रारूप geosite:xxx या geoip:xxx या acl:xxx है, और xxx एक मान्य नियम नाम होना चाहिए',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'अमान्य [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'अमान्य [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'टिप: सहेजने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे',
 			'DiversionRuleDetectScreen.title' => 'विचलन नियम पहचान',
 			'DiversionRuleDetectScreen.rule' => 'नियम:',
@@ -1376,7 +1377,8 @@ extension on TranslationsHi {
 			'meta.ip' => 'IP',
 			'meta.port' => 'पोर्ट',
 			'meta.portRange' => 'पोर्ट रेंज',
-			'meta.appPackage' => 'ऐप पैकेज ID',
+			'meta.packageName' => 'ऐप पैकेज ID',
+			'meta.packageNameRegex' => 'ऐप पैकेज ID रेगुलर एक्सप्रेशन',
 			'meta.processName' => 'प्रक्रिया नाम',
 			'meta.processPath' => 'प्रक्रिया पथ',
 			'meta.processDir' => 'प्रक्रिया निर्देशिका',
@@ -1498,9 +1500,9 @@ extension on TranslationsHi {
 			'meta.profileEditTestLatencyAutoRemove' => 'विलंबता परीक्षण में विफल होने वाले सर्वरों को स्वचालित रूप से हटा दें',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 बार तक प्रयास करें',
 			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
-			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
 			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
 			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',
 			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',

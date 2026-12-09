@@ -204,7 +204,7 @@ class NetConnectionTranffic {
 
 class NetConnectionStateIn {
   String process = ""; //https://crates.io/crates/netstat2
-  String package = "";
+  String packageName = "";
   String protocol = "";
   String sourceip = "";
   String sourceport = "";
@@ -378,10 +378,10 @@ class _NetConnectionsScreenState
   ) async {
     if (Platform.isAndroid) {
       return _iconFutures.putIfAbsent(
-        connection.package,
+        connection.packageName,
         () => PackageManagerAndroid.getInstalledPackageIcon(
           _androidPackageInfoList,
-          connection.package,
+          connection.packageName,
         ),
       );
     } else if (Platform.isWindows) {
@@ -471,7 +471,7 @@ class _NetConnectionsScreenState
       if (find == null) {
         NetConnectionStateIn state = NetConnectionStateIn();
         state.process = connection.metadata.processPath;
-        state.package = connection.metadata.packageName;
+        state.packageName = connection.metadata.packageName;
         state.protocol = connection.metadata.protocol;
         state.sourceip = connection.metadata.sourceIP;
         state.sourceport = connection.metadata.sourcePort;
@@ -548,9 +548,9 @@ class _NetConnectionsScreenState
     if (Platform.isAndroid) {
       if (_androidPackageInfoList.isNotEmpty) {
         _states.forEach((key, value) {
-          if (value.process.isEmpty && value.package.isNotEmpty) {
+          if (value.process.isEmpty && value.packageName.isNotEmpty) {
             PackageInfoEx? info = _androidPackageInfoList.firstWhereOrNull(
-              (element) => element.info.packageName == value.package,
+              (element) => element.info.packageName == value.packageName,
             );
             if (info != null) {
               value.process = info.name;
@@ -849,7 +849,7 @@ class _NetConnectionsScreenState
       }
       height += 18;
     }
-    if (current.package.isNotEmpty) {
+    if (current.packageName.isNotEmpty) {
       height += 18;
     }
 
@@ -960,11 +960,11 @@ class _NetConnectionsScreenState
                         ],
                       ),
                     ],
-                    if (current.package.isNotEmpty) ...[
+                    if (current.packageName.isNotEmpty) ...[
                       Row(
                         children: [
                           Text(
-                            current.package,
+                            current.packageName,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontSize: 12),
                           ),
@@ -1303,7 +1303,7 @@ class _NetConnectionsScreenState
     for (var i in list) {
       List<dynamic> list3 = [];
       list3.add(i.process);
-      list3.add(i.package);
+      list3.add(i.packageName);
       list3.add(i.sourceip);
       list3.add(i.sourceport);
       list3.add(i.host);
@@ -1433,17 +1433,17 @@ class _NetConnectionsScreenState
           ),
         );
       }
-      if (Platform.isAndroid && current.package.isNotEmpty) {
+      if (Platform.isAndroid && current.packageName.isNotEmpty) {
         options.add(
           GroupItemOptions(
             pushOptions: GroupItemPushOptions(
-              name: tcontext.meta.appPackage,
-              text: current.package,
+              name: tcontext.meta.packageName,
+              text: current.packageName,
               textWidthPercent: 0.33,
               onPush: () async {
                 DiversionGroupCustomEditOptions options =
                     DiversionGroupCustomEditOptions();
-                options.package = current.package;
+                options.packageName = current.packageName;
 
                 Navigator.pop(context);
                 Navigator.push(
@@ -1546,7 +1546,7 @@ class _NetConnectionsScreenState
     }
 
     if (Platform.isAndroid) {
-      if (current.package == AppUtils.getId()) {
+      if (current.packageName == AppUtils.getId()) {
         return true;
       }
     }

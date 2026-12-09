@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$id implements Translations$Di
 	@override String invalidDomain({required Object p}) => '[Domain] tidak valid:${p}';
 	@override String invalidIpCidr({required Object p}) => '[IP Cidr] tidak valid:${p}';
 	@override String invalid({required Object p0, required Object p}) => '[${p0}] tidak valid:${p}';
-	@override String invalidRuleSet({required Object p}) => '[Rule Set] tidak valid:${p}, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs/.json';
+	@override String invalidRuleSet({required Object p}) => '[Rule Set] tidak valid:${p}, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => '[Rule Set(build-in)] tidak valid:${p}, formatnya geosite:xxx atau geoip:xxx atau acl:xxx, dan xxx harus berupa nama aturan yang valid';
-	@override String invalidPackageId({required Object p}) => '[${_root.meta.appPackage}] tidak valid:${p}';
+	@override String invalidPackageId({required Object p}) => '[${_root.meta.packageName}] tidak valid:${p}';
 	@override String get setDiversionRule => 'Tip: setelah menyimpan, silakan buka [${_root.meta.diversionRules}] untuk mengatur aturan terkait, jika tidak maka tidak akan berlaku';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Port';
 	@override String get portRange => 'Rentang port';
-	@override String get appPackage => 'ID paket aplikasi';
+	@override String get packageName => 'ID paket aplikasi';
+	@override String get packageNameRegex => 'Regex ID paket aplikasi';
 	@override String get processName => 'Nama proses';
 	@override String get processPath => 'Jalur proses';
 	@override String get processDir => 'Direktori proses';
@@ -1009,9 +1010,9 @@ extension on TranslationsId {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => '[Domain] tidak valid:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '[IP Cidr] tidak valid:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '[${p0}] tidak valid:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '[Rule Set] tidak valid:${p}, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '[Rule Set] tidak valid:${p}, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '[Rule Set(build-in)] tidak valid:${p}, formatnya geosite:xxx atau geoip:xxx atau acl:xxx, dan xxx harus berupa nama aturan yang valid',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.appPackage}] tidak valid:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.packageName}] tidak valid:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Tip: setelah menyimpan, silakan buka [${_root.meta.diversionRules}] untuk mengatur aturan terkait, jika tidak maka tidak akan berlaku',
 			'DiversionRuleDetectScreen.title' => 'Deteksi aturan routing',
 			'DiversionRuleDetectScreen.rule' => 'Aturan:',
@@ -1376,7 +1377,8 @@ extension on TranslationsId {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Port',
 			'meta.portRange' => 'Rentang port',
-			'meta.appPackage' => 'ID paket aplikasi',
+			'meta.packageName' => 'ID paket aplikasi',
+			'meta.packageNameRegex' => 'Regex ID paket aplikasi',
 			'meta.processName' => 'Nama proses',
 			'meta.processPath' => 'Jalur proses',
 			'meta.processDir' => 'Direktori proses',
@@ -1498,9 +1500,9 @@ extension on TranslationsId {
 			'meta.profileEditTestLatencyAutoRemove' => 'Hapus otomatis server yang gagal tes latensi',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maksimal coba 3 kali',
 			'meta.profileImport' => 'Impor file konfigurasi',
-			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
 			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
 			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',
 			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)',

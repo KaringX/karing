@@ -26,9 +26,9 @@
         "invalidDomain": "Ugyldig [Domene]:$p",
         "invalidIpCidr": "Ugyldig [IP Cidr]:$p",
         "invalid": "Ugyldig [$p0]:$p",
-        "invalidRuleSet": "Ugyldig [Regelsett]:$p, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs/.json",
+        "invalidRuleSet": "Ugyldig [Regelsett]:$p, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs",
         "invalidRuleSetBuildIn": "Ugyldig [Regelsett (innebygd)]:$p, Formatet er geosite:xxx eller geoip:xxx eller acl:xxx, og xxx skal være et gyldig regelnavn",
-        "invalidPackageId": "Ugyldig [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Ugyldig [@:{meta.packageName}]:$p",
         "setDiversionRule": "Tips: Etter at du har lagret, gå til [@:{meta.diversionRules}] for å angi relevante regler, ellers vil de ikke tre i kraft"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Port",
         "portRange": "Portområde",
-        "appPackage": "App-pakke-ID",
+        "packageName": "App-pakke-ID",
+        "packageNameRegex": "Regulært uttrykk for app-pakke-ID",
         "processName": "Prosessnavn",
         "processPath": "Prosessbane",
         "processDir": "Prosessmappe",

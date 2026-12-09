@@ -24,7 +24,8 @@ class DiversionGroupCustomEditOptions {
   bool showLogicOperations = false;
   String? ruleSetBuildIn;
   String? ruleSet;
-  String? package;
+  String? packageName;
+  String? packageNameRegex;
   String? processName;
   String? processPath;
   String? processDir;
@@ -72,7 +73,8 @@ class _DiversionGroupCustomEditScreenState
 
   final _textControllerLinkRuleSetBuildIn = TextEditingController();
   final _textControllerLinkRuleSet = TextEditingController();
-  final _textControllerLinkPackage = TextEditingController();
+  final _textControllerLinkPackageName = TextEditingController();
+  final _textControllerLinkPackageNameRegex = TextEditingController();
   final _textControllerLinkProcessName = TextEditingController();
   final _textControllerLinkProcessPath = TextEditingController();
   final _textControllerLinkProcessDir = TextEditingController();
@@ -142,15 +144,28 @@ class _DiversionGroupCustomEditScreenState
     }
 
     if (Platform.isAndroid) {
-      if (widget.options.package != null) {
-        if (group.package.isNotEmpty) {
-          _textControllerLinkPackage.text = group.package.join("\n");
-          _textControllerLinkPackage.text += "\n";
+      if (widget.options.packageName != null) {
+        if (group.packageName.isNotEmpty) {
+          _textControllerLinkPackageName.text = group.packageName.join("\n");
+          _textControllerLinkPackageName.text += "\n";
         }
-        if (widget.options.package!.isNotEmpty &&
-            !group.package.contains(widget.options.package)) {
-          _textControllerLinkPackage.text += widget.options.package!;
-          _textControllerLinkPackage.text += "\n";
+        if (widget.options.packageName!.isNotEmpty &&
+            !group.packageName.contains(widget.options.packageName)) {
+          _textControllerLinkPackageName.text += widget.options.packageName!;
+          _textControllerLinkPackageName.text += "\n";
+        }
+      }
+      if (widget.options.packageNameRegex != null) {
+        if (group.packageNameRegex.isNotEmpty) {
+          _textControllerLinkPackageNameRegex.text = group.packageNameRegex
+              .join("\n");
+          _textControllerLinkPackageNameRegex.text += "\n";
+        }
+        if (widget.options.packageNameRegex!.isNotEmpty &&
+            !group.packageNameRegex.contains(widget.options.packageNameRegex)) {
+          _textControllerLinkPackageNameRegex.text +=
+              widget.options.packageNameRegex!;
+          _textControllerLinkPackageNameRegex.text += "\n";
         }
       }
     }
@@ -400,17 +415,17 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (Platform.isAndroid) {
-      if (widget.options.package != null) {
+      if (widget.options.packageName != null) {
         ListViewMultiPartsItem item = ListViewMultiPartsItem();
         item.creator = (data, index, bindNO) {
           final tcontext = Translations.of(context);
           return createTextFieldWithSelect(
-            _textControllerLinkPackage,
-            tcontext.meta.appPackage,
+            _textControllerLinkPackageName,
+            tcontext.meta.packageName,
             "com.google.chrome\ncom.facebook.katana",
             () async {
               List<String> selectedData = convertToList(
-                _textControllerLinkPackage.text,
+                _textControllerLinkPackageName.text,
               );
 
               return await Navigator.push(
@@ -424,6 +439,18 @@ class _DiversionGroupCustomEditScreenState
                 ),
               );
             },
+          );
+        };
+        _listViewParts.add(item);
+      }
+      if (widget.options.packageNameRegex != null) {
+        ListViewMultiPartsItem item = ListViewMultiPartsItem();
+        item.creator = (data, index, bindNO) {
+          final tcontext = Translations.of(context);
+          return createTextField(
+            _textControllerLinkPackageNameRegex,
+            tcontext.meta.packageNameRegex,
+            "^com\\.google\\.\n^com\\.facebook\\.",
           );
         };
         _listViewParts.add(item);
@@ -1210,20 +1237,27 @@ class _DiversionGroupCustomEditScreenState
         }
       }
       if (Platform.isAndroid) {
-        if (widget.options.package != null) {
-          newGroup.package = convertToList(_textControllerLinkPackage.text);
-          for (int i = 0; i < newGroup.package.length; i++) {
-            if (newGroup.package[i].contains(RegExp(r':|\"|{|}|\[|\]|/')) ||
-                !newGroup.package[i].contains(".")) {
+        if (widget.options.packageName != null) {
+          newGroup.packageName = convertToList(
+            _textControllerLinkPackageName.text,
+          );
+          for (int i = 0; i < newGroup.packageName.length; i++) {
+            if (newGroup.packageName[i].contains(RegExp(r':|\"|{|}|\[|\]|/')) ||
+                !newGroup.packageName[i].contains(".")) {
               DialogUtils.showAlertDialog(
                 context,
                 tcontext.DiversionGroupCustomEditScreen.invalidPackageId(
-                  p: newGroup.package[i],
+                  p: newGroup.packageName[i],
                 ),
               );
               return;
             }
           }
+        }
+        if (widget.options.packageNameRegex != null) {
+          newGroup.packageNameRegex = convertToList(
+            _textControllerLinkPackageNameRegex.text,
+          );
         }
       }
       if (PlatformUtils.isPC()) {
@@ -1365,7 +1399,8 @@ class _DiversionGroupCustomEditScreenState
       group.or = _logicOperation == LogicOperations.or;
       group.ruleSetBuildIn = newGroup.ruleSetBuildIn;
       group.ruleSet = newGroup.ruleSet;
-      group.package = newGroup.package;
+      group.packageName = newGroup.packageName;
+      group.packageNameRegex = newGroup.packageNameRegex;
       group.processName = newGroup.processName;
       group.processPath = newGroup.processPath;
       group.processDir = newGroup.processDir;

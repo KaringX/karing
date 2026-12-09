@@ -26,9 +26,9 @@
         "invalidDomain": "غير صالح [Domain]:$p",
         "invalidIpCidr": "غير صالح [IP Cidr]:$p",
         "invalid": "غير صالح [$p0]:$p",
-        "invalidRuleSet": "غير صالح [Rule Set]:$p، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs/.json",
+        "invalidRuleSet": "غير صالح [Rule Set]:$p، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs",
         "invalidRuleSetBuildIn": "غير صالح [Rule Set(build-in)]:$p، التنسيق هو geosite:xxx أو geoip:xxx أو acl:xxx، ويجب أن يكون xxx اسم قاعدة صالحًا",
-        "invalidPackageId": "غير صالح [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "غير صالح [@:{meta.packageName}]:$p",
         "setDiversionRule": "نصيحة: بعد الحفظ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول."
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "المنفذ",
         "portRange": "نطاق المنافذ",
-        "appPackage": "معرف حزمة التطبيق",
+        "packageName": "معرف حزمة التطبيق",
+        "packageNameRegex": "التعبير النمطي لمعرف حزمة التطبيق",
         "processName": "اسم العملية",
         "processPath": "مسار العملية",
         "processDir": "دليل العمليات",

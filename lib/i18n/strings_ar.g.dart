@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$ar implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'غير صالح [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'غير صالح [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'غير صالح [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'غير صالح [Rule Set]:${p}، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'غير صالح [Rule Set]:${p}، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'غير صالح [Rule Set(build-in)]:${p}، التنسيق هو geosite:xxx أو geoip:xxx أو acl:xxx، ويجب أن يكون xxx اسم قاعدة صالحًا';
-	@override String invalidPackageId({required Object p}) => 'غير صالح [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'غير صالح [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'نصيحة: بعد الحفظ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول.';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'المنفذ';
 	@override String get portRange => 'نطاق المنافذ';
-	@override String get appPackage => 'معرف حزمة التطبيق';
+	@override String get packageName => 'معرف حزمة التطبيق';
+	@override String get packageNameRegex => 'التعبير النمطي لمعرف حزمة التطبيق';
 	@override String get processName => 'اسم العملية';
 	@override String get processPath => 'مسار العملية';
 	@override String get processDir => 'دليل العمليات';
@@ -1009,9 +1010,9 @@ extension on TranslationsAr {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'غير صالح [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'غير صالح [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'غير صالح [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'غير صالح [Rule Set]:${p}، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'غير صالح [Rule Set]:${p}، يجب أن يكون عنوان URL عنوان URL HTTPS صالحًا وملفًا ثنائيًا بامتداد .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'غير صالح [Rule Set(build-in)]:${p}، التنسيق هو geosite:xxx أو geoip:xxx أو acl:xxx، ويجب أن يكون xxx اسم قاعدة صالحًا',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'غير صالح [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'غير صالح [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'نصيحة: بعد الحفظ، يرجى الانتقال إلى [قواعد التحويل] لتعيين القواعد ذات الصلة، وإلا فلن تصبح سارية المفعول.',
 			'DiversionRuleDetectScreen.title' => 'اكتشاف قاعدة التحويل',
 			'DiversionRuleDetectScreen.rule' => 'قاعدة:',
@@ -1376,7 +1377,8 @@ extension on TranslationsAr {
 			'meta.ip' => 'IP',
 			'meta.port' => 'المنفذ',
 			'meta.portRange' => 'نطاق المنافذ',
-			'meta.appPackage' => 'معرف حزمة التطبيق',
+			'meta.packageName' => 'معرف حزمة التطبيق',
+			'meta.packageNameRegex' => 'التعبير النمطي لمعرف حزمة التطبيق',
 			'meta.processName' => 'اسم العملية',
 			'meta.processPath' => 'مسار العملية',
 			'meta.processDir' => 'دليل العمليات',
@@ -1498,9 +1500,9 @@ extension on TranslationsAr {
 			'meta.profileEditTestLatencyAutoRemove' => 'إزالة الخوادم التي تفشل تلقائيا اختبارات الكمون',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'جرب ما يصل إلى 3 مرات',
 			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
-			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
 			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',
 			'meta.profileUrlOrContentHit' => 'رابط/محتوى الملف الشخصي [مطلوب] (يدعم روابط Clash، V2ray (يدعم الدُفعات)، Stash، Karing، Sing-box، Shadowsocks، وملفات Sub)',

@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$ja implements Translations$Di
 	@override String invalidDomain({required Object p}) => '無効な [ドメイン]: ${p}';
 	@override String invalidIpCidr({required Object p}) => '無効な [IP Cidr]: ${p}';
 	@override String invalid({required Object p0, required Object p}) => '無効な [${p0}]: ${p}';
-	@override String invalidRuleSet({required Object p}) => '無効な [ルールセット]: ${p}。URL は有効な https URL であり、拡張子が .srs/.json のバイナリファイルである必要があります';
+	@override String invalidRuleSet({required Object p}) => '無効な [ルールセット]: ${p}。URL は有効な https URL であり、拡張子が .srs のバイナリファイルである必要があります';
 	@override String invalidRuleSetBuildIn({required Object p}) => '無効な [ルールセット (内蔵)]: ${p}。形式は geosite:xxx、geoip:xxx、または acl:xxx である必要があり、xxx は有効なルール名である必要があります';
-	@override String invalidPackageId({required Object p}) => '無効な [${_root.meta.appPackage}]: ${p}';
+	@override String invalidPackageId({required Object p}) => '無効な [${_root.meta.packageName}]: ${p}';
 	@override String get setDiversionRule => 'ヒント: 保存後、[${_root.meta.diversionRules}] に移動して関連するルールを設定してください。設定しないと有効になりません。';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get ip => 'IP アドレス';
 	@override String get port => 'ポート';
 	@override String get portRange => 'ポート範囲';
-	@override String get appPackage => 'アプリパッケージ ID';
+	@override String get packageName => 'アプリパッケージ ID';
+	@override String get packageNameRegex => 'アプリパッケージ ID の正規表現';
 	@override String get processName => 'プロセス名';
 	@override String get processPath => 'プロセスパス';
 	@override String get processDir => 'プロセスディレクトリ';
@@ -1009,9 +1010,9 @@ extension on TranslationsJa {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => '無効な [ドメイン]: ${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '無効な [IP Cidr]: ${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '無効な [${p0}]: ${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '無効な [ルールセット]: ${p}。URL は有効な https URL であり、拡張子が .srs/.json のバイナリファイルである必要があります',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '無効な [ルールセット]: ${p}。URL は有効な https URL であり、拡張子が .srs のバイナリファイルである必要があります',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '無効な [ルールセット (内蔵)]: ${p}。形式は geosite:xxx、geoip:xxx、または acl:xxx である必要があり、xxx は有効なルール名である必要があります',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '無効な [${_root.meta.appPackage}]: ${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '無効な [${_root.meta.packageName}]: ${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'ヒント: 保存後、[${_root.meta.diversionRules}] に移動して関連するルールを設定してください。設定しないと有効になりません。',
 			'DiversionRuleDetectScreen.title' => '分流ルールの検出',
 			'DiversionRuleDetectScreen.rule' => 'ルール:',
@@ -1376,7 +1377,8 @@ extension on TranslationsJa {
 			'meta.ip' => 'IP アドレス',
 			'meta.port' => 'ポート',
 			'meta.portRange' => 'ポート範囲',
-			'meta.appPackage' => 'アプリパッケージ ID',
+			'meta.packageName' => 'アプリパッケージ ID',
+			'meta.packageNameRegex' => 'アプリパッケージ ID の正規表現',
 			'meta.processName' => 'プロセス名',
 			'meta.processPath' => 'プロセスパス',
 			'meta.processDir' => 'プロセスディレクトリ',
@@ -1498,9 +1500,9 @@ extension on TranslationsJa {
 			'meta.profileEditTestLatencyAutoRemove' => 'レイテンシテストに失敗したサーバーを自動的に削除する',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最大3回試行します',
 			'meta.profileImport' => 'プロファイルファイルをインポート',
-			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
 			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
 			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',
 			'meta.profileUrlOrContentHit' => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)',

@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$th implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'ชื่อโดเมนไม่ถูกต้อง [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => '[IP Cidr] ไม่ถูกต้อง:${p}';
 	@override String invalid({required Object p0, required Object p}) => '[${p0}] ไม่ถูกต้อง:${p}';
-	@override String invalidRuleSet({required Object p}) => 'ชุดกฎ [Rule Set] ไม่ถูกต้อง:${p} URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'ชุดกฎ [Rule Set] ไม่ถูกต้อง:${p} URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => '[Rule Set(build-in)] ไม่ถูกต้อง:${p} รูปแบบคือ geosite:xxx หรือ geoip:xxx หรือ acl:xxx และ xxx ควรเป็นชื่อกฎที่ถูกต้อง';
-	@override String invalidPackageId({required Object p}) => '[${_root.meta.appPackage}] ไม่ถูกต้อง:${p}';
+	@override String invalidPackageId({required Object p}) => '[${_root.meta.packageName}] ไม่ถูกต้อง:${p}';
 	@override String get setDiversionRule => 'เคล็ดลับ: หลังจากบันทึก โปรดไปที่ [${_root.meta.diversionRules}] เพื่อตั้งค่ากฎที่เกี่ยวข้อง มิฉะนั้นจะไม่มีผล';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'พอร์ต';
 	@override String get portRange => 'ช่วงพอร์ต';
-	@override String get appPackage => 'ID แพ็กเกจแอป';
+	@override String get packageName => 'ID แพ็คเก็จแอป';
+	@override String get packageNameRegex => 'Regex ของ ID แพ็คเก็จแอป';
 	@override String get processName => 'ชื่อกระบวนการ';
 	@override String get processPath => 'เส้นทางกระบวนการ';
 	@override String get processDir => 'ไดเรกทอรีกระบวนการ';
@@ -1009,9 +1010,9 @@ extension on TranslationsTh {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'ชื่อโดเมนไม่ถูกต้อง [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '[IP Cidr] ไม่ถูกต้อง:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '[${p0}] ไม่ถูกต้อง:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'ชุดกฎ [Rule Set] ไม่ถูกต้อง:${p} URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'ชุดกฎ [Rule Set] ไม่ถูกต้อง:${p} URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '[Rule Set(build-in)] ไม่ถูกต้อง:${p} รูปแบบคือ geosite:xxx หรือ geoip:xxx หรือ acl:xxx และ xxx ควรเป็นชื่อกฎที่ถูกต้อง',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.appPackage}] ไม่ถูกต้อง:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '[${_root.meta.packageName}] ไม่ถูกต้อง:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'เคล็ดลับ: หลังจากบันทึก โปรดไปที่ [${_root.meta.diversionRules}] เพื่อตั้งค่ากฎที่เกี่ยวข้อง มิฉะนั้นจะไม่มีผล',
 			'DiversionRuleDetectScreen.title' => 'ตรวจจับกฎการเปลี่ยนเส้นทาง',
 			'DiversionRuleDetectScreen.rule' => 'กฎ:',
@@ -1376,7 +1377,8 @@ extension on TranslationsTh {
 			'meta.ip' => 'IP',
 			'meta.port' => 'พอร์ต',
 			'meta.portRange' => 'ช่วงพอร์ต',
-			'meta.appPackage' => 'ID แพ็กเกจแอป',
+			'meta.packageName' => 'ID แพ็คเก็จแอป',
+			'meta.packageNameRegex' => 'Regex ของ ID แพ็คเก็จแอป',
 			'meta.processName' => 'ชื่อกระบวนการ',
 			'meta.processPath' => 'เส้นทางกระบวนการ',
 			'meta.processDir' => 'ไดเรกทอรีกระบวนการ',
@@ -1498,9 +1500,9 @@ extension on TranslationsTh {
 			'meta.profileEditTestLatencyAutoRemove' => 'ลบเซิร์ฟเวอร์ที่ไม่ผ่านการทดสอบความล่าช้าโดยอัตโนมัติ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ลองสูงสุด 3 ครั้ง',
 			'meta.profileImport' => 'นำเข้าไฟล์โปรไฟล์',
-			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
 			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
 			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',
 			'meta.profileUrlOrContentHit' => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)',

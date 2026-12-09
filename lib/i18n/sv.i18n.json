@@ -26,9 +26,9 @@
         "invalidDomain": "Ogiltig [Domän]:$p",
         "invalidIpCidr": "Ogiltig [IP Cidr]:$p",
         "invalid": "Ogiltig [$p0]:$p",
-        "invalidRuleSet": "Ogiltig [Regeluppsättning]:$p, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs/.json",
+        "invalidRuleSet": "Ogiltig [Regeluppsättning]:$p, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs",
         "invalidRuleSetBuildIn": "Ogiltig [Regeluppsättning (inbyggd)]:$p, Formatet är geosite:xxx eller geoip:xxx eller acl:xxx, och xxx ska vara ett giltigt regelnamn",
-        "invalidPackageId": "Ogiltigt [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Ogiltigt [@:{meta.packageName}]:$p",
         "setDiversionRule": "Tips: Efter att du sparat, gå till [@:{meta.diversionRules}] för att ställa in relevanta regler, annars kommer de inte att träda i kraft"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Port",
         "portRange": "Portintervall",
-        "appPackage": "App-paket-ID",
+        "packageName": "App-paket-ID",
+        "packageNameRegex": "Reguljärt uttryck för app-paket-ID",
         "processName": "Processnamn",
         "processPath": "Processökväg",
         "processDir": "Processkatalog",

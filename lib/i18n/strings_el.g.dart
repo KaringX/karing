@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$el implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Μη έγκυρο [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Μη έγκυρο [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Μη έγκυρο [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων]:${p}, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων]:${p}, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων (ενσωματωμένο)]:${p}, Η μορφή είναι geosite:xxx ή geoip:xxx ή acl:xxx, και το xxx πρέπει να είναι ένα έγκυρο όνομα κανόνα';
-	@override String invalidPackageId({required Object p}) => 'Μη έγκυρο [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Μη έγκυρο [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Συμβουλή: Μετά την αποθήκευση, μεταβείτε στο [${_root.meta.diversionRules}] για να ορίσετε τους σχετικούς κανόνες, διαφορετικά δεν θα τεθούν σε ισχύ';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$el implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Θύρα';
 	@override String get portRange => 'Εύρος θυρών';
-	@override String get appPackage => 'ID πακέτου εφαρμογής';
+	@override String get packageName => 'ID πακέτου εφαρμογής';
+	@override String get packageNameRegex => 'Κανονική έκφραση για το ID πακέτου εφαρμογής';
 	@override String get processName => 'Όνομα διαδικασίας';
 	@override String get processPath => 'Διαδρομή διαδικασίας';
 	@override String get processDir => 'Κατάλογος διαδικασίας';
@@ -1009,9 +1010,9 @@ extension on TranslationsEl {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Μη έγκυρο [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Μη έγκυρο [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Μη έγκυρο [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων]:${p}, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων]:${p}, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Μη έγκυρο [Σύνολο κανόνων (ενσωματωμένο)]:${p}, Η μορφή είναι geosite:xxx ή geoip:xxx ή acl:xxx, και το xxx πρέπει να είναι ένα έγκυρο όνομα κανόνα',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Μη έγκυρο [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Μη έγκυρο [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Συμβουλή: Μετά την αποθήκευση, μεταβείτε στο [${_root.meta.diversionRules}] για να ορίσετε τους σχετικούς κανόνες, διαφορετικά δεν θα τεθούν σε ισχύ',
 			'DiversionRuleDetectScreen.title' => 'Ανίχνευση κανόνων εκτροπής',
 			'DiversionRuleDetectScreen.rule' => 'Κανόνας:',
@@ -1376,7 +1377,8 @@ extension on TranslationsEl {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Θύρα',
 			'meta.portRange' => 'Εύρος θυρών',
-			'meta.appPackage' => 'ID πακέτου εφαρμογής',
+			'meta.packageName' => 'ID πακέτου εφαρμογής',
+			'meta.packageNameRegex' => 'Κανονική έκφραση για το ID πακέτου εφαρμογής',
 			'meta.processName' => 'Όνομα διαδικασίας',
 			'meta.processPath' => 'Διαδρομή διαδικασίας',
 			'meta.processDir' => 'Κατάλογος διαδικασίας',
@@ -1498,9 +1500,9 @@ extension on TranslationsEl {
 			'meta.profileEditTestLatencyAutoRemove' => 'Αυτόματη κατάργηση διακομιστών που αποτυγχάνουν στις δοκιμές καθυστέρησης',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Έως 3 προσπάθειες',
 			'meta.profileImport' => 'Εισαγωγή αρχείου προφίλ',
-			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
 			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
 			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',
 			'meta.profileUrlOrContentHit' => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)',

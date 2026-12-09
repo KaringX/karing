@@ -26,9 +26,9 @@
         "invalidDomain": "[Domain] tidak valid:$p",
         "invalidIpCidr": "[IP Cidr] tidak valid:$p",
         "invalid": "[$p0] tidak valid:$p",
-        "invalidRuleSet": "[Rule Set] tidak valid:$p, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs/.json",
+        "invalidRuleSet": "[Rule Set] tidak valid:$p, URL harus berupa URL https yang valid, dan file biner dengan ekstensi .srs",
         "invalidRuleSetBuildIn": "[Rule Set(build-in)] tidak valid:$p, formatnya geosite:xxx atau geoip:xxx atau acl:xxx, dan xxx harus berupa nama aturan yang valid",
-        "invalidPackageId": "[@:{meta.appPackage}] tidak valid:$p",
+        "invalidPackageId": "[@:{meta.packageName}] tidak valid:$p",
         "setDiversionRule": "Tip: setelah menyimpan, silakan buka [@:{meta.diversionRules}] untuk mengatur aturan terkait, jika tidak maka tidak akan berlaku"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Port",
         "portRange": "Rentang port",
-        "appPackage": "ID paket aplikasi",
+        "packageName": "ID paket aplikasi",
+        "packageNameRegex": "Regex ID paket aplikasi",
         "processName": "Nama proses",
         "processPath": "Jalur proses",
         "processDir": "Direktori proses",

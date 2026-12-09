@@ -26,9 +26,9 @@
         "invalidDomain": "無效的 [Domain]:$p",
         "invalidIpCidr": "無效的 [IP Cidr]:$p",
         "invalid": "無效的 [$p0]:$p",
-        "invalidRuleSet": "無效的 [Rule Set]:$p, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs/.json 的 binary 檔案",
+        "invalidRuleSet": "無效的 [Rule Set]:$p, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs 的 binary 檔案",
         "invalidRuleSetBuildIn": "無效的 [Rule Set(build-in)]:$p, 格式為 geosite:xxx 或 geoip:xxx 或 acl:xxx, 並且 xxx 應為有效的規則名稱",
-        "invalidPackageId": "無效的 [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "無效的 [@:{meta.packageName}]:$p",
         "setDiversionRule": "提示: 保存後, 請到 [@:{meta.diversionRules}] 設定相關規則, 否則不會生效"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "連接埠",
         "portRange": "連接埠範圍",
-        "appPackage": "應用程式包 Id",
+        "packageName": "應用程式包 Id",
+        "packageNameRegex": "應用程式包 Id 正則表達式",
         "processName": "程序名稱",
         "processPath": "程序路徑",
         "processDir": "程序目錄",

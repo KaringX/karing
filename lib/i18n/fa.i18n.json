@@ -26,9 +26,9 @@
         "invalidDomain": "نامعتبر [Domain]:$p",
         "invalidIpCidr": "نامعتبر [IP Cidr]:$p",
         "invalid": "نامعتبر [$p0]:$p",
-        "invalidRuleSet": "نامعتبر [Rule Set]:$p باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs/.json باشد",
+        "invalidRuleSet": "نامعتبر [Rule Set]:$p باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs باشد",
         "invalidRuleSetBuildIn": "نامعتبر [Rule Set(build-in)]:$p، قالب geosite:xxx یا geoip:xxx یا acl:xxx است و xxx باید یک نام قانون معتبر باشد",
-        "invalidPackageId": "نامعتبر [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "نامعتبر [@:{meta.packageName}]:$p",
         "setDiversionRule": "راهنمایی: پس‌از ذخیره کردن لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "پورت",
         "portRange": "محدوده پورت",
-        "appPackage": "شناسه بسته برنامه",
+        "packageName": "شناسه بسته برنامه",
+        "packageNameRegex": "عبارت منظم شناسه بسته برنامه",
         "processName": "نام اجرایی پروسه",
         "processPath": "مسیر پروسه",
         "processDir": "فهرست فرآیندها",

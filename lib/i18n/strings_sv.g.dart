@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$sv implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Ogiltig [Domän]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Ogiltig [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Ogiltig [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Ogiltig [Regeluppsättning]:${p}, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Ogiltig [Regeluppsättning]:${p}, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Ogiltig [Regeluppsättning (inbyggd)]:${p}, Formatet är geosite:xxx eller geoip:xxx eller acl:xxx, och xxx ska vara ett giltigt regelnamn';
-	@override String invalidPackageId({required Object p}) => 'Ogiltigt [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Ogiltigt [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Tips: Efter att du sparat, gå till [${_root.meta.diversionRules}] för att ställa in relevanta regler, annars kommer de inte att träda i kraft';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Port';
 	@override String get portRange => 'Portintervall';
-	@override String get appPackage => 'App-paket-ID';
+	@override String get packageName => 'App-paket-ID';
+	@override String get packageNameRegex => 'Reguljärt uttryck för app-paket-ID';
 	@override String get processName => 'Processnamn';
 	@override String get processPath => 'Processökväg';
 	@override String get processDir => 'Processkatalog';
@@ -1009,9 +1010,9 @@ extension on TranslationsSv {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Ogiltig [Domän]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Ogiltig [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Ogiltig [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ogiltig [Regeluppsättning]:${p}, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ogiltig [Regeluppsättning]:${p}, URL:en måste vara en giltig https-URL och en binär fil med ändelsen .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Ogiltig [Regeluppsättning (inbyggd)]:${p}, Formatet är geosite:xxx eller geoip:xxx eller acl:xxx, och xxx ska vara ett giltigt regelnamn',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ogiltigt [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ogiltigt [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Tips: Efter att du sparat, gå till [${_root.meta.diversionRules}] för att ställa in relevanta regler, annars kommer de inte att träda i kraft',
 			'DiversionRuleDetectScreen.title' => 'Detektering av omledningsregler',
 			'DiversionRuleDetectScreen.rule' => 'Regel:',
@@ -1376,7 +1377,8 @@ extension on TranslationsSv {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Port',
 			'meta.portRange' => 'Portintervall',
-			'meta.appPackage' => 'App-paket-ID',
+			'meta.packageName' => 'App-paket-ID',
+			'meta.packageNameRegex' => 'Reguljärt uttryck för app-paket-ID',
 			'meta.processName' => 'Processnamn',
 			'meta.processPath' => 'Processökväg',
 			'meta.processDir' => 'Processkatalog',
@@ -1498,9 +1500,9 @@ extension on TranslationsSv {
 			'meta.profileEditTestLatencyAutoRemove' => 'Ta automatiskt bort servrar som misslyckas med latenstester',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Upp till 3 försök',
 			'meta.profileImport' => 'Importera profilfil',
-			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
 			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
 			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',
 			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',

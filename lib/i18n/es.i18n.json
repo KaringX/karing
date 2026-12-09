@@ -26,9 +26,9 @@
         "invalidDomain": "[Dominio] inválido: $p",
         "invalidIpCidr": "[IP Cidr] inválido: $p",
         "invalid": "[$p0] inválido: $p",
-        "invalidRuleSet": "[Conjunto de reglas] inválido: $p, la URL debe ser una URL https válida y un archivo binario con extensión .srs/.json",
+        "invalidRuleSet": "[Conjunto de reglas] inválido: $p, la URL debe ser una URL https válida y un archivo binario con extensión .srs",
         "invalidRuleSetBuildIn": "[Conjunto de reglas (integrado)] inválido: $p, el formato es geosite:xxx o geoip:xxx o acl:xxx, y xxx debe ser un nombre de regla válido",
-        "invalidPackageId": "[@:{meta.appPackage}] inválido: $p",
+        "invalidPackageId": "[@:{meta.packageName}] inválido: $p",
         "setDiversionRule": "Consejo: Después de guardar, vaya a [@:{meta.diversionRules}] para establecer las reglas correspondientes; de lo contrario, no tendrán efecto."
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Puerto",
         "portRange": "Rango de puertos",
-        "appPackage": "ID de paquete de aplicación",
+        "packageName": "ID de paquete de aplicación",
+        "packageNameRegex": "Regex del ID de paquete de aplicación",
         "processName": "Nombre del proceso",
         "processPath": "Ruta del proceso",
         "processDir": "Directorio del proceso",

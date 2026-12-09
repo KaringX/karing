@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$nl implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Ongeldig [Domein]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Ongeldig [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Ongeldig [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Ongeldige [Regelset]:${p}, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Ongeldige [Regelset]:${p}, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Ongeldige [Regelset (ingebouwd)]:${p}, Het formaat is geosite:xxx of geoip:xxx of acl:xxx, en xxx moet een geldige regelnaam zijn';
-	@override String invalidPackageId({required Object p}) => 'Ongeldige [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Ongeldige [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Tip: Ga na het opslaan naar [${_root.meta.diversionRules}] om relevante regels in te stellen, anders treden ze niet in werking';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$nl implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Poort';
 	@override String get portRange => 'Poortbereik';
-	@override String get appPackage => 'App pakket-ID';
+	@override String get packageName => 'App pakket-ID';
+	@override String get packageNameRegex => 'Regex voor app-pakket-ID';
 	@override String get processName => 'Procesnaam';
 	@override String get processPath => 'Procespad';
 	@override String get processDir => 'Procesmap';
@@ -1009,9 +1010,9 @@ extension on TranslationsNl {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Ongeldig [Domein]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Ongeldig [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Ongeldig [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ongeldige [Regelset]:${p}, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ongeldige [Regelset]:${p}, De URL moet een geldige https-URL zijn en een binair bestand met de extensie .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Ongeldige [Regelset (ingebouwd)]:${p}, Het formaat is geosite:xxx of geoip:xxx of acl:xxx, en xxx moet een geldige regelnaam zijn',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ongeldige [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ongeldige [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Tip: Ga na het opslaan naar [${_root.meta.diversionRules}] om relevante regels in te stellen, anders treden ze niet in werking',
 			'DiversionRuleDetectScreen.title' => 'Omleidingsregel detectie',
 			'DiversionRuleDetectScreen.rule' => 'Regel:',
@@ -1376,7 +1377,8 @@ extension on TranslationsNl {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Poort',
 			'meta.portRange' => 'Poortbereik',
-			'meta.appPackage' => 'App pakket-ID',
+			'meta.packageName' => 'App pakket-ID',
+			'meta.packageNameRegex' => 'Regex voor app-pakket-ID',
 			'meta.processName' => 'Procesnaam',
 			'meta.processPath' => 'Procespad',
 			'meta.processDir' => 'Procesmap',
@@ -1498,9 +1500,9 @@ extension on TranslationsNl {
 			'meta.profileEditTestLatencyAutoRemove' => 'Servers die de vertragingstest niet halen automatisch verwijderen',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maximaal 3 pogingen',
 			'meta.profileImport' => 'Profielbestand importeren',
-			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
 			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
 			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',
 			'meta.profileUrlOrContentHit' => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)',

@@ -26,9 +26,9 @@
         "invalidDomain": "Invalid [Domain]:$p",
         "invalidIpCidr": "Invalid [IP Cidr]:$p",
         "invalid": "Invalid [$p0]:$p",
-        "invalidRuleSet": "Invalid [Rule Set]:$p, The URL must be a valid https URL and a binary file with the file extension .srs/.json",
+        "invalidRuleSet": "Invalid [Rule Set]:$p, The URL must be a valid https URL and a binary file with the file extension .srs",
         "invalidRuleSetBuildIn": "Invalid [Rule Set(build-in)]:$p, The format is geosite:xxx or geoip:xxx or acl:xxx, and xxx should be a valid rule name",
-        "invalidPackageId": "Invalid [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Invalid [@:{meta.packageName}]:$p",
         "setDiversionRule": "Tip: After saving, please go to [@:{meta.diversionRules}] to set relevant rules, otherwise they will not take effect"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Port",
         "portRange": "Port range",
-        "appPackage": "App Package Id",
+        "packageName": "App Package Id",
+        "packageNameRegex": "App Package Id Regex",
         "processName": "Process Name",
         "processPath": "Process Path",
         "processDir": "Process Directory",

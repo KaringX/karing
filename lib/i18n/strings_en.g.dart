@@ -291,14 +291,14 @@ class Translations$DiversionGroupCustomEditScreen$en {
 	/// en: 'Invalid [$p0]:$p'
 	String invalid({required Object p0, required Object p}) => 'Invalid [${p0}]:${p}';
 
-	/// en: 'Invalid [Rule Set]:$p, The URL must be a valid https URL and a binary file with the file extension .srs/.json'
-	String invalidRuleSet({required Object p}) => 'Invalid [Rule Set]:${p}, The URL must be a valid https URL and a binary file with the file extension .srs/.json';
+	/// en: 'Invalid [Rule Set]:$p, The URL must be a valid https URL and a binary file with the file extension .srs'
+	String invalidRuleSet({required Object p}) => 'Invalid [Rule Set]:${p}, The URL must be a valid https URL and a binary file with the file extension .srs';
 
 	/// en: 'Invalid [Rule Set(build-in)]:$p, The format is geosite:xxx or geoip:xxx or acl:xxx, and xxx should be a valid rule name'
 	String invalidRuleSetBuildIn({required Object p}) => 'Invalid [Rule Set(build-in)]:${p}, The format is geosite:xxx or geoip:xxx or acl:xxx, and xxx should be a valid rule name';
 
 	/// en: 'Invalid [App Package Id]:$p'
-	String invalidPackageId({required Object p}) => 'Invalid [${_root.meta.appPackage}]:${p}';
+	String invalidPackageId({required Object p}) => 'Invalid [${_root.meta.packageName}]:${p}';
 
 	/// en: 'Tip: After saving, please go to [Diversion Rules] to set relevant rules, otherwise they will not take effect'
 	String get setDiversionRule => 'Tip: After saving, please go to [${_root.meta.diversionRules}] to set relevant rules, otherwise they will not take effect';
@@ -1568,7 +1568,10 @@ class Translations$meta$en {
 	String get portRange => 'Port range';
 
 	/// en: 'App Package Id'
-	String get appPackage => 'App Package Id';
+	String get packageName => 'App Package Id';
+
+	/// en: 'App Package Id Regex'
+	String get packageNameRegex => 'App Package Id Regex';
 
 	/// en: 'Process Name'
 	String get processName => 'Process Name';
@@ -2192,9 +2195,9 @@ extension on Translations {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Invalid [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Invalid [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Invalid [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Invalid [Rule Set]:${p}, The URL must be a valid https URL and a binary file with the file extension .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Invalid [Rule Set]:${p}, The URL must be a valid https URL and a binary file with the file extension .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Invalid [Rule Set(build-in)]:${p}, The format is geosite:xxx or geoip:xxx or acl:xxx, and xxx should be a valid rule name',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Invalid [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Invalid [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Tip: After saving, please go to [${_root.meta.diversionRules}] to set relevant rules, otherwise they will not take effect',
 			'DiversionRuleDetectScreen.title' => 'Diversion Rule Detect',
 			'DiversionRuleDetectScreen.rule' => 'Rule:',
@@ -2559,7 +2562,8 @@ extension on Translations {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Port',
 			'meta.portRange' => 'Port range',
-			'meta.appPackage' => 'App Package Id',
+			'meta.packageName' => 'App Package Id',
+			'meta.packageNameRegex' => 'App Package Id Regex',
 			'meta.processName' => 'Process Name',
 			'meta.processPath' => 'Process Path',
 			'meta.processDir' => 'Process Directory',
@@ -2681,9 +2685,9 @@ extension on Translations {
 			'meta.profileEditTestLatencyAutoRemove' => 'Automatically remove servers that fail latency tests',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Try up to 3 times',
 			'meta.profileImport' => 'Import Profile File',
-			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
 			'meta.profileUrlOrContent' => 'Profile Link/Content',
 			'meta.profileUrlOrContentHit' => 'Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)',

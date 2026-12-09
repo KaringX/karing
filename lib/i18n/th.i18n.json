@@ -26,9 +26,9 @@
         "invalidDomain": "ชื่อโดเมนไม่ถูกต้อง [Domain]:$p",
         "invalidIpCidr": "[IP Cidr] ไม่ถูกต้อง:$p",
         "invalid": "[$p0] ไม่ถูกต้อง:$p",
-        "invalidRuleSet": "ชุดกฎ [Rule Set] ไม่ถูกต้อง:$p URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs/.json",
+        "invalidRuleSet": "ชุดกฎ [Rule Set] ไม่ถูกต้อง:$p URL ต้องเป็น https ที่ถูกต้องและไฟล์ไบนารีที่มีนามสกุล .srs",
         "invalidRuleSetBuildIn": "[Rule Set(build-in)] ไม่ถูกต้อง:$p รูปแบบคือ geosite:xxx หรือ geoip:xxx หรือ acl:xxx และ xxx ควรเป็นชื่อกฎที่ถูกต้อง",
-        "invalidPackageId": "[@:{meta.appPackage}] ไม่ถูกต้อง:$p",
+        "invalidPackageId": "[@:{meta.packageName}] ไม่ถูกต้อง:$p",
         "setDiversionRule": "เคล็ดลับ: หลังจากบันทึก โปรดไปที่ [@:{meta.diversionRules}] เพื่อตั้งค่ากฎที่เกี่ยวข้อง มิฉะนั้นจะไม่มีผล"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "พอร์ต",
         "portRange": "ช่วงพอร์ต",
-        "appPackage": "ID แพ็กเกจแอป",
+        "packageName": "ID แพ็คเก็จแอป",
+        "packageNameRegex": "Regex ของ ID แพ็คเก็จแอป",
         "processName": "ชื่อกระบวนการ",
         "processPath": "เส้นทางกระบวนการ",
         "processDir": "ไดเรกทอรีกระบวนการ",

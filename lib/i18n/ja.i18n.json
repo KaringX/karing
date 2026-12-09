@@ -26,9 +26,9 @@
         "invalidDomain": "無効な [ドメイン]: $p",
         "invalidIpCidr": "無効な [IP Cidr]: $p",
         "invalid": "無効な [$p0]: $p",
-        "invalidRuleSet": "無効な [ルールセット]: $p。URL は有効な https URL であり、拡張子が .srs/.json のバイナリファイルである必要があります",
+        "invalidRuleSet": "無効な [ルールセット]: $p。URL は有効な https URL であり、拡張子が .srs のバイナリファイルである必要があります",
         "invalidRuleSetBuildIn": "無効な [ルールセット (内蔵)]: $p。形式は geosite:xxx、geoip:xxx、または acl:xxx である必要があり、xxx は有効なルール名である必要があります",
-        "invalidPackageId": "無効な [@:{meta.appPackage}]: $p",
+        "invalidPackageId": "無効な [@:{meta.packageName}]: $p",
         "setDiversionRule": "ヒント: 保存後、[@:{meta.diversionRules}] に移動して関連するルールを設定してください。設定しないと有効になりません。"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP アドレス",
         "port": "ポート",
         "portRange": "ポート範囲",
-        "appPackage": "アプリパッケージ ID",
+        "packageName": "アプリパッケージ ID",
+        "packageNameRegex": "アプリパッケージ ID の正規表現",
         "processName": "プロセス名",
         "processPath": "プロセスパス",
         "processDir": "プロセスディレクトリ",

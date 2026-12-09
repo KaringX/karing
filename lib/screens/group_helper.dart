@@ -1,6 +1,7 @@
 // ignore_for_file: unused_catch_stack, empty_catches, prefer_interpolation_to_compose_strings
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:country/country.dart' as country;
@@ -41,6 +42,7 @@ import 'package:karing/screens/diversion_rule_detect_screen.dart';
 import 'package:karing/screens/diversion_rules_screen.dart';
 import 'package:karing/screens/dns_auto_setup_screen.dart';
 import 'package:karing/screens/dns_settings_screen.dart';
+import 'package:karing/screens/file_view_screen.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
@@ -718,6 +720,41 @@ class GroupHelper {
                         settingConfig.proxy.systemProxyBypassDomain = chain;
                         SettingManager.setDirty(true);
                       }
+                    },
+            ),
+          ),
+        ],
+        if (!settingConfig.novice && Platform.isAndroid) ...[
+          GroupItemOptions(
+            pushOptions: GroupItemPushOptions(
+              name: tcontext.meta.rule,
+              onPush: !tunMode
+                  ? null
+                  : () async {
+                      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+                      String content = encoder.convert(settingConfig.tun.rules);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          settings: FileViewScreen.routeSettings(),
+                          builder: (context) => FileViewScreen(
+                            title: tcontext.meta.rule,
+                            content: content,
+                            onSave: (context, content) {
+                              try {
+                                settingConfig.tun.rules = jsonDecode(content);
+                                SettingManager.setDirty(true);
+                                Navigator.pop(context);
+                              } catch (err) {
+                                DialogUtils.showAlertDialog(
+                                  context,
+                                  err.toString(),
+                                );
+                              }
+                            },
+                          ),
+                        ),
+                      );
                     },
             ),
           ),

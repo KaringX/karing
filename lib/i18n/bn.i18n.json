@@ -26,9 +26,9 @@
         "invalidDomain": "অকার্যকর [ডোমেইন]:$p",
         "invalidIpCidr": "অকার্যকর [IP Cidr]:$p",
         "invalid": "অকার্যকর [$p0]:$p",
-        "invalidRuleSet": "অকার্যকর [রুল সেট]:$p, URL একটি বৈধ https URL হতে হবে এবং .srs/.json এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে",
+        "invalidRuleSet": "অকার্যকর [রুল সেট]:$p, URL একটি বৈধ https URL হতে হবে এবং .srs এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে",
         "invalidRuleSetBuildIn": "অকার্যকর [রুল সেট (ইনবিল্ট)]:$p, ফরম্যাটটি হল geosite:xxx বা geoip:xxx বা acl:xxx, এবং xxx একটি বৈধ রুল নাম হতে হবে",
-        "invalidPackageId": "অকার্যকর [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "অকার্যকর [@:{meta.packageName}]:$p",
         "setDiversionRule": "টিপ: সেভ করার পরে, প্রাসঙ্গিক রুল সেট করতে অনুগ্রহ করে [@:{meta.diversionRules}]-এ যান, অন্যথায় সেগুলি কার্যকর হবে না"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "পোর্ট",
         "portRange": "পোর্ট রেঞ্জ",
-        "appPackage": "অ্যাপ প্যাকেজ ID",
+        "packageName": "অ্যাপ প্যাকেজ ID",
+        "packageNameRegex": "অ্যাপ প্যাকেজ ID-এর রেগুলার এক্সপ্রেশন",
         "processName": "প্রসেস নাম",
         "processPath": "প্রসেস পাথ",
         "processDir": "প্রসেস ডিরেক্টরি",

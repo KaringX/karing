@@ -26,9 +26,9 @@
         "invalidDomain": "Nieprawidłowa [Domena]:$p",
         "invalidIpCidr": "Nieprawidłowy [IP Cidr]:$p",
         "invalid": "Nieprawidłowe [$p0]:$p",
-        "invalidRuleSet": "Nieprawidłowy [Zestaw reguł]:$p, Adres URL musi być prawidłowym adresem https i plikiem binarnym z rozszerzeniem .srs/.json",
+        "invalidRuleSet": "Nieprawidłowy [Zestaw reguł]:$p, Adres URL musi być prawidłowym adresem https i plikiem binarnym z rozszerzeniem .srs",
         "invalidRuleSetBuildIn": "Nieprawidłowy [Zestaw reguł (wbudowany)]:$p, Format to geosite:xxx lub geoip:xxx lub acl:xxx, gdzie xxx powinno być prawidłową nazwą reguły",
-        "invalidPackageId": "Nieprawidłowy [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Nieprawidłowy [@:{meta.packageName}]:$p",
         "setDiversionRule": "Wskazówka: Po zapisaniu przejdź do [@:{meta.diversionRules}], aby ustawić odpowiednie reguły, w przeciwnym razie nie zaczną obowiązywać"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Port",
         "portRange": "Zakres portów",
-        "appPackage": "Id pakietu aplikacji",
+        "packageName": "Id pakietu aplikacji",
+        "packageNameRegex": "Wyrażenie regularne identyfikatora pakietu aplikacji",
         "processName": "Nazwa procesu",
         "processPath": "Ścieżka procesu",
         "processDir": "Katalog procesu",

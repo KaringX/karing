@@ -179,9 +179,9 @@ class Translations$DiversionGroupCustomEditScreen$zh_TW implements Translations$
 	@override String invalidDomain({required Object p}) => '無效的 [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => '無效的 [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => '無效的 [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => '無效的 [Rule Set]:${p}, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs/.json 的 binary 檔案';
+	@override String invalidRuleSet({required Object p}) => '無效的 [Rule Set]:${p}, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs 的 binary 檔案';
 	@override String invalidRuleSetBuildIn({required Object p}) => '無效的 [Rule Set(build-in)]:${p}, 格式為 geosite:xxx 或 geoip:xxx 或 acl:xxx, 並且 xxx 應為有效的規則名稱';
-	@override String invalidPackageId({required Object p}) => '無效的 [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => '無效的 [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => '提示: 保存後, 請到 [${_root.meta.diversionRules}] 設定相關規則, 否則不會生效';
 }
 
@@ -725,7 +725,8 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => '連接埠';
 	@override String get portRange => '連接埠範圍';
-	@override String get appPackage => '應用程式包 Id';
+	@override String get packageName => '應用程式包 Id';
+	@override String get packageNameRegex => '應用程式包 Id 正則表達式';
 	@override String get processName => '程序名稱';
 	@override String get processPath => '程序路徑';
 	@override String get processDir => '程序目錄';
@@ -1009,9 +1010,9 @@ extension on TranslationsZhTw {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => '無效的 [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '無效的 [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '無效的 [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '無效的 [Rule Set]:${p}, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs/.json 的 binary 檔案',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '無效的 [Rule Set]:${p}, URL 必須是有效的 https URL, 並且檔案副檔名為 .srs 的 binary 檔案',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '無效的 [Rule Set(build-in)]:${p}, 格式為 geosite:xxx 或 geoip:xxx 或 acl:xxx, 並且 xxx 應為有效的規則名稱',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '無效的 [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '無效的 [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => '提示: 保存後, 請到 [${_root.meta.diversionRules}] 設定相關規則, 否則不會生效',
 			'DiversionRuleDetectScreen.title' => '分流規則探測',
 			'DiversionRuleDetectScreen.rule' => '規則:',
@@ -1376,7 +1377,8 @@ extension on TranslationsZhTw {
 			'meta.ip' => 'IP',
 			'meta.port' => '連接埠',
 			'meta.portRange' => '連接埠範圍',
-			'meta.appPackage' => '應用程式包 Id',
+			'meta.packageName' => '應用程式包 Id',
+			'meta.packageNameRegex' => '應用程式包 Id 正則表達式',
 			'meta.processName' => '程序名稱',
 			'meta.processPath' => '程序路徑',
 			'meta.processDir' => '程序目錄',
@@ -1498,9 +1500,9 @@ extension on TranslationsZhTw {
 			'meta.profileEditTestLatencyAutoRemove' => '自動移除延遲檢測失敗的伺服器',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最多嘗試 3 次',
 			'meta.profileImport' => '匯入設定檔',
-			'meta.profileAddUrlOrContent' => '新增配置連結',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => '新增配置連結',
 			'meta.profileExists' => '配置已存在, 請勿重複新增',
 			'meta.profileUrlOrContent' => '配置連結/內容',
 			'meta.profileUrlOrContentHit' => '配置連結/內容 [必填] (支援 Clash, V2ray(支援批量), Stash, Karing, Sing-box, Shadowsocks, Sub, Github 配置連結)',

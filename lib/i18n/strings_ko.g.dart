@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$ko implements Translations$Di
 	@override String invalidDomain({required Object p}) => '유효하지 않은 [도메인]: ${p}';
 	@override String invalidIpCidr({required Object p}) => '유효하지 않은 [IP Cidr]: ${p}';
 	@override String invalid({required Object p0, required Object p}) => '유효하지 않은 [${p0}]: ${p}';
-	@override String invalidRuleSet({required Object p}) => '유효하지 않은 [규칙 세트]: ${p}. URL은 유효한 https URL이어야 하며 .srs/.json 확장자를 가진 바이너리 파일이어야 합니다';
+	@override String invalidRuleSet({required Object p}) => '유효하지 않은 [규칙 세트]: ${p}. URL은 유효한 https URL이어야 하며 .srs 확장자를 가진 바이너리 파일이어야 합니다';
 	@override String invalidRuleSetBuildIn({required Object p}) => '유효하지 않은 [규칙 세트(내장)]: ${p}. 형식은 geosite:xxx, geoip:xxx 또는 acl:xxx여야 하며 xxx는 유효한 규칙 이름이어야 합니다';
-	@override String invalidPackageId({required Object p}) => '유효하지 않은 [${_root.meta.appPackage}]: ${p}';
+	@override String invalidPackageId({required Object p}) => '유효하지 않은 [${_root.meta.packageName}]: ${p}';
 	@override String get setDiversionRule => '팁: 저장 후 [${_root.meta.diversionRules}]로 이동하여 관련 규칙을 설정하십시오. 그렇지 않으면 적용되지 않습니다.';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get ip => 'IP 주소';
 	@override String get port => '포트';
 	@override String get portRange => '포트 범위';
-	@override String get appPackage => '앱 패키지 ID';
+	@override String get packageName => '앱 패키지 ID';
+	@override String get packageNameRegex => '앱 패키지 ID 정규식';
 	@override String get processName => '프로세스 이름';
 	@override String get processPath => '프로세스 경로';
 	@override String get processDir => '프로세스 디렉토리';
@@ -1009,9 +1010,9 @@ extension on TranslationsKo {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => '유효하지 않은 [도메인]: ${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => '유효하지 않은 [IP Cidr]: ${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => '유효하지 않은 [${p0}]: ${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '유효하지 않은 [규칙 세트]: ${p}. URL은 유효한 https URL이어야 하며 .srs/.json 확장자를 가진 바이너리 파일이어야 합니다',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => '유효하지 않은 [규칙 세트]: ${p}. URL은 유효한 https URL이어야 하며 .srs 확장자를 가진 바이너리 파일이어야 합니다',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => '유효하지 않은 [규칙 세트(내장)]: ${p}. 형식은 geosite:xxx, geoip:xxx 또는 acl:xxx여야 하며 xxx는 유효한 규칙 이름이어야 합니다',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '유효하지 않은 [${_root.meta.appPackage}]: ${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => '유효하지 않은 [${_root.meta.packageName}]: ${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => '팁: 저장 후 [${_root.meta.diversionRules}]로 이동하여 관련 규칙을 설정하십시오. 그렇지 않으면 적용되지 않습니다.',
 			'DiversionRuleDetectScreen.title' => '분류 규칙 감지',
 			'DiversionRuleDetectScreen.rule' => '규칙:',
@@ -1376,7 +1377,8 @@ extension on TranslationsKo {
 			'meta.ip' => 'IP 주소',
 			'meta.port' => '포트',
 			'meta.portRange' => '포트 범위',
-			'meta.appPackage' => '앱 패키지 ID',
+			'meta.packageName' => '앱 패키지 ID',
+			'meta.packageNameRegex' => '앱 패키지 ID 정규식',
 			'meta.processName' => '프로세스 이름',
 			'meta.processPath' => '프로세스 경로',
 			'meta.processDir' => '프로세스 디렉토리',
@@ -1498,9 +1500,9 @@ extension on TranslationsKo {
 			'meta.profileEditTestLatencyAutoRemove' => '지연 시간 테스트 실패 서버 자동 제거',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '최대 3회 시도',
 			'meta.profileImport' => '프로필 파일 가져오기',
-			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
 			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
 			'meta.profileUrlOrContent' => '프로필 링크/내용',
 			'meta.profileUrlOrContentHit' => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)',

@@ -26,9 +26,9 @@
         "invalidDomain": "Μη έγκυρο [Domain]:$p",
         "invalidIpCidr": "Μη έγκυρο [IP Cidr]:$p",
         "invalid": "Μη έγκυρο [$p0]:$p",
-        "invalidRuleSet": "Μη έγκυρο [Σύνολο κανόνων]:$p, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs/.json",
+        "invalidRuleSet": "Μη έγκυρο [Σύνολο κανόνων]:$p, Το URL πρέπει να είναι ένα έγκυρο https URL και ένα δυαδικό αρχείο με επέκταση .srs",
         "invalidRuleSetBuildIn": "Μη έγκυρο [Σύνολο κανόνων (ενσωματωμένο)]:$p, Η μορφή είναι geosite:xxx ή geoip:xxx ή acl:xxx, και το xxx πρέπει να είναι ένα έγκυρο όνομα κανόνα",
-        "invalidPackageId": "Μη έγκυρο [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Μη έγκυρο [@:{meta.packageName}]:$p",
         "setDiversionRule": "Συμβουλή: Μετά την αποθήκευση, μεταβείτε στο [@:{meta.diversionRules}] για να ορίσετε τους σχετικούς κανόνες, διαφορετικά δεν θα τεθούν σε ισχύ"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Θύρα",
         "portRange": "Εύρος θυρών",
-        "appPackage": "ID πακέτου εφαρμογής",
+        "packageName": "ID πακέτου εφαρμογής",
+        "packageNameRegex": "Κανονική έκφραση για το ID πακέτου εφαρμογής",
         "processName": "Όνομα διαδικασίας",
         "processPath": "Διαδρομή διαδικασίας",
         "processDir": "Κατάλογος διαδικασίας",

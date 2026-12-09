@@ -26,9 +26,9 @@
         "invalidDomain": "Неверный [Domain]:$p",
         "invalidIpCidr": "Неверный [IP Cidr]:$p",
         "invalid": "Неверный [$p0]:$p",
-        "invalidRuleSet": "Неверный [Rule Set]:$p, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs/.json",
+        "invalidRuleSet": "Неверный [Rule Set]:$p, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs",
         "invalidRuleSetBuildIn": "Неверный [RuleSet(build-in)]:$p, формат: geosite:xxx или geoip:xxx или acl:xxx, а xxx должно быть допустимым именем правила.",
-        "invalidPackageId": "Неверный [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "Неверный [@:{meta.packageName}]:$p",
         "setDiversionRule": "Совет: после сохранения перейдите в раздел [@:{meta.diversionRules}] и настройте их, иначе изменения не будут действовать."
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "Порт",
         "portRange": "Диапазон портов",
-        "appPackage": "Идентификатор пакета приложения",
+        "packageName": "Идентификатор пакета приложения",
+        "packageNameRegex": "Регулярное выражение для идентификатора пакета приложения",
         "processName": "Имя процесса",
         "processPath": "Путь к процессу",
         "processDir": "Каталог процессов",

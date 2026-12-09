@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$uk implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Некоректний [Домен]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Некоректний [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Некоректно [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Некоректний [Набір правил]:${p}, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Некоректний [Набір правил]:${p}, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Некоректний [Набір правил (вбудований)]:${p}, Формат: geosite:xxx або geoip:xxx або acl:xxx, де xxx має бути коректною назвою правила';
-	@override String invalidPackageId({required Object p}) => 'Некоректний [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Некоректний [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Порада: Після збереження перейдіть до [${_root.meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Порт';
 	@override String get portRange => 'Діапазон портів';
-	@override String get appPackage => 'Id пакета програми';
+	@override String get packageName => 'Id пакета програми';
+	@override String get packageNameRegex => 'Регулярний вираз ідентифікатора пакета програми';
 	@override String get processName => 'Назва процесу';
 	@override String get processPath => 'Шлях до процесу';
 	@override String get processDir => 'Директорія процесу';
@@ -1009,9 +1010,9 @@ extension on TranslationsUk {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Некоректний [Домен]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Некоректний [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Некоректно [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Некоректний [Набір правил]:${p}, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Некоректний [Набір правил]:${p}, URL-адреса повинна бути коректною https URL-адресою та бінарним файлом з розширенням .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Некоректний [Набір правил (вбудований)]:${p}, Формат: geosite:xxx або geoip:xxx або acl:xxx, де xxx має бути коректною назвою правила',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Некоректний [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Некоректний [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Порада: Після збереження перейдіть до [${_root.meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності',
 			'DiversionRuleDetectScreen.title' => 'Виявлення правил маршрутизації',
 			'DiversionRuleDetectScreen.rule' => 'Правило:',
@@ -1376,7 +1377,8 @@ extension on TranslationsUk {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Порт',
 			'meta.portRange' => 'Діапазон портів',
-			'meta.appPackage' => 'Id пакета програми',
+			'meta.packageName' => 'Id пакета програми',
+			'meta.packageNameRegex' => 'Регулярний вираз ідентифікатора пакета програми',
 			'meta.processName' => 'Назва процесу',
 			'meta.processPath' => 'Шлях до процесу',
 			'meta.processDir' => 'Директорія процесу',
@@ -1498,9 +1500,9 @@ extension on TranslationsUk {
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматично видаляти сервери, які не пройшли тести затримки',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Спробуйте до 3 разів',
 			'meta.profileImport' => 'Імпортувати файл профілю',
-			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
 			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
 			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',
 			'meta.profileUrlOrContentHit' => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)',

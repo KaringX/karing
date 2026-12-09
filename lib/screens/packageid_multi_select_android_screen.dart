@@ -195,7 +195,7 @@ class _PackageIdMultiSelectAndroidScreenState
                     ),
                     Expanded(
                       child: Text(
-                        tcontext.meta.appPackage,
+                        tcontext.meta.packageName,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

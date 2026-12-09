@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$fa implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'نامعتبر [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'نامعتبر [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'نامعتبر [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs/.json باشد';
+	@override String invalidRuleSet({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs باشد';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'نامعتبر [Rule Set(build-in)]:${p}، قالب geosite:xxx یا geoip:xxx یا acl:xxx است و xxx باید یک نام قانون معتبر باشد';
-	@override String invalidPackageId({required Object p}) => 'نامعتبر [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'نامعتبر [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'راهنمایی: پس‌از ذخیره کردن لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'پورت';
 	@override String get portRange => 'محدوده پورت';
-	@override String get appPackage => 'شناسه بسته برنامه';
+	@override String get packageName => 'شناسه بسته برنامه';
+	@override String get packageNameRegex => 'عبارت منظم شناسه بسته برنامه';
 	@override String get processName => 'نام اجرایی پروسه';
 	@override String get processPath => 'مسیر پروسه';
 	@override String get processDir => 'فهرست فرآیندها';
@@ -1009,9 +1010,9 @@ extension on TranslationsFa {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'نامعتبر [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'نامعتبر [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'نامعتبر [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs/.json باشد',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs باشد',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'نامعتبر [Rule Set(build-in)]:${p}، قالب geosite:xxx یا geoip:xxx یا acl:xxx است و xxx باید یک نام قانون معتبر باشد',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'نامعتبر [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'نامعتبر [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'راهنمایی: پس‌از ذخیره کردن لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد',
 			'DiversionRuleDetectScreen.title' => 'کشف قانون انحراف',
 			'DiversionRuleDetectScreen.rule' => 'قانون:',
@@ -1376,7 +1377,8 @@ extension on TranslationsFa {
 			'meta.ip' => 'IP',
 			'meta.port' => 'پورت',
 			'meta.portRange' => 'محدوده پورت',
-			'meta.appPackage' => 'شناسه بسته برنامه',
+			'meta.packageName' => 'شناسه بسته برنامه',
+			'meta.packageNameRegex' => 'عبارت منظم شناسه بسته برنامه',
 			'meta.processName' => 'نام اجرایی پروسه',
 			'meta.processPath' => 'مسیر پروسه',
 			'meta.processDir' => 'فهرست فرآیندها',
@@ -1498,9 +1500,9 @@ extension on TranslationsFa {
 			'meta.profileEditTestLatencyAutoRemove' => 'خودکار سرورهای ناموفق در تست تاخیر را حذف کن',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'تا سه بار امتحان کنید',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
-			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید',
 			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',
 			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)',

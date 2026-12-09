@@ -26,9 +26,9 @@
         "invalidDomain": "[Tên miền] không hợp lệ: $p",
         "invalidIpCidr": "[IP Cidr] không hợp lệ: $p",
         "invalid": "[$p0] không hợp lệ: $p",
-        "invalidRuleSet": "[Rule Set] không hợp lệ: $p, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs/.json",
+        "invalidRuleSet": "[Rule Set] không hợp lệ: $p, URL phải là URL https hợp lệ và là tệp nhị phân có phần mở rộng .srs",
         "invalidRuleSetBuildIn": "[Rule Set (tích hợp)] không hợp lệ: $p, định dạng là geosite:xxx hoặc geoip:xxx hoặc acl:xxx, và xxx phải là tên quy tắc hợp lệ",
-        "invalidPackageId": "[@:{meta.appPackage}] không hợp lệ: $p",
+        "invalidPackageId": "[@:{meta.packageName}] không hợp lệ: $p",
         "setDiversionRule": "Mẹo: Sau khi lưu, vui lòng đi tới [@:{meta.diversionRules}] để thiết lập các quy tắc liên quan, nếu không chúng sẽ không có hiệu lực"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "Địa chỉ IP",
         "port": "Cổng",
         "portRange": "Khoảng cổng",
-        "appPackage": "ID gói ứng dụng",
+        "packageName": "ID gói ứng dụng",
+        "packageNameRegex": "Regex ID gói ứng dụng",
         "processName": "Tên tiến trình",
         "processPath": "Đường dẫn tiến trình",
         "processDir": "Thư mục tiến trình",

@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$bn implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'অকার্যকর [ডোমেইন]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'অকার্যকর [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'অকার্যকর [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'অকার্যকর [রুল সেট]:${p}, URL একটি বৈধ https URL হতে হবে এবং .srs/.json এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে';
+	@override String invalidRuleSet({required Object p}) => 'অকার্যকর [রুল সেট]:${p}, URL একটি বৈধ https URL হতে হবে এবং .srs এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'অকার্যকর [রুল সেট (ইনবিল্ট)]:${p}, ফরম্যাটটি হল geosite:xxx বা geoip:xxx বা acl:xxx, এবং xxx একটি বৈধ রুল নাম হতে হবে';
-	@override String invalidPackageId({required Object p}) => 'অকার্যকর [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'অকার্যকর [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'টিপ: সেভ করার পরে, প্রাসঙ্গিক রুল সেট করতে অনুগ্রহ করে [${_root.meta.diversionRules}]-এ যান, অন্যথায় সেগুলি কার্যকর হবে না';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'পোর্ট';
 	@override String get portRange => 'পোর্ট রেঞ্জ';
-	@override String get appPackage => 'অ্যাপ প্যাকেজ ID';
+	@override String get packageName => 'অ্যাপ প্যাকেজ ID';
+	@override String get packageNameRegex => 'অ্যাপ প্যাকেজ ID-এর রেগুলার এক্সপ্রেশন';
 	@override String get processName => 'প্রসেস নাম';
 	@override String get processPath => 'প্রসেস পাথ';
 	@override String get processDir => 'প্রসেস ডিরেক্টরি';
@@ -1009,9 +1010,9 @@ extension on TranslationsBn {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'অকার্যকর [ডোমেইন]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'অকার্যকর [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'অকার্যকর [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'অকার্যকর [রুল সেট]:${p}, URL একটি বৈধ https URL হতে হবে এবং .srs/.json এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'অকার্যকর [রুল সেট]:${p}, URL একটি বৈধ https URL হতে হবে এবং .srs এক্সটেনশন সহ একটি বাইনারি ফাইল হতে হবে',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'অকার্যকর [রুল সেট (ইনবিল্ট)]:${p}, ফরম্যাটটি হল geosite:xxx বা geoip:xxx বা acl:xxx, এবং xxx একটি বৈধ রুল নাম হতে হবে',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'অকার্যকর [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'অকার্যকর [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'টিপ: সেভ করার পরে, প্রাসঙ্গিক রুল সেট করতে অনুগ্রহ করে [${_root.meta.diversionRules}]-এ যান, অন্যথায় সেগুলি কার্যকর হবে না',
 			'DiversionRuleDetectScreen.title' => 'ডাইভারশন রুল শনাক্তকরণ',
 			'DiversionRuleDetectScreen.rule' => 'রুল:',
@@ -1376,7 +1377,8 @@ extension on TranslationsBn {
 			'meta.ip' => 'IP',
 			'meta.port' => 'পোর্ট',
 			'meta.portRange' => 'পোর্ট রেঞ্জ',
-			'meta.appPackage' => 'অ্যাপ প্যাকেজ ID',
+			'meta.packageName' => 'অ্যাপ প্যাকেজ ID',
+			'meta.packageNameRegex' => 'অ্যাপ প্যাকেজ ID-এর রেগুলার এক্সপ্রেশন',
 			'meta.processName' => 'প্রসেস নাম',
 			'meta.processPath' => 'প্রসেস পাথ',
 			'meta.processDir' => 'প্রসেস ডিরেক্টরি',
@@ -1498,9 +1500,9 @@ extension on TranslationsBn {
 			'meta.profileEditTestLatencyAutoRemove' => 'ল্যাটেন্সি পরীক্ষায় ব্যর্থ হওয়া সার্ভারগুলি স্বয়ংক্রিয়ভাবে সরিয়ে দিন',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '৩ বার পর্যন্ত চেষ্টা করুন',
 			'meta.profileImport' => 'প্রোফাইল ফাইল আমদানি করুন',
-			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
 			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
 			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',
 			'meta.profileUrlOrContentHit' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)',

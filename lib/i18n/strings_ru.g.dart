@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$ru implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Неверный [Domain]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Неверный [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Неверный [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Неверный [Rule Set]:${p}, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Неверный [Rule Set]:${p}, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Неверный [RuleSet(build-in)]:${p}, формат: geosite:xxx или geoip:xxx или acl:xxx, а xxx должно быть допустимым именем правила.';
-	@override String invalidPackageId({required Object p}) => 'Неверный [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Неверный [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Совет: после сохранения перейдите в раздел [${_root.meta.diversionRules}] и настройте их, иначе изменения не будут действовать.';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Порт';
 	@override String get portRange => 'Диапазон портов';
-	@override String get appPackage => 'Идентификатор пакета приложения';
+	@override String get packageName => 'Идентификатор пакета приложения';
+	@override String get packageNameRegex => 'Регулярное выражение для идентификатора пакета приложения';
 	@override String get processName => 'Имя процесса';
 	@override String get processPath => 'Путь к процессу';
 	@override String get processDir => 'Каталог процессов';
@@ -1009,9 +1010,9 @@ extension on TranslationsRu {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Неверный [Domain]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Неверный [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Неверный [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Неверный [Rule Set]:${p}, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Неверный [Rule Set]:${p}, URL-адрес должен быть действительным URL-адресом https двоичного файла с расширением .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Неверный [RuleSet(build-in)]:${p}, формат: geosite:xxx или geoip:xxx или acl:xxx, а xxx должно быть допустимым именем правила.',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Неверный [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Неверный [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Совет: после сохранения перейдите в раздел [${_root.meta.diversionRules}] и настройте их, иначе изменения не будут действовать.',
 			'DiversionRuleDetectScreen.title' => 'Тест правил маршрутизации',
 			'DiversionRuleDetectScreen.rule' => 'Правило:',
@@ -1376,7 +1377,8 @@ extension on TranslationsRu {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Порт',
 			'meta.portRange' => 'Диапазон портов',
-			'meta.appPackage' => 'Идентификатор пакета приложения',
+			'meta.packageName' => 'Идентификатор пакета приложения',
+			'meta.packageNameRegex' => 'Регулярное выражение для идентификатора пакета приложения',
 			'meta.processName' => 'Имя процесса',
 			'meta.processPath' => 'Путь к процессу',
 			'meta.processDir' => 'Каталог процессов',
@@ -1498,9 +1500,9 @@ extension on TranslationsRu {
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматически удалять серверы, не прошедшие тесты на задержку',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'До 3 попыток',
 			'meta.profileImport' => 'Импорт файла конфигурации',
-			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',
 			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',

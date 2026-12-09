@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$pa implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'ਅਵੈਧ [ਡੋਮੇਨ]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'ਅਵੈਧ [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'ਅਵੈਧ [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs/.json ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ';
+	@override String invalidRuleSet({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ (ਬਿਲਟ-ਇਨ)]:${p}, ਫਾਰਮੈਟ geosite:xxx ਜਾਂ geoip:xxx ਜਾਂ acl:xxx ਹੈ, ਅਤੇ xxx ਇੱਕ ਵੈਧ ਨਿਯਮ ਦਾ ਨਾਮ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ';
-	@override String invalidPackageId({required Object p}) => 'ਅਵੈਧ [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'ਅਵੈਧ [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'ਸੁਝਾਅ: ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਪ੍ਰਭਾਵੀ ਨਹੀਂ ਹੋਣਗੇ';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'ਪੋਰਟ';
 	@override String get portRange => 'ਪੋਰਟ ਰੇਂਜ';
-	@override String get appPackage => 'ਐਪ ਪੈਕੇਜ ID';
+	@override String get packageName => 'ऐप पैकेज ID';
+	@override String get packageNameRegex => 'ਐਪ ਪੈਕੇਜ ID ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ';
 	@override String get processName => 'ਪ੍ਰਕਿਰਿਆ ਦਾ ਨਾਮ';
 	@override String get processPath => 'ਪ੍ਰਕਿਰਿਆ ਮਾਰਗ';
 	@override String get processDir => 'ਪ੍ਰਕਿਰਿਆ ਡਾਇਰੈਕਟਰੀ';
@@ -1009,9 +1010,9 @@ extension on TranslationsPa {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'ਅਵੈਧ [ਡੋਮੇਨ]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'ਅਵੈਧ [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'ਅਵੈਧ [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs/.json ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ (ਬਿਲਟ-ਇਨ)]:${p}, ਫਾਰਮੈਟ geosite:xxx ਜਾਂ geoip:xxx ਜਾਂ acl:xxx ਹੈ, ਅਤੇ xxx ਇੱਕ ਵੈਧ ਨਿਯਮ ਦਾ ਨਾਮ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'ਅਵੈਧ [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'ਅਵੈਧ [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'ਸੁਝਾਅ: ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਪ੍ਰਭਾਵੀ ਨਹੀਂ ਹੋਣਗੇ',
 			'DiversionRuleDetectScreen.title' => 'ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਪਛਾਣ',
 			'DiversionRuleDetectScreen.rule' => 'ਨਿਯਮ:',
@@ -1376,7 +1377,8 @@ extension on TranslationsPa {
 			'meta.ip' => 'IP',
 			'meta.port' => 'ਪੋਰਟ',
 			'meta.portRange' => 'ਪੋਰਟ ਰੇਂਜ',
-			'meta.appPackage' => 'ਐਪ ਪੈਕੇਜ ID',
+			'meta.packageName' => 'ऐप पैकेज ID',
+			'meta.packageNameRegex' => 'ਐਪ ਪੈਕੇਜ ID ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ',
 			'meta.processName' => 'ਪ੍ਰਕਿਰਿਆ ਦਾ ਨਾਮ',
 			'meta.processPath' => 'ਪ੍ਰਕਿਰਿਆ ਮਾਰਗ',
 			'meta.processDir' => 'ਪ੍ਰਕਿਰਿਆ ਡਾਇਰੈਕਟਰੀ',
@@ -1498,9 +1500,9 @@ extension on TranslationsPa {
 			'meta.profileEditTestLatencyAutoRemove' => 'ਲੇਟੈਂਸੀ ਟੈਸਟ ਵਿੱਚ ਅਸਫਲ ਹੋਣ ਵਾਲੇ ਸਰਵਰਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਹਟਾਓ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ਵੱਧ ਤੋਂ ਵੱਧ 3 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
 			'meta.profileImport' => 'ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਆਯਾਤ ਕਰੋ',
-			'meta.profileAddUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ',
 			'meta.profileExists' => 'ਪ੍ਰੋਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਨਾ ਜੋੜੋ',
 			'meta.profileUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ',
 			'meta.profileUrlOrContentHit' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)',

@@ -26,9 +26,9 @@
         "invalidDomain": "ਅਵੈਧ [ਡੋਮੇਨ]:$p",
         "invalidIpCidr": "ਅਵੈਧ [IP Cidr]:$p",
         "invalid": "ਅਵੈਧ [$p0]:$p",
-        "invalidRuleSet": "ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:$p, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs/.json ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+        "invalidRuleSet": "ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:$p, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
         "invalidRuleSetBuildIn": "ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ (ਬਿਲਟ-ਇਨ)]:$p, ਫਾਰਮੈਟ geosite:xxx ਜਾਂ geoip:xxx ਜਾਂ acl:xxx ਹੈ, ਅਤੇ xxx ਇੱਕ ਵੈਧ ਨਿਯਮ ਦਾ ਨਾਮ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
-        "invalidPackageId": "ਅਵੈਧ [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "ਅਵੈਧ [@:{meta.packageName}]:$p",
         "setDiversionRule": "ਸੁਝਾਅ: ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [@:{meta.diversionRules}] 'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਪ੍ਰਭਾਵੀ ਨਹੀਂ ਹੋਣਗੇ"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "ਪੋਰਟ",
         "portRange": "ਪੋਰਟ ਰੇਂਜ",
-        "appPackage": "ਐਪ ਪੈਕੇਜ ID",
+        "packageName": "ऐप पैकेज ID",
+        "packageNameRegex": "ਐਪ ਪੈਕੇਜ ID ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ",
         "processName": "ਪ੍ਰਕਿਰਿਆ ਦਾ ਨਾਮ",
         "processPath": "ਪ੍ਰਕਿਰਿਆ ਮਾਰਗ",
         "processDir": "ਪ੍ਰਕਿਰਿਆ ਡਾਇਰੈਕਟਰੀ",

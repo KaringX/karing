@@ -555,7 +555,8 @@ class _DiversionGroupCustomScreenState
     newOptions.showLogicOperations = true;
     newOptions.ruleSetBuildIn = "";
     newOptions.ruleSet = "";
-    newOptions.package = "";
+    newOptions.packageName = "";
+    newOptions.packageNameRegex = "";
     newOptions.processName = "";
     newOptions.processPath = "";
     newOptions.processDir = "";

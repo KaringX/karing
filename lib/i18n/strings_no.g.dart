@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$no implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'Ugyldig [Domene]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'Ugyldig [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'Ugyldig [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'Ugyldig [Regelsett]:${p}, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs/.json';
+	@override String invalidRuleSet({required Object p}) => 'Ugyldig [Regelsett]:${p}, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'Ugyldig [Regelsett (innebygd)]:${p}, Formatet er geosite:xxx eller geoip:xxx eller acl:xxx, og xxx skal være et gyldig regelnavn';
-	@override String invalidPackageId({required Object p}) => 'Ugyldig [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'Ugyldig [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'Tips: Etter at du har lagret, gå til [${_root.meta.diversionRules}] for å angi relevante regler, ellers vil de ikke tre i kraft';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'Port';
 	@override String get portRange => 'Portområde';
-	@override String get appPackage => 'App-pakke-ID';
+	@override String get packageName => 'App-pakke-ID';
+	@override String get packageNameRegex => 'Regulært uttrykk for app-pakke-ID';
 	@override String get processName => 'Prosessnavn';
 	@override String get processPath => 'Prosessbane';
 	@override String get processDir => 'Prosessmappe';
@@ -1009,9 +1010,9 @@ extension on TranslationsNo {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'Ugyldig [Domene]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'Ugyldig [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'Ugyldig [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ugyldig [Regelsett]:${p}, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs/.json',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'Ugyldig [Regelsett]:${p}, URL-en må være en gyldig https-URL og en binærfil med filendelsen .srs',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'Ugyldig [Regelsett (innebygd)]:${p}, Formatet er geosite:xxx eller geoip:xxx eller acl:xxx, og xxx skal være et gyldig regelnavn',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ugyldig [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'Ugyldig [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'Tips: Etter at du har lagret, gå til [${_root.meta.diversionRules}] for å angi relevante regler, ellers vil de ikke tre i kraft',
 			'DiversionRuleDetectScreen.title' => 'Gjenkjenning av omledningsregler',
 			'DiversionRuleDetectScreen.rule' => 'Regel:',
@@ -1376,7 +1377,8 @@ extension on TranslationsNo {
 			'meta.ip' => 'IP',
 			'meta.port' => 'Port',
 			'meta.portRange' => 'Portområde',
-			'meta.appPackage' => 'App-pakke-ID',
+			'meta.packageName' => 'App-pakke-ID',
+			'meta.packageNameRegex' => 'Regulært uttrykk for app-pakke-ID',
 			'meta.processName' => 'Prosessnavn',
 			'meta.processPath' => 'Prosessbane',
 			'meta.processDir' => 'Prosessmappe',
@@ -1498,9 +1500,9 @@ extension on TranslationsNo {
 			'meta.profileEditTestLatencyAutoRemove' => 'Fjern servere som ikke består latenstester automatisk',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Opptil 3 forsøk',
 			'meta.profileImport' => 'Importer profilfil',
-			'meta.profileAddUrlOrContent' => 'Legg til profilkobling',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'Legg til profilkobling',
 			'meta.profileExists' => 'Profilen eksisterer allerede, vennligst ikke legg den til flere ganger',
 			'meta.profileUrlOrContent' => 'Profilkobling/Innhold',
 			'meta.profileUrlOrContentHit' => 'Profilkobling/Innhold [Påkrevd] (Støtter Clash, V2ray (støttes i grupper), Stash, Karing, Sing-box, Shadowsocks, Sub-profilkoblinger)',

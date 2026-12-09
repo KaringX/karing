@@ -179,9 +179,9 @@ class _Translations$DiversionGroupCustomEditScreen$ur implements Translations$Di
 	@override String invalidDomain({required Object p}) => 'غلط [ڈومین]:${p}';
 	@override String invalidIpCidr({required Object p}) => 'غلط [IP Cidr]:${p}';
 	@override String invalid({required Object p0, required Object p}) => 'غلط [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'غلط [رول سیٹ]:${p}، یو آر ایل ایک درست https یو آر ایل اور .srs/.json ایکسٹینشن والی بائنری فائل ہونی چاہیے';
+	@override String invalidRuleSet({required Object p}) => 'غلط [رول سیٹ]:${p}، یو آر ایل ایک درست https یو آر ایل اور .srs ایکسٹینشن والی بائنری فائل ہونی چاہیے';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'غلط [رول سیٹ (ان بلٹ)]:${p}، فارمیٹ geosite:xxx یا geoip:xxx یا acl:xxx ہے، اور xxx ایک درست رول کا نام ہونا چاہیے';
-	@override String invalidPackageId({required Object p}) => 'غلط [${_root.meta.appPackage}]:${p}';
+	@override String invalidPackageId({required Object p}) => 'غلط [${_root.meta.packageName}]:${p}';
 	@override String get setDiversionRule => 'ٹپ: محفوظ کرنے کے بعد، براہ کرم متعلقہ رولز ترتیب دینے کے لیے [${_root.meta.diversionRules}] پر جائیں، ورنہ وہ موثر نہیں ہوں گے';
 }
 
@@ -725,7 +725,8 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get ip => 'IP';
 	@override String get port => 'پورٹ';
 	@override String get portRange => 'پورٹ کی حد';
-	@override String get appPackage => 'ایپ پیکیج آئی ڈی';
+	@override String get packageName => 'ایپ پیکیج آئی ڈی';
+	@override String get packageNameRegex => 'ایپ پیکیج آئی ڈی کا ریجیکس';
 	@override String get processName => 'عمل کا نام';
 	@override String get processPath => 'عمل کا راستہ';
 	@override String get processDir => 'عمل کی ڈائریکٹری';
@@ -1009,9 +1010,9 @@ extension on TranslationsUr {
 			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'غلط [ڈومین]:${p}',
 			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'غلط [IP Cidr]:${p}',
 			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'غلط [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'غلط [رول سیٹ]:${p}، یو آر ایل ایک درست https یو آر ایل اور .srs/.json ایکسٹینشن والی بائنری فائل ہونی چاہیے',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'غلط [رول سیٹ]:${p}، یو آر ایل ایک درست https یو آر ایل اور .srs ایکسٹینشن والی بائنری فائل ہونی چاہیے',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'غلط [رول سیٹ (ان بلٹ)]:${p}، فارمیٹ geosite:xxx یا geoip:xxx یا acl:xxx ہے، اور xxx ایک درست رول کا نام ہونا چاہیے',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'غلط [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'غلط [${_root.meta.packageName}]:${p}',
 			'DiversionGroupCustomEditScreen.setDiversionRule' => 'ٹپ: محفوظ کرنے کے بعد، براہ کرم متعلقہ رولز ترتیب دینے کے لیے [${_root.meta.diversionRules}] پر جائیں، ورنہ وہ موثر نہیں ہوں گے',
 			'DiversionRuleDetectScreen.title' => 'ڈائیورژن رول کا پتہ لگانا',
 			'DiversionRuleDetectScreen.rule' => 'رول:',
@@ -1376,7 +1377,8 @@ extension on TranslationsUr {
 			'meta.ip' => 'IP',
 			'meta.port' => 'پورٹ',
 			'meta.portRange' => 'پورٹ کی حد',
-			'meta.appPackage' => 'ایپ پیکیج آئی ڈی',
+			'meta.packageName' => 'ایپ پیکیج آئی ڈی',
+			'meta.packageNameRegex' => 'ایپ پیکیج آئی ڈی کا ریجیکس',
 			'meta.processName' => 'عمل کا نام',
 			'meta.processPath' => 'عمل کا راستہ',
 			'meta.processDir' => 'عمل کی ڈائریکٹری',
@@ -1498,9 +1500,9 @@ extension on TranslationsUr {
 			'meta.profileEditTestLatencyAutoRemove' => 'تاخیر کے ٹیسٹ میں ناکام ہونے والے سرورز کو خود بخود ہٹا دیں',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 بار تک کوشش کریں',
 			'meta.profileImport' => 'پروفائل فائل درآمد کریں',
-			'meta.profileAddUrlOrContent' => 'پروفائل لنک شامل کریں',
 			_ => null,
 		} ?? switch (path) {
+			'meta.profileAddUrlOrContent' => 'پروفائل لنک شامل کریں',
 			'meta.profileExists' => 'پروفائل پہلے سے موجود ہے، براہ کرم اسے بار بار شامل نہ کریں',
 			'meta.profileUrlOrContent' => 'پروفائل لنک/مواد',
 			'meta.profileUrlOrContentHit' => 'پروفائل لنک/مواد [ضروری] (Clash, V2ray (بیچ سپورٹڈ), Stash, Karing, Sing-box, Shadowsocks, Sub پروفائل لنکس کو سپورٹ کرتا ہے)',

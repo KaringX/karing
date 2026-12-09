@@ -26,9 +26,9 @@
         "invalidDomain": "غلط [ڈومین]:$p",
         "invalidIpCidr": "غلط [IP Cidr]:$p",
         "invalid": "غلط [$p0]:$p",
-        "invalidRuleSet": "غلط [رول سیٹ]:$p، یو آر ایل ایک درست https یو آر ایل اور .srs/.json ایکسٹینشن والی بائنری فائل ہونی چاہیے",
+        "invalidRuleSet": "غلط [رول سیٹ]:$p، یو آر ایل ایک درست https یو آر ایل اور .srs ایکسٹینشن والی بائنری فائل ہونی چاہیے",
         "invalidRuleSetBuildIn": "غلط [رول سیٹ (ان بلٹ)]:$p، فارمیٹ geosite:xxx یا geoip:xxx یا acl:xxx ہے، اور xxx ایک درست رول کا نام ہونا چاہیے",
-        "invalidPackageId": "غلط [@:{meta.appPackage}]:$p",
+        "invalidPackageId": "غلط [@:{meta.packageName}]:$p",
         "setDiversionRule": "ٹپ: محفوظ کرنے کے بعد، براہ کرم متعلقہ رولز ترتیب دینے کے لیے [@:{meta.diversionRules}] پر جائیں، ورنہ وہ موثر نہیں ہوں گے"
     },
     "DiversionRuleDetectScreen": {
@@ -435,7 +435,8 @@
         "ip": "IP",
         "port": "پورٹ",
         "portRange": "پورٹ کی حد",
-        "appPackage": "ایپ پیکیج آئی ڈی",
+        "packageName": "ایپ پیکیج آئی ڈی",
+        "packageNameRegex": "ایپ پیکیج آئی ڈی کا ریجیکس",
         "processName": "عمل کا نام",
         "processPath": "عمل کا راستہ",
         "processDir": "عمل کی ڈائریکٹری",
