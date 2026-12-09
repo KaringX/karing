@@ -97,7 +97,7 @@ class TranslationsDa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => 'Ingen internetforbindelse';
 	@override String get sudoPassword => 'sudo-adgangskode (påkrævet til TUN-tilstand)';
 	@override String get turnOffNetworkBeforeInstall => 'Det anbefales at skifte til [Flytilstand] før installation af opdateringen';
-	@override String get latencyTestResolveIP => 'Løs outlet-IP ved manuel kontrol';
+	@override String get latencyTestResolveIP => 'Løs udgående IP ved manuel kontrol';
 	@override String get latencyTestConcurrency => 'Samtidighed';
 	@override String get edgeRuntimeNotInstalled => 'Den aktuelle enhed har ikke Edge WebView2-runtime installeret, så siden kan ikke vises. Download og installer Edge WebView2-runtime (x64), genstart appen og prøv igen.';
 	@override Map<String, String> get locales => {
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$da implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] forbindelse mislykkedes\nFejl:[${p2}]';
 	@override String get dnsServer => 'DNS-server';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørgsel lykkedes\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel lykkedes\n nDNS-regel:[${p2}]\nFejl:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørgsel mislykkedes\nDNS-regel:[${p2}]\nFejl:[${p3}]';
 	@override String get host => 'HTTP-forbindelse';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]';
 	@override String get hostConnectionOk => 'forbindelse lykkedes';
@@ -392,7 +392,7 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 	@override String get portSettingDirectAll => 'Alle direkte';
 	@override String get portSettingProxyAll => 'Alle proxy';
 	@override String get portSettingControl => 'Styring og synkronisering';
-	@override String get portSettingCluster => 'Kluster-tjeneste';
+	@override String get portSettingCluster => 'Cluster-tjeneste';
 	@override String get modifyPort => 'Skift port';
 	@override String get modifyPortOccupied => 'Porten er optaget, brug venligst en anden port';
 	@override String get ipStrategyTips => 'Bekræft venligst, at dit netværk understøtter IPv6, før du aktiverer, ellers vil en del af trafikken ikke kunne tilgås normalt.';
@@ -478,7 +478,7 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 	@override String postProxyTips({required Object p}) => 'Data->Proxyserver[${p}]->Kædeproxyserver[Flere proxyservere: fra top til bund]->Målserver';
 	@override String get allowOtherHostsConnect => 'Tillad andre at oprette forbindelse';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
-	@override String get allowOtherHostsConnectWarn => 'På grund af systembegrænsninger kan det hændte, at programmer på denne enhed, der bruger http til netværksadgang, muligvis ikke kan oprette forbindelse til netværket korrekt, efter at dette er aktiveret.';
+	@override String get allowOtherHostsConnectWarn => 'På grund af systembegrænsninger kan det hænde, at programmer på denne enhed, der bruger http til netværksadgang, muligvis ikke kan oprette forbindelse til netværket korrekt, efter at dette er aktiveret.';
 	@override String get tunAutoRoute => 'Auto Route';
 	@override String get tunDefaultRoute => 'Standardrute';
 	@override String get tunAutoRedirect => 'Auto Redirect';
@@ -490,7 +490,7 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 	@override String get tunRouteExcludeTUN => 'TUN';
 	@override String get loopbackAddress => 'Loopback-adresse';
 	@override String get enableCluster => 'Aktiver Socks/Http Proxy Cluster';
-	@override String get clusterAllowOtherHostsConnect => 'Tillad andre at oprette forbindelse til klusteret';
+	@override String get clusterAllowOtherHostsConnect => 'Tillad andre at oprette forbindelse til clusteret';
 	@override String clusterAllowOtherHostsConnectTips({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies';
 	@override String get clusterAuth => 'Proxy Cluster-godkendelse';
 	@override String get tunMode => 'TUN-tilstand';
@@ -501,13 +501,13 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 	@override String get tunHijackTips => 'Efter lukning vil DNS-anmodninger fra TUN blive videresendt direkte til den tilsvarende DNS-server';
 	@override String get launchAtStartup => 'Kør ved start';
 	@override String get quitWhenSwitchSystemUser => 'Afslut appen ved skift af systembrugere';
-	@override String get handleScheme => 'System-skemaanråb';
+	@override String get handleScheme => 'System-skemakald';
 	@override String get portableMode => 'Portabel tilstand';
 	@override String get portableModeDisableTips => 'Hvis du har brug for at forlade portabel tilstand, skal du afslutte [karing] og manuelt slette mappen [profiles] i den samme mappe som [karing.exe]';
 	@override String get accessibility => 'Tilgængelighed';
-	@override String get handleKaringScheme => 'Håndter karing://-anråb';
-	@override String get handleClashScheme => 'Håndter clash://-anråb';
-	@override String get handleSingboxScheme => 'Håndter sing-box://-anråb';
+	@override String get handleKaringScheme => 'Håndter karing://-kald';
+	@override String get handleClashScheme => 'Håndter clash://-kald';
+	@override String get handleSingboxScheme => 'Håndter sing-box://-kald';
 	@override String get alwayOnVPN => 'Altid-tændt forbindelse';
 	@override String get disconnectAfterSleep => 'Afbryd forbindelsen efter systemhvile';
 	@override String get removeSystemVPNConfig => 'Slet systemets VPN-konfiguration';
@@ -564,8 +564,8 @@ class _Translations$loginScreen$da implements Translations$loginScreen$en {
 	@override String get provider => 'VPN-udbyder';
 	@override String get providerName => '${_root.loginScreen.provider}-kode/alias/URL';
 	@override String get providerNameRequired => 'Indtast ${_root.loginScreen.provider}-kode/alias/URL';
-	@override String get unsupportedProvider => 'Ikke-understottet ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Ikke-understottet ${_root.loginScreen.provider}-type';
+	@override String get unsupportedProvider => 'Ikke-understøttet ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Ikke-understøttet ${_root.loginScreen.provider}-type';
 	@override String get unActivedProvider => 'Udbyderbinding er ikke aktiveret';
 	@override String providerLoginSupportRequired({required Object p}) => 'Kontakt din ${_root.loginScreen.provider} for kode/alias\nFor integration af ${_root.loginScreen.provider}, se: ${p}';
 	@override String get providerDisclaimer => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke relateret til denne app';
@@ -626,7 +626,7 @@ class _Translations$meta$da implements Translations$meta$en {
 	@override String get selectAll => 'Vælg alle';
 	@override String get copy => 'Kopier';
 	@override String get paste => 'Indsæt';
-	@override String get cut => 'Skære';
+	@override String get cut => 'Klip';
 	@override String get save => 'Gem';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Annuller';
@@ -1057,7 +1057,7 @@ extension on TranslationsDa {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] forbindelse mislykkedes\nFejl:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS-server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-forespørgsel lykkedes\nDNS-regel:[${p2}]\nLatens:[${p3} ms]\nAdresse:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørsel lykkedes\n nDNS-regel:[${p2}]\nFejl:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-forespørgsel mislykkedes\nDNS-regel:[${p2}]\nFejl:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP-forbindelse',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nOmledningsregel:[${p2}]\nProxy-server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'forbindelse lykkedes',
@@ -1096,7 +1096,7 @@ extension on TranslationsDa {
 			'SettingsScreen.portSettingDirectAll' => 'Alle direkte',
 			'SettingsScreen.portSettingProxyAll' => 'Alle proxy',
 			'SettingsScreen.portSettingControl' => 'Styring og synkronisering',
-			'SettingsScreen.portSettingCluster' => 'Kluster-tjeneste',
+			'SettingsScreen.portSettingCluster' => 'Cluster-tjeneste',
 			'SettingsScreen.modifyPort' => 'Skift port',
 			'SettingsScreen.modifyPortOccupied' => 'Porten er optaget, brug venligst en anden port',
 			'SettingsScreen.ipStrategyTips' => 'Bekræft venligst, at dit netværk understøtter IPv6, før du aktiverer, ellers vil en del af trafikken ikke kunne tilgås normalt.',
@@ -1182,7 +1182,7 @@ extension on TranslationsDa {
 			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Data->Proxyserver[${p}]->Kædeproxyserver[Flere proxyservere: fra top til bund]->Målserver',
 			'SettingsScreen.allowOtherHostsConnect' => 'Tillad andre at oprette forbindelse',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
-			'SettingsScreen.allowOtherHostsConnectWarn' => 'På grund af systembegrænsninger kan det hændte, at programmer på denne enhed, der bruger http til netværksadgang, muligvis ikke kan oprette forbindelse til netværket korrekt, efter at dette er aktiveret.',
+			'SettingsScreen.allowOtherHostsConnectWarn' => 'På grund af systembegrænsninger kan det hænde, at programmer på denne enhed, der bruger http til netværksadgang, muligvis ikke kan oprette forbindelse til netværket korrekt, efter at dette er aktiveret.',
 			'SettingsScreen.tunAutoRoute' => 'Auto Route',
 			'SettingsScreen.tunDefaultRoute' => 'Standardrute',
 			'SettingsScreen.tunAutoRedirect' => 'Auto Redirect',
@@ -1194,7 +1194,7 @@ extension on TranslationsDa {
 			'SettingsScreen.tunRouteExcludeTUN' => 'TUN',
 			'SettingsScreen.loopbackAddress' => 'Loopback-adresse',
 			'SettingsScreen.enableCluster' => 'Aktiver Socks/Http Proxy Cluster',
-			'SettingsScreen.clusterAllowOtherHostsConnect' => 'Tillad andre at oprette forbindelse til klusteret',
+			'SettingsScreen.clusterAllowOtherHostsConnect' => 'Tillad andre at oprette forbindelse til clusteret',
 			'SettingsScreen.clusterAllowOtherHostsConnectTips' => ({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies',
 			'SettingsScreen.clusterAuth' => 'Proxy Cluster-godkendelse',
 			'SettingsScreen.tunMode' => 'TUN-tilstand',
@@ -1205,13 +1205,13 @@ extension on TranslationsDa {
 			'SettingsScreen.tunHijackTips' => 'Efter lukning vil DNS-anmodninger fra TUN blive videresendt direkte til den tilsvarende DNS-server',
 			'SettingsScreen.launchAtStartup' => 'Kør ved start',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'Afslut appen ved skift af systembrugere',
-			'SettingsScreen.handleScheme' => 'System-skemaanråb',
+			'SettingsScreen.handleScheme' => 'System-skemakald',
 			'SettingsScreen.portableMode' => 'Portabel tilstand',
 			'SettingsScreen.portableModeDisableTips' => 'Hvis du har brug for at forlade portabel tilstand, skal du afslutte [karing] og manuelt slette mappen [profiles] i den samme mappe som [karing.exe]',
 			'SettingsScreen.accessibility' => 'Tilgængelighed',
-			'SettingsScreen.handleKaringScheme' => 'Håndter karing://-anråb',
-			'SettingsScreen.handleClashScheme' => 'Håndter clash://-anråb',
-			'SettingsScreen.handleSingboxScheme' => 'Håndter sing-box://-anråb',
+			'SettingsScreen.handleKaringScheme' => 'Håndter karing://-kald',
+			'SettingsScreen.handleClashScheme' => 'Håndter clash://-kald',
+			'SettingsScreen.handleSingboxScheme' => 'Håndter sing-box://-kald',
 			'SettingsScreen.alwayOnVPN' => 'Altid-tændt forbindelse',
 			'SettingsScreen.disconnectAfterSleep' => 'Afbryd forbindelsen efter systemhvile',
 			'SettingsScreen.removeSystemVPNConfig' => 'Slet systemets VPN-konfiguration',
@@ -1241,8 +1241,8 @@ extension on TranslationsDa {
 			'loginScreen.provider' => 'VPN-udbyder',
 			'loginScreen.providerName' => '${_root.loginScreen.provider}-kode/alias/URL',
 			'loginScreen.providerNameRequired' => 'Indtast ${_root.loginScreen.provider}-kode/alias/URL',
-			'loginScreen.unsupportedProvider' => 'Ikke-understottet ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Ikke-understottet ${_root.loginScreen.provider}-type',
+			'loginScreen.unsupportedProvider' => 'Ikke-understøttet ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Ikke-understøttet ${_root.loginScreen.provider}-type',
 			'loginScreen.unActivedProvider' => 'Udbyderbinding er ikke aktiveret',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kontakt din ${_root.loginScreen.provider} for kode/alias\nFor integration af ${_root.loginScreen.provider}, se: ${p}',
 			'loginScreen.providerDisclaimer' => 'Ansvarsfraskrivelse: ${_root.loginScreen.provider} er en tredjepartstjeneste og er ikke relateret til denne app',
@@ -1277,7 +1277,7 @@ extension on TranslationsDa {
 			'meta.selectAll' => 'Vælg alle',
 			'meta.copy' => 'Kopier',
 			'meta.paste' => 'Indsæt',
-			'meta.cut' => 'Skære',
+			'meta.cut' => 'Klip',
 			'meta.save' => 'Gem',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Annuller',
@@ -1575,7 +1575,7 @@ extension on TranslationsDa {
 			'noNetworkConnect' => 'Ingen internetforbindelse',
 			'sudoPassword' => 'sudo-adgangskode (påkrævet til TUN-tilstand)',
 			'turnOffNetworkBeforeInstall' => 'Det anbefales at skifte til [Flytilstand] før installation af opdateringen',
-			'latencyTestResolveIP' => 'Løs outlet-IP ved manuel kontrol',
+			'latencyTestResolveIP' => 'Løs udgående IP ved manuel kontrol',
 			'latencyTestConcurrency' => 'Samtidighed',
 			'edgeRuntimeNotInstalled' => 'Den aktuelle enhed har ikke Edge WebView2-runtime installeret, så siden kan ikke vises. Download og installer Edge WebView2-runtime (x64), genstart appen og prøv igen.',
 			'locales.en' => 'English',

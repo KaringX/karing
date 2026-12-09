@@ -10,7 +10,7 @@
 "scanQrPart1" = "请使用安装有Karing的移动设备";
 "scanQrPart2" = "扫描下方二维码";
 "profileUrl" = "配置链接(sing-box json 格式) [必填]";
-"invalidURL" = "无效的配置连接";
+"invalidURL" = "无效的配置链接";
 "downloadError" = "下载失败";
 "updateError" = "更新失败";
 "saveError" = "文件存储失败";

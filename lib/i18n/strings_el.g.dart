@@ -63,7 +63,7 @@ class TranslationsEl with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$meta$el meta = _Translations$meta$el._(_root);
 	@override String get diversionRulesKeep => 'Διατήρηση [${_root.meta.diversionRules}] του [${_root.meta.isp}]';
 	@override String get diversionCustomGroupPreset => 'Προκαθορισμένη [${_root.meta.diversionCustomGroup}]';
-	@override String get diversionCustomGroupPresetTips => 'Σημείωση: Τα ενεργοποιημένα στοιχεία θα προστεθούν/αντικαταστήσουν στο [${_root.meta.diversionCustomGroup}] και στο [${_root.meta.diversionRules}]';
+	@override String get diversionCustomGroupPresetTips => 'Σημείωση: Τα ενεργοποιημένα στοιχεία θα προστεθούν/αντικατασταθούν στο [${_root.meta.diversionCustomGroup}] και στο [${_root.meta.diversionRules}]';
 	@override String get diversionCustomGroupAddTips => 'Σημείωση: Μετά την προσθήκη, ίσως χρειαστεί να προσαρμόσετε χειροκίνητα τη σειρά, διαφορετικά η πρόσφατα προστιθέμενη εκτροπή ενδέχεται να μην τεθεί σε ισχύ';
 	@override String get rulesetEnableTips => 'Συμβουλή: Μετά την ενεργοποίηση των επιλογών, παρακαλούμε μεταβείτε στο [${_root.meta.diversionRules}] για να ορίσετε τους σχετικούς κανόνες, διαφορετικά δεν θα τεθούν σε ισχύ';
 	@override String get ispUserAgentTips => 'Το [${_root.meta.isp}] θα στείλει δεδομένα διαφορετικών τύπων συνδρομής με βάση το [UserAgent] στο αίτημα [HTTP]';
@@ -79,7 +79,7 @@ class TranslationsEl with BaseTranslations<AppLocale, Translations> implements T
 	@override String get downloadProxyStrategy => 'Κανάλι λήψης';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: Σύνδεση στον διακομιστή DNS μέσω του διακομιστή proxy για την επίλυση του ονόματος τομέα\n[${_root.dnsProxyResolveMode.direct}]: Σύνδεση απευθείας στον διακομιστή DNS για την επίλυση του ονόματος τομέα\n[${_root.dnsProxyResolveMode.fakeip}]: Ο διακομιστής proxy επιλύει το όνομα τομέα για λογαριασμό σας. Εάν αποσυνδέσετε τη σύνδεση VPN, η εφαρμογή σας μπορεί να χρειαστεί επανεκκίνηση. Ισχύει μόνο για την εισερχόμενη κίνηση [TUN]';
 	@override String get routeFinal => 'final';
-	@override String get protocolSniff => 'Πρωτόκολλο Sniff';
+	@override String get protocolSniff => 'Ανίχνευση πρωτοκόλλου';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Παρακαλούμε χρησιμοποιήστε το [${p}]';
 	@override String get turnOffPrivateDirect => 'Παρακαλούμε ενεργοποιήστε πρώτα την [Άμεση σύνδεση ιδιωτικού δικτύου]';
 	@override String targetConnectFailed({required Object p}) => 'Αποτυχία σύνδεσης στο [${p}]. Παρακαλούμε βεβαιωθείτε ότι οι συσκευές βρίσκονται στο ίδιο LAN';
@@ -286,9 +286,9 @@ class _Translations$NetCheckScreen$el implements Translations$NetCheckScreen$en 
 	@override String get warn => 'Σημείωση: Λόγω της επίδρασης του περιβάλλοντος δικτύου και των κανόνων εκτροπής, τα αποτελέσματα των δοκιμών δεν είναι απολύτως ισοδύναμα με τα πραγματικά αποτελέσματα.';
 	@override String get invalidDomain => 'Μη έγκυρο όνομα τομέα';
 	@override String get connectivity => 'Συνδεσιμότητα δικτύου';
-	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Η δοκιμή σύνδεσης Ipv4 [${p}] απέτυχε όλες';
+	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Όλες οι δοκιμές σύνδεσης Ipv4 [${p}] απέτυχαν';
 	@override String get connectivityTestIpv4Ok => 'Η σύνδεση Ipv4 πέτυχε';
-	@override String connectivityTestIpv6AllFailed({required Object p}) => 'Η δοκιμή σύνδεσης Ipv6 [${p}] απέτυχε όλες, το δίκτυό σας ενδέχεται να μην υποστηρίζει ipv6';
+	@override String connectivityTestIpv6AllFailed({required Object p}) => 'Όλες οι δοκιμές σύνδεσης Ipv6 [${p}] απέτυχαν, το δίκτυό σας ενδέχεται να μην υποστηρίζει ipv6';
 	@override String get connectivityTestIpv6Ok => 'Η σύνδεση Ipv6 πέτυχε';
 	@override String get connectivityTestOk => 'Το δίκτυο είναι συνδεδεμένο στο διαδίκτυο';
 	@override String get connectivityTestFailed => 'Το δίκτυο δεν είναι ακόμη συνδεδεμένο στο διαδίκτυο';
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$el implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] σύνδεση απέτυχε\nΣφάλμα:[${p2}]';
 	@override String get dnsServer => 'Διακομιστής DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] Ερώτημα DNS επιτυχές\nΚανόνας DNS:[${p2}]\nΚαθυστέρηση:[${p3} ms]\nΔιεύθυνση:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] Ερώτημα DNS επιτυχές\n nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] Αποτυχία ερωτήματος DNS\nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]';
 	@override String get host => 'Σύνδεση HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nΚανόναςΕκτροπής:[${p2}]\nΔιακομιστής Proxy:[${p3}]';
 	@override String get hostConnectionOk => 'σύνδεση επιτυχής';
@@ -562,13 +562,13 @@ class _Translations$loginScreen$el implements Translations$loginScreen$en {
 
 	// Translations
 	@override String get provider => 'Πάροχος VPN';
-	@override String get providerName => 'Κωδικος/ψευδωνυμο/URL του ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Εισαγαγετε κωδικο/ψευδωνυμο/URL του ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => 'Μη υποστηριζομενος ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Μη υποστηριζομενος τυπος ${_root.loginScreen.provider}';
+	@override String get providerName => 'Κωδικός/ψευδώνυμο/URL του ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Εισαγάγετε κωδικό/ψευδώνυμο/URL του ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => 'Μη υποστηριζόμενος ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Μη υποστηριζόμενος τύπος ${_root.loginScreen.provider}';
 	@override String get unActivedProvider => 'Η σύνδεση παρόχου δεν είναι ενεργοποιημένη';
-	@override String providerLoginSupportRequired({required Object p}) => 'Για κωδικο/ψευδωνυμο επικοινωνηστε με τον ${_root.loginScreen.provider}\nΓια ενσωματωση ${_root.loginScreen.provider}, δειτε: ${p}';
-	@override String get providerDisclaimer => 'Αποποιηση: ο ${_root.loginScreen.provider} ειναι υπηρεσια τριτου μερους και δεν σχετιζεται με αυτη την εφαρμογη';
+	@override String providerLoginSupportRequired({required Object p}) => 'Για κωδικό/ψευδώνυμο επικοινωνήστε με τον ${_root.loginScreen.provider}\nΓια ενσωμάτωση ${_root.loginScreen.provider}, δείτε: ${p}';
+	@override String get providerDisclaimer => 'Αποποίηση ευθύνης: ο ${_root.loginScreen.provider} είναι υπηρεσία τρίτου μέρους και δεν σχετίζεται με αυτή την εφαρμογή';
 }
 
 // Path: CommonWidget
@@ -625,8 +625,8 @@ class _Translations$meta$el implements Translations$meta$en {
 	@override String get tips => 'Πληροφορίες';
 	@override String get selectAll => 'Επιλογή όλων';
 	@override String get copy => 'Αντιγραφή';
-	@override String get paste => 'Πάστα';
-	@override String get cut => 'Τομή';
+	@override String get paste => 'Επικόλληση';
+	@override String get cut => 'Αποκοπή';
 	@override String get save => 'Αποθήκευση';
 	@override String get ok => 'Οκ';
 	@override String get cancel => 'Ακύρωση';
@@ -1044,9 +1044,9 @@ extension on TranslationsEl {
 			'NetCheckScreen.warn' => 'Σημείωση: Λόγω της επίδρασης του περιβάλλοντος δικτύου και των κανόνων εκτροπής, τα αποτελέσματα των δοκιμών δεν είναι απολύτως ισοδύναμα με τα πραγματικά αποτελέσματα.',
 			'NetCheckScreen.invalidDomain' => 'Μη έγκυρο όνομα τομέα',
 			'NetCheckScreen.connectivity' => 'Συνδεσιμότητα δικτύου',
-			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Η δοκιμή σύνδεσης Ipv4 [${p}] απέτυχε όλες',
+			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Όλες οι δοκιμές σύνδεσης Ipv4 [${p}] απέτυχαν',
 			'NetCheckScreen.connectivityTestIpv4Ok' => 'Η σύνδεση Ipv4 πέτυχε',
-			'NetCheckScreen.connectivityTestIpv6AllFailed' => ({required Object p}) => 'Η δοκιμή σύνδεσης Ipv6 [${p}] απέτυχε όλες, το δίκτυό σας ενδέχεται να μην υποστηρίζει ipv6',
+			'NetCheckScreen.connectivityTestIpv6AllFailed' => ({required Object p}) => 'Όλες οι δοκιμές σύνδεσης Ipv6 [${p}] απέτυχαν, το δίκτυό σας ενδέχεται να μην υποστηρίζει ipv6',
 			'NetCheckScreen.connectivityTestIpv6Ok' => 'Η σύνδεση Ipv6 πέτυχε',
 			'NetCheckScreen.connectivityTestOk' => 'Το δίκτυο είναι συνδεδεμένο στο διαδίκτυο',
 			'NetCheckScreen.connectivityTestFailed' => 'Το δίκτυο δεν είναι ακόμη συνδεδεμένο στο διαδίκτυο',
@@ -1057,7 +1057,7 @@ extension on TranslationsEl {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] σύνδεση απέτυχε\nΣφάλμα:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'Διακομιστής DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] Ερώτημα DNS επιτυχές\nΚανόνας DNS:[${p2}]\nΚαθυστέρηση:[${p3} ms]\nΔιεύθυνση:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] Ερώτημα DNS επιτυχές\n nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] Αποτυχία ερωτήματος DNS\nΚανόνας DNS:[${p2}]\nΣφάλμα:[${p3}]',
 			'NetCheckScreen.host' => 'Σύνδεση HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nΚανόναςΕκτροπής:[${p2}]\nΔιακομιστής Proxy:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'σύνδεση επιτυχής',
@@ -1239,13 +1239,13 @@ extension on TranslationsEl {
 			'VersionUpdateScreen.update' => 'Επανεκκίνηση για ενημέρωση',
 			'VersionUpdateScreen.cancel' => 'Όχι τώρα',
 			'loginScreen.provider' => 'Πάροχος VPN',
-			'loginScreen.providerName' => 'Κωδικος/ψευδωνυμο/URL του ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Εισαγαγετε κωδικο/ψευδωνυμο/URL του ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => 'Μη υποστηριζομενος ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Μη υποστηριζομενος τυπος ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Κωδικός/ψευδώνυμο/URL του ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Εισαγάγετε κωδικό/ψευδώνυμο/URL του ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => 'Μη υποστηριζόμενος ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Μη υποστηριζόμενος τύπος ${_root.loginScreen.provider}',
 			'loginScreen.unActivedProvider' => 'Η σύνδεση παρόχου δεν είναι ενεργοποιημένη',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Για κωδικο/ψευδωνυμο επικοινωνηστε με τον ${_root.loginScreen.provider}\nΓια ενσωματωση ${_root.loginScreen.provider}, δειτε: ${p}',
-			'loginScreen.providerDisclaimer' => 'Αποποιηση: ο ${_root.loginScreen.provider} ειναι υπηρεσια τριτου μερους και δεν σχετιζεται με αυτη την εφαρμογη',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Για κωδικό/ψευδώνυμο επικοινωνήστε με τον ${_root.loginScreen.provider}\nΓια ενσωμάτωση ${_root.loginScreen.provider}, δείτε: ${p}',
+			'loginScreen.providerDisclaimer' => 'Αποποίηση ευθύνης: ο ${_root.loginScreen.provider} είναι υπηρεσία τρίτου μέρους και δεν σχετίζεται με αυτή την εφαρμογή',
 			'CommonWidget.diableAlwayOnVPN' => 'Εάν η επιλογή [Πάντα ενεργό VPN] είναι ενεργοποιημένη, απενεργοποιήστε την και προσπαθήστε να συνδεθείτε ξανά',
 			'CommonWidget.resetPort' => 'Παρακαλούμε αλλάξτε τη θύρα σε μια άλλη διαθέσιμη θύρα ή κλείστε την εφαρμογή που καταλαμβάνει τη θύρα.',
 			'main.tray.menuOpen' => 'Άνοιγμα',
@@ -1276,8 +1276,8 @@ extension on TranslationsEl {
 			'meta.tips' => 'Πληροφορίες',
 			'meta.selectAll' => 'Επιλογή όλων',
 			'meta.copy' => 'Αντιγραφή',
-			'meta.paste' => 'Πάστα',
-			'meta.cut' => 'Τομή',
+			'meta.paste' => 'Επικόλληση',
+			'meta.cut' => 'Αποκοπή',
 			'meta.save' => 'Αποθήκευση',
 			'meta.ok' => 'Οκ',
 			'meta.cancel' => 'Ακύρωση',
@@ -1513,7 +1513,7 @@ extension on TranslationsEl {
 			'meta.profileAddWrapSuccess' => 'Το προφίλ δημιουργήθηκε επιτυχώς, παρακαλούμε μεταβείτε στο [${_root.meta.myProfiles}] για προβολή',
 			'diversionRulesKeep' => 'Διατήρηση [${_root.meta.diversionRules}] του [${_root.meta.isp}]',
 			'diversionCustomGroupPreset' => 'Προκαθορισμένη [${_root.meta.diversionCustomGroup}]',
-			'diversionCustomGroupPresetTips' => 'Σημείωση: Τα ενεργοποιημένα στοιχεία θα προστεθούν/αντικαταστήσουν στο [${_root.meta.diversionCustomGroup}] και στο [${_root.meta.diversionRules}]',
+			'diversionCustomGroupPresetTips' => 'Σημείωση: Τα ενεργοποιημένα στοιχεία θα προστεθούν/αντικατασταθούν στο [${_root.meta.diversionCustomGroup}] και στο [${_root.meta.diversionRules}]',
 			'diversionCustomGroupAddTips' => 'Σημείωση: Μετά την προσθήκη, ίσως χρειαστεί να προσαρμόσετε χειροκίνητα τη σειρά, διαφορετικά η πρόσφατα προστιθέμενη εκτροπή ενδέχεται να μην τεθεί σε ισχύ',
 			'rulesetEnableTips' => 'Συμβουλή: Μετά την ενεργοποίηση των επιλογών, παρακαλούμε μεταβείτε στο [${_root.meta.diversionRules}] για να ορίσετε τους σχετικούς κανόνες, διαφορετικά δεν θα τεθούν σε ισχύ',
 			'ispUserAgentTips' => 'Το [${_root.meta.isp}] θα στείλει δεδομένα διαφορετικών τύπων συνδρομής με βάση το [UserAgent] στο αίτημα [HTTP]',
@@ -1557,7 +1557,7 @@ extension on TranslationsEl {
 			'downloadProxyStrategy' => 'Κανάλι λήψης',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: Σύνδεση στον διακομιστή DNS μέσω του διακομιστή proxy για την επίλυση του ονόματος τομέα\n[${_root.dnsProxyResolveMode.direct}]: Σύνδεση απευθείας στον διακομιστή DNS για την επίλυση του ονόματος τομέα\n[${_root.dnsProxyResolveMode.fakeip}]: Ο διακομιστής proxy επιλύει το όνομα τομέα για λογαριασμό σας. Εάν αποσυνδέσετε τη σύνδεση VPN, η εφαρμογή σας μπορεί να χρειαστεί επανεκκίνηση. Ισχύει μόνο για την εισερχόμενη κίνηση [TUN]',
 			'routeFinal' => 'final',
-			'protocolSniff' => 'Πρωτόκολλο Sniff',
+			'protocolSniff' => 'Ανίχνευση πρωτοκόλλου',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Παρακαλούμε χρησιμοποιήστε το [${p}]',
 			'turnOffPrivateDirect' => 'Παρακαλούμε ενεργοποιήστε πρώτα την [Άμεση σύνδεση ιδιωτικού δικτύου]',
 			'targetConnectFailed' => ({required Object p}) => 'Αποτυχία σύνδεσης στο [${p}]. Παρακαλούμε βεβαιωθείτε ότι οι συσκευές βρίσκονται στο ίδιο LAN',

@@ -151,8 +151,8 @@ class _Translations$AboutScreen$tr implements Translations$AboutScreen$en {
 	@override String get viewFilsContent => 'Dosyaları Görüntüle';
 	@override String get enablePprof => 'pprof\'u Etkinleştir';
 	@override String get pprofPanel => 'pprof Paneli';
-	@override String get allowRemoteAccessPprof => '${_root.AboutScreen.pprofPanel} paneline uzaktan erişime izin ver';
-	@override String get allowRemoteAccessHtmlBoard => '${_root.SettingsScreen.htmlBoard} paneline uzaktan erişime izin ver';
+	@override String get allowRemoteAccessPprof => '${_root.AboutScreen.pprofPanel} için uzaktan erişime izin ver';
+	@override String get allowRemoteAccessHtmlBoard => '${_root.SettingsScreen.htmlBoard} için uzaktan erişime izin ver';
 	@override String get useOriginalSBProfile => 'Orijinal sing-box Profilini kullan';
 }
 
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$tr implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] bağlantısı başarısız oldu\nHata: [${p2}]';
 	@override String get dnsServer => 'DNS Sunucusu';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nGecikme: [${p3} ms]\nAdres: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nHata: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarısız oldu\nDNS Kuralı: [${p2}]\nHata: [${p3}]';
 	@override String get host => 'HTTP Bağlantısı';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nYönlendirme Kuralı: [${p2}]\nProxy Sunucusu: [${p3}]';
 	@override String get hostConnectionOk => 'bağlantı başarılı';
@@ -378,7 +378,7 @@ class _Translations$SettingsScreen$tr implements Translations$SettingsScreen$en 
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get getTranffic => 'Trafik Bilgisi Al';
+	@override String get getTranffic => 'Trafik Al';
 	@override String get tutorial => 'Eğitici';
 	@override String get commonlyUsedRulesets => 'Sık Kullanılan Kural Kümesi';
 	@override String get htmlBoard => 'Çevrimiçi Panel';
@@ -418,7 +418,7 @@ class _Translations$SettingsScreen$tr implements Translations$SettingsScreen$en 
 	@override String get dnsAutoSetServer => 'Otomatik Sunucu Kurulumu';
 	@override String get dnsResetServer => 'Sunucuyu Sıfırla';
 	@override String get dnsEnableStaticIPForResolver => 'Statik IP Çözümlemesini Tercih Et';
-	@override String get dnsEnableStaticIPForResolverTips => 'Çözümleme sırasında DNS sunucusu kendisinin kirletilmesini etkili bir şekilde önleyin';
+	@override String get dnsEnableStaticIPForResolverTips => 'Çözümleme sırasında DNS sunucusunun kendisinin kirletilmesini etkili bir şekilde önleyin';
 	@override String get inboundDomainResolve => 'Gelen Alan Adlarını Çözümle';
 	@override String get privateDirect => 'Özel Ağ Doğrudan Bağlantısı';
 	@override String inboundDomainResolveTips({required Object p}) => 'Yönlendirme kurallarıyla yapılandırılmamış bazı alan adlarının, IP tabanlı yönlendirme kurallarına ulaşabilmesi için çözümlenmesi gerekir; bu özellik proxy bağlantı noktasına [${p}] gelen istekleri etkiler';
@@ -475,7 +475,7 @@ class _Translations$SettingsScreen$tr implements Translations$SettingsScreen$en 
 	@override String get chainProxy => 'Zincir Proxy';
 	@override String get frontProxy => 'Ön/Zincir Proxy';
 	@override String frontProxyTips({required Object p}) => 'Veri -> Ön/Zincir Proxy Sunucusu [Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya] -> Proxy Sunucusu [${p}] -> Hedef Sunucu';
-	@override String postProxyTips({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Bircok Proxy Sunucusu: Yukaridan Asagiya]->Hedef Sunucu';
+	@override String postProxyTips({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya]->Hedef Sunucu';
 	@override String get allowOtherHostsConnect => 'Diğerlerinin Bağlanmasına İzin Ver';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}';
 	@override String get allowOtherHostsConnectWarn => 'Sistem kısıtlamaları nedeniyle, bu etkinleştirildikten sonra bu cihazdaki ağa erişmek için http kullanan uygulamalar ağa düzgün şekilde bağlanamayabilir.';
@@ -563,12 +563,12 @@ class _Translations$loginScreen$tr implements Translations$loginScreen$en {
 	// Translations
 	@override String get provider => 'VPN sağlayıcısı';
 	@override String get providerName => '${_root.loginScreen.provider} kod/takma ad/URL';
-	@override String get providerNameRequired => 'Lutfen ${_root.loginScreen.provider} kod/takma ad/URL girin';
+	@override String get providerNameRequired => 'Lütfen ${_root.loginScreen.provider} kod/takma ad/URL girin';
 	@override String get unsupportedProvider => 'Desteklenmeyen ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Desteklenmeyen ${_root.loginScreen.provider} turu';
+	@override String get unsupportedProviderType => 'Desteklenmeyen ${_root.loginScreen.provider} türü';
 	@override String get unActivedProvider => 'Sağlayıcı bağlama özelliği etkin değil';
-	@override String providerLoginSupportRequired({required Object p}) => 'Kod/takma ad icin ${_root.loginScreen.provider} ile iletisime gecin\n${_root.loginScreen.provider} entegrasyonu icin bkz: ${p}';
-	@override String get providerDisclaimer => 'Yasal uyari: ${_root.loginScreen.provider} ucuncu taraf bir hizmettir ve bu uygulama ile ilgili degildir';
+	@override String providerLoginSupportRequired({required Object p}) => 'Kod/takma ad için ${_root.loginScreen.provider} ile iletişime geçin\n${_root.loginScreen.provider} entegrasyonu için bkz: ${p}';
+	@override String get providerDisclaimer => 'Yasal uyarı: ${_root.loginScreen.provider} üçüncü taraf bir hizmettir ve bu uygulama ile ilgili değildir';
 }
 
 // Path: CommonWidget
@@ -626,7 +626,7 @@ class _Translations$meta$tr implements Translations$meta$en {
 	@override String get selectAll => 'Tümünü seç';
 	@override String get copy => 'Kopyala';
 	@override String get paste => 'Yapıştır';
-	@override String get cut => 'Kesmek';
+	@override String get cut => 'Kes';
 	@override String get save => 'Kaydet';
 	@override String get ok => 'Tamam';
 	@override String get cancel => 'İptal';
@@ -867,7 +867,7 @@ class _Translations$isp$tr implements Translations$isp$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get bind => '[${_root.meta.isp}]\'e Bağla';
+	@override String get bind => '[${_root.meta.isp}] ile Bağla';
 	@override String unbind({required Object p}) => 'Bağlantıyı Kes [${p}]';
 	@override String faq({required Object p}) => 'SSS [${p}]';
 	@override String customerService({required Object p}) => 'Telegram [${p}]';
@@ -999,8 +999,8 @@ extension on TranslationsTr {
 			'AboutScreen.viewFilsContent' => 'Dosyaları Görüntüle',
 			'AboutScreen.enablePprof' => 'pprof\'u Etkinleştir',
 			'AboutScreen.pprofPanel' => 'pprof Paneli',
-			'AboutScreen.allowRemoteAccessPprof' => '${_root.AboutScreen.pprofPanel} paneline uzaktan erişime izin ver',
-			'AboutScreen.allowRemoteAccessHtmlBoard' => '${_root.SettingsScreen.htmlBoard} paneline uzaktan erişime izin ver',
+			'AboutScreen.allowRemoteAccessPprof' => '${_root.AboutScreen.pprofPanel} için uzaktan erişime izin ver',
+			'AboutScreen.allowRemoteAccessHtmlBoard' => '${_root.SettingsScreen.htmlBoard} için uzaktan erişime izin ver',
 			'AboutScreen.useOriginalSBProfile' => 'Orijinal sing-box Profilini kullan',
 			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'Sunucu URL\'si',
 			'BackupAndSyncWebdavScreen.webdavRequired' => 'Boş bırakılamaz',
@@ -1057,7 +1057,7 @@ extension on TranslationsTr {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] bağlantısı başarısız oldu\nHata: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS Sunucusu',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nGecikme: [${p3} ms]\nAdres: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarılı\nDNS Kuralı: [${p2}]\nHata: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS sorgusu başarısız oldu\nDNS Kuralı: [${p2}]\nHata: [${p3}]',
 			'NetCheckScreen.host' => 'HTTP Bağlantısı',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nYönlendirme Kuralı: [${p2}]\nProxy Sunucusu: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'bağlantı başarılı',
@@ -1082,7 +1082,7 @@ extension on TranslationsTr {
 			'ServerSelectScreen.selectRequireEnableIPv6' => 'Seçilen sunucu bir IPv6 adresidir ve [IPv6\'yı Etkinleştir] gerektirir',
 			'ServerSelectScreen.selectDisabled' => 'Bu sunucu devre dışı bırakıldı',
 			'ServerSelectScreen.error404' => 'Gecikme tespiti bir hatayla karşılaştı, lütfen aynı içeriğe sahip bir yapılandırma olup olmadığını kontrol edin',
-			'SettingsScreen.getTranffic' => 'Trafik Bilgisi Al',
+			'SettingsScreen.getTranffic' => 'Trafik Al',
 			'SettingsScreen.tutorial' => 'Eğitici',
 			'SettingsScreen.commonlyUsedRulesets' => 'Sık Kullanılan Kural Kümesi',
 			'SettingsScreen.htmlBoard' => 'Çevrimiçi Panel',
@@ -1122,7 +1122,7 @@ extension on TranslationsTr {
 			'SettingsScreen.dnsAutoSetServer' => 'Otomatik Sunucu Kurulumu',
 			'SettingsScreen.dnsResetServer' => 'Sunucuyu Sıfırla',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Statik IP Çözümlemesini Tercih Et',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Çözümleme sırasında DNS sunucusu kendisinin kirletilmesini etkili bir şekilde önleyin',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Çözümleme sırasında DNS sunucusunun kendisinin kirletilmesini etkili bir şekilde önleyin',
 			'SettingsScreen.inboundDomainResolve' => 'Gelen Alan Adlarını Çözümle',
 			'SettingsScreen.privateDirect' => 'Özel Ağ Doğrudan Bağlantısı',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Yönlendirme kurallarıyla yapılandırılmamış bazı alan adlarının, IP tabanlı yönlendirme kurallarına ulaşabilmesi için çözümlenmesi gerekir; bu özellik proxy bağlantı noktasına [${p}] gelen istekleri etkiler',
@@ -1179,7 +1179,7 @@ extension on TranslationsTr {
 			'SettingsScreen.chainProxy' => 'Zincir Proxy',
 			'SettingsScreen.frontProxy' => 'Ön/Zincir Proxy',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Veri -> Ön/Zincir Proxy Sunucusu [Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya] -> Proxy Sunucusu [${p}] -> Hedef Sunucu',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Bircok Proxy Sunucusu: Yukaridan Asagiya]->Hedef Sunucu',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Veri->Proxy Sunucusu[${p}]->Zincir Proxy Sunucusu[Birden Çok Proxy Sunucusu: Yukarıdan Aşağıya]->Hedef Sunucu',
 			'SettingsScreen.allowOtherHostsConnect' => 'Diğerlerinin Bağlanmasına İzin Ver',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks: ${sp}, http(s): ${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'Sistem kısıtlamaları nedeniyle, bu etkinleştirildikten sonra bu cihazdaki ağa erişmek için http kullanan uygulamalar ağa düzgün şekilde bağlanamayabilir.',
@@ -1240,12 +1240,12 @@ extension on TranslationsTr {
 			'VersionUpdateScreen.cancel' => 'Şimdi Değil',
 			'loginScreen.provider' => 'VPN sağlayıcısı',
 			'loginScreen.providerName' => '${_root.loginScreen.provider} kod/takma ad/URL',
-			'loginScreen.providerNameRequired' => 'Lutfen ${_root.loginScreen.provider} kod/takma ad/URL girin',
+			'loginScreen.providerNameRequired' => 'Lütfen ${_root.loginScreen.provider} kod/takma ad/URL girin',
 			'loginScreen.unsupportedProvider' => 'Desteklenmeyen ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Desteklenmeyen ${_root.loginScreen.provider} turu',
+			'loginScreen.unsupportedProviderType' => 'Desteklenmeyen ${_root.loginScreen.provider} türü',
 			'loginScreen.unActivedProvider' => 'Sağlayıcı bağlama özelliği etkin değil',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kod/takma ad icin ${_root.loginScreen.provider} ile iletisime gecin\n${_root.loginScreen.provider} entegrasyonu icin bkz: ${p}',
-			'loginScreen.providerDisclaimer' => 'Yasal uyari: ${_root.loginScreen.provider} ucuncu taraf bir hizmettir ve bu uygulama ile ilgili degildir',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Kod/takma ad için ${_root.loginScreen.provider} ile iletişime geçin\n${_root.loginScreen.provider} entegrasyonu için bkz: ${p}',
+			'loginScreen.providerDisclaimer' => 'Yasal uyarı: ${_root.loginScreen.provider} üçüncü taraf bir hizmettir ve bu uygulama ile ilgili değildir',
 			'CommonWidget.diableAlwayOnVPN' => '[Her Zaman Açık VPN] açıksa lütfen kapatın ve tekrar bağlanmayı deneyin',
 			'CommonWidget.resetPort' => 'Lütfen bağlantı noktasını kullanılabilir başka bir bağlantı noktasına değiştirin veya bağlantı noktasını işgal eden uygulamayı kapatın.',
 			'main.tray.menuOpen' => 'Aç',
@@ -1277,7 +1277,7 @@ extension on TranslationsTr {
 			'meta.selectAll' => 'Tümünü seç',
 			'meta.copy' => 'Kopyala',
 			'meta.paste' => 'Yapıştır',
-			'meta.cut' => 'Kesmek',
+			'meta.cut' => 'Kes',
 			'meta.save' => 'Kaydet',
 			'meta.ok' => 'Tamam',
 			'meta.cancel' => 'İptal',
@@ -1518,7 +1518,7 @@ extension on TranslationsTr {
 			'rulesetEnableTips' => 'İpucu: Seçenekleri açtıktan sonra ilgili kuralları ayarlamak için lütfen [${_root.meta.diversionRules}] bölümüne gidin, aksi takdirde etkili olmayacaktır',
 			'ispUserAgentTips' => '[${_root.meta.isp}], [HTTP] isteğindeki [UserAgent] değerine göre farklı abonelik türlerinde veriler gönderecektir',
 			'ispDiversionTips' => '[${_root.meta.isp}] trafik yönlendirme kuralları sağlar; [V2Ray] türü abonelikler trafik yönlendirme kurallarını desteklemez',
-			'isp.bind' => '[${_root.meta.isp}]\'e Bağla',
+			'isp.bind' => '[${_root.meta.isp}] ile Bağla',
 			'isp.unbind' => ({required Object p}) => 'Bağlantıyı Kes [${p}]',
 			'isp.faq' => ({required Object p}) => 'SSS [${p}]',
 			'isp.customerService' => ({required Object p}) => 'Telegram [${p}]',

@@ -61,13 +61,13 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$CommonWidget$ru CommonWidget = _Translations$CommonWidget$ru._(_root);
 	@override late final _Translations$main$ru main = _Translations$main$ru._(_root);
 	@override late final _Translations$meta$ru meta = _Translations$meta$ru._(_root);
-	@override String get diversionRulesKeep => 'Сохраните [${_root.meta.isp}]${_root.meta.diversionRules}';
+	@override String get diversionRulesKeep => 'Сохранить [${_root.meta.isp}] ${_root.meta.diversionRules}';
 	@override String get diversionCustomGroupPreset => 'Шаблоны для личных правил';
-	@override String get diversionCustomGroupPresetTips => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в[${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].';
+	@override String get diversionCustomGroupPresetTips => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в [${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].';
 	@override String get diversionCustomGroupAddTips => 'Примечание. Возможно, вам придется вручную настроить порядок правил после их добавления, иначе добавленное перенаправление может работать не так, как ожидалось.';
 	@override String get rulesetEnableTips => 'Совет: После включения опции перейдите в [${_root.meta.diversionRules}] и установите их, иначе опция не будет действовать';
 	@override String get ispUserAgentTips => '[${_root.meta.isp}] будет доставлять различные типы данных о подписке на основе [UserAgent] в запросе [HTTP].';
-	@override String get ispDiversionTips => '${_root.meta.diversionRules}, предоставляемые подписками [${_root.meta.isp}] типа [V2Ray], не поддерживаются.';
+	@override String get ispDiversionTips => '[${_root.meta.isp}] предоставляет правила маршрутизации трафика; подписки типа [V2Ray] не поддерживают правила маршрутизации трафика';
 	@override late final _Translations$isp$ru isp = _Translations$isp$ru._(_root);
 	@override late final _Translations$permission$ru permission = _Translations$permission$ru._(_root);
 	@override late final _Translations$tls$ru tls = _Translations$tls$ru._(_root);
@@ -77,7 +77,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$reloadReason$ru reloadReason = _Translations$reloadReason$ru._(_root);
 	@override late final _Translations$theme$ru theme = _Translations$theme$ru._(_root);
 	@override String get downloadProxyStrategy => 'Канал загрузки';
-	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[ ${_root.dnsProxyResolveMode.fakeip}]: через прокси-сервер Сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]';
+	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]';
 	@override String get routeFinal => 'Final';
 	@override String get protocolSniff => 'Перехват и анализ протокола (Sniffing)';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Используйте [${p}]';
@@ -148,7 +148,7 @@ class _Translations$AboutScreen$ru implements Translations$AboutScreen$en {
 	@override String get disableUAReportTip => 'Включение параметра [${_root.AboutScreen.disableAppImproveData}] помогает нам улучшать стабильность и удобство приложения. Мы не собираем личные данные. Отключение этого параметра предотвратит сбор каких-либо данных приложением.';
 	@override String get devOptions => 'Параметры разработчика';
 	@override String get logLevel => 'Уровень журнала';
-	@override String get viewFilsContent => 'Посмотр файлов';
+	@override String get viewFilsContent => 'Просмотр файлов';
 	@override String get enablePprof => 'Включить pprof';
 	@override String get pprofPanel => 'Панель pprof';
 	@override String get allowRemoteAccessPprof => 'Разрешить удаленный доступ к ${_root.AboutScreen.pprofPanel}';
@@ -215,9 +215,9 @@ class _Translations$DnsSettingsScreen$ru implements Translations$DnsSettingsScre
 
 	// Translations
 	@override String get ispCanNotEmpty => 'Имя провайдера не может быть пустым';
-	@override String get urlCanNotEmpty => 'URL не может быть пустой';
+	@override String get urlCanNotEmpty => 'URL не может быть пустым';
 	@override String error({required Object p}) => 'Неподдерживаемый тип:${p}';
-	@override String get dnsDesc => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.';
+	@override String get dnsDesc => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.';
 }
 
 // Path: FileContentViewerScreen
@@ -293,13 +293,13 @@ class _Translations$NetCheckScreen$ru implements Translations$NetCheckScreen$en 
 	@override String get connectivityTestOk => 'Сеть подключена к Интернету';
 	@override String get connectivityTestFailed => 'Ваша сеть не подключена к Интернету';
 	@override String get remoteRulesetsDownloadOk => 'Все успешно скачано';
-	@override String get remoteRulesetsDownloadNotOk => 'Сбой загрузки';
+	@override String get remoteRulesetsDownloadNotOk => 'Загрузка или сбой загрузки';
 	@override String get outbound => 'Прокси-сервер';
 	@override String outboundOk({required Object p}) => '[${p}]Соединение установлено успешно';
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}]Соединение не удалось\nошибка:[${p2}]';
 	@override String get dnsServer => 'DNS сервер';
-	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS Разобрано успешно\nDNS правило:[${p2}]\nЗадержка:[${p3} ms]\nадрес:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS Не удалось выполнить синтаксический анализ\n правило:[${p2}]\nошибка:[${p3}]';
+	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-запрос выполнен успешно\nПравило DNS:[${p2}]\nЗадержка:[${p3} ms]\nАдрес:[${p4}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-запрос не выполнен\nПравило DNS:[${p2}]\nОшибка:[${p3}]';
 	@override String get host => 'HTTP соединение';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравило маршрутизации:[${p2}]\nПрокси-сервер:[${p3}]';
 	@override String get hostConnectionOk => 'Соединение установлено успешно';
@@ -385,7 +385,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get dnsLeakDetection => 'Тест утечки DNS';
 	@override String get proxyLeakDetection => 'Тест утечки прокси';
 	@override String get speedTest => 'Тест скорости';
-	@override String get rulesetDirectDownlad => 'Правила прямой загрузки';
+	@override String get rulesetDirectDownlad => 'Прямая загрузка наборов правил';
 	@override String get hideUnusedDiversionGroup => 'Скрывать неиспользуемые правила маршрутизации';
 	@override String get disableISPDiversionGroup => 'Отключить правила маршрутизации [${_root.meta.isp}]';
 	@override String get portSettingRule => 'Действуют все правила';
@@ -409,9 +409,9 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
 	@override String get dnsTypeResolver => 'DNS-сервер';
-	@override String get dnsEnableRuleTips => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилаах маршрутизации DNS.';
+	@override String get dnsEnableRuleTips => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилах маршрутизации DNS.';
 	@override String get dnsEnableFakeIpTips => 'После включения FakeIP и отключения от VPN может потребоваться перезапуск приложений. Работает только при включенном [Режиме TUN].';
-	@override String get dnsTypeOutboundTips => 'Для разрешения доменных имен прокси-сервера рекомендуется использовать безопасный DNS';
+	@override String get dnsTypeOutboundTips => 'Разрешение доменных имен для [${_root.SettingsScreen.dnsTypeOutbound}]';
 	@override String get dnsTypeDirectTips => 'Разрешение доменного имени для [${_root.meta.trafficDirect}]';
 	@override String get dnsTypeProxyTips => 'Разрешение доменных имен для трафика через Proxy';
 	@override String get dnsTypeResolverTips => 'Разрешение доменных имен для DNS-серверов';
@@ -514,7 +514,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get timeConnectOrDisconnect => 'Подключение/отключение по расписанию';
 	@override String get timeConnectOrDisconnectTips => 'Работает только при активном VPN. После включения [Автоматический спящий режим] отключится';
 	@override String timeConnectAndDisconnectInterval({required Object p}) => 'Интервал между подключением и отключением не может быть меньше ${p} минут.';
-	@override String get disableFontScaler => 'Отключить масштабирование шрифта';
+	@override String get disableFontScaler => 'Отключить масштабирование шрифта (требуется перезапуск)';
 	@override String get autoOrientation => 'Следовать за поворотом экрана';
 	@override String get restartTakesEffect => 'Требуется перезапуск';
 	@override String get reconnectTakesEffect => 'Изменения вступят в силу после повторного подключения.';
@@ -629,18 +629,18 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get cut => 'Вырезать';
 	@override String get save => 'Сохранить';
 	@override String get ok => 'Ок';
-	@override String get cancel => 'Закрыть';
+	@override String get cancel => 'Отмена';
 	@override String get announce => 'Объявление';
 	@override String get feedback => 'Обратная связь';
 	@override String get feedbackContent => 'Содержание';
-	@override String get feedbackContentHit => 'Не более 500 символов';
+	@override String get feedbackContentHit => 'Обязательно, не более 500 символов';
 	@override String get feedbackContentCannotEmpty => 'Содержание не может быть пустым';
 	@override String get faq => 'Часто задаваемые вопросы (FAQ)';
 	@override String get htmlTools => 'Набор HTML-утилит';
 	@override String get download => 'Скачать';
 	@override String get upload => 'Загрузить';
 	@override String get downloadSpeed => 'Скорость загрузки';
-	@override String get uploadSpeed => 'Скорость загрузки';
+	@override String get uploadSpeed => 'Скорость отдачи';
 	@override String get loading => 'Загрузка...';
 	@override String get convert => 'Конвертировать';
 	@override String get check => 'Тест';
@@ -662,7 +662,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get destination => 'Цель';
 	@override String get outletIpByCurrentSelected => 'Выходной IP';
 	@override String get outletIpByDirect => 'Выходной IP:${_root.outboundRuleMode.direct}';
-	@override String get connect => 'Соединения';
+	@override String get connect => 'Подключить';
 	@override String get disconnect => 'Отключить';
 	@override String get reconnect => 'Повторное подключение';
 	@override String get connected => 'Подключено';
@@ -690,7 +690,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get none => 'Ничего не делать';
 	@override String get start => 'Начать';
 	@override String get pause => 'Пауза';
-	@override String get reset => 'Перезагрузить';
+	@override String get reset => 'Сбросить';
 	@override String get submit => 'Отправить';
 	@override String get user => 'Пользователь';
 	@override String get account => 'Аккаунт';
@@ -746,10 +746,10 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get connectionChart => 'Диаграмма тренда подключений';
 	@override String get memoryChart => 'Диаграмма тренда памяти';
 	@override String get trafficStatistics => 'Статистика трафика';
-	@override String get traffic => 'поток';
+	@override String get traffic => 'Трафик';
 	@override String get trafficTotal => 'Трафик всего';
 	@override String get trafficProxy => 'Трафик прокси';
-	@override String get trafficDirect => 'Прямой поток';
+	@override String get trafficDirect => 'Прямой трафик';
 	@override String get website => 'Веб-сайт';
 	@override String get memory => 'Память';
 	@override String get outboundMode => 'Исходящий режим';
@@ -761,7 +761,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get textToQrcode => 'Преобразование текста в QR-код';
 	@override String get qrcodeScan => 'Сканировать QR-код';
 	@override String get qrcodeScanResult => 'Результат сканирования';
-	@override String get qrcodeScanFromImage => 'Открыть';
+	@override String get qrcodeScanFromImage => 'Сканировать из изображения';
 	@override String get qrcodeScanResultFailed => 'Не удалось проанализировать изображение. Убедитесь, что снимок экрана представляет собой действительный QR-код.';
 	@override String get qrcodeScanResultEmpty => 'Пустой результат сканирования.';
 	@override String get screenshot => 'Скриншот';
@@ -795,7 +795,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get tvMode => 'Режим ТВ';
 	@override String get recommended => 'Рекомендуемые';
 	@override String innerError({required Object p}) => 'Внутренняя ошибка:${p}';
-	@override String get logicOperation => 'Логическая опреация';
+	@override String get logicOperation => 'Логическая операция';
 	@override String get share => 'Поделиться';
 	@override String get candidateWord => 'Ключевые слова';
 	@override String get keywordOrRegx => 'Ключевые слова/регулярные выражения (RegExp)';
@@ -855,7 +855,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String profileAddFailedFormatException({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Не удалось добавить: ${p}, Включите прокси или смените текущий прокси-узел и попробуйте снова.';
-	@override String get profileAddParseFailed => 'Получение подписки не удалось';
+	@override String get profileAddParseFailed => 'Не удалось разобрать профиль';
 	@override String get profileAddNoServerAvaliable => 'Нет доступных серверов. Убедитесь что подписка или файл конфигурации корректен. Если ваша конфигурация взята из GitHub, копируйте ссылку по кнопке [Raw].';
 	@override String get profileAddWrapSuccess => 'Профиль успешно создан, проверьте в разделе [${_root.meta.myProfiles}]';
 }
@@ -871,8 +871,8 @@ class _Translations$isp$ru implements Translations$isp$en {
 	@override String unbind({required Object p}) => 'Отвязать[${p}]';
 	@override String faq({required Object p}) => 'Часто задаваемые вопросы[${p}]';
 	@override String customerService({required Object p}) => 'Служба поддержки клиентов[${p}]';
-	@override String follow({required Object p}) => 'Следуйте[${p}]';
-	@override String get invalidOrExpired => '[${_root.meta.isp}]Недействительно, или срок действия истек';
+	@override String follow({required Object p}) => 'Подписаться[${p}]';
+	@override String get invalidOrExpired => '[${_root.meta.isp}] Недействителен или срок действия истек';
 }
 
 // Path: permission
@@ -996,7 +996,7 @@ extension on TranslationsRu {
 			'AboutScreen.disableUAReportTip' => 'Включение параметра [${_root.AboutScreen.disableAppImproveData}] помогает нам улучшать стабильность и удобство приложения. Мы не собираем личные данные. Отключение этого параметра предотвратит сбор каких-либо данных приложением.',
 			'AboutScreen.devOptions' => 'Параметры разработчика',
 			'AboutScreen.logLevel' => 'Уровень журнала',
-			'AboutScreen.viewFilsContent' => 'Посмотр файлов',
+			'AboutScreen.viewFilsContent' => 'Просмотр файлов',
 			'AboutScreen.enablePprof' => 'Включить pprof',
 			'AboutScreen.pprofPanel' => 'Панель pprof',
 			'AboutScreen.allowRemoteAccessPprof' => 'Разрешить удаленный доступ к ${_root.AboutScreen.pprofPanel}',
@@ -1018,9 +1018,9 @@ extension on TranslationsRu {
 			'DiversionRuleDetectScreen.outbound' => 'Прокси-сервер:',
 			'DiversionRulesScreen.diversionRulesMatchTips' => 'Совет: Правила применяются по очереди сверху вниз. Если ни одно соответствие не обнаружено, то действует правило [Final]',
 			'DnsSettingsScreen.ispCanNotEmpty' => 'Имя провайдера не может быть пустым',
-			'DnsSettingsScreen.urlCanNotEmpty' => 'URL не может быть пустой',
+			'DnsSettingsScreen.urlCanNotEmpty' => 'URL не может быть пустым',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Неподдерживаемый тип:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[действующий поток] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.',
+			'DnsSettingsScreen.dnsDesc' => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.',
 			'FileContentViewerScreen.title' => 'Просмотр содержимого файла',
 			'FileContentViewerScreen.clearFileContent' => 'Вы уверены, что хотите очистить содержимое файла?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Вы точно хотите очистить файл профиля? Это может привести к потере данных или сбоям в работе приложения, делайте это осмотрительно.',
@@ -1051,13 +1051,13 @@ extension on TranslationsRu {
 			'NetCheckScreen.connectivityTestOk' => 'Сеть подключена к Интернету',
 			'NetCheckScreen.connectivityTestFailed' => 'Ваша сеть не подключена к Интернету',
 			'NetCheckScreen.remoteRulesetsDownloadOk' => 'Все успешно скачано',
-			'NetCheckScreen.remoteRulesetsDownloadNotOk' => 'Сбой загрузки',
+			'NetCheckScreen.remoteRulesetsDownloadNotOk' => 'Загрузка или сбой загрузки',
 			'NetCheckScreen.outbound' => 'Прокси-сервер',
 			'NetCheckScreen.outboundOk' => ({required Object p}) => '[${p}]Соединение установлено успешно',
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}]Соединение не удалось\nошибка:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS сервер',
-			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS Разобрано успешно\nDNS правило:[${p2}]\nЗадержка:[${p3} ms]\nадрес:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS Не удалось выполнить синтаксический анализ\n правило:[${p2}]\nошибка:[${p3}]',
+			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS-запрос выполнен успешно\nПравило DNS:[${p2}]\nЗадержка:[${p3} ms]\nАдрес:[${p4}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS-запрос не выполнен\nПравило DNS:[${p2}]\nОшибка:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP соединение',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nПравило маршрутизации:[${p2}]\nПрокси-сервер:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Соединение установлено успешно',
@@ -1089,7 +1089,7 @@ extension on TranslationsRu {
 			'SettingsScreen.dnsLeakDetection' => 'Тест утечки DNS',
 			'SettingsScreen.proxyLeakDetection' => 'Тест утечки прокси',
 			'SettingsScreen.speedTest' => 'Тест скорости',
-			'SettingsScreen.rulesetDirectDownlad' => 'Правила прямой загрузки',
+			'SettingsScreen.rulesetDirectDownlad' => 'Прямая загрузка наборов правил',
 			'SettingsScreen.hideUnusedDiversionGroup' => 'Скрывать неиспользуемые правила маршрутизации',
 			'SettingsScreen.disableISPDiversionGroup' => 'Отключить правила маршрутизации [${_root.meta.isp}]',
 			'SettingsScreen.portSettingRule' => 'Действуют все правила',
@@ -1113,9 +1113,9 @@ extension on TranslationsRu {
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
 			'SettingsScreen.dnsTypeResolver' => 'DNS-сервер',
-			'SettingsScreen.dnsEnableRuleTips' => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилаах маршрутизации DNS.',
+			'SettingsScreen.dnsEnableRuleTips' => 'Если включено, домен будет разрешаться через DNS-сервер, указанный в правилах маршрутизации DNS.',
 			'SettingsScreen.dnsEnableFakeIpTips' => 'После включения FakeIP и отключения от VPN может потребоваться перезапуск приложений. Работает только при включенном [Режиме TUN].',
-			'SettingsScreen.dnsTypeOutboundTips' => 'Для разрешения доменных имен прокси-сервера рекомендуется использовать безопасный DNS',
+			'SettingsScreen.dnsTypeOutboundTips' => 'Разрешение доменных имен для [${_root.SettingsScreen.dnsTypeOutbound}]',
 			'SettingsScreen.dnsTypeDirectTips' => 'Разрешение доменного имени для [${_root.meta.trafficDirect}]',
 			'SettingsScreen.dnsTypeProxyTips' => 'Разрешение доменных имен для трафика через Proxy',
 			'SettingsScreen.dnsTypeResolverTips' => 'Разрешение доменных имен для DNS-серверов',
@@ -1218,7 +1218,7 @@ extension on TranslationsRu {
 			'SettingsScreen.timeConnectOrDisconnect' => 'Подключение/отключение по расписанию',
 			'SettingsScreen.timeConnectOrDisconnectTips' => 'Работает только при активном VPN. После включения [Автоматический спящий режим] отключится',
 			'SettingsScreen.timeConnectAndDisconnectInterval' => ({required Object p}) => 'Интервал между подключением и отключением не может быть меньше ${p} минут.',
-			'SettingsScreen.disableFontScaler' => 'Отключить масштабирование шрифта',
+			'SettingsScreen.disableFontScaler' => 'Отключить масштабирование шрифта (требуется перезапуск)',
 			'SettingsScreen.autoOrientation' => 'Следовать за поворотом экрана',
 			'SettingsScreen.restartTakesEffect' => 'Требуется перезапуск',
 			'SettingsScreen.reconnectTakesEffect' => 'Изменения вступят в силу после повторного подключения.',
@@ -1280,18 +1280,18 @@ extension on TranslationsRu {
 			'meta.cut' => 'Вырезать',
 			'meta.save' => 'Сохранить',
 			'meta.ok' => 'Ок',
-			'meta.cancel' => 'Закрыть',
+			'meta.cancel' => 'Отмена',
 			'meta.announce' => 'Объявление',
 			'meta.feedback' => 'Обратная связь',
 			'meta.feedbackContent' => 'Содержание',
-			'meta.feedbackContentHit' => 'Не более 500 символов',
+			'meta.feedbackContentHit' => 'Обязательно, не более 500 символов',
 			'meta.feedbackContentCannotEmpty' => 'Содержание не может быть пустым',
 			'meta.faq' => 'Часто задаваемые вопросы (FAQ)',
 			'meta.htmlTools' => 'Набор HTML-утилит',
 			'meta.download' => 'Скачать',
 			'meta.upload' => 'Загрузить',
 			'meta.downloadSpeed' => 'Скорость загрузки',
-			'meta.uploadSpeed' => 'Скорость загрузки',
+			'meta.uploadSpeed' => 'Скорость отдачи',
 			'meta.loading' => 'Загрузка...',
 			'meta.convert' => 'Конвертировать',
 			'meta.check' => 'Тест',
@@ -1313,7 +1313,7 @@ extension on TranslationsRu {
 			'meta.destination' => 'Цель',
 			'meta.outletIpByCurrentSelected' => 'Выходной IP',
 			'meta.outletIpByDirect' => 'Выходной IP:${_root.outboundRuleMode.direct}',
-			'meta.connect' => 'Соединения',
+			'meta.connect' => 'Подключить',
 			'meta.disconnect' => 'Отключить',
 			'meta.reconnect' => 'Повторное подключение',
 			'meta.connected' => 'Подключено',
@@ -1341,7 +1341,7 @@ extension on TranslationsRu {
 			'meta.none' => 'Ничего не делать',
 			'meta.start' => 'Начать',
 			'meta.pause' => 'Пауза',
-			'meta.reset' => 'Перезагрузить',
+			'meta.reset' => 'Сбросить',
 			'meta.submit' => 'Отправить',
 			'meta.user' => 'Пользователь',
 			'meta.account' => 'Аккаунт',
@@ -1397,10 +1397,10 @@ extension on TranslationsRu {
 			'meta.connectionChart' => 'Диаграмма тренда подключений',
 			'meta.memoryChart' => 'Диаграмма тренда памяти',
 			'meta.trafficStatistics' => 'Статистика трафика',
-			'meta.traffic' => 'поток',
+			'meta.traffic' => 'Трафик',
 			'meta.trafficTotal' => 'Трафик всего',
 			'meta.trafficProxy' => 'Трафик прокси',
-			'meta.trafficDirect' => 'Прямой поток',
+			'meta.trafficDirect' => 'Прямой трафик',
 			'meta.website' => 'Веб-сайт',
 			'meta.memory' => 'Память',
 			'meta.outboundMode' => 'Исходящий режим',
@@ -1412,7 +1412,7 @@ extension on TranslationsRu {
 			'meta.textToQrcode' => 'Преобразование текста в QR-код',
 			'meta.qrcodeScan' => 'Сканировать QR-код',
 			'meta.qrcodeScanResult' => 'Результат сканирования',
-			'meta.qrcodeScanFromImage' => 'Открыть',
+			'meta.qrcodeScanFromImage' => 'Сканировать из изображения',
 			'meta.qrcodeScanResultFailed' => 'Не удалось проанализировать изображение. Убедитесь, что снимок экрана представляет собой действительный QR-код.',
 			'meta.qrcodeScanResultEmpty' => 'Пустой результат сканирования.',
 			'meta.screenshot' => 'Скриншот',
@@ -1446,7 +1446,7 @@ extension on TranslationsRu {
 			'meta.tvMode' => 'Режим ТВ',
 			'meta.recommended' => 'Рекомендуемые',
 			'meta.innerError' => ({required Object p}) => 'Внутренняя ошибка:${p}',
-			'meta.logicOperation' => 'Логическая опреация',
+			'meta.logicOperation' => 'Логическая операция',
 			'meta.share' => 'Поделиться',
 			'meta.candidateWord' => 'Ключевые слова',
 			'meta.keywordOrRegx' => 'Ключевые слова/регулярные выражения (RegExp)',
@@ -1508,22 +1508,22 @@ extension on TranslationsRu {
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Не удалось добавить: ${p}, Включите прокси или смените текущий прокси-узел и попробуйте снова.',
-			'meta.profileAddParseFailed' => 'Получение подписки не удалось',
+			'meta.profileAddParseFailed' => 'Не удалось разобрать профиль',
 			'meta.profileAddNoServerAvaliable' => 'Нет доступных серверов. Убедитесь что подписка или файл конфигурации корректен. Если ваша конфигурация взята из GitHub, копируйте ссылку по кнопке [Raw].',
 			'meta.profileAddWrapSuccess' => 'Профиль успешно создан, проверьте в разделе [${_root.meta.myProfiles}]',
-			'diversionRulesKeep' => 'Сохраните [${_root.meta.isp}]${_root.meta.diversionRules}',
+			'diversionRulesKeep' => 'Сохранить [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'diversionCustomGroupPreset' => 'Шаблоны для личных правил',
-			'diversionCustomGroupPresetTips' => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в[${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].',
+			'diversionCustomGroupPresetTips' => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в [${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].',
 			'diversionCustomGroupAddTips' => 'Примечание. Возможно, вам придется вручную настроить порядок правил после их добавления, иначе добавленное перенаправление может работать не так, как ожидалось.',
 			'rulesetEnableTips' => 'Совет: После включения опции перейдите в [${_root.meta.diversionRules}] и установите их, иначе опция не будет действовать',
 			'ispUserAgentTips' => '[${_root.meta.isp}] будет доставлять различные типы данных о подписке на основе [UserAgent] в запросе [HTTP].',
-			'ispDiversionTips' => '${_root.meta.diversionRules}, предоставляемые подписками [${_root.meta.isp}] типа [V2Ray], не поддерживаются.',
+			'ispDiversionTips' => '[${_root.meta.isp}] предоставляет правила маршрутизации трафика; подписки типа [V2Ray] не поддерживают правила маршрутизации трафика',
 			'isp.bind' => 'Привязать к [${_root.meta.isp}]',
 			'isp.unbind' => ({required Object p}) => 'Отвязать[${p}]',
 			'isp.faq' => ({required Object p}) => 'Часто задаваемые вопросы[${p}]',
 			'isp.customerService' => ({required Object p}) => 'Служба поддержки клиентов[${p}]',
-			'isp.follow' => ({required Object p}) => 'Следуйте[${p}]',
-			'isp.invalidOrExpired' => '[${_root.meta.isp}]Недействительно, или срок действия истек',
+			'isp.follow' => ({required Object p}) => 'Подписаться[${p}]',
+			'isp.invalidOrExpired' => '[${_root.meta.isp}] Недействителен или срок действия истек',
 			'permission.camera' => 'Камера',
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',
@@ -1555,7 +1555,7 @@ extension on TranslationsRu {
 			'theme.dark' => 'Тёмная',
 			'theme.auto' => 'Автоматически',
 			'downloadProxyStrategy' => 'Канал загрузки',
-			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[ ${_root.dnsProxyResolveMode.fakeip}]: через прокси-сервер Сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]',
+			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]',
 			'routeFinal' => 'Final',
 			'protocolSniff' => 'Перехват и анализ протокола (Sniffing)',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Используйте [${p}]',

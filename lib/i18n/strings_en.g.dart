@@ -351,8 +351,8 @@ class Translations$DnsSettingsScreen$en {
 	/// en: 'Unsupported type:$p'
 	String error({required Object p}) => 'Unsupported type:${p}';
 
-	/// en: 'The first column of delay data is the direct connection query delay; The second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server]: The delay data is the direct connection query delay'
-	String get dnsDesc => 'The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server]: The delay data is the direct connection query delay';
+	/// en: 'The first column of delay data is the direct connection query delay; The second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server] is off: The delay data is the direct connection query delay'
+	String get dnsDesc => 'The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server] is off: The delay data is the direct connection query delay';
 }
 
 // Path: FileContentViewerScreen
@@ -507,8 +507,8 @@ class Translations$NetCheckScreen$en {
 	/// en: '[$p1]DNS query succeeded DNS Rule:[$p2] Latency:[$p3 ms] Address:[$p4]'
 	String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS query succeeded\nDNS Rule:[${p2}]\nLatency:[${p3} ms]\nAddress:[${p4}]';
 
-	/// en: '[$p1]DNS query succeeded nDNS Rule:[$p2] Error:[$p3]'
-	String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS query succeeded\n nDNS Rule:[${p2}]\nError:[${p3}]';
+	/// en: '[$p1]DNS query failed DNS Rule:[$p2] Error:[$p3]'
+	String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS query failed\nDNS Rule:[${p2}]\nError:[${p3}]';
 
 	/// en: 'HTTP Connection'
 	String get host => 'HTTP Connection';
@@ -780,8 +780,8 @@ class Translations$SettingsScreen$en {
 	/// en: 'Create a Tailscale configuration? The created Tailscale configuration will automatically add routing rules when VPN connects: "ip_cidr": [ "100.64.0.0/10", "fd7a:115c:a1e0::/48" ]'
 	String get tailscaleCreateConfirm => 'Create a Tailscale configuration?\n\nThe created Tailscale configuration will automatically add routing rules when VPN connects:\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
 
-	/// en: 'Ignore [Front/Chaine] Proxy Servers'
-	String get autoSelectServerIgnorePerProxyServer => 'Ignore [Front/Chaine] Proxy Servers';
+	/// en: 'Ignore [Front/Chain] Proxy Servers'
+	String get autoSelectServerIgnorePerProxyServer => 'Ignore [Front/Chain] Proxy Servers';
 
 	/// en: 'Latency Checks Interval'
 	String get autoSelectServerInterval => 'Latency Checks Interval';
@@ -924,8 +924,8 @@ class Translations$SettingsScreen$en {
 	/// en: 'Front/Chain Proxy'
 	String get frontProxy => 'Front/Chain Proxy';
 
-	/// en: 'Data->Front/Chaine Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [$p]->Target Server'
-	String frontProxyTips({required Object p}) => 'Data->Front/Chaine Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server';
+	/// en: 'Data->Front/Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [$p]->Target Server'
+	String frontProxyTips({required Object p}) => 'Data->Front/Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server';
 
 	/// en: 'Data->Proxy Server[$p]->Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Target Server'
 	String postProxyTips({required Object p}) => 'Data->Proxy Server[${p}]->Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Target Server';
@@ -1759,8 +1759,8 @@ class Translations$meta$en {
 	/// en: 'Please restart your device to complete the system extension installation'
 	String get willCompleteAfterRebootInstall => 'Please restart your device to complete the system extension installation';
 
-	/// en: 'Please restart your device to complete the the system extension uninstallation'
-	String get willCompleteAfterRebootUninstall => 'Please restart your device to complete the the system extension uninstallation';
+	/// en: 'Please restart your device to complete the system extension uninstallation'
+	String get willCompleteAfterRebootUninstall => 'Please restart your device to complete the system extension uninstallation';
 
 	/// en: '1. Please [Allow] Karing to install system extensions in [System Settings]-[Privacy and Security] 2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [karingServiceSE] reconnect after completion 3. [System Settings]-[General]-[Login Items & Extensions]-[Extensions] enable [karingServiceSE] reconnect after completion'
 	String get requestNeedsUserApproval => '1. Please [Allow] Karing to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [karingServiceSE]\nreconnect after completion\n3. [System Settings]-[General]-[Login Items & Extensions]-[Extensions] enable [karingServiceSE]\nreconnect after completion';
@@ -1954,14 +1954,14 @@ class Translations$meta$en {
 	/// en: 'Add failed: $p, please try to modify the [UserAgent] and try again, or use the device's built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application'
 	String profileAddFailedThenDownloadAndImport({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application';
 
-	/// en: 'Add failed: $p, please tun on the proxy or modify the current proxy node and try again'
-	String profileAddFailedHandshakeException({required Object p}) => 'Add failed: ${p}, please tun on the proxy or modify the current proxy node and try again';
+	/// en: 'Add failed: $p, please turn on the proxy or modify the current proxy node and try again'
+	String profileAddFailedHandshakeException({required Object p}) => 'Add failed: ${p}, please turn on the proxy or modify the current proxy node and try again';
 
 	/// en: 'Parsing Profile failed'
 	String get profileAddParseFailed => 'Parsing Profile failed';
 
-	/// en: 'No server avaliable, Make sure the Profile Link or Profile File is valid; if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page'
-	String get profileAddNoServerAvaliable => 'No server avaliable, Make sure the Profile Link or Profile File is valid;  if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page';
+	/// en: 'No server available, Make sure the Profile Link or Profile File is valid; if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page'
+	String get profileAddNoServerAvaliable => 'No server available, Make sure the Profile Link or Profile File is valid; if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page';
 
 	/// en: 'Profile generated successfully, please go to [My Profiles] to view'
 	String get profileAddWrapSuccess => 'Profile generated successfully, please go to [${_root.meta.myProfiles}] to view';
@@ -2203,7 +2203,7 @@ extension on Translations {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP can not be empty',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL can not be empty',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Unsupported type:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server]: The delay data is the direct connection query delay',
+			'DnsSettingsScreen.dnsDesc' => 'The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server] is off: The delay data is the direct connection query delay',
 			'FileContentViewerScreen.title' => 'File Content Viewer',
 			'FileContentViewerScreen.clearFileContent' => 'Are you sure to clear the content of the file?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Are you sure to clear the content of the Profile file? Clearing the Profile file may cause data loss or abnormal application functions, please operate with caution',
@@ -2240,7 +2240,7 @@ extension on Translations {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] connection failed\nError:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS Server',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS query succeeded\nDNS Rule:[${p2}]\nLatency:[${p3} ms]\nAddress:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS query succeeded\n nDNS Rule:[${p2}]\nError:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS query failed\nDNS Rule:[${p2}]\nError:[${p3}]',
 			'NetCheckScreen.host' => 'HTTP Connection',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nDiversionRule:[${p2}]\nProxy Server:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'connection succeeded',
@@ -2313,7 +2313,7 @@ extension on Translations {
 			'SettingsScreen.autoAppendRegion' => 'Auto attach basic rules',
 			'SettingsScreen.autoSelect' => 'Auto Select',
 			'SettingsScreen.tailscaleCreateConfirm' => 'Create a Tailscale configuration?\n\nThe created Tailscale configuration will automatically add routing rules when VPN connects:\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
-			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignore [Front/Chaine] Proxy Servers',
+			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => 'Ignore [Front/Chain] Proxy Servers',
 			'SettingsScreen.autoSelectServerInterval' => 'Latency Checks Interval',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'Current server health check interval',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'Re-check Latency when Network Changes',
@@ -2361,7 +2361,7 @@ extension on Translations {
 			'SettingsScreen.networkShare' => 'Network Sharing',
 			'SettingsScreen.chainProxy' => 'Chain Proxy',
 			'SettingsScreen.frontProxy' => 'Front/Chain Proxy',
-			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Data->Front/Chaine Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server',
+			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Data->Front/Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Proxy Server [${p}]->Target Server',
 			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Data->Proxy Server[${p}]->Chain Proxy Server [Multiple Proxy Servers: Top to Bottom]->Target Server',
 			'SettingsScreen.allowOtherHostsConnect' => 'Allow Others to Connect',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
@@ -2623,7 +2623,7 @@ extension on Translations {
 			'meta.sort' => 'Reorder',
 			'meta.novice' => 'Novice Mode',
 			'meta.willCompleteAfterRebootInstall' => 'Please restart your device to complete the system extension installation',
-			'meta.willCompleteAfterRebootUninstall' => 'Please restart your device to complete the the system extension uninstallation',
+			'meta.willCompleteAfterRebootUninstall' => 'Please restart your device to complete the system extension uninstallation',
 			'meta.requestNeedsUserApproval' => '1. Please [Allow] Karing to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [karingServiceSE]\nreconnect after completion\n3. [System Settings]-[General]-[Login Items & Extensions]-[Extensions] enable [karingServiceSE]\nreconnect after completion',
 			'meta.FullDiskAccessPermissionRequired' => 'Please enable [karingServiceSE] permission in [System Settings]-[Privacy and Security]-[Full Disk Access Permission] and reconnect',
 			'meta.tvMode' => 'TV Mode',
@@ -2690,9 +2690,9 @@ extension on Translations {
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'The format is wrong, please correct it and add it again:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application',
-			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Add failed: ${p}, please tun on the proxy or modify the current proxy node and try again',
+			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Add failed: ${p}, please turn on the proxy or modify the current proxy node and try again',
 			'meta.profileAddParseFailed' => 'Parsing Profile failed',
-			'meta.profileAddNoServerAvaliable' => 'No server avaliable, Make sure the Profile Link or Profile File is valid;  if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page',
+			'meta.profileAddNoServerAvaliable' => 'No server available, Make sure the Profile Link or Profile File is valid; if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page',
 			'meta.profileAddWrapSuccess' => 'Profile generated successfully, please go to [${_root.meta.myProfiles}] to view',
 			'diversionRulesKeep' => 'Keep [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'diversionCustomGroupPreset' => 'Preset [${_root.meta.diversionCustomGroup}]',

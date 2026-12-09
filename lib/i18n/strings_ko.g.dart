@@ -89,7 +89,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override String get appleTVRemoveCoreConfigDone => 'Apple TV - Karing 코어 구성 삭제됨. VPN 서비스 연결 끊김';
 	@override String get appleTVUrlInvalid => '유효하지 않은 URL입니다. Apple TV - Karing을 열고 Karing에 표시된 QR 코드를 스캔하십시오';
 	@override String appleTV404({required Object p}) => 'AppleTV: Karing[${p}]에 이 기능이 없습니다. 업그레이드 후 다시 시도하십시오';
-	@override String appleCoreVersionNotMatch({required Object p}) => '코어 주 버전이 일치하지 않습니다. [${p}]로 업그레이드 후 다시 시도하십시오';
+	@override String appleCoreVersionNotMatch({required Object p}) => '코어 주 버전이 일치하지 않습니다. [${p}] 업그레이드 후 다시 시도하십시오';
 	@override String get remoteProfileEditConfirm => '프로필 업데이트 후 노드 변경 사항이 복원됩니다. 계속하시겠습니까?';
 	@override String get continueConnectConfirm => '연결을 계속하시겠습니까?';
 	@override String get mustBeValidHttpsURL => '유효한 https URL이어야 합니다';
@@ -97,7 +97,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noNetworkConnect => '인터넷 연결 없음';
 	@override String get sudoPassword => 'sudo 비밀번호 (TUN 모드에 필요)';
 	@override String get turnOffNetworkBeforeInstall => '업데이트를 설치하기 전에 [비행기 모드]로 전환하는 것이 좋습니다';
-	@override String get latencyTestResolveIP => '수동 확인 시 출력 IP 확인';
+	@override String get latencyTestResolveIP => '수동 확인 시 출구 IP 확인';
 	@override String get latencyTestConcurrency => '병렬성';
 	@override String get edgeRuntimeNotInstalled => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오.';
 	@override Map<String, String> get locales => {
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] 연결 실패\n오류: [${p2}]';
 	@override String get dnsServer => 'DNS 서버';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n지연 시간: [${p3} ms]\n주소: [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n오류: [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 실패\nDNS 규칙: [${p2}]\n오류: [${p3}]';
 	@override String get host => 'HTTP 연결';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n분류 규칙: [${p2}]\n프록시 서버: [${p3}]';
 	@override String get hostConnectionOk => '연결 성공';
@@ -498,7 +498,7 @@ class _Translations$SettingsScreen$ko implements Translations$SettingsScreen$en 
 	@override String get tunModeTips => 'TUN 모드는 시스템의 모든 트래픽을 처리합니다 [이 모드에서는 시스템 프록시를 끈 상태로 둘 수 있습니다]';
 	@override String get needRunAsAdmin => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하십시오';
 	@override String get tunStack => '스택';
-	@override String get tunHijackTips => '종료 후 TUN의 DNS 요청은 해당 DNS 서버로 직접 전달됩니다';
+	@override String get tunHijackTips => '끄면 TUN의 DNS 요청이 해당 DNS 서버로 직접 전달됩니다';
 	@override String get launchAtStartup => '시작 시 실행';
 	@override String get quitWhenSwitchSystemUser => '시스템 사용자 전환 시 앱 종료';
 	@override String get handleScheme => '시스템 스킴 호출';
@@ -625,8 +625,8 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get tips => '정보';
 	@override String get selectAll => '모두 선택';
 	@override String get copy => '복사';
-	@override String get paste => '반죽';
-	@override String get cut => '자르다';
+	@override String get paste => '붙여넣기';
+	@override String get cut => '잘라내기';
 	@override String get save => '저장';
 	@override String get ok => '확인';
 	@override String get cancel => '취소';
@@ -941,8 +941,8 @@ class _Translations$proxyStrategy$ko implements Translations$proxyStrategy$en {
 	// Translations
 	@override String get perferProxy => '${_root.meta.prefer} ${_root.outboundRuleMode.currentSelected}';
 	@override String get perferDirect => '${_root.meta.prefer} ${_root.outboundRuleMode.direct}';
-	@override String get onlyProxy => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}';
-	@override String get onlyDirect => '${_root.meta.only} ${_root.outboundRuleMode.direct}';
+	@override String get onlyProxy => '${_root.outboundRuleMode.currentSelected} ${_root.meta.only}';
+	@override String get onlyDirect => '${_root.outboundRuleMode.direct} ${_root.meta.only}';
 }
 
 // Path: reloadReason
@@ -1057,7 +1057,7 @@ extension on TranslationsKo {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] 연결 실패\n오류: [${p2}]',
 			'NetCheckScreen.dnsServer' => 'DNS 서버',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n지연 시간: [${p3} ms]\n주소: [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 성공\nDNS 규칙: [${p2}]\n오류: [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]에 대한 DNS 쿼리 실패\nDNS 규칙: [${p2}]\n오류: [${p3}]',
 			'NetCheckScreen.host' => 'HTTP 연결',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\n분류 규칙: [${p2}]\n프록시 서버: [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => '연결 성공',
@@ -1202,7 +1202,7 @@ extension on TranslationsKo {
 			'SettingsScreen.tunModeTips' => 'TUN 모드는 시스템의 모든 트래픽을 처리합니다 [이 모드에서는 시스템 프록시를 끈 상태로 둘 수 있습니다]',
 			'SettingsScreen.needRunAsAdmin' => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하십시오',
 			'SettingsScreen.tunStack' => '스택',
-			'SettingsScreen.tunHijackTips' => '종료 후 TUN의 DNS 요청은 해당 DNS 서버로 직접 전달됩니다',
+			'SettingsScreen.tunHijackTips' => '끄면 TUN의 DNS 요청이 해당 DNS 서버로 직접 전달됩니다',
 			'SettingsScreen.launchAtStartup' => '시작 시 실행',
 			'SettingsScreen.quitWhenSwitchSystemUser' => '시스템 사용자 전환 시 앱 종료',
 			'SettingsScreen.handleScheme' => '시스템 스킴 호출',
@@ -1276,8 +1276,8 @@ extension on TranslationsKo {
 			'meta.tips' => '정보',
 			'meta.selectAll' => '모두 선택',
 			'meta.copy' => '복사',
-			'meta.paste' => '반죽',
-			'meta.cut' => '자르다',
+			'meta.paste' => '붙여넣기',
+			'meta.cut' => '잘라내기',
 			'meta.save' => '저장',
 			'meta.ok' => '확인',
 			'meta.cancel' => '취소',
@@ -1547,8 +1547,8 @@ extension on TranslationsKo {
 			'dnsProxyResolveMode.fakeip' => 'FakeIP',
 			'proxyStrategy.perferProxy' => '${_root.meta.prefer} ${_root.outboundRuleMode.currentSelected}',
 			'proxyStrategy.perferDirect' => '${_root.meta.prefer} ${_root.outboundRuleMode.direct}',
-			'proxyStrategy.onlyProxy' => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}',
-			'proxyStrategy.onlyDirect' => '${_root.meta.only} ${_root.outboundRuleMode.direct}',
+			'proxyStrategy.onlyProxy' => '${_root.outboundRuleMode.currentSelected} ${_root.meta.only}',
+			'proxyStrategy.onlyDirect' => '${_root.outboundRuleMode.direct} ${_root.meta.only}',
 			'reloadReason.latencyTest' => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}',
 			'reloadReason.profileUpdate' => '프로필 업데이트',
 			'theme.light' => '라이트',
@@ -1567,7 +1567,7 @@ extension on TranslationsKo {
 			'appleTVRemoveCoreConfigDone' => 'Apple TV - Karing 코어 구성 삭제됨. VPN 서비스 연결 끊김',
 			'appleTVUrlInvalid' => '유효하지 않은 URL입니다. Apple TV - Karing을 열고 Karing에 표시된 QR 코드를 스캔하십시오',
 			'appleTV404' => ({required Object p}) => 'AppleTV: Karing[${p}]에 이 기능이 없습니다. 업그레이드 후 다시 시도하십시오',
-			'appleCoreVersionNotMatch' => ({required Object p}) => '코어 주 버전이 일치하지 않습니다. [${p}]로 업그레이드 후 다시 시도하십시오',
+			'appleCoreVersionNotMatch' => ({required Object p}) => '코어 주 버전이 일치하지 않습니다. [${p}] 업그레이드 후 다시 시도하십시오',
 			'remoteProfileEditConfirm' => '프로필 업데이트 후 노드 변경 사항이 복원됩니다. 계속하시겠습니까?',
 			'continueConnectConfirm' => '연결을 계속하시겠습니까?',
 			'mustBeValidHttpsURL' => '유효한 https URL이어야 합니다',
@@ -1575,7 +1575,7 @@ extension on TranslationsKo {
 			'noNetworkConnect' => '인터넷 연결 없음',
 			'sudoPassword' => 'sudo 비밀번호 (TUN 모드에 필요)',
 			'turnOffNetworkBeforeInstall' => '업데이트를 설치하기 전에 [비행기 모드]로 전환하는 것이 좋습니다',
-			'latencyTestResolveIP' => '수동 확인 시 출력 IP 확인',
+			'latencyTestResolveIP' => '수동 확인 시 출구 IP 확인',
 			'latencyTestConcurrency' => '병렬성',
 			'edgeRuntimeNotInstalled' => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오.',
 			'locales.en' => 'English',

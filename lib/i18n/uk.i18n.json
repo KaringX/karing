@@ -32,7 +32,7 @@
         "setDiversionRule": "Порада: Після збереження перейдіть до [@:{meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності"
     },
     "DiversionRuleDetectScreen": {
-        "title": "Виявлення правил відхилення",
+        "title": "Виявлення правил маршрутизації",
         "rule": "Правило:",
         "outbound": "Проксі-сервер:"
     },
@@ -53,7 +53,7 @@
     "HomeScreen": {
         "invalidServer": "[$p] більше не дійсний, будь ласка, виберіть сервер знову",
         "disabledServer": "[$p] вимкнено, будь ласка, виберіть сервер знову",
-        "expiredServer": "Немає доступних серверів, термін дії профілів може закінчитися або вони вимкнені",
+        "expiredServer": "Немає доступних серверів, термін дії профілів міг закінчитися або вони вимкнені",
         "systemProxyTips": "socks:$sp,http(s):$hp",
         "myLinkEmpty": "Будь ласка, налаштуйте [Посилання швидкого доступу] перед використанням",
         "tooMuchServers": "Занадто багато проксі-серверів [$p>$p1], підключення може не вдатися через обмеження системної пам'яті",
@@ -70,11 +70,11 @@
         "profilesMerge": "Об'єднання профілів",
         "profilesMergeTarget": "Цільовий профіль",
         "profilesMergeSource": "Вихідні профілі",
-        "profilesMergeTips": "Порада: Відхилення вихідних профілів буде відкинуто"
+        "profilesMergeTips": "Порада: Маршрутизацію вихідних профілів буде відкинуто"
     },
     "NetCheckScreen": {
         "title": "Перевірка мережі",
-        "warn": "Примітка: Через вплив мережевого середовища та правил відхилення результати тесту не є повністю еквівалентними фактичним результатам.",
+        "warn": "Примітка: Через вплив мережевого середовища та правил маршрутизації результати тесту не є повністю еквівалентними фактичним результатам.",
         "invalidDomain": "Некоректне доменне ім'я",
         "connectivity": "Мережеве підключення",
         "connectivityTestIpv4AllFailed": "Тест підключення Ipv4 [$p] повністю не вдався",
@@ -90,9 +90,9 @@
         "outboundFailed": "Підключення [$p1] не вдалося\nПомилка:[$p2]",
         "dnsServer": "DNS-сервер",
         "dnsOk": "DNS-запит [$p1] успішний\nПравило DNS:[$p2]\nЗатримка:[$p3 мс]\nАдреса:[$p4]",
-        "dnsFailed": "DNS-запит [$p1] успішний\n nПравило DNS:[$p2]\nПомилка:[$p3]",
+        "dnsFailed": "Помилка DNS-запиту [$p1]\nПравило DNS:[$p2]\nПомилка:[$p3]",
         "host": "HTTP-підключення",
-        "hostConnection": "[$p1]\nПравилоВідхилення:[$p2]\nПроксі-сервер:[$p3]",
+        "hostConnection": "[$p1]\nПравило маршрутизації:[$p2]\nПроксі-сервер:[$p3]",
         "hostConnectionOk": "підключення успішне",
         "hostConnectionFailed": "помилка підключення:[$p]"
     },
@@ -104,17 +104,17 @@
     },
     "NetConnectionsScreen": {
         "copyAsCSV": "Скопійовано у формат CSV",
-        "selectType": "Виберіть тип відхилення",
+        "selectType": "Виберіть тип маршрутизації",
         "loopbackWarning": "Можливо, виникло мережеве зациклення. Перевірте налаштування мережевого адаптера"
     },
     "PerAppAndroidScreen": {
         "title": "Проксі для окремих програм",
         "whiteListMode": "Режим білого списку",
-        "whiteListModeTip": "Коли увімкнено: проксі-серверами є лише позначені програми; коли вимкнено: проксі-серверами є лише непозначені програми"
+        "whiteListModeTip": "Коли увімкнено: через проксі працюють лише позначені програми; коли вимкнено: через проксі працюють лише непозначені програми"
     },
     "RegionSettingsScreen": {
         "title": "Країна або регіон",
-        "Regions": "Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з відхиленням мережі"
+        "Regions": "Порада: Будь ласка, правильно встановіть вашу поточну країну або регіон, інакше це може спричинити проблеми з маршрутизацією мережі"
     },
     "ServerSelectScreen": {
         "title": "Вибір сервера",
@@ -135,7 +135,7 @@
         "proxyLeakDetection": "Виявлення витоків проксі",
         "speedTest": "Тест швидкості",
         "rulesetDirectDownlad": "Пряме завантаження набору правил",
-        "hideUnusedDiversionGroup": "Приховати невикористані правила відхилення",
+        "hideUnusedDiversionGroup": "Приховати невикористані правила маршрутизації",
         "disableISPDiversionGroup": "Вимкнути [@:{meta.diversionRules}] від [@:{meta.isp}]",
         "portSettingRule": "На основі правил",
         "portSettingDirectAll": "Напряму для всіх",
@@ -149,7 +149,7 @@
         "tunAppendHttpProxyTips": "Деякі програми обходять віртуальний пристрій NIC і підключаються безпосередньо до HTTP-проксі",
         "tunAllowBypassHttpProxy": "Дозволити обхід HTTP-проксі",
         "tunAllowBypassHttpProxyDomain": "Домени, яким дозволено обходити HTTP-проксі",
-        "dnsEnableRule": "Увімкнути правила відхилення DNS",
+        "dnsEnableRule": "Увімкнути правила маршрутизації DNS",
         "dnsEnableProxyResolveMode": "Канал вирішення [@:{meta.trafficProxy}]",
         "dnsEnableClientSubnet": "Увімкнути ECS на [@:{meta.trafficDirect}]",
         "dnsTestDomain": "Тестовий домен",
@@ -158,7 +158,7 @@
         "dnsTypeDirect": "@:{meta.trafficDirect}",
         "dnsTypeProxy": "@:{meta.trafficProxy}",
         "dnsTypeResolver": "DNS-сервер",
-        "dnsEnableRuleTips": "Після увімкнення доменне ім'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил відхилення",
+        "dnsEnableRuleTips": "Після увімкнення доменне ім'я вибиратиме відповідний DNS-сервер для вирішення відповідно до правил маршрутизації",
         "dnsEnableFakeIpTips": "Після увімкнення FakeIP, якщо ви відключитеся від VPN, вашу програму, можливо, доведеться перезапустити; ця функція вимагає увімкнення [режиму TUN]",
         "dnsTypeOutboundTips": "Вирішення доменного імені для [@:{SettingsScreen.dnsTypeOutbound}]",
         "dnsTypeDirectTips": "Вирішення доменного імені для [@:{meta.trafficDirect}]",
@@ -170,7 +170,7 @@
         "dnsEnableStaticIPForResolverTips": "Ефективно запобігти забрудненню самого DNS-сервера під час розпізнавання",
         "inboundDomainResolve": "Вирішувати вхідні доменні імена",
         "privateDirect": "Пряме підключення до приватної мережі",
-        "inboundDomainResolveTips": "Деякі доменні імена, для яких не налаштовані правила відхилення, потрібно вирішити, перш ніж вони зможуть потрапити під правила відхилення на основі IP; ця функція впливає на вхідні запити до проксі-порту [$p]",
+        "inboundDomainResolveTips": "Деякі доменні імена, для яких не налаштовані правила маршрутизації, потрібно вирішити, перш ніж вони зможуть потрапити під правила маршрутизації на основі IP; ця функція впливає на вхідні запити до проксі-порту [$p]",
         "useRomoteRes": "Використовувати віддалені ресурси",
         "autoAppendRegion": "Автоматично додавати основні правила",
         "autoSelect": "Автовибір",
@@ -290,13 +290,13 @@
     },
     "loginScreen": {
         "provider": "VPN-провайдер",
-        "providerName": "Kod/alias/URL @:{loginScreen.provider}",
-        "providerNameRequired": "Vvedit kod/alias/URL @:{loginScreen.provider}",
-        "unsupportedProvider": "Nepidtrymuvanyi @:{loginScreen.provider}",
-        "unsupportedProviderType": "Nepidtrymuvanyi typ @:{loginScreen.provider}",
+        "providerName": "Код/псевдонім/URL @:{loginScreen.provider}",
+        "providerNameRequired": "Введіть код/псевдонім/URL @:{loginScreen.provider}",
+        "unsupportedProvider": "Непідтримуваний @:{loginScreen.provider}",
+        "unsupportedProviderType": "Непідтримуваний тип @:{loginScreen.provider}",
         "unActivedProvider": "Прив'язка провайдера не активована",
-        "providerLoginSupportRequired": "Za kodom/alias zvernit'sia do svoho @:{loginScreen.provider}\nShchodo intehratsii @:{loginScreen.provider} dyv.: $p",
-        "providerDisclaimer": "Zasterezhennia: @:{loginScreen.provider} ye storonnoiu sluzhboiu i ne poviazanyi z tsym zastosunkom"
+        "providerLoginSupportRequired": "Щоб отримати код/псевдонім, зверніться до свого @:{loginScreen.provider}\nЩодо інтеграції @:{loginScreen.provider} див.: $p",
+        "providerDisclaimer": "Застереження: @:{loginScreen.provider} є сторонньою службою і не пов'язаний із цим застосунком"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Якщо [Завжди увімкнений VPN] увімкнено, вимкніть його та спробуйте підключитися знову",
@@ -348,7 +348,7 @@
         "faq": "FAQ",
         "htmlTools": "Набір інструментів HTML",
         "download": "Завантажити",
-        "upload": "Завантажити",
+        "upload": "Вивантажити",
         "downloadSpeed": "Швидкість завантаження",
         "uploadSpeed": "Швидкість відвантаження",
         "loading": "Завантаження...",
@@ -516,9 +516,9 @@
         "ads": "Реклама",
         "adsRemove": "Видалити рекламу",
         "donate": "Пожертвувати",
-        "diversion": "Відхилення",
-        "diversionRules": "Правила відхилення",
-        "diversionCustomGroup": "Спеціальна група відхилення",
+        "diversion": "Маршрутизація",
+        "diversionRules": "Правила маршрутизації",
+        "diversionCustomGroup": "Спеціальна група маршрутизації",
         "circularDependency": "Циклічна залежність",
         "urlTestCustomGroup": "Спеціальний автовибір",
         "urlTestCustomGroupPreProxyWarn": "Увага: якщо встановити '[@:{SettingsScreen.frontProxy}]' для '[@:{meta.urlTestCustomGroup}]', початкова функція '[@:{SettingsScreen.chainProxy}]' стане недоступною та буде вилучена в майбутній версії",
@@ -572,10 +572,10 @@
     "diversionRulesKeep": "Зберегти [@:{meta.diversionRules}] від [@:{meta.isp}]",
     "diversionCustomGroupPreset": "Попередньо встановлена [@:{meta.diversionCustomGroup}]",
     "diversionCustomGroupPresetTips": "Примітка: Увімкнені елементи будуть додані/перезаписані в [@:{meta.diversionCustomGroup}] та [@:{meta.diversionRules}]",
-    "diversionCustomGroupAddTips": "Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додане відхилення може не набрати чинності",
+    "diversionCustomGroupAddTips": "Примітка: Після додавання вам може знадобитися вручну відрегулювати порядок, інакше нещодавно додана маршрутизація може не набрати чинності",
     "rulesetEnableTips": "Порада: Після ввімкнення параметрів перейдіть до [@:{meta.diversionRules}], щоб встановити відповідні правила, інакше вони не наберуть чинності",
     "ispUserAgentTips": "[@:{meta.isp}] надсилатиме дані різних типів підписки на основі [UserAgent] у запиті [HTTP]",
-    "ispDiversionTips": "[@:{meta.isp}] надає правила відхилення трафіку; підписки типу [V2Ray] не підтримують правила відхилення трафіку",
+    "ispDiversionTips": "[@:{meta.isp}] надає правила маршрутизації трафіку; підписки типу [V2Ray] не підтримують правила маршрутизації трафіку",
     "isp": {
         "bind": "Прив'язати до [@:{meta.isp}] ",
         "unbind": "Відв'язати[$p]",

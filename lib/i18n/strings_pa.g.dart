@@ -61,13 +61,13 @@ class TranslationsPa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$CommonWidget$pa CommonWidget = _Translations$CommonWidget$pa._(_root);
 	@override late final _Translations$main$pa main = _Translations$main$pa._(_root);
 	@override late final _Translations$meta$pa meta = _Translations$meta$pa._(_root);
-	@override String get diversionRulesKeep => '[${_root.meta.isp}] के [${_root.meta.diversionRules}] को बनाए रखें';
-	@override String get diversionCustomGroupPreset => 'प्रीसेट [${_root.meta.diversionCustomGroup}]';
-	@override String get diversionCustomGroupPresetTips => 'नोट: सक्षम किए गए आइटम [${_root.meta.diversionCustomGroup}] और [${_root.meta.diversionRules}] में जोड़े/ओवरराइट किए जाएंगे';
-	@override String get diversionCustomGroupAddTips => 'नोट: जोड़ने के बाद, आपको क्रम को मैन्युअल रूप से समायोजित करने की आवश्यकता हो सकती है, अन्यथा नया जोड़ा गया विचलन प्रभावी नहीं हो सकता है';
-	@override String get rulesetEnableTips => 'टिप: विकल्पों को चालू करने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे';
-	@override String get ispUserAgentTips => '[${_root.meta.isp}] [HTTP] अनुरोध में [UserAgent] के आधार पर विभिन्न सदस्यता प्रकारों का डेटा भेजेगा';
-	@override String get ispDiversionTips => '[${_root.meta.isp}] ट्रैफ़िक विचलन नियम प्रदान करता है; [V2Ray] प्रकार की सदस्यता ट्रैफ़िक विचलन नियमों का समर्थन नहीं करती है';
+	@override String get diversionRulesKeep => '[${_root.meta.isp}] ਦੇ ${_root.meta.diversionRules} ਰੱਖੋ';
+	@override String get diversionCustomGroupPreset => 'ਪ੍ਰੀਸੈੱਟ [${_root.meta.diversionCustomGroup}]';
+	@override String get diversionCustomGroupPresetTips => 'ਨੋਟ: ਸਮਰੱਥ ਕੀਤੀਆਂ ਆਈਟਮਾਂ [${_root.meta.diversionCustomGroup}] ਅਤੇ [${_root.meta.diversionRules}] ਵਿੱਚ ਜੋੜੀਆਂ/ਓਵਰਰਾਈਟ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ';
+	@override String get diversionCustomGroupAddTips => 'ਨੋਟ: ਜੋੜਨ ਤੋਂ ਬਾਅਦ, ਤੁਹਾਨੂੰ ਕ੍ਰਮ ਨੂੰ ਖੁਦ ਵਿਵਸਥਿਤ ਕਰਨ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਨਵਾਂ ਜੋੜਿਆ ਗਿਆ ਡਾਇਵਰਸ਼ਨ ਲਾਗੂ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String get rulesetEnableTips => 'ਸੁਝਾਅ: ਵਿਕਲਪਾਂ ਨੂੰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਲਾਗੂ ਨਹੀਂ ਹੋਣਗੇ';
+	@override String get ispUserAgentTips => '[${_root.meta.isp}] [HTTP] ਬੇਨਤੀ ਵਿੱਚ [UserAgent] ਦੇ ਆਧਾਰ \'ਤੇ ਵੱਖ-ਵੱਖ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਕਿਸਮਾਂ ਦਾ ਡੇਟਾ ਭੇਜੇਗਾ';
+	@override String get ispDiversionTips => '[${_root.meta.isp}] ਟ੍ਰੈਫਿਕ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ; [V2Ray] ਕਿਸਮ ਦੀਆਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ ਟ੍ਰੈਫਿਕ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀਆਂ';
 	@override late final _Translations$isp$pa isp = _Translations$isp$pa._(_root);
 	@override late final _Translations$permission$pa permission = _Translations$permission$pa._(_root);
 	@override late final _Translations$tls$pa tls = _Translations$tls$pa._(_root);
@@ -76,30 +76,30 @@ class TranslationsPa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$proxyStrategy$pa proxyStrategy = _Translations$proxyStrategy$pa._(_root);
 	@override late final _Translations$reloadReason$pa reloadReason = _Translations$reloadReason$pa._(_root);
 	@override late final _Translations$theme$pa theme = _Translations$theme$pa._(_root);
-	@override String get downloadProxyStrategy => 'डाउनलोड चैनल';
-	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: डोमेन नाम को हल करने के लिए प्रॉक्सी सर्वर के माध्यम से DNS सर्वर से जुड़ें\n[${_root.dnsProxyResolveMode.direct}]: डोमेन नाम को हल करने के लिए सीधे DNS सर्वर से जुड़ें\n[${_root.dnsProxyResolveMode.fakeip}]: प्रॉक्सी सर्वर आपकी ओर से डोमेन नाम हल करता है; यदि आप VPN कनेक्शन डिस्कनेक्ट करते हैं, तो आपके एप्लिकेशन को पुनरारंभ करने की आवश्यकता हो सकती है; केवल [TUN] इनबाउंड ट्रैफ़िक के लिए प्रभावी';
+	@override String get downloadProxyStrategy => 'ਡਾਊਨਲੋਡ ਚੈਨਲ';
+	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਨ ਲਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ\n[${_root.dnsProxyResolveMode.direct}]: ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਨ ਲਈ ਸਿੱਧੇ DNS ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ\n[${_root.dnsProxyResolveMode.fakeip}]: ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਤੁਹਾਡੀ ਤਰਫੋਂ ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਦਾ ਹੈ; ਜੇਕਰ ਤੁਸੀਂ VPN ਕਨੈਕਸ਼ਨ ਡਿਸਕਨੈਕਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰਨ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ; ਸਿਰਫ਼ [TUN] ਇਨਬਾਊਂਡ ਟ੍ਰੈਫਿਕ ਲਈ ਪ੍ਰਭਾਵੀ';
 	@override String get routeFinal => 'final';
-	@override String get protocolSniff => 'प्रोटोकॉल स्निफ';
-	@override String sendOrReceiveNotMatch({required Object p}) => 'कृपया [${p}] का उपयोग करें';
-	@override String get turnOffPrivateDirect => 'कृपया पहले [निजी नेटवर्क सीधा कनेक्शन] चालू करें';
-	@override String targetConnectFailed({required Object p}) => '[${p}] से जुड़ने में विफल। कृपया सुनिश्चित करें कि डिवाइस एक ही LAN में हैं';
-	@override String get appleTVSync => 'Apple TV - Karing में वर्तमान कोर कॉन्फ़िगरेशन को सिंक करें';
-	@override String get appleTVSyncDone => 'सिंक पूरा हो गया है। कनेक्शन शुरू करने/पुनरारंभ करने के लिए कृपया Apple TV - Karing पर जाएं';
-	@override String get appleTVRemoveCoreConfig => 'Apple TV - Karing कोर कॉन्फ़िगरेशन हटाएं';
-	@override String get appleTVRemoveCoreConfigDone => 'Apple TV - Karing कोर कॉन्फ़िगरेशन हटा दिया गया; VPN सेवा डिस्कनेक्ट हो गई';
-	@override String get appleTVUrlInvalid => 'अमान्य URL, कृपया Apple TV - Karing खोलें और Karing द्वारा प्रदर्शित QR कोड स्कैन करें';
-	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] में यह सुविधा नहीं है, कृपया अपडेट करें और फिर से प्रयास करें';
-	@override String appleCoreVersionNotMatch({required Object p}) => 'कोर मुख्य संस्करण मेल नहीं खाता, कृपया [${p}] अपडेट करें और फिर से प्रयास करें';
-	@override String get remoteProfileEditConfirm => 'प्रोफ़ाइल अपडेट होने के बाद, नोड परिवर्तन बहाल हो जाएंगे। जारी रखें?';
+	@override String get protocolSniff => 'ਪ੍ਰੋਟੋਕੋਲ ਸਨੀਫ';
+	@override String sendOrReceiveNotMatch({required Object p}) => 'ਕਿਰਪਾ ਕਰਕੇ [${p}] ਵਰਤੋ';
+	@override String get turnOffPrivateDirect => 'ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ [ਨਿੱਜੀ ਨੈੱਟਵਰਕ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ] ਚਾਲੂ ਕਰੋ';
+	@override String targetConnectFailed({required Object p}) => '[${p}] ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ. ਕਿਰਪਾ ਕਰਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਡਿਵਾਈਸ ਇੱਕੋ LAN ਵਿੱਚ ਹਨ';
+	@override String get appleTVSync => 'ਮੌਜੂਦਾ ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ Apple TV - Karing ਨਾਲ ਸਿੰਕ ਕਰੋ';
+	@override String get appleTVSyncDone => 'ਸਿੰਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ. ਕਨੈਕਸ਼ਨ ਸ਼ੁਰੂ/ਮੁੜ-ਚਾਲੂ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ Apple TV - Karing \'ਤੇ ਜਾਓ';
+	@override String get appleTVRemoveCoreConfig => 'Apple TV - Karing ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾਓ';
+	@override String get appleTVRemoveCoreConfigDone => 'Apple TV - Karing ਦੀ ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾ ਦਿੱਤੀ ਗਈ; VPN ਸੇਵਾ ਡਿਸਕਨੈਕਟ ਹੋ ਗਈ';
+	@override String get appleTVUrlInvalid => 'ਅਵੈਧ URL, ਕਿਰਪਾ ਕਰਕੇ Apple TV - Karing ਖੋਲ੍ਹੋ ਅਤੇ Karing ਦੁਆਰਾ ਦਿਖਾਇਆ ਗਿਆ QR ਕੋਡ ਸਕੈਨ ਕਰੋ';
+	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] ਵਿੱਚ ਇਹ ਫੰਕਸ਼ਨ ਨਹੀਂ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String appleCoreVersionNotMatch({required Object p}) => 'ਕੋਰ ਮੁੱਖ ਸੰਸਕਰਣ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ, ਕਿਰਪਾ ਕਰਕੇ [${p}] ਅੱਪਗ੍ਰੇਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String get remoteProfileEditConfirm => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਨੋਡ ਬਦਲਾਅ ਮੁੜ-ਬਹਾਲ ਹੋ ਜਾਣਗੇ. ਜਾਰੀ ਰੱਖੋ?';
 	@override String get continueConnectConfirm => 'ਕੀ ਤੁਸੀਂ ਕਨੈਕਟ ਕਰਨਾ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
-	@override String get mustBeValidHttpsURL => 'एक मान्य https URL होना चाहिए';
-	@override String fileNotExistReinstall({required Object p}) => 'फ़ाइल गायब है [${p}], कृपया फिर से इंस्टॉल करें';
-	@override String get noNetworkConnect => 'कोई इंटरनेट कनेक्शन नहीं';
-	@override String get sudoPassword => 'sudo पासवर्ड (TUN मोड के लिए आवश्यक)';
-	@override String get turnOffNetworkBeforeInstall => 'अपडेट इंस्टॉल करने से पहले [हवाई जहाज मोड] पर स्विच करने की अनुशंसा की जाती है';
-	@override String get latencyTestResolveIP => 'मैन्युअल रूप से जांच करते समय, आउटलेट IP हल करें';
-	@override String get latencyTestConcurrency => 'समवर्तीता';
-	@override String get edgeRuntimeNotInstalled => 'वर्तमान डिवाइस में Edge WebView2 रनटाइम इंस्टॉल नहीं है, इसलिए पृष्ठ प्रदर्शित नहीं किया जा सकता है। कृपया Edge WebView2 रनटाइम (x64) डाउनलोड और इंस्टॉल करें, ऐप को पुनरारंभ करें और फिर से प्रयास करें।';
+	@override String get mustBeValidHttpsURL => 'ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ';
+	@override String fileNotExistReinstall({required Object p}) => 'ਫਾਈਲ ਗੁੰਮ ਹੈ [${p}], ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ';
+	@override String get noNetworkConnect => 'ਕੋਈ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ';
+	@override String get sudoPassword => 'sudo ਪਾਸਵਰਡ (TUN ਮੋਡ ਲਈ ਲੋੜੀਂਦਾ)';
+	@override String get turnOffNetworkBeforeInstall => 'ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ [ਏਅਰਪਲੇਨ ਮੋਡ] \'ਤੇ ਸਵਿੱਚ ਕਰਨ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ';
+	@override String get latencyTestResolveIP => 'ਮੈਨੁਅਲ ਜਾਂਚ ਕਰਦੇ ਸਮੇਂ, ਆਊਟਲੈੱਟ IP ਹੱਲ ਕਰੋ';
+	@override String get latencyTestConcurrency => 'ਸਮਵਰਤੀਤਾ';
+	@override String get edgeRuntimeNotInstalled => 'ਮੌਜੂਦਾ ਡਿਵਾਈਸ ਵਿੱਚ Edge WebView2 ਰਨਟਾਈਮ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਪੰਨਾ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ. ਕਿਰਪਾ ਕਰਕੇ Edge WebView2 ਰਨਟਾਈਮ (x64) ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ, ਐਪ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
@@ -139,21 +139,21 @@ class _Translations$AboutScreen$pa implements Translations$AboutScreen$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => 'इंस्टॉलेशन स्रोत';
-	@override String get installTime => 'इंस्टॉलेशन का समय';
-	@override String get versionChannel => 'ऑटो अपडेट चैनल';
+	@override String get installRefer => 'ਇੰਸਟਾਲੇਸ਼ਨ ਸਰੋਤ';
+	@override String get installTime => 'ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਸਮਾਂ';
+	@override String get versionChannel => 'ਆਟੋ ਅੱਪਡੇਟ ਚੈਨਲ';
 	@override String get checkByProxy => 'ਸਿਰਫ਼ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਰਾਹੀਂ ਹੀ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ';
-	@override String get autoDownloadPkg => 'अपडेट पैकेज स्वचालित रूप से डाउनलोड करें';
-	@override String get disableAppImproveData => 'ऐप सुधार डेटा';
-	@override String get disableUAReportTip => '[${_root.AboutScreen.disableAppImproveData}] को सक्षम करने से हमें उत्पाद की स्थिरता और उपयोगिता में सुधार करने में मदद मिलती है; हम कोई भी व्यक्तिगत गोपनीयता डेटा एकत्र नहीं करते हैं। अक्षम करने से ऐप को कोई भी डेटा एकत्र करने से रोका जा सकेगा।';
-	@override String get devOptions => 'डेवलपर विकल्प';
+	@override String get autoDownloadPkg => 'ਅੱਪਡੇਟ ਪੈਕੇਜ ਆਪਣੇ ਆਪ ਡਾਊਨਲੋਡ ਕਰੋ';
+	@override String get disableAppImproveData => 'ਐਪਲੀਕੇਸ਼ਨ ਸੁਧਾਰ ਡੇਟਾ';
+	@override String get disableUAReportTip => '[${_root.AboutScreen.disableAppImproveData}] ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਨਾਲ ਸਾਨੂੰ ਉਤਪਾਦ ਦੀ ਸਥਿਰਤਾ ਅਤੇ ਵਰਤੋਂਯੋਗਤਾ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ; ਅਸੀਂ ਕੋਈ ਵੀ ਨਿੱਜੀ ਗੋਪਨੀਯਤਾ ਡੇਟਾ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੇ. ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਨ ਨਾਲ ਐਪ ਕੋਈ ਵੀ ਡੇਟਾ ਇਕੱਠਾ ਨਹੀਂ ਕਰੇਗੀ.';
+	@override String get devOptions => 'ਡਿਵੈਲਪਰ ਵਿਕਲਪ';
 	@override String get logLevel => 'ਲੌਗ ਪੱਧਰ';
-	@override String get viewFilsContent => 'फ़ाइलें देखें';
-	@override String get enablePprof => 'pprof सक्षम करें';
-	@override String get pprofPanel => 'pprof पैनल';
-	@override String get allowRemoteAccessPprof => '${_root.AboutScreen.pprofPanel} तक रिमोट एक्सेस की अनुमति दें';
-	@override String get allowRemoteAccessHtmlBoard => '${_root.SettingsScreen.htmlBoard} तक रिमोट एक्सेस की अनुमति दें';
-	@override String get useOriginalSBProfile => 'मूल sing-box प्रोफ़ाइल का उपयोग करें';
+	@override String get viewFilsContent => 'ਫਾਈਲਾਂ ਦੇਖੋ';
+	@override String get enablePprof => 'pprof ਸਮਰੱਥ ਕਰੋ';
+	@override String get pprofPanel => 'pprof ਪੈਨਲ';
+	@override String get allowRemoteAccessPprof => '${_root.AboutScreen.pprofPanel} ਤੱਕ ਰਿਮੋਟ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
+	@override String get allowRemoteAccessHtmlBoard => '${_root.SettingsScreen.htmlBoard} ਤੱਕ ਰਿਮੋਟ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
+	@override String get useOriginalSBProfile => 'ਮੂਲ sing-box ਪ੍ਰੋਫਾਈਲ ਵਰਤੋ';
 }
 
 // Path: BackupAndSyncWebdavScreen
@@ -163,10 +163,10 @@ class _Translations$BackupAndSyncWebdavScreen$pa implements Translations$BackupA
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get webdavServerUrl => 'सर्वर URL';
-	@override String get webdavRequired => 'खाली नहीं हो सकता';
-	@override String get webdavLoginFailed => 'लॉगिन विफल रहा:';
-	@override String get webdavListFailed => 'फ़ाइल सूची प्राप्त करने में विफल:';
+	@override String get webdavServerUrl => 'ਸਰਵਰ URL';
+	@override String get webdavRequired => 'ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String get webdavLoginFailed => 'ਲੌਗਇਨ ਅਸਫਲ ਰਿਹਾ:';
+	@override String get webdavListFailed => 'ਫਾਈਲ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ:';
 }
 
 // Path: DiversionGroupCustomEditScreen
@@ -176,13 +176,13 @@ class _Translations$DiversionGroupCustomEditScreen$pa implements Translations$Di
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String invalidDomain({required Object p}) => 'अमान्य [डोमेन]:${p}';
-	@override String invalidIpCidr({required Object p}) => 'अमान्य [IP Cidr]:${p}';
-	@override String invalid({required Object p0, required Object p}) => 'अमान्य [${p0}]:${p}';
-	@override String invalidRuleSet({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs/.json एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए';
-	@override String invalidRuleSetBuildIn({required Object p}) => 'अमान्य [नियम सेट (इनबिल्ट)]:${p}, प्रारूप geosite:xxx या geoip:xxx या acl:xxx है, और xxx एक मान्य नियम नाम होना चाहिए';
-	@override String invalidPackageId({required Object p}) => 'अमान्य [${_root.meta.appPackage}]:${p}';
-	@override String get setDiversionRule => 'टिप: सहेजने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे';
+	@override String invalidDomain({required Object p}) => 'ਅਵੈਧ [ਡੋਮੇਨ]:${p}';
+	@override String invalidIpCidr({required Object p}) => 'ਅਵੈਧ [IP Cidr]:${p}';
+	@override String invalid({required Object p0, required Object p}) => 'ਅਵੈਧ [${p0}]:${p}';
+	@override String invalidRuleSet({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs/.json ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ';
+	@override String invalidRuleSetBuildIn({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ (ਬਿਲਟ-ਇਨ)]:${p}, ਫਾਰਮੈਟ geosite:xxx ਜਾਂ geoip:xxx ਜਾਂ acl:xxx ਹੈ, ਅਤੇ xxx ਇੱਕ ਵੈਧ ਨਿਯਮ ਦਾ ਨਾਮ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ';
+	@override String invalidPackageId({required Object p}) => 'ਅਵੈਧ [${_root.meta.appPackage}]:${p}';
+	@override String get setDiversionRule => 'ਸੁਝਾਅ: ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਪ੍ਰਭਾਵੀ ਨਹੀਂ ਹੋਣਗੇ';
 }
 
 // Path: DiversionRuleDetectScreen
@@ -192,9 +192,9 @@ class _Translations$DiversionRuleDetectScreen$pa implements Translations$Diversi
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'विचलन नियम पहचान';
-	@override String get rule => 'नियम:';
-	@override String get outbound => 'प्रॉक्सी सर्वर:';
+	@override String get title => 'ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਪਛਾਣ';
+	@override String get rule => 'ਨਿਯਮ:';
+	@override String get outbound => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ:';
 }
 
 // Path: DiversionRulesScreen
@@ -204,7 +204,7 @@ class _Translations$DiversionRulesScreen$pa implements Translations$DiversionRul
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get diversionRulesMatchTips => 'टिप: नियमों को ऊपर से नीचे तक मिलाने का प्रयास करें। यदि कोई नियम मेल नहीं खाता है, तो [final] का उपयोग करें';
+	@override String get diversionRulesMatchTips => 'ਸੁਝਾਅ: ਨਿਯਮਾਂ ਨੂੰ ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਤੱਕ ਮਿਲਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ. ਜੇਕਰ ਕੋਈ ਨਿਯਮ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ, ਤਾਂ [final] ਵਰਤੋ';
 }
 
 // Path: DnsSettingsScreen
@@ -214,10 +214,10 @@ class _Translations$DnsSettingsScreen$pa implements Translations$DnsSettingsScre
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get ispCanNotEmpty => 'ISP खाली नहीं हो सकता';
-	@override String get urlCanNotEmpty => 'URL खाली नहीं हो सकता';
-	@override String error({required Object p}) => 'असमर्थित प्रकार:${p}';
-	@override String get dnsDesc => 'विलंब डेटा का पहला कॉलम सीधा कनेक्शन क्वेरी विलंब है;\nदूसरा कॉलम: [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] चालू करें: विलंब डेटा वर्तमान प्रॉक्सी सर्वर के माध्यम से अग्रेषित क्वेरी विलंब है; यदि [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] बंद है: विलंब डेटा सीधा कनेक्शन क्वेरी विलंब है';
+	@override String get ispCanNotEmpty => 'ISP ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String get urlCanNotEmpty => 'URL ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String error({required Object p}) => 'ਅਸਮਰਥਿਤ ਕਿਸਮ:${p}';
+	@override String get dnsDesc => 'ਦੇਰੀ ਡੇਟਾ ਦਾ ਪਹਿਲਾ ਕਾਲਮ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੈ;\nਦੂਜਾ ਕਾਲਮ: ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ ਭੇਜੀ ਗਈ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ; ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਅਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ';
 }
 
 // Path: FileContentViewerScreen
@@ -227,9 +227,9 @@ class _Translations$FileContentViewerScreen$pa implements Translations$FileConte
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'फ़ाइल सामग्री दर्शक';
-	@override String get clearFileContent => 'क्या आप वाकई फ़ाइल की सामग्री साफ़ करना चाहते हैं?';
-	@override String get clearFileContentTips => 'क्या आप वाकई प्रोफ़ाइल फ़ाइल की सामग्री साफ़ करना चाहते हैं? प्रोफ़ाइल फ़ाइल को साफ़ करने से डेटा हानि या असामान्य ऐप कार्य हो सकते हैं, कृपया सावधानी से काम करें';
+	@override String get title => 'ਫਾਈਲ ਸਮੱਗਰੀ ਦਰਸ਼ਕ';
+	@override String get clearFileContent => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?';
+	@override String get clearFileContentTips => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਡੇਟਾ ਦਾ ਨੁਕਸਾਨ ਜਾਂ ਐਪਲੀਕੇਸ਼ਨ ਦੇ ਅਸਧਾਰਨ ਕੰਮ ਹੋ ਸਕਦੇ ਹਨ, ਕਿਰਪਾ ਕਰਕੇ ਸਾਵਧਾਨੀ ਨਾਲ ਕੰਮ ਕਰੋ';
 }
 
 // Path: HomeScreen
@@ -241,11 +241,11 @@ class _Translations$HomeScreen$pa implements Translations$HomeScreen$en {
 	// Translations
 	@override String invalidServer({required Object p}) => '[${p}] ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਸਰਵਰ ਮੁੜ ਚੁਣੋ';
 	@override String disabledServer({required Object p}) => '[${p}] ਅਯੋਗ ਕੀਤਾ ਗਿਆ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਸਰਵਰ ਮੁੜ ਚੁਣੋ';
-	@override String get expiredServer => 'कोई सर्वर उपलब्ध नहीं है, प्रोफ़ाइल समाप्त या अक्षम हो सकती हैं';
+	@override String get expiredServer => 'ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਪ੍ਰੋਫਾਈਲਾਂ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੋ ਸਕਦੀ ਹੈ ਜਾਂ ਅਸਮਰੱਥ ਹੋ ਸਕਦੀਆਂ ਹਨ';
 	@override String systemProxyTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
-	@override String get myLinkEmpty => 'कृपया उपयोग करने से पहले [शॉर्टकट लिंक] सेट करें';
-	@override String tooMuchServers({required Object p, required Object p1}) => 'बहुत अधिक प्रॉक्सी सर्वर [${p}>${p1}], और सिस्टम मेमोरी सीमाओं के कारण कनेक्शन विफल हो सकता है';
-	@override String tooMuchServers2({required Object p, required Object p1}) => 'बहुत अधिक प्रॉक्सी सर्वर [${p}>${p1}] धीमे या दुर्गम कनेक्शन का कारण बन सकते हैं';
+	@override String get myLinkEmpty => 'ਕਿਰਪਾ ਕਰਕੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ [ਸ਼ਾਰਟਕੱਟ ਲਿੰਕ] ਸੈੱਟ ਕਰੋ';
+	@override String tooMuchServers({required Object p, required Object p1}) => 'ਬਹੁਤ ਜ਼ਿਆਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}>${p1}], ਅਤੇ ਸਿਸਟਮ ਮੈਮੋਰੀ ਸੀਮਾਵਾਂ ਕਾਰਨ ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਹੋ ਸਕਦਾ ਹੈ';
+	@override String tooMuchServers2({required Object p, required Object p1}) => 'ਬਹੁਤ ਜ਼ਿਆਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}>${p1}] ਹੌਲੀ ਜਾਂ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਕਨੈਕਸ਼ਨਾਂ ਦਾ ਕਾਰਨ ਬਣ ਸਕਦੇ ਹਨ';
 }
 
 // Path: LaunchFailedScreen
@@ -255,11 +255,11 @@ class _Translations$LaunchFailedScreen$pa implements Translations$LaunchFailedSc
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get invalidProcess => 'ऐप शुरू होने में विफल रहा [अमान्य प्रक्रिया नाम], कृपया ऐप को एक अलग निर्देशिका में फिर से इंस्टॉल करें';
-	@override String get invalidProfile => 'ऐप शुरू होने में विफल रहा [प्रोफ़ाइल तक पहुँचने में विफल], कृपया ऐप फिर से इंस्टॉल करें';
-	@override String get invalidVersion => 'ऐप शुरू होने में विफल रहा [अमान्य संस्करण], कृपया ऐप फिर से इंस्टॉल करें';
-	@override String get systemVersionLow => 'ऐप शुरू होने में विफल रहा [सिस्टम संस्करण बहुत कम है]';
-	@override String get invalidInstallPath => 'इंस्टॉलेशन पथ अमान्य है, कृपया इसे एक मान्य पथ पर फिर से इंस्टॉल करें';
+	@override String get invalidProcess => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਅਵੈਧ ਪ੍ਰਕਿਰਿਆ ਨਾਮ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਨੂੰ ਕਿਸੇ ਵੱਖਰੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ';
+	@override String get invalidProfile => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਪ੍ਰੋਫਾਈਲ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਅਸਫਲ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ';
+	@override String get invalidVersion => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਅਵੈਧ ਸੰਸਕਰਣ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ';
+	@override String get systemVersionLow => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਸਿਸਟਮ ਸੰਸਕਰਣ ਬਹੁਤ ਪੁਰਾਣਾ ਹੈ]';
+	@override String get invalidInstallPath => 'ਇੰਸਟਾਲੇਸ਼ਨ ਮਾਰਗ ਅਵੈਧ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਇੱਕ ਵੈਧ ਮਾਰਗ \'ਤੇ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ';
 }
 
 // Path: MyProfilesMergeScreen
@@ -269,10 +269,10 @@ class _Translations$MyProfilesMergeScreen$pa implements Translations$MyProfilesM
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get profilesMerge => 'प्रोफ़ाइल मर्ज करें';
-	@override String get profilesMergeTarget => 'लक्ष्य प्रोफ़ाइल';
-	@override String get profilesMergeSource => 'स्रोत प्रोफ़ाइल';
-	@override String get profilesMergeTips => 'टिप: स्रोत प्रोफ़ाइल का विचलन छोड़ दिया जाएगा';
+	@override String get profilesMerge => 'ਪ੍ਰੋਫਾਈਲਾਂ ਮਿਲਾਓ';
+	@override String get profilesMergeTarget => 'ਟੀਚਾ ਪ੍ਰੋਫਾਈਲ';
+	@override String get profilesMergeSource => 'ਸਰੋਤ ਪ੍ਰੋਫਾਈਲਾਂ';
+	@override String get profilesMergeTips => 'ਸੁਝਾਅ: ਸਰੋਤ ਪ੍ਰੋਫਾਈਲਾਂ ਦਾ ਡਾਇਵਰਸ਼ਨ ਰੱਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ';
 }
 
 // Path: NetCheckScreen
@@ -282,28 +282,28 @@ class _Translations$NetCheckScreen$pa implements Translations$NetCheckScreen$en 
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'नेटवर्क चेक';
-	@override String get warn => 'नोट: नेटवर्क वातावरण और विचलन नियमों के प्रभाव के कारण, परीक्षण के परिणाम वास्तविक परिणामों के पूरी तरह से बराबर नहीं हैं।';
-	@override String get invalidDomain => 'अमान्य डोमेन नाम';
-	@override String get connectivity => 'नेटवर्क कनेक्टिविटी';
-	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Ipv4 कनेक्शन परीक्षण [${p}] सभी विफल रहे';
-	@override String get connectivityTestIpv4Ok => 'Ipv4 कनेक्शन सफल रहा';
-	@override String connectivityTestIpv6AllFailed({required Object p}) => 'Ipv6 कनेक्शन परीक्षण [${p}] सभी विफल रहे, आपका नेटवर्क ipv6 का समर्थन नहीं कर सकता है';
-	@override String get connectivityTestIpv6Ok => 'Ipv6 कनेक्शन सफल रहा';
-	@override String get connectivityTestOk => 'नेटवर्क इंटरनेट से जुड़ा है';
-	@override String get connectivityTestFailed => 'नेटवर्क अभी तक इंटरनेट से नहीं जुड़ा है';
-	@override String get remoteRulesetsDownloadOk => 'सभी सफलतापूर्वक डाउनलोड किए गए';
-	@override String get remoteRulesetsDownloadNotOk => 'डाउनलोड हो रहा है या डाउनलोड विफल रहा';
-	@override String get outbound => 'प्रॉक्सी सर्वर';
-	@override String outboundOk({required Object p}) => '[${p}] कनेक्शन सफल रहा';
-	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]';
-	@override String get dnsServer => 'DNS सर्वर';
-	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]';
-	@override String get host => 'HTTP कनेक्शन';
-	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]';
-	@override String get hostConnectionOk => 'कनेक्शन सफल रहा';
-	@override String hostConnectionFailed({required Object p}) => 'कनेक्शन विफल रहा:[${p}]';
+	@override String get title => 'ਨੈੱਟਵਰਕ ਜਾਂਚ';
+	@override String get warn => 'ਨੋਟ: ਨੈੱਟਵਰਕ ਵਾਤਾਵਰਣ ਅਤੇ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦੇ ਪ੍ਰਭਾਵ ਕਾਰਨ, ਜਾਂਚ ਦੇ ਨਤੀਜੇ ਅਸਲ ਨਤੀਜਿਆਂ ਦੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬਰਾਬਰ ਨਹੀਂ ਹੁੰਦੇ.';
+	@override String get invalidDomain => 'ਅਵੈਧ ਡੋਮੇਨ ਨਾਮ';
+	@override String get connectivity => 'ਨੈੱਟਵਰਕ ਕਨੈਕਟੀਵਿਟੀ';
+	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Ipv4 ਕਨੈਕਸ਼ਨ ਜਾਂਚ [${p}] ਸਾਰੇ ਅਸਫਲ ਰਹੇ';
+	@override String get connectivityTestIpv4Ok => 'Ipv4 ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ';
+	@override String connectivityTestIpv6AllFailed({required Object p}) => 'Ipv6 ਕਨੈਕਸ਼ਨ ਜਾਂਚ [${p}] ਸਾਰੇ ਅਸਫਲ ਰਹੇ, ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਹਾਡਾ ਨੈੱਟਵਰਕ ipv6 ਦਾ ਸਮਰਥਨ ਨਾ ਕਰਦਾ ਹੋਵੇ';
+	@override String get connectivityTestIpv6Ok => 'Ipv6 ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ';
+	@override String get connectivityTestOk => 'ਨੈੱਟਵਰਕ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ';
+	@override String get connectivityTestFailed => 'ਨੈੱਟਵਰਕ ਅਜੇ ਇੰਟਰਨੈੱਟ ਨਾਲ ਨਹੀਂ ਜੁੜਿਆ ਹੋਇਆ ਹੈ';
+	@override String get remoteRulesetsDownloadOk => 'ਸਾਰੇ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਏ';
+	@override String get remoteRulesetsDownloadNotOk => 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ ਜਾਂ ਡਾਊਨਲੋਡ ਅਸਫਲ ਰਿਹਾ';
+	@override String get outbound => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ';
+	@override String outboundOk({required Object p}) => '[${p}] ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ';
+	@override String outboundFailed({required Object p1, required Object p2}) => '[${p1}] ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਰਿਹਾ\nਗਲਤੀ:[${p2}]';
+	@override String get dnsServer => 'DNS ਸਰਵਰ';
+	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS ਪੁੱਛਗਿੱਛ ਸਫਲ ਰਹੀ\nDNS ਨਿਯਮ:[${p2}]\nਲੇਟੈਂਸੀ:[${p3} ms]\nਪਤਾ:[${p4}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS ਪੁੱਛਗਿੱਛ ਅਸਫਲ ਰਹੀ\nDNS ਨਿਯਮ:[${p2}]\nਗਲਤੀ:[${p3}]';
+	@override String get host => 'HTTP ਕਨੈਕਸ਼ਨ';
+	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nਡਾਇਵਰਸ਼ਨ ਨਿਯਮ:[${p2}]\nਪ੍ਰੌਕਸੀ ਸਰਵਰ:[${p3}]';
+	@override String get hostConnectionOk => 'ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ';
+	@override String hostConnectionFailed({required Object p}) => 'ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਰਿਹਾ:[${p}]';
 }
 
 // Path: NetConnectionsFilterScreen
@@ -313,10 +313,10 @@ class _Translations$NetConnectionsFilterScreen$pa implements Translations$NetCon
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get hostIp => 'डोमेन/IP';
-	@override String get app => 'ऐप';
-	@override String get rule => 'नियम';
-	@override String get chain => 'आउटबाउंड';
+	@override String get hostIp => 'ਡੋਮੇਨ/IP';
+	@override String get app => 'ਐਪ';
+	@override String get rule => 'ਨਿਯਮ';
+	@override String get chain => 'ਆਊਟਬਾਊਂਡ';
 }
 
 // Path: NetConnectionsScreen
@@ -326,8 +326,8 @@ class _Translations$NetConnectionsScreen$pa implements Translations$NetConnectio
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get copyAsCSV => 'CSV प्रारूप में कॉपी किया गया';
-	@override String get selectType => 'विचलन प्रकार चुनें';
+	@override String get copyAsCSV => 'CSV ਫਾਰਮੈਟ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ ਗਿਆ';
+	@override String get selectType => 'ਡਾਇਵਰਸ਼ਨ ਕਿਸਮ ਚੁਣੋ';
 	@override String get loopbackWarning => 'ਨੈੱਟਵਰਕ ਵਿੱਚ ਲੂਪਬੈਕ ਹੋ ਸਕਦਾ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਨੈੱਟਵਰਕ ਐਡਾਪਟਰ ਸੈਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ';
 }
 
@@ -338,9 +338,9 @@ class _Translations$PerAppAndroidScreen$pa implements Translations$PerAppAndroid
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'प्रति-ऐप प्रॉक्सी';
-	@override String get whiteListMode => 'श्वेतसूची मोड';
-	@override String get whiteListModeTip => 'जब सक्षम किया जाता है: केवल चिह्नित ऐप ही प्रॉक्सी होते हैं; जब सक्षम नहीं किया जाता है: केवल अचिह्नित ऐप ही प्रॉक्सी होते हैं';
+	@override String get title => 'ਪ੍ਰਤੀ-ਐਪ ਪ੍ਰੌਕਸੀ';
+	@override String get whiteListMode => 'ਵ੍ਹਾਈਟਲਿਸਟ ਮੋਡ';
+	@override String get whiteListModeTip => 'ਜਦੋਂ ਸਮਰੱਥ ਹੋਵੇ: ਸਿਰਫ਼ ਚੁਣੀਆਂ ਗਈਆਂ ਐਪਾਂ ਹੀ ਪ੍ਰੌਕਸੀ ਹੁੰਦੀਆਂ ਹਨ; ਜਦੋਂ ਸਮਰੱਥ ਨਾ ਹੋਵੇ: ਸਿਰਫ਼ ਅਣਚੁਣੀਆਂ ਐਪਾਂ ਹੀ ਪ੍ਰੌਕਸੀ ਹੁੰਦੀਆਂ ਹਨ';
 }
 
 // Path: RegionSettingsScreen
@@ -350,8 +350,8 @@ class _Translations$RegionSettingsScreen$pa implements Translations$RegionSettin
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'देश या क्षेत्र';
-	@override String get Regions => 'टिप: कृपया अपना वर्तमान देश या क्षेत्र सही ढंग से सेट करें, अन्यथा यह नेटवर्क विचलन समस्याओं का कारण बन सकता है';
+	@override String get title => 'ਦੇਸ਼ ਜਾਂ ਖੇਤਰ';
+	@override String get Regions => 'ਸੁਝਾਅ: ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਮੌਜੂਦਾ ਦੇਸ਼ ਜਾਂ ਖੇਤਰ ਸਹੀ ਢੰਗ ਨਾਲ ਸੈੱਟ ਕਰੋ, ਨਹੀਂ ਤਾਂ ਇਹ ਨੈੱਟਵਰਕ ਡਾਇਵਰਸ਼ਨ ਸਮੱਸਿਆਵਾਂ ਦਾ ਕਾਰਨ ਬਣ ਸਕਦਾ ਹੈ';
 }
 
 // Path: ServerSelectScreen
@@ -361,14 +361,14 @@ class _Translations$ServerSelectScreen$pa implements Translations$ServerSelectSc
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'सर्वर चुनें';
-	@override String get autoSelectServer => 'स्वचालित रूप से सबसे कम विलंबता वाला सर्वर चुनें';
-	@override String get recentUse => 'हाल ही में उपयोग किया गया';
-	@override String get myFav => 'मेरे पसंदीदा';
-	@override String selectLocal({required Object p}) => 'चुना गया सर्वर एक स्थानीय पता है और ठीक से काम नहीं कर सकता है:${p}';
-	@override String get selectRequireEnableIPv6 => 'चुना गया सर्वर एक IPv6 पता है और इसके लिए [IPv6 सक्षम करें] की आवश्यकता है';
-	@override String get selectDisabled => 'यह सर्वर अक्षम कर दिया गया है';
-	@override String get error404 => 'विलंबता पहचान में एक त्रुटि हुई, कृपया जांचें कि क्या उसी सामग्री के साथ कोई कॉन्फ़िगरेशन मौजूद है';
+	@override String get title => 'ਸਰਵਰ ਚੁਣੋ';
+	@override String get autoSelectServer => 'ਸਭ ਤੋਂ ਘੱਟ ਲੇਟੈਂਸੀ ਵਾਲਾ ਸਰਵਰ ਆਪਣੇ ਆਪ ਚੁਣੋ';
+	@override String get recentUse => 'ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ ਗਏ';
+	@override String get myFav => 'ਮੇਰੇ ਪਸੰਦੀਦਾ';
+	@override String selectLocal({required Object p}) => 'ਚੁਣਿਆ ਗਿਆ ਸਰਵਰ ਇੱਕ ਸਥਾਨਕ ਪਤਾ ਹੈ ਅਤੇ ਸ਼ਾਇਦ ਸਹੀ ਢੰਗ ਨਾਲ ਕੰਮ ਨਾ ਕਰੇ:${p}';
+	@override String get selectRequireEnableIPv6 => 'ਚੁਣਿਆ ਗਿਆ ਸਰਵਰ ਇੱਕ IPv6 ਪਤਾ ਹੈ ਅਤੇ ਇਸ ਲਈ [IPv6 ਸਮਰੱਥ ਕਰੋ] ਦੀ ਲੋੜ ਹੈ';
+	@override String get selectDisabled => 'ਇਹ ਸਰਵਰ ਅਸਮਰੱਥ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ';
+	@override String get error404 => 'ਲੇਟੈਂਸੀ ਪਛਾਣ ਵਿੱਚ ਗਲਤੀ ਆਈ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਕਰੋ ਕਿ ਕੀ ਉਸੇ ਸਮੱਗਰੀ ਵਾਲੀ ਕੋਈ ਸੰਰਚਨਾ ਮੌਜੂਦ ਹੈ';
 }
 
 // Path: SettingsScreen
@@ -378,157 +378,157 @@ class _Translations$SettingsScreen$pa implements Translations$SettingsScreen$en 
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get getTranffic => 'ट्रैफ़िक प्राप्त करें';
-	@override String get tutorial => 'ट्यूटोरियल';
-	@override String get commonlyUsedRulesets => 'आमतौर पर उपयोग किए जाने वाले नियम सेट';
-	@override String get htmlBoard => 'ऑनलाइन पैनल';
-	@override String get dnsLeakDetection => 'DNS लीक पहचान';
-	@override String get proxyLeakDetection => 'प्रॉक्सी लीक पहचान';
-	@override String get speedTest => 'गति परीक्षण';
-	@override String get rulesetDirectDownlad => 'नियम सेट डायरेक्ट डाउनलोड';
-	@override String get hideUnusedDiversionGroup => 'अप्रयुक्त विचलन नियमों को छिपाएं';
-	@override String get disableISPDiversionGroup => '[${_root.meta.isp}] के [${_root.meta.diversionRules}] को अक्षम करें';
-	@override String get portSettingRule => 'नियम-आधारित';
-	@override String get portSettingDirectAll => 'सभी सीधे';
-	@override String get portSettingProxyAll => 'सभी प्रॉक्सी';
-	@override String get portSettingControl => 'नियंत्रण और सिंक';
-	@override String get portSettingCluster => 'क्लस्टर सेवा';
-	@override String get modifyPort => 'पोर्ट बदलें';
-	@override String get modifyPortOccupied => 'पोर्ट व्यस्त है, कृपया दूसरे पोर्ट का उपयोग करें';
-	@override String get ipStrategyTips => 'सक्षम करने से पहले, कृपया पुष्टि करें कि आपका नेटवर्क IPv6 का समर्थन करता है, अन्यथा कुछ ट्रैफ़िक सामान्य रूप से सुलभ नहीं होगा।';
-	@override String get tunAppendHttpProxy => 'VPN में HTTP प्रॉक्सी जोड़ें';
-	@override String get tunAppendHttpProxyTips => 'कुछ ऐप वर्चुअल NIC डिवाइस को बायपास करेंगे और सीधे HTTP प्रॉक्सी से कनेक्ट होंगे';
+	@override String get getTranffic => 'ਟ੍ਰੈਫਿਕ ਪ੍ਰਾਪਤ ਕਰੋ';
+	@override String get tutorial => 'ਟਿਊਟੋਰਿਅਲ';
+	@override String get commonlyUsedRulesets => 'ਆਮ ਤੌਰ \'ਤੇ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਨਿਯਮ ਸੈੱਟ';
+	@override String get htmlBoard => 'ਆਨਲਾਈਨ ਪੈਨਲ';
+	@override String get dnsLeakDetection => 'DNS ਲੀਕ ਪਛਾਣ';
+	@override String get proxyLeakDetection => 'ਪ੍ਰੌਕਸੀ ਲੀਕ ਪਛਾਣ';
+	@override String get speedTest => 'ਸਪੀਡ ਟੈਸਟ';
+	@override String get rulesetDirectDownlad => 'ਨਿਯਮ ਸੈੱਟ ਸਿੱਧਾ ਡਾਊਨਲੋਡ';
+	@override String get hideUnusedDiversionGroup => 'ਅਣਵਰਤੇ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਲੁਕਾਓ';
+	@override String get disableISPDiversionGroup => '[${_root.meta.isp}] ${_root.meta.diversionRules} ਅਸਮਰੱਥ ਕਰੋ';
+	@override String get portSettingRule => 'ਨਿਯਮ ਅਧਾਰਿਤ';
+	@override String get portSettingDirectAll => 'ਸਾਰੇ ਸਿੱਧੇ';
+	@override String get portSettingProxyAll => 'ਸਾਰੇ ਪ੍ਰੌਕਸੀ';
+	@override String get portSettingControl => 'ਨਿਯੰਤਰਣ ਅਤੇ ਸਿੰਕ';
+	@override String get portSettingCluster => 'ਕਲੱਸਟਰ ਸੇਵਾ';
+	@override String get modifyPort => 'ਪੋਰਟ ਬਦਲੋ';
+	@override String get modifyPortOccupied => 'ਪੋਰਟ ਵਿਅਸਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਪੋਰਟ ਵਰਤੋ';
+	@override String get ipStrategyTips => 'ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਨੈੱਟਵਰਕ IPv6 ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਨਹੀਂ ਤਾਂ ਕੁਝ ਟ੍ਰੈਫਿਕ ਆਮ ਵਾਂਗ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੋਵੇਗਾ.';
+	@override String get tunAppendHttpProxy => 'VPN ਵਿੱਚ HTTP ਪ੍ਰੌਕਸੀ ਸ਼ਾਮਲ ਕਰੋ';
+	@override String get tunAppendHttpProxyTips => 'ਕੁਝ ਐਪਾਂ ਵਰਚੁਅਲ NIC ਡਿਵਾਈਸ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨਗੀਆਂ ਅਤੇ ਸਿੱਧੇ HTTP ਪ੍ਰੌਕਸੀ ਨਾਲ ਕਨੈਕਟ ਹੋਣਗੀਆਂ';
 	@override String get tunAllowBypassHttpProxy => 'HTTP ਪ੍ਰੌਕਸੀ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
-	@override String get tunAllowBypassHttpProxyDomain => 'डोमेन जिन्हें HTTP प्रॉक्सी को बायपास करने की अनुमति है';
-	@override String get dnsEnableRule => 'DNS विचलन नियम सक्षम करें';
-	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] समाधान चैनल';
-	@override String get dnsEnableClientSubnet => '[${_root.meta.trafficDirect}] पर ECS सक्षम करें';
-	@override String get dnsTestDomain => 'परीक्षण डोमेन';
-	@override String get dnsTestDomainInvalid => 'अमान्य डोमेन';
-	@override String get dnsTypeOutbound => 'प्रॉक्सी सर्वर';
+	@override String get tunAllowBypassHttpProxyDomain => 'ਡੋਮੇਨ ਜਿਨ੍ਹਾਂ ਨੂੰ HTTP ਪ੍ਰੌਕਸੀ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਹੈ';
+	@override String get dnsEnableRule => 'DNS ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਸਮਰੱਥ ਕਰੋ';
+	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] ਰੈਜ਼ੋਲੂਸ਼ਨ ਚੈਨਲ';
+	@override String get dnsEnableClientSubnet => '[${_root.meta.trafficDirect}] ECS ਸਮਰੱਥ ਕਰੋ';
+	@override String get dnsTestDomain => 'ਜਾਂਚ ਡੋਮੇਨ';
+	@override String get dnsTestDomainInvalid => 'ਅਵੈਧ ਡੋਮੇਨ';
+	@override String get dnsTypeOutbound => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ';
 	@override String get dnsTypeDirect => _root.meta.trafficDirect;
 	@override String get dnsTypeProxy => _root.meta.trafficProxy;
-	@override String get dnsTypeResolver => 'DNS सर्वर';
-	@override String get dnsEnableRuleTips => 'सक्षम करने के बाद, डोमेन नाम विचलन नियमों के अनुसार समाधान के लिए संबंधित DNS सर्वर का चयन करेगा';
-	@override String get dnsEnableFakeIpTips => 'FakeIP सक्षम करने के बाद, यदि आप VPN डिस्कनेक्ट करते हैं, तो आपके ऐप को पुनरारंभ करने की आवश्यकता हो सकती है; इस सुविधा के लिए [TUN मोड] सक्षम होना आवश्यक है';
-	@override String get dnsTypeOutboundTips => '[${_root.SettingsScreen.dnsTypeOutbound}] के लिए डोमेन नाम समाधान';
-	@override String get dnsTypeDirectTips => '[${_root.meta.trafficDirect}] के लिए डोमेन नाम समाधान';
-	@override String get dnsTypeProxyTips => '[${_root.meta.trafficProxy}] के लिए डोमेन नाम समाधान';
-	@override String get dnsTypeResolverTips => '[${_root.SettingsScreen.dnsTypeResolver}] के लिए डोमेन नाम समाधान';
-	@override String get dnsAutoSetServer => 'स्वचालित रूप से सर्वर सेट करें';
-	@override String get dnsResetServer => 'सर्वर रीसेट करें';
-	@override String get dnsEnableStaticIPForResolver => 'स्थिर IP समाधान को प्राथमिकता दें';
-	@override String get dnsEnableStaticIPForResolverTips => 'समाधान के दौरान DNS सर्वर को स्वयं को प्रदूषित होने से प्रभावी ढंग से रोकें';
-	@override String get inboundDomainResolve => 'आने वाले डोमेन नामों को हल करें';
-	@override String get privateDirect => 'निजी नेटवर्क सीधा कनेक्शन';
-	@override String inboundDomainResolveTips({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से टकराने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है';
-	@override String get useRomoteRes => 'रिमोट संसाधनों का उपयोग करें';
-	@override String get autoAppendRegion => 'स्वचालित रूप से मूल नियम जोड़ें';
-	@override String get autoSelect => 'स्वचालित चयन';
+	@override String get dnsTypeResolver => 'DNS ਸਰਵਰ';
+	@override String get dnsEnableRuleTips => 'ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਡੋਮੇਨ ਨਾਮ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦੇ ਅਨੁਸਾਰ ਰੈਜ਼ੋਲੂਸ਼ਨ ਲਈ ਸੰਬੰਧਿਤ DNS ਸਰਵਰ ਦੀ ਚੋਣ ਕਰੇਗਾ';
+	@override String get dnsEnableFakeIpTips => 'FakeIP ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਜੇਕਰ ਤੁਸੀਂ VPN ਤੋਂ ਡਿਸਕਨੈਕਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੀ ਐਪ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ; ਇਸ ਵਿਸ਼ੇਸ਼ਤਾ ਲਈ [TUN ਮੋਡ] ਸਮਰੱਥ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ';
+	@override String get dnsTypeOutboundTips => '[${_root.SettingsScreen.dnsTypeOutbound}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ';
+	@override String get dnsTypeDirectTips => '[${_root.meta.trafficDirect}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ';
+	@override String get dnsTypeProxyTips => '[${_root.meta.trafficProxy}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ';
+	@override String get dnsTypeResolverTips => '[${_root.SettingsScreen.dnsTypeResolver}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ';
+	@override String get dnsAutoSetServer => 'ਆਟੋ ਸਰਵਰ ਸੈੱਟਅੱਪ';
+	@override String get dnsResetServer => 'ਸਰਵਰ ਰੀਸੈੱਟ ਕਰੋ';
+	@override String get dnsEnableStaticIPForResolver => 'ਸਥਿਰ IP ਰੈਜ਼ੋਲੂਸ਼ਨ ਨੂੰ ਤਰਜੀਹ ਦਿਓ';
+	@override String get dnsEnableStaticIPForResolverTips => 'ਰੈਜ਼ੋਲੂਸ਼ਨ ਦੌਰਾਨ DNS ਸਰਵਰ ਨੂੰ ਖੁਦ ਪ੍ਰਦੂਸ਼ਿਤ ਹੋਣ ਤੋਂ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਰੋਕੋ';
+	@override String get inboundDomainResolve => 'ਆਉਣ ਵਾਲੇ ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰੋ';
+	@override String get privateDirect => 'ਨਿੱਜੀ ਨੈੱਟਵਰਕ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ';
+	@override String inboundDomainResolveTips({required Object p}) => 'ਕੁਝ ਡੋਮੇਨ ਨਾਮ ਜੋ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਨਾਲ ਸੰਰਚਿਤ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ IP-ਅਧਾਰਿਤ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਨਾਲ ਮੇਲ ਖਾਣ ਤੋਂ ਪਹਿਲਾਂ ਹੱਲ ਕਰਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ; ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ ਪ੍ਰੌਕਸੀ ਪੋਰਟ [${p}] \'ਤੇ ਆਉਣ ਵਾਲੀਆਂ ਬੇਨਤੀਆਂ ਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰਦੀ ਹੈ';
+	@override String get useRomoteRes => 'ਰਿਮੋਟ ਸਰੋਤ ਵਰਤੋ';
+	@override String get autoAppendRegion => 'ਮੂਲ ਨਿਯਮ ਆਪਣੇ ਆਪ ਜੋੜੋ';
+	@override String get autoSelect => 'ਆਟੋ ਚੋਣ';
 	@override String get tailscaleCreateConfirm => 'Tailscale ਸੰਰਚਨਾ ਬਣਾਈਏ?\n\nਬਣਾਈ ਗਈ Tailscale ਸੰਰਚਨਾ VPN ਕਨੈਕਸ਼ਨ ਵੇਲੇ ਰੂਟਿੰਗ ਨਿਯਮ ਆਪਣੇ-ਆਪ ਜੋੜ ਦੇਵੇਗੀ\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]';
-	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] प्रॉक्सी सर्वर को अनदेखा करें';
-	@override String get autoSelectServerInterval => 'विलंबता जांच के लिए अंतराल';
-	@override String get autoSelectSelectedHealthCheckInterval => 'वर्तमान सर्वर स्वास्थ्य जांच अंतराल';
-	@override String get autoSelectServerReTestIfNetworkUpdate => 'नेटवर्क बदलने पर विलंबता की फिर से जांच करें';
-	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'मैनुअल विलंबता जांच के बाद वर्तमान सर्वर को अपडेट करें';
-	@override String get autoSelectServerIntervalTips => 'समय अंतराल जितना छोटा होगा, सर्वर विलंबता डेटा उतना ही समय पर अपडेट होगा, जो अधिक संसाधनों पर कब्जा करेगा और अधिक बिजली की खपत करेगा';
-	@override String get autoSelectSelectedHealthCheckIntervalTips => 'यदि जांच विफल हो जाती है, तो सर्वर बदल दिया जाता है; यदि सर्वर बदलते समय कोई उपलब्ध सर्वर नहीं मिलता है, तो समूह फिर से विलंबता की जांच करेगा';
-	@override String get autoSelectServerFavFirst => '[मेरे पसंदीदा] का उपयोग करने को प्राथमिकता दें';
-	@override String get autoSelectServerFavFirstTips => 'यदि [मेरे पसंदीदा] सूची खाली नहीं है, तो [मेरे पसंदीदा] के सर्वर का उपयोग करें';
-	@override String get autoSelectServerFilter => 'अमान्य सर्वर फ़िल्टर करें';
-	@override String autoSelectServerFilterTips({required Object p}) => 'विफल होने वाली सर्वर विलंबता जांच को फ़िल्टर कर दिया जाएगा; यदि फ़िल्टर करने के बाद कोई सर्वर उपलब्ध नहीं है, तो इसके बजाय पहले [${p}] सर्वर का उपयोग किया जाएगा';
-	@override String get autoSelectServerLimitedNum => 'सर्वर की अधिकतम संख्या';
-	@override String get autoSelectServerLimitedNumTips => 'इस संख्या से अधिक होने वाले सर्वर फ़िल्टर कर दिए जाएंगे';
-	@override String get numInvalid => 'अमान्य संख्या';
-	@override String get hideInvalidServer => 'अमान्य सर्वर छिपाएं';
-	@override String get sortServer => 'सर्वर की छँटाई';
-	@override String get sortServerTips => 'विलंबता के अनुसार कम से उच्च तक छँटाई करें';
-	@override String get selectServerHideRecommand => '[अनुशंसित] छिपाएं';
-	@override String get selectServerHideRecent => '[हाल ही में उपयोग किया गया] छिपाएं';
-	@override String get selectServerHideFav => '[मेरे पसंदीदा] छिपाएं';
-	@override String get homeScreen => 'होम स्क्रीन';
-	@override String get theme => 'थीम';
-	@override String get widgetsAlpha => 'विजेट्स अल्फा';
-	@override String get widgetsEmpty => 'कोई विजेट उपलब्ध नहीं है';
-	@override String get backgroundImage => 'पृष्ठभूमि छवि';
-	@override String get myLink => 'शॉर्टकट लिंक';
-	@override String get autoConnectAfterLaunch => 'लॉन्च के बाद स्वचालित कनेक्शन';
-	@override String get autoConnectAtBoot => 'सिस्टम बूट के बाद स्वचालित कनेक्शन';
+	@override String get autoSelectServerIgnorePerProxyServer => '[Front/Chain] ਪ੍ਰੌਕਸੀ ਸਰਵਰਾਂ ਨੂੰ ਅਣਡਿੱਠ ਕਰੋ';
+	@override String get autoSelectServerInterval => 'ਲੇਟੈਂਸੀ ਜਾਂਚ ਅੰਤਰਾਲ';
+	@override String get autoSelectSelectedHealthCheckInterval => 'ਮੌਜੂਦਾ ਸਰਵਰ ਸਿਹਤ ਜਾਂਚ ਅੰਤਰਾਲ';
+	@override String get autoSelectServerReTestIfNetworkUpdate => 'ਨੈੱਟਵਰਕ ਬਦਲਣ \'ਤੇ ਲੇਟੈਂਸੀ ਦੀ ਦੁਬਾਰਾ ਜਾਂਚ ਕਰੋ';
+	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'ਮੈਨੂਅਲ ਲੇਟੈਂਸੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਮੌਜੂਦਾ ਸਰਵਰ ਅੱਪਡੇਟ ਕਰੋ';
+	@override String get autoSelectServerIntervalTips => 'ਸਮੇਂ ਦਾ ਅੰਤਰਾਲ ਜਿੰਨਾ ਛੋਟਾ ਹੋਵੇਗਾ, ਸਰਵਰ ਲੇਟੈਂਸੀ ਡੇਟਾ ਓਨਾ ਹੀ ਸਮੇਂ ਸਿਰ ਅੱਪਡੇਟ ਹੋਵੇਗਾ, ਜੋ ਵਧੇਰੇ ਸਰੋਤ ਵਰਤੇਗਾ ਅਤੇ ਵਧੇਰੇ ਬੈਟਰੀ ਖਪਤ ਕਰੇਗਾ';
+	@override String get autoSelectSelectedHealthCheckIntervalTips => 'ਜੇਕਰ ਜਾਂਚ ਅਸਫਲ ਹੋ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਸਰਵਰ ਬਦਲ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ; ਜੇਕਰ ਸਰਵਰ ਬਦਲਦੇ ਸਮੇਂ ਕੋਈ ਉਪਲਬਧ ਸਰਵਰ ਨਹੀਂ ਮਿਲਦਾ, ਤਾਂ ਸਮੂਹ ਦੁਬਾਰਾ ਲੇਟੈਂਸੀ ਦੀ ਜਾਂਚ ਕਰੇਗਾ';
+	@override String get autoSelectServerFavFirst => '[ਮੇਰੇ ਪਸੰਦੀਦਾ] ਨੂੰ ਤਰਜੀਹ ਦਿਓ';
+	@override String get autoSelectServerFavFirstTips => 'ਜੇਕਰ [ਮੇਰੇ ਪਸੰਦੀਦਾ] ਸੂਚੀ ਖਾਲੀ ਨਹੀਂ ਹੈ, ਤਾਂ [ਮੇਰੇ ਪਸੰਦੀਦਾ] ਵਿੱਚ ਮੌਜੂਦ ਸਰਵਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ';
+	@override String get autoSelectServerFilter => 'ਅਵੈਧ ਸਰਵਰ ਫਿਲਟਰ ਕਰੋ';
+	@override String autoSelectServerFilterTips({required Object p}) => 'ਅਸਫਲ ਹੋਣ ਵਾਲੀਆਂ ਸਰਵਰ ਲੇਟੈਂਸੀ ਜਾਂਚਾਂ ਨੂੰ ਫਿਲਟਰ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ; ਜੇਕਰ ਫਿਲਟਰ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਸ ਦੀ ਬਜਾਏ ਪਹਿਲੇ [${p}] ਸਰਵਰ ਵਰਤੇ ਜਾਣਗੇ';
+	@override String get autoSelectServerLimitedNum => 'ਸਰਵਰਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਗਿਣਤੀ';
+	@override String get autoSelectServerLimitedNumTips => 'ਇਸ ਗਿਣਤੀ ਤੋਂ ਵੱਧ ਸਰਵਰਾਂ ਨੂੰ ਫਿਲਟਰ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ';
+	@override String get numInvalid => 'ਅਵੈਧ ਗਿਣਤੀ';
+	@override String get hideInvalidServer => 'ਅਵੈਧ ਸਰਵਰ ਲੁਕਾਓ';
+	@override String get sortServer => 'ਸਰਵਰਾਂ ਦੀ ਛਾਂਟੀ';
+	@override String get sortServerTips => 'ਲੇਟੈਂਸੀ ਦੇ ਅਨੁਸਾਰ ਘੱਟ ਤੋਂ ਵੱਧ ਤੱਕ ਛਾਂਟੀ ਕਰੋ';
+	@override String get selectServerHideRecommand => '[ਸਿਫ਼ਾਰਸ਼ ਕੀਤੇ] ਲੁਕਾਓ';
+	@override String get selectServerHideRecent => '[ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ ਗਏ] ਲੁਕਾਓ';
+	@override String get selectServerHideFav => '[ਮੇਰੇ ਪਸੰਦੀਦਾ] ਲੁਕਾਓ';
+	@override String get homeScreen => 'ਹੋਮ ਸਕ੍ਰੀਨ';
+	@override String get theme => 'ਥੀਮ';
+	@override String get widgetsAlpha => 'ਵਿਜੇਟਸ ਪਾਰਦਰਸ਼ਤਾ';
+	@override String get widgetsEmpty => 'ਕੋਈ ਵਿਜੇਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ';
+	@override String get backgroundImage => 'ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ';
+	@override String get myLink => 'ਸ਼ਾਰਟਕੱਟ ਲਿੰਕ';
+	@override String get autoConnectAfterLaunch => 'ਲੌਂਚ ਤੋਂ ਬਾਅਦ ਆਟੋ ਕਨੈਕਸ਼ਨ';
+	@override String get autoConnectAtBoot => 'ਸਿਸਟਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਟੋ ਕਨੈਕਸ਼ਨ';
 	@override String get automationWhitelist => 'ਆਟੋਮੇਸ਼ਨ ਵ੍ਹਾਈਟਲਿਸਟ';
-	@override String get autoConnectAtBootTips => 'ਸਿਸਟਮ ਸਮਰਥਨ ਲੋੜੀਂਦਾ ਹੈ; ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ [ਆਟੋ-ਸਟਾਰਟ] ਸਮਰੱਥ ਕਰਨ ਦੀ ਵੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ।';
-	@override String get hideAfterLaunch => 'लॉन्च के बाद विंडो छिपाएं';
-	@override String get autoSetSystemProxy => 'कनेक्ट होने पर सिस्टम प्रॉक्सी स्वचालित रूप से सेट करें';
+	@override String get autoConnectAtBootTips => 'ਸਿਸਟਮ ਸਮਰਥਨ ਲੋੜੀਂਦਾ ਹੈ; ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ [ਆਟੋ-ਸਟਾਰਟ] ਸਮਰੱਥ ਕਰਨ ਦੀ ਵੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ.';
+	@override String get hideAfterLaunch => 'ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵਿੰਡੋ ਲੁਕਾਓ';
+	@override String get autoSetSystemProxy => 'ਕਨੈਕਟ ਹੋਣ \'ਤੇ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਆਪਣੇ ਆਪ ਸੈੱਟ ਕਰੋ';
 	@override String get bypassSystemProxy => 'ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
-	@override String get bypassSystemProxyDomain => 'डोमेन नाम जिन्हें सिस्टम प्रॉक्सी को बायपास करने की अनुमति है';
-	@override String get disconnectWhenQuit => 'ऐप छोड़ने पर डिस्कनेक्ट करें';
-	@override String get autoAddToFirewall => 'स्वचालित रूप से फ़ायरवॉल नियम जोड़ें';
-	@override String get excludeFromRecent => '[हाल के कार्य] से छिपाएं';
-	@override String get wakeLock => 'वेक लॉक';
-	@override String get hideVpn => 'VPN आइकन छिपाएं';
-	@override String get hideVpnTips => 'IPv6 सक्षम करने से यह सुविधा विफल हो जाएगी';
-	@override String get allowBypass => 'ऐप्स को VPN बायपास करने की अनुमति दें';
+	@override String get bypassSystemProxyDomain => 'ਡੋਮੇਨ ਨਾਮ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਹੈ';
+	@override String get disconnectWhenQuit => 'ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਡਿਸਕਨੈਕਟ ਕਰੋ';
+	@override String get autoAddToFirewall => 'ਫਾਇਰਵਾਲ ਨਿਯਮ ਆਪਣੇ ਆਪ ਜੋੜੋ';
+	@override String get excludeFromRecent => '[ਹਾਲ ਹੀ ਦੇ ਕੰਮ] ਤੋਂ ਲੁਕਾਓ';
+	@override String get wakeLock => 'ਵੇਕ ਲੌਕ';
+	@override String get hideVpn => 'VPN ਆਈਕਨ ਲੁਕਾਓ';
+	@override String get hideVpnTips => 'IPv6 ਸਮਰੱਥ ਕਰਨ ਨਾਲ ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ ਅਸਫਲ ਹੋ ਜਾਵੇਗੀ';
+	@override String get allowBypass => 'ਐਪਾਂ ਨੂੰ VPN ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
 	@override String get overrideAndroidVPN => 'Android VPN ਨੂੰ ਓਵਰਰਾਈਡ ਕਰੋ';
-	@override String get importSuccess => 'आयात सफल रहा';
-	@override String get rewriteConfirm => 'यह फ़ाइल मौजूदा स्थानीय कॉन्फ़िगरेशन को ओवरराइट कर देगी। क्या आप जारी रखना चाहते हैं?';
-	@override String get mergePerapp => 'स्थानीय [${_root.PerAppAndroidScreen.title}] सूचियों को मर्ज करें';
-	@override String get networkShare => 'नेटवर्क शेयर';
-	@override String get chainProxy => 'ਚੇਨ ਪ੍ਰਾਕਸੀ';
-	@override String get frontProxy => 'Front/Chain प्रॉक्सी';
-	@override String frontProxyTips({required Object p}) => 'डेटा->Front/Chain प्रॉक्सी सर्वर [एकाधिक प्रॉक्सी सर्वर: ऊपर से नीचे]->प्रॉक्सी सर्वर [${p}]->लक्ष्य सर्वर';
-	@override String postProxyTips({required Object p}) => 'ਡਾਟਾ->ਪ੍ਰਾਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰਾਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰਾਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ';
-	@override String get allowOtherHostsConnect => 'दूसरों को कनेक्ट करने की अनुमति दें';
+	@override String get importSuccess => 'ਆਯਾਤ ਸਫਲ ਰਿਹਾ';
+	@override String get rewriteConfirm => 'ਇਹ ਫ਼ਾਈਲ ਮੌਜੂਦਾ ਸਥਾਨਕ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦੇਵੇਗੀ. ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
+	@override String get mergePerapp => 'ਸਥਾਨਕ [${_root.PerAppAndroidScreen.title}] ਸੂਚੀਆਂ ਨੂੰ ਮਰਜ ਕਰੋ';
+	@override String get networkShare => 'ਨੈੱਟਵਰਕ ਸ਼ੇਅਰਿੰਗ';
+	@override String get chainProxy => 'ਚੇਨ ਪ੍ਰੌਕਸੀ';
+	@override String get frontProxy => 'Front/Chain ਪ੍ਰੌਕਸੀ';
+	@override String frontProxyTips({required Object p}) => 'ਡੇਟਾ->Front/Chain ਪ੍ਰੌਕਸੀ ਸਰਵਰ [ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}]->ਟੀਚਾ ਸਰਵਰ';
+	@override String postProxyTips({required Object p}) => 'ਡੇਟਾ->ਪ੍ਰੌਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰੌਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ';
+	@override String get allowOtherHostsConnect => 'ਹੋਰਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
-	@override String get allowOtherHostsConnectWarn => 'सिस्टम सीमाओं के कारण, इसे सक्षम करने के बाद, इस डिवाइस पर वे एप्लिकेशन जो नेटवर्क एक्सेस के लिए http का उपयोग करते हैं, नेटवर्क से ठीक से कनेक्ट नहीं हो पाएंगे।';
+	@override String get allowOtherHostsConnectWarn => 'ਸਿਸਟਮ ਦੀਆਂ ਸੀਮਾਵਾਂ ਕਾਰਨ, ਇਸਨੂੰ ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਉਹ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜੋ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਲਈ http ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਸ਼ਾਇਦ ਨੈੱਟਵਰਕ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਕਨੈਕਟ ਨਾ ਹੋ ਸਕਣ.';
 	@override String get tunAutoRoute => 'Auto Route';
 	@override String get tunDefaultRoute => 'ਡਿਫਾਲਟ ਰੂਟ';
 	@override String get tunAutoRedirect => 'Auto Redirect';
 	@override String get tunStrictRoute => 'Strict Route';
-	@override String get tunStrictRouteTips => 'यदि शेयर चालू करने के बाद अन्य लोग इस डिवाइस तक नहीं पहुँच पा रहे हैं, तो कृपया इस स्विच को बंद करने का प्रयास करें';
-	@override String get tunRouteExclude => 'रूट बाहर करें';
-	@override String get tunRouteExcludeTips => 'बाहर किए गए पता क्षेत्रों का ट्रैफ़िक अब TUN में प्रवेश नहीं करेगा';
-	@override String get tunRouteExcludeMulticast => 'मल्टीकास्ट';
+	@override String get tunStrictRouteTips => 'ਜੇਕਰ ਸ਼ੇਅਰਿੰਗ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੋਰ ਲੋਕ ਇਸ ਡਿਵਾਈਸ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦੇ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਸਵਿੱਚ ਨੂੰ ਬੰਦ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String get tunRouteExclude => 'ਰੂਟ ਬਾਹਰ ਕੱਢੋ';
+	@override String get tunRouteExcludeTips => 'ਬਾਹਰ ਕੱਢੀਆਂ ਗਈਆਂ ਪਤਾ ਰੇਂਜਾਂ ਦਾ ਟ੍ਰੈਫ਼ਿਕ ਹੁਣ TUN ਵਿੱਚ ਦਾਖਲ ਨਹੀਂ ਹੋਵੇਗਾ';
+	@override String get tunRouteExcludeMulticast => 'ਮਲਟੀਕਾਸਟ';
 	@override String get tunRouteExcludeTUN => 'TUN';
-	@override String get loopbackAddress => 'लूपबैक पता';
-	@override String get enableCluster => 'Socks/Http प्रॉक्सी क्लस्टर सक्षम करें';
-	@override String get clusterAllowOtherHostsConnect => 'दूसरों को क्लस्टर से जुड़ने की अनुमति दें';
+	@override String get loopbackAddress => 'ਲੂਪਬੈਕ ਪਤਾ';
+	@override String get enableCluster => 'Socks/Http ਪ੍ਰੌਕਸੀ ਕਲੱਸਟਰ ਸਮਰੱਥ ਕਰੋ';
+	@override String get clusterAllowOtherHostsConnect => 'ਹੋਰਾਂ ਨੂੰ ਕਲੱਸਟਰ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
 	@override String clusterAllowOtherHostsConnectTips({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies';
-	@override String get clusterAuth => 'प्रॉक्सी क्लस्टर प्रमाणीकरण';
-	@override String get tunMode => 'TUN मोड';
-	@override String get tuni4Address => 'IP पता';
-	@override String get tunModeTips => 'TUN मोड सिस्टम के सभी ट्रैफ़िक को संभाल लेगा [इस मोड में, आप सिस्टम प्रॉक्सी को अक्षम छोड़ सकते हैं]';
+	@override String get clusterAuth => 'ਪ੍ਰੌਕਸੀ ਕਲੱਸਟਰ ਪ੍ਰਮਾਣਿਕਤਾ';
+	@override String get tunMode => 'TUN ਮੋਡ';
+	@override String get tuni4Address => 'IP ਪਤਾ';
+	@override String get tunModeTips => 'TUN ਮੋਡ ਸਿਸਟਮ ਦੇ ਸਾਰੇ ਟ੍ਰੈਫ਼ਿਕ ਨੂੰ ਸੰਭਾਲ ਲਵੇਗਾ [ਇਸ ਮੋਡ ਵਿੱਚ, ਤੁਸੀਂ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਨੂੰ ਅਸਮਰੱਥ ਛੱਡ ਸਕਦੇ ਹੋ]';
 	@override String get needRunAsAdmin => 'ਇਸ ਫੀਚਰ ਲਈ ਸਿਸਟਮ ਪ੍ਰਸ਼ਾਸਕ ਅਨੁਮਤੀ ਦੀ ਲੋੜ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਨੂੰ ਪ੍ਰਸ਼ਾਸਕ ਵਜੋਂ ਮੁੜ ਚਾਲੂ ਕਰੋ';
-	@override String get tunStack => 'स्टैक';
-	@override String get tunHijackTips => 'बंद करने के बाद, TUN से DNS अनुरोध सीधे संबंधित DNS सर्वर पर भेज दिए जाएंगे';
-	@override String get launchAtStartup => 'स्टार्टअप पर लॉन्च करें';
-	@override String get quitWhenSwitchSystemUser => 'सिस्टम उपयोगकर्ता बदलते समय ऐप छोड़ें';
-	@override String get handleScheme => 'सिस्टम स्कीम कॉल';
-	@override String get portableMode => 'पोर्टेबल मोड';
-	@override String get portableModeDisableTips => 'यदि आपको पोर्टेबल मोड छोड़ने की आवश्यकता है, तो कृपया [karing] से बाहर निकलें और [karing.exe] के समान निर्देशिका में [profiles] फ़ोल्डर को मैन्युअल रूप से हटा दें';
-	@override String get accessibility => 'सुगम्यता';
-	@override String get handleKaringScheme => 'karing:// कॉल को संभालें';
-	@override String get handleClashScheme => 'clash:// कॉल को संभालें';
-	@override String get handleSingboxScheme => 'sing-box:// कॉल को संभालें';
-	@override String get alwayOnVPN => 'हमेशा चालू कनेक्शन';
-	@override String get disconnectAfterSleep => 'सिस्टम स्लीप के बाद डिस्कनेक्ट करें';
-	@override String get removeSystemVPNConfig => 'सिस्टम VPN कॉन्फ़िगरेशन हटाएं';
-	@override String get timeConnectOrDisconnect => 'निर्धारित कनेक्ट/डिस्कनेक्ट';
-	@override String get timeConnectOrDisconnectTips => 'प्रभावी होने के लिए VPN का कनेक्ट होना आवश्यक है; चालू करने के बाद, [ऑटो स्लीप] अक्षम हो जाएगा';
-	@override String timeConnectAndDisconnectInterval({required Object p}) => 'कनेक्ट/डिस्कनेक्ट अंतराल ${p} मिनट से कम नहीं हो सकता';
-	@override String get disableFontScaler => 'फ़ॉन्ट स्केलिंग अक्षम करें (पुनरारंभ आवश्यक)';
-	@override String get autoOrientation => 'स्क्रीन के साथ घुमाएं';
-	@override String get restartTakesEffect => 'पुनरारंभ प्रभावी होता है';
-	@override String get reconnectTakesEffect => 'पुनः कनेक्शन प्रभावी होता है';
-	@override String get resetSettings => 'सेटिंग्स रीसेट करें';
-	@override String get cleanCache => 'कैश साफ़ करें';
-	@override String get cleanCacheDone => 'सफाई पूरी हुई';
+	@override String get tunStack => 'ਸਟੈਕ';
+	@override String get tunHijackTips => 'ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ, TUN ਤੋਂ DNS ਬੇਨਤੀਆਂ ਸਿੱਧੇ ਸੰਬੰਧਿਤ DNS ਸਰਵਰ \'ਤੇ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ';
+	@override String get launchAtStartup => 'ਸਟਾਰਟਅੱਪ \'ਤੇ ਲਾਂਚ ਕਰੋ';
+	@override String get quitWhenSwitchSystemUser => 'ਸਿਸਟਮ ਉਪਭੋਗਤਾ ਬਦਲਣ \'ਤੇ ਐਪ ਬੰਦ ਕਰੋ';
+	@override String get handleScheme => 'ਸਿਸਟਮ ਸਕੀਮ ਕਾਲ';
+	@override String get portableMode => 'ਪੋਰਟੇਬਲ ਮੋਡ';
+	@override String get portableModeDisableTips => 'ਜੇਕਰ ਤੁਹਾਨੂੰ ਪੋਰਟੇਬਲ ਮੋਡ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ [karing] ਬੰਦ ਕਰੋ ਅਤੇ [karing.exe] ਵਾਲੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚੋਂ [profiles] ਫੋਲਡਰ ਨੂੰ ਹੱਥੀਂ ਮਿਟਾ ਦਿਓ';
+	@override String get accessibility => 'ਪਹੁੰਚਯੋਗਤਾ';
+	@override String get handleKaringScheme => 'karing:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ';
+	@override String get handleClashScheme => 'clash:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ';
+	@override String get handleSingboxScheme => 'sing-box:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ';
+	@override String get alwayOnVPN => 'ਹਮੇਸ਼ਾ-ਚਾਲੂ ਕਨੈਕਸ਼ਨ';
+	@override String get disconnectAfterSleep => 'ਸਿਸਟਮ ਸਲੀਪ ਤੋਂ ਬਾਅਦ ਡਿਸਕਨੈਕਟ ਕਰੋ';
+	@override String get removeSystemVPNConfig => 'ਸਿਸਟਮ VPN ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾਓ';
+	@override String get timeConnectOrDisconnect => 'ਨਿਰਧਾਰਤ ਕਨੈਕਟ/ਡਿਸਕਨੈਕਟ';
+	@override String get timeConnectOrDisconnectTips => 'ਪ੍ਰਭਾਵੀ ਹੋਣ ਲਈ VPN ਦਾ ਕਨੈਕਟ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ; ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ, [ਆਟੋਮੈਟਿਕ ਸਲੀਪ] ਅਸਮਰੱਥ ਹੋ ਜਾਵੇਗਾ';
+	@override String timeConnectAndDisconnectInterval({required Object p}) => 'ਕਨੈਕਸ਼ਨ/ਡਿਸਕਨੈਕਸ਼ਨ ਅੰਤਰਾਲ ${p} ਮਿੰਟ ਤੋਂ ਘੱਟ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String get disableFontScaler => 'ਫ਼ੌਂਟ ਸਕੇਲਿੰਗ ਅਸਮਰੱਥ ਕਰੋ (ਮੁੜ-ਚਾਲੂ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੋਵੇਗਾ)';
+	@override String get autoOrientation => 'ਸਕ੍ਰੀਨ ਦੇ ਨਾਲ ਘੁੰਮਾਓ';
+	@override String get restartTakesEffect => 'ਮੁੜ-ਚਾਲੂ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ';
+	@override String get reconnectTakesEffect => 'ਮੁੜ-ਕਨੈਕਟ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ';
+	@override String get resetSettings => 'ਸੈਟਿੰਗਾਂ ਰੀਸੈਟ ਕਰੋ';
+	@override String get cleanCache => 'ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ';
+	@override String get cleanCacheDone => 'ਸਫ਼ਾਈ ਪੂਰੀ ਹੋਈ';
 	@override String get appleTestFlight => 'Apple TestFlight';
 	@override String get appleAppStore => 'Apple AppStore';
-	@override String hasNewVersion({required Object p}) => 'संस्करण ${p} अपडेट करें';
-	@override String get follow => 'हमें फॉलो करें';
-	@override String get contactUs => 'हमसे संपर्क करें';
-	@override String get supportUs => 'हमारा समर्थन करें';
-	@override String get rateInApp => 'हमें रेट करें';
-	@override String get rateInAppStore => 'AppStore पर हमें रेट करें';
+	@override String hasNewVersion({required Object p}) => 'ਸੰਸਕਰਣ ${p} ਅੱਪਡੇਟ ਕਰੋ';
+	@override String get follow => 'ਸਾਨੂੰ ਫਾਲੋ ਕਰੋ';
+	@override String get contactUs => 'ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ';
+	@override String get supportUs => 'ਸਾਡਾ ਸਮਰਥਨ ਕਰੋ';
+	@override String get rateInApp => 'ਸਾਨੂੰ ਰੇਟ ਕਰੋ';
+	@override String get rateInAppStore => 'AppStore \'ਤੇ ਸਾਨੂੰ ਰੇਟ ਕਰੋ';
 }
 
 // Path: UserAgreementScreen
@@ -538,8 +538,8 @@ class _Translations$UserAgreementScreen$pa implements Translations$UserAgreement
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get privacyFirst => 'आपकी गोपनीयता सबसे पहले आती है';
-	@override String get agreeAndContinue => 'स्वीकार करें और जारी रखें';
+	@override String get privacyFirst => 'ਤੁਹਾਡੀ ਗੋਪਨੀਯਤਾ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਹੈ';
+	@override String get agreeAndContinue => 'ਸਵੀਕਾਰ ਕਰੋ ਅਤੇ ਜਾਰੀ ਰੱਖੋ';
 }
 
 // Path: VersionUpdateScreen
@@ -549,9 +549,9 @@ class _Translations$VersionUpdateScreen$pa implements Translations$VersionUpdate
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String versionReady({required Object p}) => 'नया संस्करण [${p}] तैयार है';
-	@override String get update => 'अपडेट करने के लिए पुनरारंभ करें';
-	@override String get cancel => 'अभी नहीं';
+	@override String versionReady({required Object p}) => 'ਨਵਾਂ ਸੰਸਕਰਣ [${p}] ਤਿਆਰ ਹੈ';
+	@override String get update => 'ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਮੁੜ-ਚਾਲੂ ਕਰੋ';
+	@override String get cancel => 'ਹੁਣੇ ਨਹੀਂ';
 }
 
 // Path: loginScreen
@@ -578,8 +578,8 @@ class _Translations$CommonWidget$pa implements Translations$CommonWidget$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get diableAlwayOnVPN => 'यदि [हमेशा चालू VPN] चालू है, तो कृपया [हमेशा चालू VPN] बंद करें और फिर से कनेक्ट करने का प्रयास करें';
-	@override String get resetPort => 'कृपया पोर्ट को किसी अन्य उपलब्ध पोर्ट में बदलें या उस एप्लिकेशन को बंद करें जो पोर्ट पर कब्जा कर रहा है।';
+	@override String get diableAlwayOnVPN => 'ਜੇਕਰ [ਹਮੇਸ਼ਾ ਚਾਲੂ VPN] ਚਾਲੂ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ [ਹਮੇਸ਼ਾ ਚਾਲੂ VPN] ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String get resetPort => 'ਕਿਰਪਾ ਕਰਕੇ ਪੋਰਟ ਨੂੰ ਕਿਸੇ ਹੋਰ ਉਪਲਬਧ ਪੋਰਟ ਵਿੱਚ ਬਦਲੋ ਜਾਂ ਪੋਰਟ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਬੰਦ ਕਰੋ.';
 }
 
 // Path: main
@@ -599,265 +599,265 @@ class _Translations$meta$pa implements Translations$meta$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get enable => 'सक्षम करें';
-	@override String get disable => 'अक्षम करें';
-	@override String get bydefault => 'डिफ़ॉल्ट';
-	@override String get filter => 'फ़िल्टर';
-	@override String get filterMethod => 'फ़िल्टर विधि';
-	@override String get include => 'शामिल करें';
-	@override String get exclude => 'बहिष्कृत करें';
-	@override String get all => 'सभी';
-	@override String get prefer => 'वरीयता दें';
-	@override String get only => 'केवल';
-	@override String get open => 'खोलें';
-	@override String get close => 'बंद करें';
-	@override String get quit => 'बाहर निकलें';
-	@override String get add => 'जोड़ें';
-	@override String get addSuccess => 'सफलतापूर्वक जोड़ा गया';
-	@override String addFailed({required Object p}) => 'जोड़ने में विफल:${p}';
-	@override String get remove => 'हटाएं';
-	@override String get removeConfirm => 'क्या आप वाकई हटाना चाहते हैं?';
+	@override String get enable => 'ਸਮਰੱਥ ਕਰੋ';
+	@override String get disable => 'ਅਸਮਰੱਥ ਕਰੋ';
+	@override String get bydefault => 'ਡਿਫਾਲਟ';
+	@override String get filter => 'ਫ਼ਿਲਟਰ';
+	@override String get filterMethod => 'ਫ਼ਿਲਟਰ ਵਿਧੀ';
+	@override String get include => 'ਸ਼ਾਮਲ ਕਰੋ';
+	@override String get exclude => 'ਬਾਹਰ ਕੱਢੋ';
+	@override String get all => 'ਸਭ';
+	@override String get prefer => 'ਤਰਜੀਹ ਦਿਓ';
+	@override String get only => 'ਸਿਰਫ਼';
+	@override String get open => 'ਖੋਲ੍ਹੋ';
+	@override String get close => 'ਬੰਦ ਕਰੋ';
+	@override String get quit => 'ਬਾਹਰ ਨਿਕਲੋ';
+	@override String get add => 'ਜੋੜੋ';
+	@override String get addSuccess => 'ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ';
+	@override String addFailed({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ:${p}';
+	@override String get remove => 'ਹਟਾਓ';
+	@override String get removeConfirm => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
 	@override String get removed => 'ਮਿਟਾਇਆ ਗਿਆ';
 	@override String get support => 'ਸਹਾਇਤਾ';
-	@override String get edit => 'संपादित करें';
-	@override String get view => 'देखें';
-	@override String get more => 'अधिक';
-	@override String get tips => 'जानकारी';
+	@override String get edit => 'ਸੰਪਾਦਿਤ ਕਰੋ';
+	@override String get view => 'ਵੇਖੋ';
+	@override String get more => 'ਹੋਰ';
+	@override String get tips => 'ਜਾਣਕਾਰੀ';
 	@override String get selectAll => 'ਸਭ ਚੁਣੋ';
-	@override String get copy => 'कॉपी करें';
-	@override String get paste => 'पेस्ट करें';
-	@override String get cut => 'काटना';
-	@override String get save => 'सहेजें';
-	@override String get ok => 'ठीक है';
-	@override String get cancel => 'रद्द करें';
+	@override String get copy => 'ਕਾਪੀ ਕਰੋ';
+	@override String get paste => 'ਪੇਸਟ ਕਰੋ';
+	@override String get cut => 'ਕੱਟੋ';
+	@override String get save => 'ਸੰਭਾਲੋ';
+	@override String get ok => 'ਠੀਕ ਹੈ';
+	@override String get cancel => 'ਰੱਦ ਕਰੋ';
 	@override String get announce => 'ਘੋਸ਼ਣਾ';
-	@override String get feedback => 'प्रतिक्रिया';
-	@override String get feedbackContent => 'प्रतिक्रिया सामग्री';
-	@override String get feedbackContentHit => 'आवश्यक, 500 वर्णों तक';
-	@override String get feedbackContentCannotEmpty => 'प्रतिक्रिया सामग्री खाली नहीं हो सकती';
+	@override String get feedback => 'ਫ਼ੀਡਬੈਕ';
+	@override String get feedbackContent => 'ਫ਼ੀਡਬੈਕ ਸਮੱਗਰੀ';
+	@override String get feedbackContentHit => 'ਲੋੜੀਂਦਾ, 500 ਅੱਖਰਾਂ ਤੱਕ';
+	@override String get feedbackContentCannotEmpty => 'ਫ਼ੀਡਬੈਕ ਸਮੱਗਰੀ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ';
 	@override String get faq => 'FAQ';
-	@override String get htmlTools => 'HTML टूलसेट';
-	@override String get download => 'डाउनलोड';
-	@override String get upload => 'अपलोड';
-	@override String get downloadSpeed => 'डाउनलोड गति';
-	@override String get uploadSpeed => 'अपलोड गति';
-	@override String get loading => 'लोड हो रहा है...';
-	@override String get convert => 'कन्वर्ट करें';
-	@override String get check => 'जांचें';
-	@override String get detect => 'पहचानें';
-	@override String get cache => 'कैश';
+	@override String get htmlTools => 'HTML ਟੂਲਸੈੱਟ';
+	@override String get download => 'ਡਾਊਨਲੋਡ';
+	@override String get upload => 'ਅੱਪਲੋਡ';
+	@override String get downloadSpeed => 'ਡਾਊਨਲੋਡ ਗਤੀ';
+	@override String get uploadSpeed => 'ਅੱਪਲੋਡ ਗਤੀ';
+	@override String get loading => 'ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...';
+	@override String get convert => 'ਬਦਲੋ';
+	@override String get check => 'ਜਾਂਚੋ';
+	@override String get detect => 'ਪਤਾ ਲਗਾਓ';
+	@override String get cache => 'ਕੈਸ਼';
 	@override String get cacheLimit => 'ਕੈਸ਼ ਦੀ ਸੀਮਾ';
-	@override String get days => 'दिन';
-	@override String get hours => 'घंटे';
-	@override String get minutes => 'मिनट';
-	@override String get seconds => 'सेकंड';
-	@override String get milliseconds => 'मिलीसेकंड';
-	@override String get tolerance => 'सहिष्णुता';
-	@override String get dateTimePeriod => 'समय अवधि';
-	@override String get protocol => 'प्रोटोकॉल';
-	@override String get search => 'खोजें';
-	@override String get custom => 'कस्टम';
-	@override String get inbound => 'इनबाउंड';
-	@override String get outbound => 'आउटबाउंड';
-	@override String get destination => 'गंतव्य';
+	@override String get days => 'ਦਿਨ';
+	@override String get hours => 'ਘੰਟੇ';
+	@override String get minutes => 'ਮਿੰਟ';
+	@override String get seconds => 'ਸਕਿੰਟ';
+	@override String get milliseconds => 'ਮਿਲੀਸਕਿੰਟ';
+	@override String get tolerance => 'ਟੌਲਰੈਂਸ';
+	@override String get dateTimePeriod => 'ਸਮਾਂ ਅਵਧੀ';
+	@override String get protocol => 'ਪ੍ਰੋਟੋਕੋਲ';
+	@override String get search => 'ਖੋਜੋ';
+	@override String get custom => 'ਕਸਟਮ';
+	@override String get inbound => 'ਇਨਬਾਊਂਡ';
+	@override String get outbound => 'ਆਊਟਬਾਊਂਡ';
+	@override String get destination => 'ਮੰਜ਼ਿਲ';
 	@override String get outletIpByCurrentSelected => 'IP';
 	@override String get outletIpByDirect => 'IP:${_root.outboundRuleMode.direct}';
-	@override String get connect => 'कनेक्ट करें';
-	@override String get disconnect => 'डिस्कनेक्ट करें';
-	@override String get reconnect => 'पुनः कनेक्ट करें';
-	@override String get connected => 'कनेक्टेड';
-	@override String get disconnected => 'डिस्कनेक्टेड';
-	@override String get connecting => 'कनेक्ट हो रहा है';
-	@override String get connectTimeout => 'कनेक्शन टाइमआउट';
-	@override String get timeout => 'टाइमआउट';
-	@override String get timeoutDuration => 'टाइमआउट अवधि';
-	@override String get runDuration => 'रन अवधि';
-	@override String get latency => 'विलंबता';
-	@override String get latencyTest => 'विलंबता जांच';
-	@override String get language => 'भाषा';
-	@override String get next => 'अगला';
-	@override String get done => 'हो गया';
-	@override String get apply => 'लागू करें';
-	@override String get refresh => 'रीफ्रेश करें';
-	@override String get retry => 'पुनः प्रयास करें?';
-	@override String get update => 'अपडेट करें';
-	@override String get updateInterval => 'अपडेट अंतराल';
-	@override String get updateInterval5mTips => 'न्यूनतम: 5m';
-	@override String updateFailed({required Object p}) => 'अपडेट विफल रहा:${p}';
-	@override String get samplingUnit => 'नमूना समय इकाई';
-	@override String get queryResultCount => 'क्वेरी परिणामों की संख्या';
-	@override String queryLimit({required Object p}) => '${p} डेटा तक दिखाएं';
-	@override String get none => 'कोई नहीं';
-	@override String get start => 'प्रारंभ';
-	@override String get pause => 'विराम';
-	@override String get reset => 'रीसेट';
-	@override String get submit => 'जमा करें';
-	@override String get user => 'उपयोगकर्ता';
-	@override String get account => 'खाता';
-	@override String get password => 'पासवर्ड';
+	@override String get connect => 'ਕਨੈਕਟ ਕਰੋ';
+	@override String get disconnect => 'ਡਿਸਕਨੈਕਟ ਕਰੋ';
+	@override String get reconnect => 'ਮੁੜ-ਕਨੈਕਟ ਕਰੋ';
+	@override String get connected => 'ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ';
+	@override String get disconnected => 'ਡਿਸਕਨੈਕਟ ਕੀਤਾ ਗਿਆ';
+	@override String get connecting => 'ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ';
+	@override String get connectTimeout => 'ਕਨੈਕਟ ਟਾਈਮਆਊਟ';
+	@override String get timeout => 'ਟਾਈਮਆਊਟ';
+	@override String get timeoutDuration => 'ਟਾਈਮਆਊਟ ਅਵਧੀ';
+	@override String get runDuration => 'ਚੱਲਣ ਦੀ ਅਵਧੀ';
+	@override String get latency => 'ਲੇਟੈਂਸੀ';
+	@override String get latencyTest => 'ਲੇਟੈਂਸੀ ਜਾਂਚ';
+	@override String get language => 'ਭਾਸ਼ਾ';
+	@override String get next => 'ਅੱਗੇ';
+	@override String get done => 'ਹੋ ਗਿਆ';
+	@override String get apply => 'ਲਾਗੂ ਕਰੋ';
+	@override String get refresh => 'ਰੀਫ੍ਰੈਸ਼ ਕਰੋ';
+	@override String get retry => 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ?';
+	@override String get update => 'ਅੱਪਡੇਟ ਕਰੋ';
+	@override String get updateInterval => 'ਅੱਪਡੇਟ ਅੰਤਰਾਲ';
+	@override String get updateInterval5mTips => 'ਘੱਟੋ-ਘੱਟ: 5m';
+	@override String updateFailed({required Object p}) => 'ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ:${p}';
+	@override String get samplingUnit => 'ਸੈਂਪਲਿੰਗ ਸਮਾਂ ਇਕਾਈ';
+	@override String get queryResultCount => 'ਕੁਐਰੀ ਨਤੀਜਿਆਂ ਦੀ ਗਿਣਤੀ';
+	@override String queryLimit({required Object p}) => '${p} ਡੇਟਾ ਤੱਕ ਦਿਖਾਓ';
+	@override String get none => 'ਕੋਈ ਨਹੀਂ';
+	@override String get start => 'ਸ਼ੁਰੂ ਕਰੋ';
+	@override String get pause => 'ਰੋਕੋ';
+	@override String get reset => 'ਰੀਸੈਟ ਕਰੋ';
+	@override String get submit => 'ਜਮ੍ਹਾਂ ਕਰੋ';
+	@override String get user => 'ਉਪਭੋਗਤਾ';
+	@override String get account => 'ਖਾਤਾ';
+	@override String get password => 'ਪਾਸਵਰਡ';
 	@override String get decryptPasswordAES => 'AES ਡਿਕ੍ਰਿਪਸ਼ਨ ਪਾਸਵਰਡ';
 	@override String get decryptPasswordAGE => 'AGE ਡਿਕ੍ਰਿਪਸ਼ਨ ਪਾਸਵਰਡ';
 	@override String get preferOutboundDNS => 'ਨੋਡ ਡੋਮੇਨ ਨਾਂ ਹੱਲ ਕਰਨ ਲਈ ਕੌਂਫਿਗਰੇਸ਼ਨ ਵਿੱਚ ਦਿੱਤੇ DNS ਨੂੰ ਤਰਜੀਹ ਦਿਓ';
-	@override String get required => 'आवश्यक';
-	@override String get type => 'प्रकार';
-	@override String get path => 'पथ';
-	@override String get local => 'स्थानीय';
-	@override String get remote => 'रिमोट';
-	@override String get other => 'अन्य';
+	@override String get required => 'ਲੋੜੀਂਦਾ';
+	@override String get type => 'ਕਿਸਮ';
+	@override String get path => 'ਮਾਰਗ';
+	@override String get local => 'ਸਥਾਨਕ';
+	@override String get remote => 'ਰਿਮੋਟ';
+	@override String get other => 'ਹੋਰ';
 	@override String get dns => 'DNS';
 	@override String get url => 'URL';
-	@override String get urlInvalid => 'अमान्य URL';
-	@override String get urlCannotEmpty => 'लिंक खाली नहीं हो सकता';
-	@override String get urlTooLong => 'URL बहुत लंबा है (>8182)';
-	@override String get copyUrl => 'लिंक कॉपी करें';
-	@override String get openUrl => 'लिंक खोलें';
-	@override String get shareUrl => 'लिंक साझा करें';
-	@override String get speedTestUrl => 'गति परीक्षण URL';
+	@override String get urlInvalid => 'ਅਵੈਧ URL';
+	@override String get urlCannotEmpty => 'ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String get urlTooLong => 'URL ਬਹੁਤ ਲੰਮਾ ਹੈ (>8182)';
+	@override String get copyUrl => 'ਲਿੰਕ ਕਾਪੀ ਕਰੋ';
+	@override String get openUrl => 'ਲਿੰਕ ਖੋਲ੍ਹੋ';
+	@override String get shareUrl => 'ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ';
+	@override String get speedTestUrl => 'ਸਪੀਡ ਟੈਸਟ URL';
 	@override String get tls => 'TLS';
 	@override String get userAgent => 'UserAgent';
-	@override String get staticIP => 'स्थिर IP';
-	@override String get staticIPTips => 'आपको [TUN HijackDNS] या [${_root.SettingsScreen.inboundDomainResolve}] सक्षम करने की आवश्यकता है।';
+	@override String get staticIP => 'ਸਥਿਰ IP';
+	@override String get staticIPTips => 'ਤੁਹਾਨੂੰ [TUN HijackDNS] ਜਾਂ [${_root.SettingsScreen.inboundDomainResolve}] ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਦੀ ਲੋੜ ਹੈ.';
 	@override String get isp => _root.loginScreen.provider;
-	@override String get domainSuffix => 'डोमेन प्रत्यय';
-	@override String get domain => 'डोमेन';
-	@override String get domainKeyword => 'डोमेन कीवर्ड';
-	@override String get domainRegex => 'डोमेन Regex';
+	@override String get domainSuffix => 'ਡੋਮੇਨ ਪਿਛੇਤਰ';
+	@override String get domain => 'ਡੋਮੇਨ';
+	@override String get domainKeyword => 'ਡੋਮੇਨ ਕੀਵਰਡ';
+	@override String get domainRegex => 'ਡੋਮੇਨ Regex';
 	@override String get ip => 'IP';
-	@override String get port => 'पोर्ट';
-	@override String get portRange => 'पोर्ट रेंज';
-	@override String get appPackage => 'ऐप पैकेज ID';
-	@override String get processName => 'प्रक्रिया नाम';
-	@override String get processPath => 'प्रक्रिया पथ';
-	@override String get processDir => 'प्रक्रिया निर्देशिका';
-	@override String get systemProxy => 'सिस्टम प्रॉक्सी';
-	@override String get percentage => 'प्रतिशत';
-	@override String get statistics => 'सांख्यिकी';
-	@override String get statisticsAndAnalysis => 'सांख्यिकी और विश्लेषण';
-	@override String get statisticsDataDesensitize => 'डेटा विसंवेदीकरण';
-	@override String get statisticsDataDesensitizeTips => 'प्रक्रिया/पैकेज ID/लक्ष्य डोमेन नाम/लक्ष्य IP आदि को * से बदल दिया जाएगा और विसंवेदीकरण के बाद सहेजा जाएगा';
-	@override String get records => 'रिकॉर्ड';
-	@override String get requestRecords => 'अनुरोध रिकॉर्ड';
-	@override String get netInterfaces => 'नेटवर्क इंटरफेस';
-	@override String get netSpeed => 'गति';
-	@override String get memoryTrendChart => 'मेमोरी ट्रेंड चार्ट';
-	@override String get goroutinesTrendChart => 'GoRoutines ट्रेंड चार्ट';
-	@override String get trafficTrendChart => 'ट्रैफ़िक ट्रेंड चार्ट';
-	@override String get trafficDistributionChart => 'ट्रैफ़िक वितरण चार्ट';
-	@override String get connectionChart => 'कनेक्शन ट्रेंड चार्ट';
-	@override String get memoryChart => 'मेमोरी ट्रेंड चार्ट';
-	@override String get trafficStatistics => 'ट्रैफ़िक सांख्यिकी';
-	@override String get traffic => 'ट्रैफ़िक';
-	@override String get trafficTotal => 'कुल ट्रैफ़िक';
-	@override String get trafficProxy => 'प्रॉक्सी ट्रैफ़िक';
-	@override String get trafficDirect => 'सीधा ट्रैफ़िक';
-	@override String get website => 'वेबसाइट';
-	@override String get memory => 'मेमोरी';
-	@override String get outboundMode => 'आउटबाउंड मोड';
-	@override String get rule => 'नियम';
-	@override String get global => 'वैश्विक';
-	@override String get qrcode => 'QR कोड';
-	@override String get qrcodeTooLong => 'टेक्स्ट प्रदर्शित करने के लिए बहुत लंबा है';
-	@override String get qrcodeShare => 'QR कोड साझा करें';
-	@override String get textToQrcode => 'टेक्स्ट से QR कोड';
-	@override String get qrcodeScan => 'QR कोड स्कैन करें';
-	@override String get qrcodeScanResult => 'स्कैन परिणाम';
-	@override String get qrcodeScanFromImage => 'छवि से स्कैन करें';
-	@override String get qrcodeScanResultFailed => 'छवि का विश्लेषण करने में विफल, कृपया सुनिश्चित करें कि स्क्रीनशॉट एक मान्य QR कोड है';
-	@override String get qrcodeScanResultEmpty => 'स्कैन परिणाम खाली है';
-	@override String get screenshot => 'स्क्रीनशॉट';
-	@override String get backupAndSync => 'बैकअप और सिंक';
-	@override String get autoBackup => 'स्वचालित बैकअप';
-	@override String get noProfileGotAutoBackup => 'यदि [${_root.meta.myProfiles}] जैसा डेटा खो जाता है, तो आप इसे [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] या अन्य बैकअप स्रोतों (जैसे iCloud या Webdav आदि) से पुनर्स्थापित कर सकते हैं';
-	@override String get autoBackupAddProfile => 'प्रोफ़ाइल जोड़ने के बाद';
-	@override String get autoBackupRemoveProfile => 'प्रोफ़ाइल हटाने के बाद';
-	@override String get profile => 'प्रोफ़ाइल';
-	@override String get currentProfile => 'वर्तमान प्रोफ़ाइल';
-	@override String get importAndExport => 'आयात और निर्यात';
-	@override String get import => 'आयात';
-	@override String get importFromUrl => 'URL से आयात करें';
-	@override String get export => 'निर्यात';
-	@override String get send => 'भेजें';
-	@override String get receive => 'प्राप्त करें';
-	@override String get sendConfirm => 'भेजने की पुष्टि करें?';
-	@override String get termOfUse => 'सेवा की शर्तें';
-	@override String get privacyPolicy => 'गोपनीयता और नीति';
-	@override String get about => 'के बारे में';
-	@override String get name => 'नाम';
-	@override String get version => 'संस्करण';
-	@override String get notice => 'सूचना';
-	@override String appNotifyWithReason({required Object p, required Object p1}) => 'कार्रवाई:${p}\nकारण:${p1}';
-	@override String get sort => 'पुनर्व्यवस्थित करें';
-	@override String get novice => 'नौसिखिया मोड';
-	@override String get willCompleteAfterRebootInstall => 'सिस्टम एक्सटेंशन का इंस्टॉलेशन पूरा करने के लिए कृपया अपने डिवाइस को पुनरारंभ करें';
-	@override String get willCompleteAfterRebootUninstall => 'सिस्टम एक्सटेंशन का अनइंस्टॉलेशन पूरा करने के लिए कृपया अपने डिवाइस को पुनरारंभ करें';
-	@override String get requestNeedsUserApproval => '1. कृपया Karing को [सिस्टम सेटिंग्स]-[गोपनीयता और सुरक्षा] में सिस्टम एक्सटेंशन इंस्टॉल करने की [अनुमति दें]\n2. [सिस्टम सेटिंग्स]-[सामान्य]-[लॉगिन आइटम और एक्सटेंशन]-[नेटवर्क एक्सटेंशन] [karingServiceSE] सक्षम करें\nपूरा होने के बाद फिर से कनेक्ट करें\n3. [सिस्टम सेटिंग्स]-[सामान्य]-[लॉगिन आइटम और एक्सटेंशन]-[एक्सटेंशन] [karingServiceSE] सक्षम करें\nपूरा होने के बाद फिर से कनेक्ट करें';
-	@override String get FullDiskAccessPermissionRequired => 'कृपया [सिस्टम सेटिंग्स]-[गोपनीयता और सुरक्षा]-[पूर्ण डिस्क एक्सेस अनुमति] में [karingServiceSE] अनुमति सक्षम करें और फिर से कनेक्ट करें';
-	@override String get tvMode => 'TV मोड';
-	@override String get recommended => 'अनुशंसित';
-	@override String innerError({required Object p}) => 'आंतरिक त्रुटि:${p}';
-	@override String get logicOperation => 'तार्किक संचालन';
-	@override String get share => 'साझा करें';
-	@override String get candidateWord => 'उम्मीदवार शब्द';
-	@override String get keywordOrRegx => 'कीवर्ड/नियमित';
+	@override String get port => 'ਪੋਰਟ';
+	@override String get portRange => 'ਪੋਰਟ ਰੇਂਜ';
+	@override String get appPackage => 'ਐਪ ਪੈਕੇਜ ID';
+	@override String get processName => 'ਪ੍ਰਕਿਰਿਆ ਦਾ ਨਾਮ';
+	@override String get processPath => 'ਪ੍ਰਕਿਰਿਆ ਮਾਰਗ';
+	@override String get processDir => 'ਪ੍ਰਕਿਰਿਆ ਡਾਇਰੈਕਟਰੀ';
+	@override String get systemProxy => 'ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ';
+	@override String get percentage => 'ਪ੍ਰਤੀਸ਼ਤ';
+	@override String get statistics => 'ਅੰਕੜੇ';
+	@override String get statisticsAndAnalysis => 'ਅੰਕੜੇ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ';
+	@override String get statisticsDataDesensitize => 'ਡੇਟਾ ਡੀਸੈਂਸੀਟਾਈਜ਼ੇਸ਼ਨ';
+	@override String get statisticsDataDesensitizeTips => 'ਪ੍ਰਕਿਰਿਆ/ਪੈਕੇਜ ID/ਟਾਰਗੇਟ ਡੋਮੇਨ ਨਾਮ/ਟਾਰਗੇਟ IP ਆਦਿ ਨੂੰ * ਨਾਲ ਬਦਲਿਆ ਜਾਵੇਗਾ ਅਤੇ ਡੀਸੈਂਸੀਟਾਈਜ਼ੇਸ਼ਨ ਤੋਂ ਬਾਅਦ ਸੰਭਾਲਿਆ ਜਾਵੇਗਾ';
+	@override String get records => 'ਰਿਕਾਰਡ';
+	@override String get requestRecords => 'ਬੇਨਤੀ ਰਿਕਾਰਡ';
+	@override String get netInterfaces => 'ਨੈੱਟਵਰਕ ਇੰਟਰਫੇਸ';
+	@override String get netSpeed => 'ਗਤੀ';
+	@override String get memoryTrendChart => 'ਮੈਮੋਰੀ ਟਰੈਂਡ ਚਾਰਟ';
+	@override String get goroutinesTrendChart => 'GoRoutines ਟਰੈਂਡ ਚਾਰਟ';
+	@override String get trafficTrendChart => 'ਟ੍ਰੈਫਿਕ ਟਰੈਂਡ ਚਾਰਟ';
+	@override String get trafficDistributionChart => 'ਟ੍ਰੈਫਿਕ ਵੰਡ ਚਾਰਟ';
+	@override String get connectionChart => 'ਕਨੈਕਸ਼ਨ ਟਰੈਂਡ ਚਾਰਟ';
+	@override String get memoryChart => 'ਮੈਮੋਰੀ ਟਰੈਂਡ ਚਾਰਟ';
+	@override String get trafficStatistics => 'ਟ੍ਰੈਫਿਕ ਅੰਕੜੇ';
+	@override String get traffic => 'ਟ੍ਰੈਫਿਕ';
+	@override String get trafficTotal => 'ਕੁੱਲ ਟ੍ਰੈਫਿਕ';
+	@override String get trafficProxy => 'ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ';
+	@override String get trafficDirect => 'ਸਿੱਧਾ ਟ੍ਰੈਫਿਕ';
+	@override String get website => 'ਵੈੱਬਸਾਈਟ';
+	@override String get memory => 'ਮੈਮੋਰੀ';
+	@override String get outboundMode => 'ਆਊਟਬਾਊਂਡ ਮੋਡ';
+	@override String get rule => 'ਨਿਯਮ';
+	@override String get global => 'ਗਲੋਬਲ';
+	@override String get qrcode => 'QR ਕੋਡ';
+	@override String get qrcodeTooLong => 'ਟੈਕਸਟ ਦਿਖਾਉਣ ਲਈ ਬਹੁਤ ਲੰਮਾ ਹੈ';
+	@override String get qrcodeShare => 'QR ਕੋਡ ਸਾਂਝਾ ਕਰੋ';
+	@override String get textToQrcode => 'ਟੈਕਸਟ ਤੋਂ QR ਕੋਡ';
+	@override String get qrcodeScan => 'QR ਕੋਡ ਸਕੈਨ ਕਰੋ';
+	@override String get qrcodeScanResult => 'ਸਕੈਨ ਨਤੀਜਾ';
+	@override String get qrcodeScanFromImage => 'ਤਸਵੀਰ ਤੋਂ ਸਕੈਨ ਕਰੋ';
+	@override String get qrcodeScanResultFailed => 'ਤਸਵੀਰ ਨੂੰ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ, ਕਿਰਪਾ ਕਰਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਕ੍ਰੀਨਸ਼ਾਟ ਇੱਕ ਵੈਧ QR ਕੋਡ ਹੈ';
+	@override String get qrcodeScanResultEmpty => 'ਸਕੈਨ ਨਤੀਜਾ ਖਾਲੀ ਹੈ';
+	@override String get screenshot => 'ਸਕ੍ਰੀਨਸ਼ਾਟ';
+	@override String get backupAndSync => 'ਬੈਕਅੱਪ ਅਤੇ ਸਿੰਕ';
+	@override String get autoBackup => 'ਆਟੋ ਬੈਕਅੱਪ';
+	@override String get noProfileGotAutoBackup => 'ਜੇਕਰ [${_root.meta.myProfiles}] ਵਰਗਾ ਡੇਟਾ ਗੁੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਇਸਨੂੰ [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] ਜਾਂ ਹੋਰ ਬੈਕਅੱਪ ਸਰੋਤਾਂ (ਜਿਵੇਂ iCloud ਜਾਂ Webdav ਆਦਿ) ਤੋਂ ਮੁੜ-ਬਹਾਲ ਕਰ ਸਕਦੇ ਹੋ';
+	@override String get autoBackupAddProfile => 'ਪ੍ਰੋਫਾਈਲ ਜੋੜਨ ਤੋਂ ਬਾਅਦ';
+	@override String get autoBackupRemoveProfile => 'ਪ੍ਰੋਫਾਈਲ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ';
+	@override String get profile => 'ਪ੍ਰੋਫਾਈਲ';
+	@override String get currentProfile => 'ਮੌਜੂਦਾ ਪ੍ਰੋਫਾਈਲ';
+	@override String get importAndExport => 'ਆਯਾਤ ਅਤੇ ਨਿਰਯਾਤ';
+	@override String get import => 'ਆਯਾਤ';
+	@override String get importFromUrl => 'URL ਤੋਂ ਆਯਾਤ ਕਰੋ';
+	@override String get export => 'ਨਿਰਯਾਤ';
+	@override String get send => 'ਭੇਜੋ';
+	@override String get receive => 'ਪ੍ਰਾਪਤ ਕਰੋ';
+	@override String get sendConfirm => 'ਭੇਜਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ?';
+	@override String get termOfUse => 'ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ';
+	@override String get privacyPolicy => 'ਗੋਪਨੀਯਤਾ ਅਤੇ ਨੀਤੀ';
+	@override String get about => 'ਬਾਰੇ';
+	@override String get name => 'ਨਾਮ';
+	@override String get version => 'ਸੰਸਕਰਣ';
+	@override String get notice => 'ਸੂਚਨਾ';
+	@override String appNotifyWithReason({required Object p, required Object p1}) => 'ਕਾਰਵਾਈ:${p}\nਕਾਰਨ:${p1}';
+	@override String get sort => 'ਮੁੜ-ਕ੍ਰਮਬੱਧ ਕਰੋ';
+	@override String get novice => 'ਨੌਸਿਖੀਆ ਮੋਡ';
+	@override String get willCompleteAfterRebootInstall => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ';
+	@override String get willCompleteAfterRebootUninstall => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਅਨਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ';
+	@override String get requestNeedsUserApproval => '1. ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ] ਵਿੱਚ Karing ਨੂੰ ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰਨ ਦੀ [ਇਜਾਜ਼ਤ] ਦਿਓ\n2. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਨੈੱਟਵਰਕ ਐਕਸਟੈਂਸ਼ਨ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ\n3. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਐਕਸਟੈਂਸ਼ਨਾਂ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ';
+	@override String get FullDiskAccessPermissionRequired => 'ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ]-[ਪੂਰੀ ਡਿਸਕ ਪਹੁੰਚ ਇਜਾਜ਼ਤ] ਵਿੱਚ [karingServiceSE] ਇਜਾਜ਼ਤ ਸਮਰੱਥ ਕਰੋ ਅਤੇ ਮੁੜ ਕਨੈਕਟ ਕਰੋ';
+	@override String get tvMode => 'TV ਮੋਡ';
+	@override String get recommended => 'ਸਿਫਾਰਸ਼ੀ';
+	@override String innerError({required Object p}) => 'ਅੰਦਰੂਨੀ ਗਲਤੀ:${p}';
+	@override String get logicOperation => 'ਲਾਜਿਕ ਕਾਰਵਾਈ';
+	@override String get share => 'ਸਾਂਝਾ ਕਰੋ';
+	@override String get candidateWord => 'ਸੰਭਾਵੀ ਸ਼ਬਦ';
+	@override String get keywordOrRegx => 'ਕੀਵਰਡ/ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ';
 	@override String get matchAttribute => 'ਮੇਲ ਵਿਸ਼ੇਸ਼ਤਾ';
-	@override String get importFromClipboard => 'क्लिपबोर्ड से आयात करें';
-	@override String get exportToClipboard => 'क्लिपबोर्ड पर निर्यात करें';
-	@override String get server => 'सर्वर';
-	@override String get ads => 'विज्ञापन';
-	@override String get adsRemove => 'विज्ञापन हटाएं';
-	@override String get donate => 'दान करें';
-	@override String get diversion => 'विचलन';
-	@override String get diversionRules => 'विचलन नियम';
-	@override String get diversionCustomGroup => 'कस्टम विचलन समूह';
+	@override String get importFromClipboard => 'ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਆਯਾਤ ਕਰੋ';
+	@override String get exportToClipboard => 'ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਨਿਰਯਾਤ ਕਰੋ';
+	@override String get server => 'ਸਰਵਰ';
+	@override String get ads => 'ਇਸ਼ਤਿਹਾਰ';
+	@override String get adsRemove => 'ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ';
+	@override String get donate => 'ਦਾਨ ਕਰੋ';
+	@override String get diversion => 'ਡਾਇਵਰਸ਼ਨ';
+	@override String get diversionRules => 'ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ';
+	@override String get diversionCustomGroup => 'ਕਸਟਮ ਡਾਇਵਰਸ਼ਨ ਗਰੁੱਪ';
 	@override String get circularDependency => 'ਚੱਕਰੀ ਨਿਰਭਰਤਾ';
-	@override String get urlTestCustomGroup => 'कस्टम ऑटो चयन';
+	@override String get urlTestCustomGroup => 'ਕਸਟਮ ਆਟੋ ਚੋਣ';
 	@override String get urlTestCustomGroupPreProxyWarn => 'ਧਿਆਨ ਦਿਓ: ਜੇਕਰ ਤੁਸੀਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਸੈੱਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਉਪਲਬਧ ਨਹੀਂ ਰਹੇਗੀ ਅਤੇ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ';
-	@override String get urlTestCustomGroupChainProxyDeprecated => 'ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ ਥਾਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਵਰਤੋ';
-	@override String get setting => 'सेटिंग्स';
+	@override String get urlTestCustomGroupChainProxyDeprecated => 'ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ. ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ ਥਾਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਵਰਤੋ';
+	@override String get setting => 'ਸੈਟਿੰਗਾਂ';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
 	@override String get webdav => 'Webdav';
-	@override String get lanSync => 'LAN सिंक';
-	@override String get lanSyncNotQuitTips => 'सिंक पूरा होने से पहले इस इंटरफ़ेस को न छोड़ें';
-	@override String get deviceNoSpace => 'डिस्क स्थान अपर्याप्त है';
-	@override String get hideSystemApp => 'सिस्टम ऐप छिपाएं';
-	@override String get hideAppIcon => 'ऐप आइकन छिपाएं';
-	@override String get hideDockIcon => 'डॉक आइकन छिपाएं';
-	@override String get remark => 'टिप्पणी';
-	@override String get remarkExist => 'टिप्पणी पहले से मौजूद है, कृपया दूसरा नाम उपयोग करें';
-	@override String get remarkCannotEmpty => 'टिप्पणियाँ खाली नहीं हो सकतीं';
-	@override String get remarkTooLong => '32 वर्णों तक की टिप्पणियाँ';
-	@override String get openDir => 'फ़ाइल निर्देशिका खोलें';
-	@override String get fileChoose => 'फ़ाइल चुनें';
-	@override String get filePathCannotEmpty => 'फ़ाइल पथ खाली नहीं हो सकता';
-	@override String fileNotExist({required Object p}) => 'फ़ाइल मौजूद नहीं है:${p}';
-	@override String fileTypeInvalid({required Object p}) => 'अमान्य फ़ाइल प्रकार:${p}';
-	@override String get uwpExemption => 'UWP नेटवर्क अलगाव छूट';
+	@override String get lanSync => 'LAN ਸਿੰਕ';
+	@override String get lanSyncNotQuitTips => 'ਸਿੰਕ ਪੂਰਾ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਇੰਟਰਫੇਸ ਤੋਂ ਬਾਹਰ ਨਾ ਨਿਕਲੋ';
+	@override String get deviceNoSpace => 'ਡਿਸਕ ਵਿੱਚ ਲੋੜੀਂਦੀ ਥਾਂ ਨਹੀਂ ਹੈ';
+	@override String get hideSystemApp => 'ਸਿਸਟਮ ਐਪਾਂ ਲੁਕਾਓ';
+	@override String get hideAppIcon => 'ਐਪ ਆਈਕਨ ਲੁਕਾਓ';
+	@override String get hideDockIcon => 'ਡੌਕ ਆਈਕਨ ਲੁਕਾਓ';
+	@override String get remark => 'ਟਿੱਪਣੀ';
+	@override String get remarkExist => 'ਟਿੱਪਣੀ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਨਾਮ ਵਰਤੋ';
+	@override String get remarkCannotEmpty => 'ਟਿੱਪਣੀ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ';
+	@override String get remarkTooLong => 'ਟਿੱਪਣੀ ਵੱਧ ਤੋਂ ਵੱਧ 32 ਅੱਖਰਾਂ ਦੀ ਹੋ ਸਕਦੀ ਹੈ';
+	@override String get openDir => 'ਫਾਈਲ ਡਾਇਰੈਕਟਰੀ ਖੋਲ੍ਹੋ';
+	@override String get fileChoose => 'ਫਾਈਲ ਚੁਣੋ';
+	@override String get filePathCannotEmpty => 'ਫਾਈਲ ਪਾਥ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String fileNotExist({required Object p}) => 'ਫਾਈਲ ਮੌਜੂਦ ਨਹੀਂ ਹੈ:${p}';
+	@override String fileTypeInvalid({required Object p}) => 'ਅਵੈਧ ਫਾਈਲ ਕਿਸਮ:${p}';
+	@override String get uwpExemption => 'UWP ਨੈੱਟਵਰਕ ਆਈਸੋਲੇਸ਼ਨ ਛੋਟਾਂ';
 	@override String get rulesetGeoSite => 'GeoSite';
 	@override String get rulesetGeoIp => 'GeoIP';
 	@override String get rulesetAcl => 'ACL';
-	@override String get getProfile => 'प्रोफ़ाइल प्राप्त करें';
-	@override String get addProfile => 'प्रोफ़ाइल जोड़ें';
-	@override String get myProfiles => 'मेरी प्रोफ़ाइल';
-	@override String get profileEdit => 'प्रोफ़ाइल संपादित करें';
-	@override String get profileEditUrlExist => 'URL पहले से मौजूद है, कृपया दूसरा URL उपयोग करें';
-	@override String get profileEditReloadAfterProfileUpdate => 'प्रोफ़ाइल अपडेट के बाद पुनः लोड करें';
-	@override String get profileEditTestLatencyAfterProfileUpdate => 'स्वचालित प्रोफ़ाइल अपडेट के बाद विलंबता परीक्षण शुरू करें';
-	@override String get profileEditTestLatencyAfterProfileUpdateTips => 'VPN कनेक्ट होना चाहिए और [प्रोफ़ाइल अपडेट के बाद पुनः लोड करें] सक्षम होना चाहिए';
-	@override String get profileEditTestLatencyAutoRemove => 'विलंबता परीक्षण में विफल होने वाले सर्वरों को स्वचालित रूप से हटा दें';
-	@override String get profileEditTestLatencyAutoRemoveTips => '3 बार तक प्रयास करें';
-	@override String get profileImport => 'प्रोफ़ाइल फ़ाइल आयात करें';
-	@override String get profileAddUrlOrContent => 'प्रोफ़ाइल लिंक जोड़ें';
-	@override String get profileExists => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें';
-	@override String get profileUrlOrContent => 'प्रोफ़ाइल लिंक/सामग्री';
-	@override String get profileUrlOrContentHit => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)';
-	@override String get profileUrlOrContentCannotEmpty => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता';
-	@override String profileAddFailedFormatException({required Object p}) => 'प्रारूप गलत है, कृपया इसे ठीक करें और फिर से जोड़ें:${p}';
-	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया [UserAgent] को संशोधित करने का प्रयास करें और फिर से प्रयास करें, या कॉन्फ़िगरेशन लिंक खोलने के लिए डिवाइस के अंतर्निहित ब्राउज़र का उपयोग करें और ब्राउज़र द्वारा डाउनलोड की गई कॉन्फ़िगरेशन फ़ाइल को इस एप्लिकेशन में आयात करें';
-	@override String profileAddFailedHandshakeException({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया प्रॉक्सी चालू करें या वर्तमान प्रॉक्सी नोड को संशोधित करें और फिर से प्रयास करें';
-	@override String get profileAddParseFailed => 'प्रोफ़ाइल को पार्स करने में विफल';
-	@override String get profileAddNoServerAvaliable => 'कोई सर्वर उपलब्ध नहीं है, सुनिश्चित करें कि प्रोफ़ाइल लिंक या प्रोफ़ाइल फ़ाइल मान्य है; यदि आपकी प्रोफ़ाइल GitHub से है, तो कृपया पृष्ठ पर [Raw] बटन के माध्यम से लिंक प्राप्त करें';
-	@override String get profileAddWrapSuccess => 'प्रोफ़ाइल सफलतापूर्वक उत्पन्न हुई, कृपया देखने के लिए [${_root.meta.myProfiles}] पर जाएं';
+	@override String get getProfile => 'ਪ੍ਰੋਫਾਈਲ ਪ੍ਰਾਪਤ ਕਰੋ';
+	@override String get addProfile => 'ਪ੍ਰੋਫਾਈਲ ਜੋੜੋ';
+	@override String get myProfiles => 'ਮੇਰੀਆਂ ਪ੍ਰੋਫਾਈਲਾਂ';
+	@override String get profileEdit => 'ਪ੍ਰੋਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ';
+	@override String get profileEditUrlExist => 'URL ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ URL ਵਰਤੋ';
+	@override String get profileEditReloadAfterProfileUpdate => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ';
+	@override String get profileEditTestLatencyAfterProfileUpdate => 'ਪ੍ਰੋਫਾਈਲ ਦੇ ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਲੇਟੈਂਸੀ ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ';
+	@override String get profileEditTestLatencyAfterProfileUpdateTips => 'VPN ਕਨੈਕਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ [ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ] ਸਮਰੱਥ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ';
+	@override String get profileEditTestLatencyAutoRemove => 'ਲੇਟੈਂਸੀ ਟੈਸਟ ਵਿੱਚ ਅਸਫਲ ਹੋਣ ਵਾਲੇ ਸਰਵਰਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਹਟਾਓ';
+	@override String get profileEditTestLatencyAutoRemoveTips => 'ਵੱਧ ਤੋਂ ਵੱਧ 3 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String get profileImport => 'ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਆਯਾਤ ਕਰੋ';
+	@override String get profileAddUrlOrContent => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ';
+	@override String get profileExists => 'ਪ੍ਰੋਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਨਾ ਜੋੜੋ';
+	@override String get profileUrlOrContent => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ';
+	@override String get profileUrlOrContentHit => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)';
+	@override String get profileUrlOrContentCannotEmpty => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
+	@override String profileAddFailedFormatException({required Object p}) => 'ਫਾਰਮੈਟ ਗਲਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਜੋੜੋ:${p}';
+	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ [UserAgent] ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕੌਂਫਿਗਰੇਸ਼ਨ ਲਿੰਕ ਖੋਲ੍ਹਣ ਲਈ ਡਿਵਾਈਸ ਦੇ ਬਿਲਟ-ਇਨ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਡਾਊਨਲੋਡ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਨੂੰ ਇਸ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਯਾਤ ਕਰੋ';
+	@override String profileAddFailedHandshakeException({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰੌਕਸੀ ਚਾਲੂ ਕਰੋ ਜਾਂ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+	@override String get profileAddParseFailed => 'ਪ੍ਰੋਫਾਈਲ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ';
+	@override String get profileAddNoServerAvaliable => 'ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਵੈਧ ਹੈ; ਜੇਕਰ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ GitHub ਤੋਂ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਪੰਨੇ \'ਤੇ [Raw] ਬਟਨ ਤੋਂ ਲਿੰਕ ਪ੍ਰਾਪਤ ਕਰੋ';
+	@override String get profileAddWrapSuccess => 'ਪ੍ਰੋਫਾਈਲ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਈ ਗਈ, ਕਿਰਪਾ ਕਰਕੇ ਦੇਖਣ ਲਈ [${_root.meta.myProfiles}] \'ਤੇ ਜਾਓ';
 }
 
 // Path: isp
@@ -867,12 +867,12 @@ class _Translations$isp$pa implements Translations$isp$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get bind => '[${_root.meta.isp}] से बांधें ';
-	@override String unbind({required Object p}) => 'अनबाइंड करें[${p}]';
+	@override String get bind => '[${_root.meta.isp}] ਨਾਲ ਜੋੜੋ ';
+	@override String unbind({required Object p}) => 'ਅਨਬਾਈਂਡ[${p}]';
 	@override String faq({required Object p}) => 'FAQ[${p}]';
 	@override String customerService({required Object p}) => 'Telegram[${p}]';
-	@override String follow({required Object p}) => 'फॉलो करें[${p}]';
-	@override String get invalidOrExpired => '[${_root.meta.isp}] अमान्य या समाप्त हो गया';
+	@override String follow({required Object p}) => 'ਫਾਲੋ ਕਰੋ[${p}]';
+	@override String get invalidOrExpired => '[${_root.meta.isp}] ਅਵੈਧ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਗਈ';
 }
 
 // Path: permission
@@ -882,11 +882,11 @@ class _Translations$permission$pa implements Translations$permission$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get camera => 'कैमरा';
-	@override String get screen => 'स्क्रीन रिकॉर्डिंग';
-	@override String get appQuery => 'ऐप सूची प्राप्त करें';
-	@override String request({required Object p}) => '[${p}] अनुमति चालू करें';
-	@override String requestNeed({required Object p}) => 'कृपया [${p}] अनुमति चालू करें';
+	@override String get camera => 'ਕੈਮਰਾ';
+	@override String get screen => 'ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ';
+	@override String get appQuery => 'ਐਪਲੀਕੇਸ਼ਨ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰੋ';
+	@override String request({required Object p}) => '[${p}] ਇਜਾਜ਼ਤ ਚਾਲੂ ਕਰੋ';
+	@override String requestNeed({required Object p}) => 'ਕਿਰਪਾ ਕਰਕੇ [${p}] ਇਜਾਜ਼ਤ ਚਾਲੂ ਕਰੋ';
 }
 
 // Path: tls
@@ -896,15 +896,15 @@ class _Translations$tls$pa implements Translations$tls$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get insecure => 'प्रमाणपत्र सत्यापन छोड़ें';
+	@override String get insecure => 'ਸਰਟੀਫਿਕੇਟ ਤਸਦੀਕ ਛੱਡੋ';
 	@override String get ignoreBadCertificate => 'ਸਰਟੀਫਿਕੇਟ ਦੀਆਂ ਗਲਤੀਆਂ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ';
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
-	@override String get fragmentEnable => 'TLS फ्रैगमेंट सक्षम करें';
-	@override String get fragmentSize => 'TLS फ्रैगमेंट आकार';
-	@override String get fragmentSleep => 'TLS फ्रैगमेंट स्लीप';
-	@override String get mixedCaseSNIEnable => 'TLS मिक्स्ड केस SNI सक्षम करें';
-	@override String get paddingEnable => 'TLS पैडिंग सक्षम करें';
-	@override String get paddingSize => 'TLS पैडिंग आकार';
+	@override String get fragmentEnable => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਸਮਰੱਥ ਕਰੋ';
+	@override String get fragmentSize => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਆਕਾਰ';
+	@override String get fragmentSleep => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਸਲੀਪ';
+	@override String get mixedCaseSNIEnable => 'TLS ਮਿਕਸਡ SNI ਸਮਰੱਥ ਕਰੋ';
+	@override String get paddingEnable => 'TLS ਪੈਡਿੰਗ ਸਮਰੱਥ ਕਰੋ';
+	@override String get paddingSize => 'TLS ਪੈਡਿੰਗ ਆਕਾਰ';
 }
 
 // Path: outboundRuleMode
@@ -914,10 +914,10 @@ class _Translations$outboundRuleMode$pa implements Translations$outboundRuleMode
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get currentSelected => 'वर्तमान में चयनित';
-	@override String get urltest => 'स्वचालित चयन';
-	@override String get direct => 'सीधा';
-	@override String get block => 'ब्लॉक करें';
+	@override String get currentSelected => 'ਮੌਜੂਦਾ ਚੁਣਿਆ ਗਿਆ';
+	@override String get urltest => 'ਆਟੋ ਚੋਣ';
+	@override String get direct => 'ਸਿੱਧਾ';
+	@override String get block => 'ਬਲਾਕ ਕਰੋ';
 }
 
 // Path: dnsProxyResolveMode
@@ -953,7 +953,7 @@ class _Translations$reloadReason$pa implements Translations$reloadReason$en {
 
 	// Translations
 	@override String get latencyTest => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}';
-	@override String get profileUpdate => 'प्रोफ़ाइल अपडेट';
+	@override String get profileUpdate => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ';
 }
 
 // Path: theme
@@ -963,9 +963,9 @@ class _Translations$theme$pa implements Translations$theme$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get light => 'लाइट';
-	@override String get dark => 'डार्क';
-	@override String get auto => 'ऑटो';
+	@override String get light => 'ਲਾਈਟ';
+	@override String get dark => 'ਡਾਰਕ';
+	@override String get auto => 'ਆਟੋ';
 }
 
 // Path: main.tray
@@ -975,8 +975,8 @@ class _Translations$main$tray$pa implements Translations$main$tray$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
-	@override String get menuOpen => 'खोलें';
-	@override String get menuExit => 'बाहर निकलें';
+	@override String get menuOpen => 'ਖੋਲ੍ਹੋ';
+	@override String get menuExit => 'ਬਾਹਰ ਨਿਕਲੋ';
 }
 
 /// The flat map containing all translations for locale <pa>.
@@ -987,257 +987,257 @@ class _Translations$main$tray$pa implements Translations$main$tray$en {
 extension on TranslationsPa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => 'इंस्टॉलेशन स्रोत',
-			'AboutScreen.installTime' => 'इंस्टॉलेशन का समय',
-			'AboutScreen.versionChannel' => 'ऑटो अपडेट चैनल',
+			'AboutScreen.installRefer' => 'ਇੰਸਟਾਲੇਸ਼ਨ ਸਰੋਤ',
+			'AboutScreen.installTime' => 'ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਸਮਾਂ',
+			'AboutScreen.versionChannel' => 'ਆਟੋ ਅੱਪਡੇਟ ਚੈਨਲ',
 			'AboutScreen.checkByProxy' => 'ਸਿਰਫ਼ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਰਾਹੀਂ ਹੀ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ',
-			'AboutScreen.autoDownloadPkg' => 'अपडेट पैकेज स्वचालित रूप से डाउनलोड करें',
-			'AboutScreen.disableAppImproveData' => 'ऐप सुधार डेटा',
-			'AboutScreen.disableUAReportTip' => '[${_root.AboutScreen.disableAppImproveData}] को सक्षम करने से हमें उत्पाद की स्थिरता और उपयोगिता में सुधार करने में मदद मिलती है; हम कोई भी व्यक्तिगत गोपनीयता डेटा एकत्र नहीं करते हैं। अक्षम करने से ऐप को कोई भी डेटा एकत्र करने से रोका जा सकेगा।',
-			'AboutScreen.devOptions' => 'डेवलपर विकल्प',
+			'AboutScreen.autoDownloadPkg' => 'ਅੱਪਡੇਟ ਪੈਕੇਜ ਆਪਣੇ ਆਪ ਡਾਊਨਲੋਡ ਕਰੋ',
+			'AboutScreen.disableAppImproveData' => 'ਐਪਲੀਕੇਸ਼ਨ ਸੁਧਾਰ ਡੇਟਾ',
+			'AboutScreen.disableUAReportTip' => '[${_root.AboutScreen.disableAppImproveData}] ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਨਾਲ ਸਾਨੂੰ ਉਤਪਾਦ ਦੀ ਸਥਿਰਤਾ ਅਤੇ ਵਰਤੋਂਯੋਗਤਾ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ; ਅਸੀਂ ਕੋਈ ਵੀ ਨਿੱਜੀ ਗੋਪਨੀਯਤਾ ਡੇਟਾ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੇ. ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਨ ਨਾਲ ਐਪ ਕੋਈ ਵੀ ਡੇਟਾ ਇਕੱਠਾ ਨਹੀਂ ਕਰੇਗੀ.',
+			'AboutScreen.devOptions' => 'ਡਿਵੈਲਪਰ ਵਿਕਲਪ',
 			'AboutScreen.logLevel' => 'ਲੌਗ ਪੱਧਰ',
-			'AboutScreen.viewFilsContent' => 'फ़ाइलें देखें',
-			'AboutScreen.enablePprof' => 'pprof सक्षम करें',
-			'AboutScreen.pprofPanel' => 'pprof पैनल',
-			'AboutScreen.allowRemoteAccessPprof' => '${_root.AboutScreen.pprofPanel} तक रिमोट एक्सेस की अनुमति दें',
-			'AboutScreen.allowRemoteAccessHtmlBoard' => '${_root.SettingsScreen.htmlBoard} तक रिमोट एक्सेस की अनुमति दें',
-			'AboutScreen.useOriginalSBProfile' => 'मूल sing-box प्रोफ़ाइल का उपयोग करें',
-			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'सर्वर URL',
-			'BackupAndSyncWebdavScreen.webdavRequired' => 'खाली नहीं हो सकता',
-			'BackupAndSyncWebdavScreen.webdavLoginFailed' => 'लॉगिन विफल रहा:',
-			'BackupAndSyncWebdavScreen.webdavListFailed' => 'फ़ाइल सूची प्राप्त करने में विफल:',
-			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'अमान्य [डोमेन]:${p}',
-			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'अमान्य [IP Cidr]:${p}',
-			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'अमान्य [${p0}]:${p}',
-			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'अमान्य [नियम सेट]:${p}, URL एक मान्य https URL होना चाहिए और .srs/.json एक्सटेंशन वाली बाइनरी फ़ाइल होनी चाहिए',
-			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'अमान्य [नियम सेट (इनबिल्ट)]:${p}, प्रारूप geosite:xxx या geoip:xxx या acl:xxx है, और xxx एक मान्य नियम नाम होना चाहिए',
-			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'अमान्य [${_root.meta.appPackage}]:${p}',
-			'DiversionGroupCustomEditScreen.setDiversionRule' => 'टिप: सहेजने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे',
-			'DiversionRuleDetectScreen.title' => 'विचलन नियम पहचान',
-			'DiversionRuleDetectScreen.rule' => 'नियम:',
-			'DiversionRuleDetectScreen.outbound' => 'प्रॉक्सी सर्वर:',
-			'DiversionRulesScreen.diversionRulesMatchTips' => 'टिप: नियमों को ऊपर से नीचे तक मिलाने का प्रयास करें। यदि कोई नियम मेल नहीं खाता है, तो [final] का उपयोग करें',
-			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP खाली नहीं हो सकता',
-			'DnsSettingsScreen.urlCanNotEmpty' => 'URL खाली नहीं हो सकता',
-			'DnsSettingsScreen.error' => ({required Object p}) => 'असमर्थित प्रकार:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'विलंब डेटा का पहला कॉलम सीधा कनेक्शन क्वेरी विलंब है;\nदूसरा कॉलम: [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] चालू करें: विलंब डेटा वर्तमान प्रॉक्सी सर्वर के माध्यम से अग्रेषित क्वेरी विलंब है; यदि [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] बंद है: विलंब डेटा सीधा कनेक्शन क्वेरी विलंब है',
-			'FileContentViewerScreen.title' => 'फ़ाइल सामग्री दर्शक',
-			'FileContentViewerScreen.clearFileContent' => 'क्या आप वाकई फ़ाइल की सामग्री साफ़ करना चाहते हैं?',
-			'FileContentViewerScreen.clearFileContentTips' => 'क्या आप वाकई प्रोफ़ाइल फ़ाइल की सामग्री साफ़ करना चाहते हैं? प्रोफ़ाइल फ़ाइल को साफ़ करने से डेटा हानि या असामान्य ऐप कार्य हो सकते हैं, कृपया सावधानी से काम करें',
+			'AboutScreen.viewFilsContent' => 'ਫਾਈਲਾਂ ਦੇਖੋ',
+			'AboutScreen.enablePprof' => 'pprof ਸਮਰੱਥ ਕਰੋ',
+			'AboutScreen.pprofPanel' => 'pprof ਪੈਨਲ',
+			'AboutScreen.allowRemoteAccessPprof' => '${_root.AboutScreen.pprofPanel} ਤੱਕ ਰਿਮੋਟ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
+			'AboutScreen.allowRemoteAccessHtmlBoard' => '${_root.SettingsScreen.htmlBoard} ਤੱਕ ਰਿਮੋਟ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
+			'AboutScreen.useOriginalSBProfile' => 'ਮੂਲ sing-box ਪ੍ਰੋਫਾਈਲ ਵਰਤੋ',
+			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'ਸਰਵਰ URL',
+			'BackupAndSyncWebdavScreen.webdavRequired' => 'ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'BackupAndSyncWebdavScreen.webdavLoginFailed' => 'ਲੌਗਇਨ ਅਸਫਲ ਰਿਹਾ:',
+			'BackupAndSyncWebdavScreen.webdavListFailed' => 'ਫਾਈਲ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ:',
+			'DiversionGroupCustomEditScreen.invalidDomain' => ({required Object p}) => 'ਅਵੈਧ [ਡੋਮੇਨ]:${p}',
+			'DiversionGroupCustomEditScreen.invalidIpCidr' => ({required Object p}) => 'ਅਵੈਧ [IP Cidr]:${p}',
+			'DiversionGroupCustomEditScreen.invalid' => ({required Object p0, required Object p}) => 'ਅਵੈਧ [${p0}]:${p}',
+			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ]:${p}, URL ਇੱਕ ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ .srs/.json ਐਕਸਟੈਂਸ਼ਨ ਵਾਲੀ ਬਾਈਨਰੀ ਫਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ',
+			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'ਅਵੈਧ [ਨਿਯਮ ਸੈੱਟ (ਬਿਲਟ-ਇਨ)]:${p}, ਫਾਰਮੈਟ geosite:xxx ਜਾਂ geoip:xxx ਜਾਂ acl:xxx ਹੈ, ਅਤੇ xxx ਇੱਕ ਵੈਧ ਨਿਯਮ ਦਾ ਨਾਮ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
+			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'ਅਵੈਧ [${_root.meta.appPackage}]:${p}',
+			'DiversionGroupCustomEditScreen.setDiversionRule' => 'ਸੁਝਾਅ: ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਪ੍ਰਭਾਵੀ ਨਹੀਂ ਹੋਣਗੇ',
+			'DiversionRuleDetectScreen.title' => 'ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਪਛਾਣ',
+			'DiversionRuleDetectScreen.rule' => 'ਨਿਯਮ:',
+			'DiversionRuleDetectScreen.outbound' => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ:',
+			'DiversionRulesScreen.diversionRulesMatchTips' => 'ਸੁਝਾਅ: ਨਿਯਮਾਂ ਨੂੰ ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਤੱਕ ਮਿਲਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ. ਜੇਕਰ ਕੋਈ ਨਿਯਮ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ, ਤਾਂ [final] ਵਰਤੋ',
+			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'DnsSettingsScreen.urlCanNotEmpty' => 'URL ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'DnsSettingsScreen.error' => ({required Object p}) => 'ਅਸਮਰਥਿਤ ਕਿਸਮ:${p}',
+			'DnsSettingsScreen.dnsDesc' => 'ਦੇਰੀ ਡੇਟਾ ਦਾ ਪਹਿਲਾ ਕਾਲਮ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੈ;\nਦੂਜਾ ਕਾਲਮ: ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ ਭੇਜੀ ਗਈ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ; ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਅਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ',
+			'FileContentViewerScreen.title' => 'ਫਾਈਲ ਸਮੱਗਰੀ ਦਰਸ਼ਕ',
+			'FileContentViewerScreen.clearFileContent' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?',
+			'FileContentViewerScreen.clearFileContentTips' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਡੇਟਾ ਦਾ ਨੁਕਸਾਨ ਜਾਂ ਐਪਲੀਕੇਸ਼ਨ ਦੇ ਅਸਧਾਰਨ ਕੰਮ ਹੋ ਸਕਦੇ ਹਨ, ਕਿਰਪਾ ਕਰਕੇ ਸਾਵਧਾਨੀ ਨਾਲ ਕੰਮ ਕਰੋ',
 			'HomeScreen.invalidServer' => ({required Object p}) => '[${p}] ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਸਰਵਰ ਮੁੜ ਚੁਣੋ',
 			'HomeScreen.disabledServer' => ({required Object p}) => '[${p}] ਅਯੋਗ ਕੀਤਾ ਗਿਆ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਸਰਵਰ ਮੁੜ ਚੁਣੋ',
-			'HomeScreen.expiredServer' => 'कोई सर्वर उपलब्ध नहीं है, प्रोफ़ाइल समाप्त या अक्षम हो सकती हैं',
+			'HomeScreen.expiredServer' => 'ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਪ੍ਰੋਫਾਈਲਾਂ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੋ ਸਕਦੀ ਹੈ ਜਾਂ ਅਸਮਰੱਥ ਹੋ ਸਕਦੀਆਂ ਹਨ',
 			'HomeScreen.systemProxyTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
-			'HomeScreen.myLinkEmpty' => 'कृपया उपयोग करने से पहले [शॉर्टकट लिंक] सेट करें',
-			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'बहुत अधिक प्रॉक्सी सर्वर [${p}>${p1}], और सिस्टम मेमोरी सीमाओं के कारण कनेक्शन विफल हो सकता है',
-			'HomeScreen.tooMuchServers2' => ({required Object p, required Object p1}) => 'बहुत अधिक प्रॉक्सी सर्वर [${p}>${p1}] धीमे या दुर्गम कनेक्शन का कारण बन सकते हैं',
-			'LaunchFailedScreen.invalidProcess' => 'ऐप शुरू होने में विफल रहा [अमान्य प्रक्रिया नाम], कृपया ऐप को एक अलग निर्देशिका में फिर से इंस्टॉल करें',
-			'LaunchFailedScreen.invalidProfile' => 'ऐप शुरू होने में विफल रहा [प्रोफ़ाइल तक पहुँचने में विफल], कृपया ऐप फिर से इंस्टॉल करें',
-			'LaunchFailedScreen.invalidVersion' => 'ऐप शुरू होने में विफल रहा [अमान्य संस्करण], कृपया ऐप फिर से इंस्टॉल करें',
-			'LaunchFailedScreen.systemVersionLow' => 'ऐप शुरू होने में विफल रहा [सिस्टम संस्करण बहुत कम है]',
-			'LaunchFailedScreen.invalidInstallPath' => 'इंस्टॉलेशन पथ अमान्य है, कृपया इसे एक मान्य पथ पर फिर से इंस्टॉल करें',
-			'MyProfilesMergeScreen.profilesMerge' => 'प्रोफ़ाइल मर्ज करें',
-			'MyProfilesMergeScreen.profilesMergeTarget' => 'लक्ष्य प्रोफ़ाइल',
-			'MyProfilesMergeScreen.profilesMergeSource' => 'स्रोत प्रोफ़ाइल',
-			'MyProfilesMergeScreen.profilesMergeTips' => 'टिप: स्रोत प्रोफ़ाइल का विचलन छोड़ दिया जाएगा',
-			'NetCheckScreen.title' => 'नेटवर्क चेक',
-			'NetCheckScreen.warn' => 'नोट: नेटवर्क वातावरण और विचलन नियमों के प्रभाव के कारण, परीक्षण के परिणाम वास्तविक परिणामों के पूरी तरह से बराबर नहीं हैं।',
-			'NetCheckScreen.invalidDomain' => 'अमान्य डोमेन नाम',
-			'NetCheckScreen.connectivity' => 'नेटवर्क कनेक्टिविटी',
-			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Ipv4 कनेक्शन परीक्षण [${p}] सभी विफल रहे',
-			'NetCheckScreen.connectivityTestIpv4Ok' => 'Ipv4 कनेक्शन सफल रहा',
-			'NetCheckScreen.connectivityTestIpv6AllFailed' => ({required Object p}) => 'Ipv6 कनेक्शन परीक्षण [${p}] सभी विफल रहे, आपका नेटवर्क ipv6 का समर्थन नहीं कर सकता है',
-			'NetCheckScreen.connectivityTestIpv6Ok' => 'Ipv6 कनेक्शन सफल रहा',
-			'NetCheckScreen.connectivityTestOk' => 'नेटवर्क इंटरनेट से जुड़ा है',
-			'NetCheckScreen.connectivityTestFailed' => 'नेटवर्क अभी तक इंटरनेट से नहीं जुड़ा है',
-			'NetCheckScreen.remoteRulesetsDownloadOk' => 'सभी सफलतापूर्वक डाउनलोड किए गए',
-			'NetCheckScreen.remoteRulesetsDownloadNotOk' => 'डाउनलोड हो रहा है या डाउनलोड विफल रहा',
-			'NetCheckScreen.outbound' => 'प्रॉक्सी सर्वर',
-			'NetCheckScreen.outboundOk' => ({required Object p}) => '[${p}] कनेक्शन सफल रहा',
-			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] कनेक्शन विफल रहा\nत्रुटि:[${p2}]',
-			'NetCheckScreen.dnsServer' => 'DNS सर्वर',
-			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}] DNS क्वेरी सफल रही\nDNS नियम:[${p2}]\nविलंबता:[${p3} ms]\nपता:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}] DNS क्वेरी सफल रही\n nDNS नियम:[${p2}]\nत्रुटि:[${p3}]',
-			'NetCheckScreen.host' => 'HTTP कनेक्शन',
-			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nविचलननियम:[${p2}]\nप्रॉक्सी सर्वर:[${p3}]',
-			'NetCheckScreen.hostConnectionOk' => 'कनेक्शन सफल रहा',
-			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'कनेक्शन विफल रहा:[${p}]',
-			'NetConnectionsFilterScreen.hostIp' => 'डोमेन/IP',
-			'NetConnectionsFilterScreen.app' => 'ऐप',
-			'NetConnectionsFilterScreen.rule' => 'नियम',
-			'NetConnectionsFilterScreen.chain' => 'आउटबाउंड',
-			'NetConnectionsScreen.copyAsCSV' => 'CSV प्रारूप में कॉपी किया गया',
-			'NetConnectionsScreen.selectType' => 'विचलन प्रकार चुनें',
+			'HomeScreen.myLinkEmpty' => 'ਕਿਰਪਾ ਕਰਕੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ [ਸ਼ਾਰਟਕੱਟ ਲਿੰਕ] ਸੈੱਟ ਕਰੋ',
+			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'ਬਹੁਤ ਜ਼ਿਆਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}>${p1}], ਅਤੇ ਸਿਸਟਮ ਮੈਮੋਰੀ ਸੀਮਾਵਾਂ ਕਾਰਨ ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਹੋ ਸਕਦਾ ਹੈ',
+			'HomeScreen.tooMuchServers2' => ({required Object p, required Object p1}) => 'ਬਹੁਤ ਜ਼ਿਆਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}>${p1}] ਹੌਲੀ ਜਾਂ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਕਨੈਕਸ਼ਨਾਂ ਦਾ ਕਾਰਨ ਬਣ ਸਕਦੇ ਹਨ',
+			'LaunchFailedScreen.invalidProcess' => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਅਵੈਧ ਪ੍ਰਕਿਰਿਆ ਨਾਮ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਨੂੰ ਕਿਸੇ ਵੱਖਰੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ',
+			'LaunchFailedScreen.invalidProfile' => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਪ੍ਰੋਫਾਈਲ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਅਸਫਲ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ',
+			'LaunchFailedScreen.invalidVersion' => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਅਵੈਧ ਸੰਸਕਰਣ], ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ',
+			'LaunchFailedScreen.systemVersionLow' => 'ਐਪ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ ਅਸਫਲ ਰਹੀ [ਸਿਸਟਮ ਸੰਸਕਰਣ ਬਹੁਤ ਪੁਰਾਣਾ ਹੈ]',
+			'LaunchFailedScreen.invalidInstallPath' => 'ਇੰਸਟਾਲੇਸ਼ਨ ਮਾਰਗ ਅਵੈਧ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਇੱਕ ਵੈਧ ਮਾਰਗ \'ਤੇ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ',
+			'MyProfilesMergeScreen.profilesMerge' => 'ਪ੍ਰੋਫਾਈਲਾਂ ਮਿਲਾਓ',
+			'MyProfilesMergeScreen.profilesMergeTarget' => 'ਟੀਚਾ ਪ੍ਰੋਫਾਈਲ',
+			'MyProfilesMergeScreen.profilesMergeSource' => 'ਸਰੋਤ ਪ੍ਰੋਫਾਈਲਾਂ',
+			'MyProfilesMergeScreen.profilesMergeTips' => 'ਸੁਝਾਅ: ਸਰੋਤ ਪ੍ਰੋਫਾਈਲਾਂ ਦਾ ਡਾਇਵਰਸ਼ਨ ਰੱਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ',
+			'NetCheckScreen.title' => 'ਨੈੱਟਵਰਕ ਜਾਂਚ',
+			'NetCheckScreen.warn' => 'ਨੋਟ: ਨੈੱਟਵਰਕ ਵਾਤਾਵਰਣ ਅਤੇ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦੇ ਪ੍ਰਭਾਵ ਕਾਰਨ, ਜਾਂਚ ਦੇ ਨਤੀਜੇ ਅਸਲ ਨਤੀਜਿਆਂ ਦੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬਰਾਬਰ ਨਹੀਂ ਹੁੰਦੇ.',
+			'NetCheckScreen.invalidDomain' => 'ਅਵੈਧ ਡੋਮੇਨ ਨਾਮ',
+			'NetCheckScreen.connectivity' => 'ਨੈੱਟਵਰਕ ਕਨੈਕਟੀਵਿਟੀ',
+			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Ipv4 ਕਨੈਕਸ਼ਨ ਜਾਂਚ [${p}] ਸਾਰੇ ਅਸਫਲ ਰਹੇ',
+			'NetCheckScreen.connectivityTestIpv4Ok' => 'Ipv4 ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ',
+			'NetCheckScreen.connectivityTestIpv6AllFailed' => ({required Object p}) => 'Ipv6 ਕਨੈਕਸ਼ਨ ਜਾਂਚ [${p}] ਸਾਰੇ ਅਸਫਲ ਰਹੇ, ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਹਾਡਾ ਨੈੱਟਵਰਕ ipv6 ਦਾ ਸਮਰਥਨ ਨਾ ਕਰਦਾ ਹੋਵੇ',
+			'NetCheckScreen.connectivityTestIpv6Ok' => 'Ipv6 ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ',
+			'NetCheckScreen.connectivityTestOk' => 'ਨੈੱਟਵਰਕ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ',
+			'NetCheckScreen.connectivityTestFailed' => 'ਨੈੱਟਵਰਕ ਅਜੇ ਇੰਟਰਨੈੱਟ ਨਾਲ ਨਹੀਂ ਜੁੜਿਆ ਹੋਇਆ ਹੈ',
+			'NetCheckScreen.remoteRulesetsDownloadOk' => 'ਸਾਰੇ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਏ',
+			'NetCheckScreen.remoteRulesetsDownloadNotOk' => 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ ਜਾਂ ਡਾਊਨਲੋਡ ਅਸਫਲ ਰਿਹਾ',
+			'NetCheckScreen.outbound' => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ',
+			'NetCheckScreen.outboundOk' => ({required Object p}) => '[${p}] ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ',
+			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => '[${p1}] ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਰਿਹਾ\nਗਲਤੀ:[${p2}]',
+			'NetCheckScreen.dnsServer' => 'DNS ਸਰਵਰ',
+			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => '[${p1}]DNS ਪੁੱਛਗਿੱਛ ਸਫਲ ਰਹੀ\nDNS ਨਿਯਮ:[${p2}]\nਲੇਟੈਂਸੀ:[${p3} ms]\nਪਤਾ:[${p4}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]DNS ਪੁੱਛਗਿੱਛ ਅਸਫਲ ਰਹੀ\nDNS ਨਿਯਮ:[${p2}]\nਗਲਤੀ:[${p3}]',
+			'NetCheckScreen.host' => 'HTTP ਕਨੈਕਸ਼ਨ',
+			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nਡਾਇਵਰਸ਼ਨ ਨਿਯਮ:[${p2}]\nਪ੍ਰੌਕਸੀ ਸਰਵਰ:[${p3}]',
+			'NetCheckScreen.hostConnectionOk' => 'ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ',
+			'NetCheckScreen.hostConnectionFailed' => ({required Object p}) => 'ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਰਿਹਾ:[${p}]',
+			'NetConnectionsFilterScreen.hostIp' => 'ਡੋਮੇਨ/IP',
+			'NetConnectionsFilterScreen.app' => 'ਐਪ',
+			'NetConnectionsFilterScreen.rule' => 'ਨਿਯਮ',
+			'NetConnectionsFilterScreen.chain' => 'ਆਊਟਬਾਊਂਡ',
+			'NetConnectionsScreen.copyAsCSV' => 'CSV ਫਾਰਮੈਟ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ ਗਿਆ',
+			'NetConnectionsScreen.selectType' => 'ਡਾਇਵਰਸ਼ਨ ਕਿਸਮ ਚੁਣੋ',
 			'NetConnectionsScreen.loopbackWarning' => 'ਨੈੱਟਵਰਕ ਵਿੱਚ ਲੂਪਬੈਕ ਹੋ ਸਕਦਾ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਨੈੱਟਵਰਕ ਐਡਾਪਟਰ ਸੈਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ',
-			'PerAppAndroidScreen.title' => 'प्रति-ऐप प्रॉक्सी',
-			'PerAppAndroidScreen.whiteListMode' => 'श्वेतसूची मोड',
-			'PerAppAndroidScreen.whiteListModeTip' => 'जब सक्षम किया जाता है: केवल चिह्नित ऐप ही प्रॉक्सी होते हैं; जब सक्षम नहीं किया जाता है: केवल अचिह्नित ऐप ही प्रॉक्सी होते हैं',
-			'RegionSettingsScreen.title' => 'देश या क्षेत्र',
-			'RegionSettingsScreen.Regions' => 'टिप: कृपया अपना वर्तमान देश या क्षेत्र सही ढंग से सेट करें, अन्यथा यह नेटवर्क विचलन समस्याओं का कारण बन सकता है',
-			'ServerSelectScreen.title' => 'सर्वर चुनें',
-			'ServerSelectScreen.autoSelectServer' => 'स्वचालित रूप से सबसे कम विलंबता वाला सर्वर चुनें',
-			'ServerSelectScreen.recentUse' => 'हाल ही में उपयोग किया गया',
-			'ServerSelectScreen.myFav' => 'मेरे पसंदीदा',
-			'ServerSelectScreen.selectLocal' => ({required Object p}) => 'चुना गया सर्वर एक स्थानीय पता है और ठीक से काम नहीं कर सकता है:${p}',
-			'ServerSelectScreen.selectRequireEnableIPv6' => 'चुना गया सर्वर एक IPv6 पता है और इसके लिए [IPv6 सक्षम करें] की आवश्यकता है',
-			'ServerSelectScreen.selectDisabled' => 'यह सर्वर अक्षम कर दिया गया है',
-			'ServerSelectScreen.error404' => 'विलंबता पहचान में एक त्रुटि हुई, कृपया जांचें कि क्या उसी सामग्री के साथ कोई कॉन्फ़िगरेशन मौजूद है',
-			'SettingsScreen.getTranffic' => 'ट्रैफ़िक प्राप्त करें',
-			'SettingsScreen.tutorial' => 'ट्यूटोरियल',
-			'SettingsScreen.commonlyUsedRulesets' => 'आमतौर पर उपयोग किए जाने वाले नियम सेट',
-			'SettingsScreen.htmlBoard' => 'ऑनलाइन पैनल',
-			'SettingsScreen.dnsLeakDetection' => 'DNS लीक पहचान',
-			'SettingsScreen.proxyLeakDetection' => 'प्रॉक्सी लीक पहचान',
-			'SettingsScreen.speedTest' => 'गति परीक्षण',
-			'SettingsScreen.rulesetDirectDownlad' => 'नियम सेट डायरेक्ट डाउनलोड',
-			'SettingsScreen.hideUnusedDiversionGroup' => 'अप्रयुक्त विचलन नियमों को छिपाएं',
-			'SettingsScreen.disableISPDiversionGroup' => '[${_root.meta.isp}] के [${_root.meta.diversionRules}] को अक्षम करें',
-			'SettingsScreen.portSettingRule' => 'नियम-आधारित',
-			'SettingsScreen.portSettingDirectAll' => 'सभी सीधे',
-			'SettingsScreen.portSettingProxyAll' => 'सभी प्रॉक्सी',
-			'SettingsScreen.portSettingControl' => 'नियंत्रण और सिंक',
-			'SettingsScreen.portSettingCluster' => 'क्लस्टर सेवा',
-			'SettingsScreen.modifyPort' => 'पोर्ट बदलें',
-			'SettingsScreen.modifyPortOccupied' => 'पोर्ट व्यस्त है, कृपया दूसरे पोर्ट का उपयोग करें',
-			'SettingsScreen.ipStrategyTips' => 'सक्षम करने से पहले, कृपया पुष्टि करें कि आपका नेटवर्क IPv6 का समर्थन करता है, अन्यथा कुछ ट्रैफ़िक सामान्य रूप से सुलभ नहीं होगा।',
-			'SettingsScreen.tunAppendHttpProxy' => 'VPN में HTTP प्रॉक्सी जोड़ें',
-			'SettingsScreen.tunAppendHttpProxyTips' => 'कुछ ऐप वर्चुअल NIC डिवाइस को बायपास करेंगे और सीधे HTTP प्रॉक्सी से कनेक्ट होंगे',
+			'PerAppAndroidScreen.title' => 'ਪ੍ਰਤੀ-ਐਪ ਪ੍ਰੌਕਸੀ',
+			'PerAppAndroidScreen.whiteListMode' => 'ਵ੍ਹਾਈਟਲਿਸਟ ਮੋਡ',
+			'PerAppAndroidScreen.whiteListModeTip' => 'ਜਦੋਂ ਸਮਰੱਥ ਹੋਵੇ: ਸਿਰਫ਼ ਚੁਣੀਆਂ ਗਈਆਂ ਐਪਾਂ ਹੀ ਪ੍ਰੌਕਸੀ ਹੁੰਦੀਆਂ ਹਨ; ਜਦੋਂ ਸਮਰੱਥ ਨਾ ਹੋਵੇ: ਸਿਰਫ਼ ਅਣਚੁਣੀਆਂ ਐਪਾਂ ਹੀ ਪ੍ਰੌਕਸੀ ਹੁੰਦੀਆਂ ਹਨ',
+			'RegionSettingsScreen.title' => 'ਦੇਸ਼ ਜਾਂ ਖੇਤਰ',
+			'RegionSettingsScreen.Regions' => 'ਸੁਝਾਅ: ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਮੌਜੂਦਾ ਦੇਸ਼ ਜਾਂ ਖੇਤਰ ਸਹੀ ਢੰਗ ਨਾਲ ਸੈੱਟ ਕਰੋ, ਨਹੀਂ ਤਾਂ ਇਹ ਨੈੱਟਵਰਕ ਡਾਇਵਰਸ਼ਨ ਸਮੱਸਿਆਵਾਂ ਦਾ ਕਾਰਨ ਬਣ ਸਕਦਾ ਹੈ',
+			'ServerSelectScreen.title' => 'ਸਰਵਰ ਚੁਣੋ',
+			'ServerSelectScreen.autoSelectServer' => 'ਸਭ ਤੋਂ ਘੱਟ ਲੇਟੈਂਸੀ ਵਾਲਾ ਸਰਵਰ ਆਪਣੇ ਆਪ ਚੁਣੋ',
+			'ServerSelectScreen.recentUse' => 'ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ ਗਏ',
+			'ServerSelectScreen.myFav' => 'ਮੇਰੇ ਪਸੰਦੀਦਾ',
+			'ServerSelectScreen.selectLocal' => ({required Object p}) => 'ਚੁਣਿਆ ਗਿਆ ਸਰਵਰ ਇੱਕ ਸਥਾਨਕ ਪਤਾ ਹੈ ਅਤੇ ਸ਼ਾਇਦ ਸਹੀ ਢੰਗ ਨਾਲ ਕੰਮ ਨਾ ਕਰੇ:${p}',
+			'ServerSelectScreen.selectRequireEnableIPv6' => 'ਚੁਣਿਆ ਗਿਆ ਸਰਵਰ ਇੱਕ IPv6 ਪਤਾ ਹੈ ਅਤੇ ਇਸ ਲਈ [IPv6 ਸਮਰੱਥ ਕਰੋ] ਦੀ ਲੋੜ ਹੈ',
+			'ServerSelectScreen.selectDisabled' => 'ਇਹ ਸਰਵਰ ਅਸਮਰੱਥ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ',
+			'ServerSelectScreen.error404' => 'ਲੇਟੈਂਸੀ ਪਛਾਣ ਵਿੱਚ ਗਲਤੀ ਆਈ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਕਰੋ ਕਿ ਕੀ ਉਸੇ ਸਮੱਗਰੀ ਵਾਲੀ ਕੋਈ ਸੰਰਚਨਾ ਮੌਜੂਦ ਹੈ',
+			'SettingsScreen.getTranffic' => 'ਟ੍ਰੈਫਿਕ ਪ੍ਰਾਪਤ ਕਰੋ',
+			'SettingsScreen.tutorial' => 'ਟਿਊਟੋਰਿਅਲ',
+			'SettingsScreen.commonlyUsedRulesets' => 'ਆਮ ਤੌਰ \'ਤੇ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਨਿਯਮ ਸੈੱਟ',
+			'SettingsScreen.htmlBoard' => 'ਆਨਲਾਈਨ ਪੈਨਲ',
+			'SettingsScreen.dnsLeakDetection' => 'DNS ਲੀਕ ਪਛਾਣ',
+			'SettingsScreen.proxyLeakDetection' => 'ਪ੍ਰੌਕਸੀ ਲੀਕ ਪਛਾਣ',
+			'SettingsScreen.speedTest' => 'ਸਪੀਡ ਟੈਸਟ',
+			'SettingsScreen.rulesetDirectDownlad' => 'ਨਿਯਮ ਸੈੱਟ ਸਿੱਧਾ ਡਾਊਨਲੋਡ',
+			'SettingsScreen.hideUnusedDiversionGroup' => 'ਅਣਵਰਤੇ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਲੁਕਾਓ',
+			'SettingsScreen.disableISPDiversionGroup' => '[${_root.meta.isp}] ${_root.meta.diversionRules} ਅਸਮਰੱਥ ਕਰੋ',
+			'SettingsScreen.portSettingRule' => 'ਨਿਯਮ ਅਧਾਰਿਤ',
+			'SettingsScreen.portSettingDirectAll' => 'ਸਾਰੇ ਸਿੱਧੇ',
+			'SettingsScreen.portSettingProxyAll' => 'ਸਾਰੇ ਪ੍ਰੌਕਸੀ',
+			'SettingsScreen.portSettingControl' => 'ਨਿਯੰਤਰਣ ਅਤੇ ਸਿੰਕ',
+			'SettingsScreen.portSettingCluster' => 'ਕਲੱਸਟਰ ਸੇਵਾ',
+			'SettingsScreen.modifyPort' => 'ਪੋਰਟ ਬਦਲੋ',
+			'SettingsScreen.modifyPortOccupied' => 'ਪੋਰਟ ਵਿਅਸਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਪੋਰਟ ਵਰਤੋ',
+			'SettingsScreen.ipStrategyTips' => 'ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਨੈੱਟਵਰਕ IPv6 ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਨਹੀਂ ਤਾਂ ਕੁਝ ਟ੍ਰੈਫਿਕ ਆਮ ਵਾਂਗ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੋਵੇਗਾ.',
+			'SettingsScreen.tunAppendHttpProxy' => 'VPN ਵਿੱਚ HTTP ਪ੍ਰੌਕਸੀ ਸ਼ਾਮਲ ਕਰੋ',
+			'SettingsScreen.tunAppendHttpProxyTips' => 'ਕੁਝ ਐਪਾਂ ਵਰਚੁਅਲ NIC ਡਿਵਾਈਸ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨਗੀਆਂ ਅਤੇ ਸਿੱਧੇ HTTP ਪ੍ਰੌਕਸੀ ਨਾਲ ਕਨੈਕਟ ਹੋਣਗੀਆਂ',
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'HTTP ਪ੍ਰੌਕਸੀ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
-			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'डोमेन जिन्हें HTTP प्रॉक्सी को बायपास करने की अनुमति है',
-			'SettingsScreen.dnsEnableRule' => 'DNS विचलन नियम सक्षम करें',
-			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] समाधान चैनल',
-			'SettingsScreen.dnsEnableClientSubnet' => '[${_root.meta.trafficDirect}] पर ECS सक्षम करें',
-			'SettingsScreen.dnsTestDomain' => 'परीक्षण डोमेन',
-			'SettingsScreen.dnsTestDomainInvalid' => 'अमान्य डोमेन',
-			'SettingsScreen.dnsTypeOutbound' => 'प्रॉक्सी सर्वर',
+			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'ਡੋਮੇਨ ਜਿਨ੍ਹਾਂ ਨੂੰ HTTP ਪ੍ਰੌਕਸੀ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਹੈ',
+			'SettingsScreen.dnsEnableRule' => 'DNS ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਸਮਰੱਥ ਕਰੋ',
+			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] ਰੈਜ਼ੋਲੂਸ਼ਨ ਚੈਨਲ',
+			'SettingsScreen.dnsEnableClientSubnet' => '[${_root.meta.trafficDirect}] ECS ਸਮਰੱਥ ਕਰੋ',
+			'SettingsScreen.dnsTestDomain' => 'ਜਾਂਚ ਡੋਮੇਨ',
+			'SettingsScreen.dnsTestDomainInvalid' => 'ਅਵੈਧ ਡੋਮੇਨ',
+			'SettingsScreen.dnsTypeOutbound' => 'ਪ੍ਰੌਕਸੀ ਸਰਵਰ',
 			'SettingsScreen.dnsTypeDirect' => _root.meta.trafficDirect,
 			'SettingsScreen.dnsTypeProxy' => _root.meta.trafficProxy,
-			'SettingsScreen.dnsTypeResolver' => 'DNS सर्वर',
-			'SettingsScreen.dnsEnableRuleTips' => 'सक्षम करने के बाद, डोमेन नाम विचलन नियमों के अनुसार समाधान के लिए संबंधित DNS सर्वर का चयन करेगा',
-			'SettingsScreen.dnsEnableFakeIpTips' => 'FakeIP सक्षम करने के बाद, यदि आप VPN डिस्कनेक्ट करते हैं, तो आपके ऐप को पुनरारंभ करने की आवश्यकता हो सकती है; इस सुविधा के लिए [TUN मोड] सक्षम होना आवश्यक है',
-			'SettingsScreen.dnsTypeOutboundTips' => '[${_root.SettingsScreen.dnsTypeOutbound}] के लिए डोमेन नाम समाधान',
-			'SettingsScreen.dnsTypeDirectTips' => '[${_root.meta.trafficDirect}] के लिए डोमेन नाम समाधान',
-			'SettingsScreen.dnsTypeProxyTips' => '[${_root.meta.trafficProxy}] के लिए डोमेन नाम समाधान',
-			'SettingsScreen.dnsTypeResolverTips' => '[${_root.SettingsScreen.dnsTypeResolver}] के लिए डोमेन नाम समाधान',
-			'SettingsScreen.dnsAutoSetServer' => 'स्वचालित रूप से सर्वर सेट करें',
-			'SettingsScreen.dnsResetServer' => 'सर्वर रीसेट करें',
-			'SettingsScreen.dnsEnableStaticIPForResolver' => 'स्थिर IP समाधान को प्राथमिकता दें',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'समाधान के दौरान DNS सर्वर को स्वयं को प्रदूषित होने से प्रभावी ढंग से रोकें',
-			'SettingsScreen.inboundDomainResolve' => 'आने वाले डोमेन नामों को हल करें',
-			'SettingsScreen.privateDirect' => 'निजी नेटवर्क सीधा कनेक्शन',
-			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'कुछ डोमेन नाम जो विचलन नियमों के साथ कॉन्फ़िगर नहीं किए गए हैं, उन्हें IP-आधारित विचलन नियमों से टकराने से पहले हल करने की आवश्यकता है; यह सुविधा प्रॉक्सी पोर्ट [${p}] पर आने वाले अनुरोधों को प्रभावित करती है',
-			'SettingsScreen.useRomoteRes' => 'रिमोट संसाधनों का उपयोग करें',
-			'SettingsScreen.autoAppendRegion' => 'स्वचालित रूप से मूल नियम जोड़ें',
-			'SettingsScreen.autoSelect' => 'स्वचालित चयन',
+			'SettingsScreen.dnsTypeResolver' => 'DNS ਸਰਵਰ',
+			'SettingsScreen.dnsEnableRuleTips' => 'ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਡੋਮੇਨ ਨਾਮ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦੇ ਅਨੁਸਾਰ ਰੈਜ਼ੋਲੂਸ਼ਨ ਲਈ ਸੰਬੰਧਿਤ DNS ਸਰਵਰ ਦੀ ਚੋਣ ਕਰੇਗਾ',
+			'SettingsScreen.dnsEnableFakeIpTips' => 'FakeIP ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਜੇਕਰ ਤੁਸੀਂ VPN ਤੋਂ ਡਿਸਕਨੈਕਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੀ ਐਪ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ; ਇਸ ਵਿਸ਼ੇਸ਼ਤਾ ਲਈ [TUN ਮੋਡ] ਸਮਰੱਥ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ',
+			'SettingsScreen.dnsTypeOutboundTips' => '[${_root.SettingsScreen.dnsTypeOutbound}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ',
+			'SettingsScreen.dnsTypeDirectTips' => '[${_root.meta.trafficDirect}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ',
+			'SettingsScreen.dnsTypeProxyTips' => '[${_root.meta.trafficProxy}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ',
+			'SettingsScreen.dnsTypeResolverTips' => '[${_root.SettingsScreen.dnsTypeResolver}] ਲਈ ਡੋਮੇਨ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ',
+			'SettingsScreen.dnsAutoSetServer' => 'ਆਟੋ ਸਰਵਰ ਸੈੱਟਅੱਪ',
+			'SettingsScreen.dnsResetServer' => 'ਸਰਵਰ ਰੀਸੈੱਟ ਕਰੋ',
+			'SettingsScreen.dnsEnableStaticIPForResolver' => 'ਸਥਿਰ IP ਰੈਜ਼ੋਲੂਸ਼ਨ ਨੂੰ ਤਰਜੀਹ ਦਿਓ',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'ਰੈਜ਼ੋਲੂਸ਼ਨ ਦੌਰਾਨ DNS ਸਰਵਰ ਨੂੰ ਖੁਦ ਪ੍ਰਦੂਸ਼ਿਤ ਹੋਣ ਤੋਂ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਰੋਕੋ',
+			'SettingsScreen.inboundDomainResolve' => 'ਆਉਣ ਵਾਲੇ ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰੋ',
+			'SettingsScreen.privateDirect' => 'ਨਿੱਜੀ ਨੈੱਟਵਰਕ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ',
+			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'ਕੁਝ ਡੋਮੇਨ ਨਾਮ ਜੋ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਨਾਲ ਸੰਰਚਿਤ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ IP-ਅਧਾਰਿਤ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਨਾਲ ਮੇਲ ਖਾਣ ਤੋਂ ਪਹਿਲਾਂ ਹੱਲ ਕਰਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ; ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ ਪ੍ਰੌਕਸੀ ਪੋਰਟ [${p}] \'ਤੇ ਆਉਣ ਵਾਲੀਆਂ ਬੇਨਤੀਆਂ ਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰਦੀ ਹੈ',
+			'SettingsScreen.useRomoteRes' => 'ਰਿਮੋਟ ਸਰੋਤ ਵਰਤੋ',
+			'SettingsScreen.autoAppendRegion' => 'ਮੂਲ ਨਿਯਮ ਆਪਣੇ ਆਪ ਜੋੜੋ',
+			'SettingsScreen.autoSelect' => 'ਆਟੋ ਚੋਣ',
 			'SettingsScreen.tailscaleCreateConfirm' => 'Tailscale ਸੰਰਚਨਾ ਬਣਾਈਏ?\n\nਬਣਾਈ ਗਈ Tailscale ਸੰਰਚਨਾ VPN ਕਨੈਕਸ਼ਨ ਵੇਲੇ ਰੂਟਿੰਗ ਨਿਯਮ ਆਪਣੇ-ਆਪ ਜੋੜ ਦੇਵੇਗੀ\n"ip_cidr": \n[\n"100.64.0.0/10", \n"fd7a:115c:a1e0::/48"\n]',
-			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] प्रॉक्सी सर्वर को अनदेखा करें',
-			'SettingsScreen.autoSelectServerInterval' => 'विलंबता जांच के लिए अंतराल',
-			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'वर्तमान सर्वर स्वास्थ्य जांच अंतराल',
-			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'नेटवर्क बदलने पर विलंबता की फिर से जांच करें',
-			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'मैनुअल विलंबता जांच के बाद वर्तमान सर्वर को अपडेट करें',
-			'SettingsScreen.autoSelectServerIntervalTips' => 'समय अंतराल जितना छोटा होगा, सर्वर विलंबता डेटा उतना ही समय पर अपडेट होगा, जो अधिक संसाधनों पर कब्जा करेगा और अधिक बिजली की खपत करेगा',
-			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'यदि जांच विफल हो जाती है, तो सर्वर बदल दिया जाता है; यदि सर्वर बदलते समय कोई उपलब्ध सर्वर नहीं मिलता है, तो समूह फिर से विलंबता की जांच करेगा',
-			'SettingsScreen.autoSelectServerFavFirst' => '[मेरे पसंदीदा] का उपयोग करने को प्राथमिकता दें',
-			'SettingsScreen.autoSelectServerFavFirstTips' => 'यदि [मेरे पसंदीदा] सूची खाली नहीं है, तो [मेरे पसंदीदा] के सर्वर का उपयोग करें',
-			'SettingsScreen.autoSelectServerFilter' => 'अमान्य सर्वर फ़िल्टर करें',
-			'SettingsScreen.autoSelectServerFilterTips' => ({required Object p}) => 'विफल होने वाली सर्वर विलंबता जांच को फ़िल्टर कर दिया जाएगा; यदि फ़िल्टर करने के बाद कोई सर्वर उपलब्ध नहीं है, तो इसके बजाय पहले [${p}] सर्वर का उपयोग किया जाएगा',
-			'SettingsScreen.autoSelectServerLimitedNum' => 'सर्वर की अधिकतम संख्या',
-			'SettingsScreen.autoSelectServerLimitedNumTips' => 'इस संख्या से अधिक होने वाले सर्वर फ़िल्टर कर दिए जाएंगे',
-			'SettingsScreen.numInvalid' => 'अमान्य संख्या',
-			'SettingsScreen.hideInvalidServer' => 'अमान्य सर्वर छिपाएं',
-			'SettingsScreen.sortServer' => 'सर्वर की छँटाई',
-			'SettingsScreen.sortServerTips' => 'विलंबता के अनुसार कम से उच्च तक छँटाई करें',
-			'SettingsScreen.selectServerHideRecommand' => '[अनुशंसित] छिपाएं',
-			'SettingsScreen.selectServerHideRecent' => '[हाल ही में उपयोग किया गया] छिपाएं',
-			'SettingsScreen.selectServerHideFav' => '[मेरे पसंदीदा] छिपाएं',
-			'SettingsScreen.homeScreen' => 'होम स्क्रीन',
-			'SettingsScreen.theme' => 'थीम',
-			'SettingsScreen.widgetsAlpha' => 'विजेट्स अल्फा',
-			'SettingsScreen.widgetsEmpty' => 'कोई विजेट उपलब्ध नहीं है',
-			'SettingsScreen.backgroundImage' => 'पृष्ठभूमि छवि',
-			'SettingsScreen.myLink' => 'शॉर्टकट लिंक',
-			'SettingsScreen.autoConnectAfterLaunch' => 'लॉन्च के बाद स्वचालित कनेक्शन',
-			'SettingsScreen.autoConnectAtBoot' => 'सिस्टम बूट के बाद स्वचालित कनेक्शन',
+			'SettingsScreen.autoSelectServerIgnorePerProxyServer' => '[Front/Chain] ਪ੍ਰੌਕਸੀ ਸਰਵਰਾਂ ਨੂੰ ਅਣਡਿੱਠ ਕਰੋ',
+			'SettingsScreen.autoSelectServerInterval' => 'ਲੇਟੈਂਸੀ ਜਾਂਚ ਅੰਤਰਾਲ',
+			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'ਮੌਜੂਦਾ ਸਰਵਰ ਸਿਹਤ ਜਾਂਚ ਅੰਤਰਾਲ',
+			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'ਨੈੱਟਵਰਕ ਬਦਲਣ \'ਤੇ ਲੇਟੈਂਸੀ ਦੀ ਦੁਬਾਰਾ ਜਾਂਚ ਕਰੋ',
+			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'ਮੈਨੂਅਲ ਲੇਟੈਂਸੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਮੌਜੂਦਾ ਸਰਵਰ ਅੱਪਡੇਟ ਕਰੋ',
+			'SettingsScreen.autoSelectServerIntervalTips' => 'ਸਮੇਂ ਦਾ ਅੰਤਰਾਲ ਜਿੰਨਾ ਛੋਟਾ ਹੋਵੇਗਾ, ਸਰਵਰ ਲੇਟੈਂਸੀ ਡੇਟਾ ਓਨਾ ਹੀ ਸਮੇਂ ਸਿਰ ਅੱਪਡੇਟ ਹੋਵੇਗਾ, ਜੋ ਵਧੇਰੇ ਸਰੋਤ ਵਰਤੇਗਾ ਅਤੇ ਵਧੇਰੇ ਬੈਟਰੀ ਖਪਤ ਕਰੇਗਾ',
+			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'ਜੇਕਰ ਜਾਂਚ ਅਸਫਲ ਹੋ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਸਰਵਰ ਬਦਲ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ; ਜੇਕਰ ਸਰਵਰ ਬਦਲਦੇ ਸਮੇਂ ਕੋਈ ਉਪਲਬਧ ਸਰਵਰ ਨਹੀਂ ਮਿਲਦਾ, ਤਾਂ ਸਮੂਹ ਦੁਬਾਰਾ ਲੇਟੈਂਸੀ ਦੀ ਜਾਂਚ ਕਰੇਗਾ',
+			'SettingsScreen.autoSelectServerFavFirst' => '[ਮੇਰੇ ਪਸੰਦੀਦਾ] ਨੂੰ ਤਰਜੀਹ ਦਿਓ',
+			'SettingsScreen.autoSelectServerFavFirstTips' => 'ਜੇਕਰ [ਮੇਰੇ ਪਸੰਦੀਦਾ] ਸੂਚੀ ਖਾਲੀ ਨਹੀਂ ਹੈ, ਤਾਂ [ਮੇਰੇ ਪਸੰਦੀਦਾ] ਵਿੱਚ ਮੌਜੂਦ ਸਰਵਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ',
+			'SettingsScreen.autoSelectServerFilter' => 'ਅਵੈਧ ਸਰਵਰ ਫਿਲਟਰ ਕਰੋ',
+			'SettingsScreen.autoSelectServerFilterTips' => ({required Object p}) => 'ਅਸਫਲ ਹੋਣ ਵਾਲੀਆਂ ਸਰਵਰ ਲੇਟੈਂਸੀ ਜਾਂਚਾਂ ਨੂੰ ਫਿਲਟਰ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ; ਜੇਕਰ ਫਿਲਟਰ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਸ ਦੀ ਬਜਾਏ ਪਹਿਲੇ [${p}] ਸਰਵਰ ਵਰਤੇ ਜਾਣਗੇ',
+			'SettingsScreen.autoSelectServerLimitedNum' => 'ਸਰਵਰਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਗਿਣਤੀ',
+			'SettingsScreen.autoSelectServerLimitedNumTips' => 'ਇਸ ਗਿਣਤੀ ਤੋਂ ਵੱਧ ਸਰਵਰਾਂ ਨੂੰ ਫਿਲਟਰ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ',
+			'SettingsScreen.numInvalid' => 'ਅਵੈਧ ਗਿਣਤੀ',
+			'SettingsScreen.hideInvalidServer' => 'ਅਵੈਧ ਸਰਵਰ ਲੁਕਾਓ',
+			'SettingsScreen.sortServer' => 'ਸਰਵਰਾਂ ਦੀ ਛਾਂਟੀ',
+			'SettingsScreen.sortServerTips' => 'ਲੇਟੈਂਸੀ ਦੇ ਅਨੁਸਾਰ ਘੱਟ ਤੋਂ ਵੱਧ ਤੱਕ ਛਾਂਟੀ ਕਰੋ',
+			'SettingsScreen.selectServerHideRecommand' => '[ਸਿਫ਼ਾਰਸ਼ ਕੀਤੇ] ਲੁਕਾਓ',
+			'SettingsScreen.selectServerHideRecent' => '[ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ ਗਏ] ਲੁਕਾਓ',
+			'SettingsScreen.selectServerHideFav' => '[ਮੇਰੇ ਪਸੰਦੀਦਾ] ਲੁਕਾਓ',
+			'SettingsScreen.homeScreen' => 'ਹੋਮ ਸਕ੍ਰੀਨ',
+			'SettingsScreen.theme' => 'ਥੀਮ',
+			'SettingsScreen.widgetsAlpha' => 'ਵਿਜੇਟਸ ਪਾਰਦਰਸ਼ਤਾ',
+			'SettingsScreen.widgetsEmpty' => 'ਕੋਈ ਵਿਜੇਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ',
+			'SettingsScreen.backgroundImage' => 'ਬੈਕਗ੍ਰਾਊਂਡ ਚਿੱਤਰ',
+			'SettingsScreen.myLink' => 'ਸ਼ਾਰਟਕੱਟ ਲਿੰਕ',
+			'SettingsScreen.autoConnectAfterLaunch' => 'ਲੌਂਚ ਤੋਂ ਬਾਅਦ ਆਟੋ ਕਨੈਕਸ਼ਨ',
+			'SettingsScreen.autoConnectAtBoot' => 'ਸਿਸਟਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਟੋ ਕਨੈਕਸ਼ਨ',
 			'SettingsScreen.automationWhitelist' => 'ਆਟੋਮੇਸ਼ਨ ਵ੍ਹਾਈਟਲਿਸਟ',
-			'SettingsScreen.autoConnectAtBootTips' => 'ਸਿਸਟਮ ਸਮਰਥਨ ਲੋੜੀਂਦਾ ਹੈ; ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ [ਆਟੋ-ਸਟਾਰਟ] ਸਮਰੱਥ ਕਰਨ ਦੀ ਵੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ।',
-			'SettingsScreen.hideAfterLaunch' => 'लॉन्च के बाद विंडो छिपाएं',
-			'SettingsScreen.autoSetSystemProxy' => 'कनेक्ट होने पर सिस्टम प्रॉक्सी स्वचालित रूप से सेट करें',
+			'SettingsScreen.autoConnectAtBootTips' => 'ਸਿਸਟਮ ਸਮਰਥਨ ਲੋੜੀਂਦਾ ਹੈ; ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ [ਆਟੋ-ਸਟਾਰਟ] ਸਮਰੱਥ ਕਰਨ ਦੀ ਵੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ.',
+			'SettingsScreen.hideAfterLaunch' => 'ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵਿੰਡੋ ਲੁਕਾਓ',
+			'SettingsScreen.autoSetSystemProxy' => 'ਕਨੈਕਟ ਹੋਣ \'ਤੇ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਆਪਣੇ ਆਪ ਸੈੱਟ ਕਰੋ',
 			'SettingsScreen.bypassSystemProxy' => 'ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
-			'SettingsScreen.bypassSystemProxyDomain' => 'डोमेन नाम जिन्हें सिस्टम प्रॉक्सी को बायपास करने की अनुमति है',
-			'SettingsScreen.disconnectWhenQuit' => 'ऐप छोड़ने पर डिस्कनेक्ट करें',
-			'SettingsScreen.autoAddToFirewall' => 'स्वचालित रूप से फ़ायरवॉल नियम जोड़ें',
-			'SettingsScreen.excludeFromRecent' => '[हाल के कार्य] से छिपाएं',
-			'SettingsScreen.wakeLock' => 'वेक लॉक',
-			'SettingsScreen.hideVpn' => 'VPN आइकन छिपाएं',
-			'SettingsScreen.hideVpnTips' => 'IPv6 सक्षम करने से यह सुविधा विफल हो जाएगी',
-			'SettingsScreen.allowBypass' => 'ऐप्स को VPN बायपास करने की अनुमति दें',
+			'SettingsScreen.bypassSystemProxyDomain' => 'ਡੋਮੇਨ ਨਾਮ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਹੈ',
+			'SettingsScreen.disconnectWhenQuit' => 'ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਡਿਸਕਨੈਕਟ ਕਰੋ',
+			'SettingsScreen.autoAddToFirewall' => 'ਫਾਇਰਵਾਲ ਨਿਯਮ ਆਪਣੇ ਆਪ ਜੋੜੋ',
+			'SettingsScreen.excludeFromRecent' => '[ਹਾਲ ਹੀ ਦੇ ਕੰਮ] ਤੋਂ ਲੁਕਾਓ',
+			'SettingsScreen.wakeLock' => 'ਵੇਕ ਲੌਕ',
+			'SettingsScreen.hideVpn' => 'VPN ਆਈਕਨ ਲੁਕਾਓ',
+			'SettingsScreen.hideVpnTips' => 'IPv6 ਸਮਰੱਥ ਕਰਨ ਨਾਲ ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ ਅਸਫਲ ਹੋ ਜਾਵੇਗੀ',
+			'SettingsScreen.allowBypass' => 'ਐਪਾਂ ਨੂੰ VPN ਬਾਈਪਾਸ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
 			'SettingsScreen.overrideAndroidVPN' => 'Android VPN ਨੂੰ ਓਵਰਰਾਈਡ ਕਰੋ',
-			'SettingsScreen.importSuccess' => 'आयात सफल रहा',
-			'SettingsScreen.rewriteConfirm' => 'यह फ़ाइल मौजूदा स्थानीय कॉन्फ़िगरेशन को ओवरराइट कर देगी। क्या आप जारी रखना चाहते हैं?',
-			'SettingsScreen.mergePerapp' => 'स्थानीय [${_root.PerAppAndroidScreen.title}] सूचियों को मर्ज करें',
-			'SettingsScreen.networkShare' => 'नेटवर्क शेयर',
-			'SettingsScreen.chainProxy' => 'ਚੇਨ ਪ੍ਰਾਕਸੀ',
-			'SettingsScreen.frontProxy' => 'Front/Chain प्रॉक्सी',
-			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'डेटा->Front/Chain प्रॉक्सी सर्वर [एकाधिक प्रॉक्सी सर्वर: ऊपर से नीचे]->प्रॉक्सी सर्वर [${p}]->लक्ष्य सर्वर',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'ਡਾਟਾ->ਪ੍ਰਾਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰਾਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰਾਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ',
-			'SettingsScreen.allowOtherHostsConnect' => 'दूसरों को कनेक्ट करने की अनुमति दें',
+			'SettingsScreen.importSuccess' => 'ਆਯਾਤ ਸਫਲ ਰਿਹਾ',
+			'SettingsScreen.rewriteConfirm' => 'ਇਹ ਫ਼ਾਈਲ ਮੌਜੂਦਾ ਸਥਾਨਕ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦੇਵੇਗੀ. ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?',
+			'SettingsScreen.mergePerapp' => 'ਸਥਾਨਕ [${_root.PerAppAndroidScreen.title}] ਸੂਚੀਆਂ ਨੂੰ ਮਰਜ ਕਰੋ',
+			'SettingsScreen.networkShare' => 'ਨੈੱਟਵਰਕ ਸ਼ੇਅਰਿੰਗ',
+			'SettingsScreen.chainProxy' => 'ਚੇਨ ਪ੍ਰੌਕਸੀ',
+			'SettingsScreen.frontProxy' => 'Front/Chain ਪ੍ਰੌਕਸੀ',
+			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'ਡੇਟਾ->Front/Chain ਪ੍ਰੌਕਸੀ ਸਰਵਰ [ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਪ੍ਰੌਕਸੀ ਸਰਵਰ [${p}]->ਟੀਚਾ ਸਰਵਰ',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'ਡੇਟਾ->ਪ੍ਰੌਕਸੀ ਸਰਵਰ[${p}]->ਚੇਨ ਪ੍ਰੌਕਸੀ ਸਰਵਰ[ਕਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ: ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ]->ਟਾਰਗੇਟ ਸਰਵਰ',
+			'SettingsScreen.allowOtherHostsConnect' => 'ਹੋਰਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
-			'SettingsScreen.allowOtherHostsConnectWarn' => 'सिस्टम सीमाओं के कारण, इसे सक्षम करने के बाद, इस डिवाइस पर वे एप्लिकेशन जो नेटवर्क एक्सेस के लिए http का उपयोग करते हैं, नेटवर्क से ठीक से कनेक्ट नहीं हो पाएंगे।',
+			'SettingsScreen.allowOtherHostsConnectWarn' => 'ਸਿਸਟਮ ਦੀਆਂ ਸੀਮਾਵਾਂ ਕਾਰਨ, ਇਸਨੂੰ ਸਮਰੱਥ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਉਹ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜੋ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਲਈ http ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਸ਼ਾਇਦ ਨੈੱਟਵਰਕ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਕਨੈਕਟ ਨਾ ਹੋ ਸਕਣ.',
 			'SettingsScreen.tunAutoRoute' => 'Auto Route',
 			'SettingsScreen.tunDefaultRoute' => 'ਡਿਫਾਲਟ ਰੂਟ',
 			'SettingsScreen.tunAutoRedirect' => 'Auto Redirect',
 			'SettingsScreen.tunStrictRoute' => 'Strict Route',
-			'SettingsScreen.tunStrictRouteTips' => 'यदि शेयर चालू करने के बाद अन्य लोग इस डिवाइस तक नहीं पहुँच पा रहे हैं, तो कृपया इस स्विच को बंद करने का प्रयास करें',
-			'SettingsScreen.tunRouteExclude' => 'रूट बाहर करें',
-			'SettingsScreen.tunRouteExcludeTips' => 'बाहर किए गए पता क्षेत्रों का ट्रैफ़िक अब TUN में प्रवेश नहीं करेगा',
-			'SettingsScreen.tunRouteExcludeMulticast' => 'मल्टीकास्ट',
+			'SettingsScreen.tunStrictRouteTips' => 'ਜੇਕਰ ਸ਼ੇਅਰਿੰਗ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੋਰ ਲੋਕ ਇਸ ਡਿਵਾਈਸ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦੇ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਸਵਿੱਚ ਨੂੰ ਬੰਦ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'SettingsScreen.tunRouteExclude' => 'ਰੂਟ ਬਾਹਰ ਕੱਢੋ',
+			'SettingsScreen.tunRouteExcludeTips' => 'ਬਾਹਰ ਕੱਢੀਆਂ ਗਈਆਂ ਪਤਾ ਰੇਂਜਾਂ ਦਾ ਟ੍ਰੈਫ਼ਿਕ ਹੁਣ TUN ਵਿੱਚ ਦਾਖਲ ਨਹੀਂ ਹੋਵੇਗਾ',
+			'SettingsScreen.tunRouteExcludeMulticast' => 'ਮਲਟੀਕਾਸਟ',
 			'SettingsScreen.tunRouteExcludeTUN' => 'TUN',
-			'SettingsScreen.loopbackAddress' => 'लूपबैक पता',
-			'SettingsScreen.enableCluster' => 'Socks/Http प्रॉक्सी क्लस्टर सक्षम करें',
-			'SettingsScreen.clusterAllowOtherHostsConnect' => 'दूसरों को क्लस्टर से जुड़ने की अनुमति दें',
+			'SettingsScreen.loopbackAddress' => 'ਲੂਪਬੈਕ ਪਤਾ',
+			'SettingsScreen.enableCluster' => 'Socks/Http ਪ੍ਰੌਕਸੀ ਕਲੱਸਟਰ ਸਮਰੱਥ ਕਰੋ',
+			'SettingsScreen.clusterAllowOtherHostsConnect' => 'ਹੋਰਾਂ ਨੂੰ ਕਲੱਸਟਰ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
 			'SettingsScreen.clusterAllowOtherHostsConnectTips' => ({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies',
-			'SettingsScreen.clusterAuth' => 'प्रॉक्सी क्लस्टर प्रमाणीकरण',
-			'SettingsScreen.tunMode' => 'TUN मोड',
-			'SettingsScreen.tuni4Address' => 'IP पता',
-			'SettingsScreen.tunModeTips' => 'TUN मोड सिस्टम के सभी ट्रैफ़िक को संभाल लेगा [इस मोड में, आप सिस्टम प्रॉक्सी को अक्षम छोड़ सकते हैं]',
+			'SettingsScreen.clusterAuth' => 'ਪ੍ਰੌਕਸੀ ਕਲੱਸਟਰ ਪ੍ਰਮਾਣਿਕਤਾ',
+			'SettingsScreen.tunMode' => 'TUN ਮੋਡ',
+			'SettingsScreen.tuni4Address' => 'IP ਪਤਾ',
+			'SettingsScreen.tunModeTips' => 'TUN ਮੋਡ ਸਿਸਟਮ ਦੇ ਸਾਰੇ ਟ੍ਰੈਫ਼ਿਕ ਨੂੰ ਸੰਭਾਲ ਲਵੇਗਾ [ਇਸ ਮੋਡ ਵਿੱਚ, ਤੁਸੀਂ ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ ਨੂੰ ਅਸਮਰੱਥ ਛੱਡ ਸਕਦੇ ਹੋ]',
 			'SettingsScreen.needRunAsAdmin' => 'ਇਸ ਫੀਚਰ ਲਈ ਸਿਸਟਮ ਪ੍ਰਸ਼ਾਸਕ ਅਨੁਮਤੀ ਦੀ ਲੋੜ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਨੂੰ ਪ੍ਰਸ਼ਾਸਕ ਵਜੋਂ ਮੁੜ ਚਾਲੂ ਕਰੋ',
-			'SettingsScreen.tunStack' => 'स्टैक',
-			'SettingsScreen.tunHijackTips' => 'बंद करने के बाद, TUN से DNS अनुरोध सीधे संबंधित DNS सर्वर पर भेज दिए जाएंगे',
-			'SettingsScreen.launchAtStartup' => 'स्टार्टअप पर लॉन्च करें',
-			'SettingsScreen.quitWhenSwitchSystemUser' => 'सिस्टम उपयोगकर्ता बदलते समय ऐप छोड़ें',
-			'SettingsScreen.handleScheme' => 'सिस्टम स्कीम कॉल',
-			'SettingsScreen.portableMode' => 'पोर्टेबल मोड',
-			'SettingsScreen.portableModeDisableTips' => 'यदि आपको पोर्टेबल मोड छोड़ने की आवश्यकता है, तो कृपया [karing] से बाहर निकलें और [karing.exe] के समान निर्देशिका में [profiles] फ़ोल्डर को मैन्युअल रूप से हटा दें',
-			'SettingsScreen.accessibility' => 'सुगम्यता',
-			'SettingsScreen.handleKaringScheme' => 'karing:// कॉल को संभालें',
-			'SettingsScreen.handleClashScheme' => 'clash:// कॉल को संभालें',
-			'SettingsScreen.handleSingboxScheme' => 'sing-box:// कॉल को संभालें',
-			'SettingsScreen.alwayOnVPN' => 'हमेशा चालू कनेक्शन',
-			'SettingsScreen.disconnectAfterSleep' => 'सिस्टम स्लीप के बाद डिस्कनेक्ट करें',
-			'SettingsScreen.removeSystemVPNConfig' => 'सिस्टम VPN कॉन्फ़िगरेशन हटाएं',
-			'SettingsScreen.timeConnectOrDisconnect' => 'निर्धारित कनेक्ट/डिस्कनेक्ट',
-			'SettingsScreen.timeConnectOrDisconnectTips' => 'प्रभावी होने के लिए VPN का कनेक्ट होना आवश्यक है; चालू करने के बाद, [ऑटो स्लीप] अक्षम हो जाएगा',
-			'SettingsScreen.timeConnectAndDisconnectInterval' => ({required Object p}) => 'कनेक्ट/डिस्कनेक्ट अंतराल ${p} मिनट से कम नहीं हो सकता',
-			'SettingsScreen.disableFontScaler' => 'फ़ॉन्ट स्केलिंग अक्षम करें (पुनरारंभ आवश्यक)',
-			'SettingsScreen.autoOrientation' => 'स्क्रीन के साथ घुमाएं',
-			'SettingsScreen.restartTakesEffect' => 'पुनरारंभ प्रभावी होता है',
-			'SettingsScreen.reconnectTakesEffect' => 'पुनः कनेक्शन प्रभावी होता है',
-			'SettingsScreen.resetSettings' => 'सेटिंग्स रीसेट करें',
-			'SettingsScreen.cleanCache' => 'कैश साफ़ करें',
-			'SettingsScreen.cleanCacheDone' => 'सफाई पूरी हुई',
+			'SettingsScreen.tunStack' => 'ਸਟੈਕ',
+			'SettingsScreen.tunHijackTips' => 'ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ, TUN ਤੋਂ DNS ਬੇਨਤੀਆਂ ਸਿੱਧੇ ਸੰਬੰਧਿਤ DNS ਸਰਵਰ \'ਤੇ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ',
+			'SettingsScreen.launchAtStartup' => 'ਸਟਾਰਟਅੱਪ \'ਤੇ ਲਾਂਚ ਕਰੋ',
+			'SettingsScreen.quitWhenSwitchSystemUser' => 'ਸਿਸਟਮ ਉਪਭੋਗਤਾ ਬਦਲਣ \'ਤੇ ਐਪ ਬੰਦ ਕਰੋ',
+			'SettingsScreen.handleScheme' => 'ਸਿਸਟਮ ਸਕੀਮ ਕਾਲ',
+			'SettingsScreen.portableMode' => 'ਪੋਰਟੇਬਲ ਮੋਡ',
+			'SettingsScreen.portableModeDisableTips' => 'ਜੇਕਰ ਤੁਹਾਨੂੰ ਪੋਰਟੇਬਲ ਮੋਡ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ [karing] ਬੰਦ ਕਰੋ ਅਤੇ [karing.exe] ਵਾਲੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚੋਂ [profiles] ਫੋਲਡਰ ਨੂੰ ਹੱਥੀਂ ਮਿਟਾ ਦਿਓ',
+			'SettingsScreen.accessibility' => 'ਪਹੁੰਚਯੋਗਤਾ',
+			'SettingsScreen.handleKaringScheme' => 'karing:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ',
+			'SettingsScreen.handleClashScheme' => 'clash:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ',
+			'SettingsScreen.handleSingboxScheme' => 'sing-box:// ਕਾਲ ਨੂੰ ਸੰਭਾਲੋ',
+			'SettingsScreen.alwayOnVPN' => 'ਹਮੇਸ਼ਾ-ਚਾਲੂ ਕਨੈਕਸ਼ਨ',
+			'SettingsScreen.disconnectAfterSleep' => 'ਸਿਸਟਮ ਸਲੀਪ ਤੋਂ ਬਾਅਦ ਡਿਸਕਨੈਕਟ ਕਰੋ',
+			'SettingsScreen.removeSystemVPNConfig' => 'ਸਿਸਟਮ VPN ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾਓ',
+			'SettingsScreen.timeConnectOrDisconnect' => 'ਨਿਰਧਾਰਤ ਕਨੈਕਟ/ਡਿਸਕਨੈਕਟ',
+			'SettingsScreen.timeConnectOrDisconnectTips' => 'ਪ੍ਰਭਾਵੀ ਹੋਣ ਲਈ VPN ਦਾ ਕਨੈਕਟ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ; ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ, [ਆਟੋਮੈਟਿਕ ਸਲੀਪ] ਅਸਮਰੱਥ ਹੋ ਜਾਵੇਗਾ',
+			'SettingsScreen.timeConnectAndDisconnectInterval' => ({required Object p}) => 'ਕਨੈਕਸ਼ਨ/ਡਿਸਕਨੈਕਸ਼ਨ ਅੰਤਰਾਲ ${p} ਮਿੰਟ ਤੋਂ ਘੱਟ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'SettingsScreen.disableFontScaler' => 'ਫ਼ੌਂਟ ਸਕੇਲਿੰਗ ਅਸਮਰੱਥ ਕਰੋ (ਮੁੜ-ਚਾਲੂ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੋਵੇਗਾ)',
+			'SettingsScreen.autoOrientation' => 'ਸਕ੍ਰੀਨ ਦੇ ਨਾਲ ਘੁੰਮਾਓ',
+			'SettingsScreen.restartTakesEffect' => 'ਮੁੜ-ਚਾਲੂ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ',
+			'SettingsScreen.reconnectTakesEffect' => 'ਮੁੜ-ਕਨੈਕਟ ਕਰਨ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ',
+			'SettingsScreen.resetSettings' => 'ਸੈਟਿੰਗਾਂ ਰੀਸੈਟ ਕਰੋ',
+			'SettingsScreen.cleanCache' => 'ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ',
+			'SettingsScreen.cleanCacheDone' => 'ਸਫ਼ਾਈ ਪੂਰੀ ਹੋਈ',
 			'SettingsScreen.appleTestFlight' => 'Apple TestFlight',
 			'SettingsScreen.appleAppStore' => 'Apple AppStore',
-			'SettingsScreen.hasNewVersion' => ({required Object p}) => 'संस्करण ${p} अपडेट करें',
-			'SettingsScreen.follow' => 'हमें फॉलो करें',
-			'SettingsScreen.contactUs' => 'हमसे संपर्क करें',
-			'SettingsScreen.supportUs' => 'हमारा समर्थन करें',
-			'SettingsScreen.rateInApp' => 'हमें रेट करें',
-			'SettingsScreen.rateInAppStore' => 'AppStore पर हमें रेट करें',
-			'UserAgreementScreen.privacyFirst' => 'आपकी गोपनीयता सबसे पहले आती है',
-			'UserAgreementScreen.agreeAndContinue' => 'स्वीकार करें और जारी रखें',
-			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'नया संस्करण [${p}] तैयार है',
-			'VersionUpdateScreen.update' => 'अपडेट करने के लिए पुनरारंभ करें',
-			'VersionUpdateScreen.cancel' => 'अभी नहीं',
+			'SettingsScreen.hasNewVersion' => ({required Object p}) => 'ਸੰਸਕਰਣ ${p} ਅੱਪਡੇਟ ਕਰੋ',
+			'SettingsScreen.follow' => 'ਸਾਨੂੰ ਫਾਲੋ ਕਰੋ',
+			'SettingsScreen.contactUs' => 'ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ',
+			'SettingsScreen.supportUs' => 'ਸਾਡਾ ਸਮਰਥਨ ਕਰੋ',
+			'SettingsScreen.rateInApp' => 'ਸਾਨੂੰ ਰੇਟ ਕਰੋ',
+			'SettingsScreen.rateInAppStore' => 'AppStore \'ਤੇ ਸਾਨੂੰ ਰੇਟ ਕਰੋ',
+			'UserAgreementScreen.privacyFirst' => 'ਤੁਹਾਡੀ ਗੋਪਨੀਯਤਾ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਹੈ',
+			'UserAgreementScreen.agreeAndContinue' => 'ਸਵੀਕਾਰ ਕਰੋ ਅਤੇ ਜਾਰੀ ਰੱਖੋ',
+			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'ਨਵਾਂ ਸੰਸਕਰਣ [${p}] ਤਿਆਰ ਹੈ',
+			'VersionUpdateScreen.update' => 'ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਮੁੜ-ਚਾਲੂ ਕਰੋ',
+			'VersionUpdateScreen.cancel' => 'ਹੁਣੇ ਨਹੀਂ',
 			'loginScreen.provider' => 'VPN ਸੇਵਾ ਪ੍ਰਦਾਤਾ',
 			'loginScreen.providerName' => '${_root.loginScreen.provider} ਕੋਡ/ਉਪਨਾਮ/URL',
 			'loginScreen.providerNameRequired' => 'ਕਿਰਪਾ ਕਰਕੇ ${_root.loginScreen.provider} ਕੋਡ/ਉਪਨਾਮ/URL ਦਰਜ ਕਰੋ',
@@ -1246,302 +1246,302 @@ extension on TranslationsPa {
 			'loginScreen.unActivedProvider' => 'ਪ੍ਰਦਾਤਾ ਬਾਈਂਡਿੰਗ ਫੀਚਰ ਸਰਗਰਮ ਨਹੀਂ ਹੈ',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'ਕੋਡ/ਉਪਨਾਮ ਲਈ ਆਪਣੇ ${_root.loginScreen.provider} ਨਾਲ ਸੰਪਰਕ ਕਰੋ\n${_root.loginScreen.provider} ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲਈ ਵੇਖੋ: ${p}',
 			'loginScreen.providerDisclaimer' => 'ਅਸਵੀਕਰਨ: ${_root.loginScreen.provider} ਤੀਜੇ ਪੱਖ ਦੀ ਸੇਵਾ ਹੈ ਅਤੇ ਇਸ ਐਪ ਨਾਲ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ',
-			'CommonWidget.diableAlwayOnVPN' => 'यदि [हमेशा चालू VPN] चालू है, तो कृपया [हमेशा चालू VPN] बंद करें और फिर से कनेक्ट करने का प्रयास करें',
-			'CommonWidget.resetPort' => 'कृपया पोर्ट को किसी अन्य उपलब्ध पोर्ट में बदलें या उस एप्लिकेशन को बंद करें जो पोर्ट पर कब्जा कर रहा है।',
-			'main.tray.menuOpen' => 'खोलें',
-			'main.tray.menuExit' => 'बाहर निकलें',
-			'meta.enable' => 'सक्षम करें',
-			'meta.disable' => 'अक्षम करें',
-			'meta.bydefault' => 'डिफ़ॉल्ट',
-			'meta.filter' => 'फ़िल्टर',
-			'meta.filterMethod' => 'फ़िल्टर विधि',
-			'meta.include' => 'शामिल करें',
-			'meta.exclude' => 'बहिष्कृत करें',
-			'meta.all' => 'सभी',
-			'meta.prefer' => 'वरीयता दें',
-			'meta.only' => 'केवल',
-			'meta.open' => 'खोलें',
-			'meta.close' => 'बंद करें',
-			'meta.quit' => 'बाहर निकलें',
-			'meta.add' => 'जोड़ें',
-			'meta.addSuccess' => 'सफलतापूर्वक जोड़ा गया',
-			'meta.addFailed' => ({required Object p}) => 'जोड़ने में विफल:${p}',
-			'meta.remove' => 'हटाएं',
-			'meta.removeConfirm' => 'क्या आप वाकई हटाना चाहते हैं?',
+			'CommonWidget.diableAlwayOnVPN' => 'ਜੇਕਰ [ਹਮੇਸ਼ਾ ਚਾਲੂ VPN] ਚਾਲੂ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ [ਹਮੇਸ਼ਾ ਚਾਲੂ VPN] ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'CommonWidget.resetPort' => 'ਕਿਰਪਾ ਕਰਕੇ ਪੋਰਟ ਨੂੰ ਕਿਸੇ ਹੋਰ ਉਪਲਬਧ ਪੋਰਟ ਵਿੱਚ ਬਦਲੋ ਜਾਂ ਪੋਰਟ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਬੰਦ ਕਰੋ.',
+			'main.tray.menuOpen' => 'ਖੋਲ੍ਹੋ',
+			'main.tray.menuExit' => 'ਬਾਹਰ ਨਿਕਲੋ',
+			'meta.enable' => 'ਸਮਰੱਥ ਕਰੋ',
+			'meta.disable' => 'ਅਸਮਰੱਥ ਕਰੋ',
+			'meta.bydefault' => 'ਡਿਫਾਲਟ',
+			'meta.filter' => 'ਫ਼ਿਲਟਰ',
+			'meta.filterMethod' => 'ਫ਼ਿਲਟਰ ਵਿਧੀ',
+			'meta.include' => 'ਸ਼ਾਮਲ ਕਰੋ',
+			'meta.exclude' => 'ਬਾਹਰ ਕੱਢੋ',
+			'meta.all' => 'ਸਭ',
+			'meta.prefer' => 'ਤਰਜੀਹ ਦਿਓ',
+			'meta.only' => 'ਸਿਰਫ਼',
+			'meta.open' => 'ਖੋਲ੍ਹੋ',
+			'meta.close' => 'ਬੰਦ ਕਰੋ',
+			'meta.quit' => 'ਬਾਹਰ ਨਿਕਲੋ',
+			'meta.add' => 'ਜੋੜੋ',
+			'meta.addSuccess' => 'ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ',
+			'meta.addFailed' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ:${p}',
+			'meta.remove' => 'ਹਟਾਓ',
+			'meta.removeConfirm' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?',
 			'meta.removed' => 'ਮਿਟਾਇਆ ਗਿਆ',
 			'meta.support' => 'ਸਹਾਇਤਾ',
-			'meta.edit' => 'संपादित करें',
-			'meta.view' => 'देखें',
-			'meta.more' => 'अधिक',
-			'meta.tips' => 'जानकारी',
+			'meta.edit' => 'ਸੰਪਾਦਿਤ ਕਰੋ',
+			'meta.view' => 'ਵੇਖੋ',
+			'meta.more' => 'ਹੋਰ',
+			'meta.tips' => 'ਜਾਣਕਾਰੀ',
 			'meta.selectAll' => 'ਸਭ ਚੁਣੋ',
-			'meta.copy' => 'कॉपी करें',
-			'meta.paste' => 'पेस्ट करें',
-			'meta.cut' => 'काटना',
-			'meta.save' => 'सहेजें',
-			'meta.ok' => 'ठीक है',
-			'meta.cancel' => 'रद्द करें',
+			'meta.copy' => 'ਕਾਪੀ ਕਰੋ',
+			'meta.paste' => 'ਪੇਸਟ ਕਰੋ',
+			'meta.cut' => 'ਕੱਟੋ',
+			'meta.save' => 'ਸੰਭਾਲੋ',
+			'meta.ok' => 'ਠੀਕ ਹੈ',
+			'meta.cancel' => 'ਰੱਦ ਕਰੋ',
 			'meta.announce' => 'ਘੋਸ਼ਣਾ',
-			'meta.feedback' => 'प्रतिक्रिया',
-			'meta.feedbackContent' => 'प्रतिक्रिया सामग्री',
-			'meta.feedbackContentHit' => 'आवश्यक, 500 वर्णों तक',
-			'meta.feedbackContentCannotEmpty' => 'प्रतिक्रिया सामग्री खाली नहीं हो सकती',
+			'meta.feedback' => 'ਫ਼ੀਡਬੈਕ',
+			'meta.feedbackContent' => 'ਫ਼ੀਡਬੈਕ ਸਮੱਗਰੀ',
+			'meta.feedbackContentHit' => 'ਲੋੜੀਂਦਾ, 500 ਅੱਖਰਾਂ ਤੱਕ',
+			'meta.feedbackContentCannotEmpty' => 'ਫ਼ੀਡਬੈਕ ਸਮੱਗਰੀ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ',
 			'meta.faq' => 'FAQ',
-			'meta.htmlTools' => 'HTML टूलसेट',
-			'meta.download' => 'डाउनलोड',
-			'meta.upload' => 'अपलोड',
-			'meta.downloadSpeed' => 'डाउनलोड गति',
-			'meta.uploadSpeed' => 'अपलोड गति',
-			'meta.loading' => 'लोड हो रहा है...',
-			'meta.convert' => 'कन्वर्ट करें',
-			'meta.check' => 'जांचें',
-			'meta.detect' => 'पहचानें',
-			'meta.cache' => 'कैश',
+			'meta.htmlTools' => 'HTML ਟੂਲਸੈੱਟ',
+			'meta.download' => 'ਡਾਊਨਲੋਡ',
+			'meta.upload' => 'ਅੱਪਲੋਡ',
+			'meta.downloadSpeed' => 'ਡਾਊਨਲੋਡ ਗਤੀ',
+			'meta.uploadSpeed' => 'ਅੱਪਲੋਡ ਗਤੀ',
+			'meta.loading' => 'ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...',
+			'meta.convert' => 'ਬਦਲੋ',
+			'meta.check' => 'ਜਾਂਚੋ',
+			'meta.detect' => 'ਪਤਾ ਲਗਾਓ',
+			'meta.cache' => 'ਕੈਸ਼',
 			'meta.cacheLimit' => 'ਕੈਸ਼ ਦੀ ਸੀਮਾ',
-			'meta.days' => 'दिन',
-			'meta.hours' => 'घंटे',
-			'meta.minutes' => 'मिनट',
-			'meta.seconds' => 'सेकंड',
-			'meta.milliseconds' => 'मिलीसेकंड',
-			'meta.tolerance' => 'सहिष्णुता',
-			'meta.dateTimePeriod' => 'समय अवधि',
-			'meta.protocol' => 'प्रोटोकॉल',
-			'meta.search' => 'खोजें',
-			'meta.custom' => 'कस्टम',
-			'meta.inbound' => 'इनबाउंड',
-			'meta.outbound' => 'आउटबाउंड',
-			'meta.destination' => 'गंतव्य',
+			'meta.days' => 'ਦਿਨ',
+			'meta.hours' => 'ਘੰਟੇ',
+			'meta.minutes' => 'ਮਿੰਟ',
+			'meta.seconds' => 'ਸਕਿੰਟ',
+			'meta.milliseconds' => 'ਮਿਲੀਸਕਿੰਟ',
+			'meta.tolerance' => 'ਟੌਲਰੈਂਸ',
+			'meta.dateTimePeriod' => 'ਸਮਾਂ ਅਵਧੀ',
+			'meta.protocol' => 'ਪ੍ਰੋਟੋਕੋਲ',
+			'meta.search' => 'ਖੋਜੋ',
+			'meta.custom' => 'ਕਸਟਮ',
+			'meta.inbound' => 'ਇਨਬਾਊਂਡ',
+			'meta.outbound' => 'ਆਊਟਬਾਊਂਡ',
+			'meta.destination' => 'ਮੰਜ਼ਿਲ',
 			'meta.outletIpByCurrentSelected' => 'IP',
 			'meta.outletIpByDirect' => 'IP:${_root.outboundRuleMode.direct}',
-			'meta.connect' => 'कनेक्ट करें',
-			'meta.disconnect' => 'डिस्कनेक्ट करें',
-			'meta.reconnect' => 'पुनः कनेक्ट करें',
-			'meta.connected' => 'कनेक्टेड',
-			'meta.disconnected' => 'डिस्कनेक्टेड',
-			'meta.connecting' => 'कनेक्ट हो रहा है',
-			'meta.connectTimeout' => 'कनेक्शन टाइमआउट',
-			'meta.timeout' => 'टाइमआउट',
-			'meta.timeoutDuration' => 'टाइमआउट अवधि',
-			'meta.runDuration' => 'रन अवधि',
-			'meta.latency' => 'विलंबता',
-			'meta.latencyTest' => 'विलंबता जांच',
-			'meta.language' => 'भाषा',
-			'meta.next' => 'अगला',
-			'meta.done' => 'हो गया',
-			'meta.apply' => 'लागू करें',
-			'meta.refresh' => 'रीफ्रेश करें',
-			'meta.retry' => 'पुनः प्रयास करें?',
-			'meta.update' => 'अपडेट करें',
-			'meta.updateInterval' => 'अपडेट अंतराल',
-			'meta.updateInterval5mTips' => 'न्यूनतम: 5m',
-			'meta.updateFailed' => ({required Object p}) => 'अपडेट विफल रहा:${p}',
-			'meta.samplingUnit' => 'नमूना समय इकाई',
-			'meta.queryResultCount' => 'क्वेरी परिणामों की संख्या',
-			'meta.queryLimit' => ({required Object p}) => '${p} डेटा तक दिखाएं',
-			'meta.none' => 'कोई नहीं',
-			'meta.start' => 'प्रारंभ',
-			'meta.pause' => 'विराम',
-			'meta.reset' => 'रीसेट',
-			'meta.submit' => 'जमा करें',
-			'meta.user' => 'उपयोगकर्ता',
-			'meta.account' => 'खाता',
-			'meta.password' => 'पासवर्ड',
+			'meta.connect' => 'ਕਨੈਕਟ ਕਰੋ',
+			'meta.disconnect' => 'ਡਿਸਕਨੈਕਟ ਕਰੋ',
+			'meta.reconnect' => 'ਮੁੜ-ਕਨੈਕਟ ਕਰੋ',
+			'meta.connected' => 'ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ',
+			'meta.disconnected' => 'ਡਿਸਕਨੈਕਟ ਕੀਤਾ ਗਿਆ',
+			'meta.connecting' => 'ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ',
+			'meta.connectTimeout' => 'ਕਨੈਕਟ ਟਾਈਮਆਊਟ',
+			'meta.timeout' => 'ਟਾਈਮਆਊਟ',
+			'meta.timeoutDuration' => 'ਟਾਈਮਆਊਟ ਅਵਧੀ',
+			'meta.runDuration' => 'ਚੱਲਣ ਦੀ ਅਵਧੀ',
+			'meta.latency' => 'ਲੇਟੈਂਸੀ',
+			'meta.latencyTest' => 'ਲੇਟੈਂਸੀ ਜਾਂਚ',
+			'meta.language' => 'ਭਾਸ਼ਾ',
+			'meta.next' => 'ਅੱਗੇ',
+			'meta.done' => 'ਹੋ ਗਿਆ',
+			'meta.apply' => 'ਲਾਗੂ ਕਰੋ',
+			'meta.refresh' => 'ਰੀਫ੍ਰੈਸ਼ ਕਰੋ',
+			'meta.retry' => 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ?',
+			'meta.update' => 'ਅੱਪਡੇਟ ਕਰੋ',
+			'meta.updateInterval' => 'ਅੱਪਡੇਟ ਅੰਤਰਾਲ',
+			'meta.updateInterval5mTips' => 'ਘੱਟੋ-ਘੱਟ: 5m',
+			'meta.updateFailed' => ({required Object p}) => 'ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ:${p}',
+			'meta.samplingUnit' => 'ਸੈਂਪਲਿੰਗ ਸਮਾਂ ਇਕਾਈ',
+			'meta.queryResultCount' => 'ਕੁਐਰੀ ਨਤੀਜਿਆਂ ਦੀ ਗਿਣਤੀ',
+			'meta.queryLimit' => ({required Object p}) => '${p} ਡੇਟਾ ਤੱਕ ਦਿਖਾਓ',
+			'meta.none' => 'ਕੋਈ ਨਹੀਂ',
+			'meta.start' => 'ਸ਼ੁਰੂ ਕਰੋ',
+			'meta.pause' => 'ਰੋਕੋ',
+			'meta.reset' => 'ਰੀਸੈਟ ਕਰੋ',
+			'meta.submit' => 'ਜਮ੍ਹਾਂ ਕਰੋ',
+			'meta.user' => 'ਉਪਭੋਗਤਾ',
+			'meta.account' => 'ਖਾਤਾ',
+			'meta.password' => 'ਪਾਸਵਰਡ',
 			'meta.decryptPasswordAES' => 'AES ਡਿਕ੍ਰਿਪਸ਼ਨ ਪਾਸਵਰਡ',
 			'meta.decryptPasswordAGE' => 'AGE ਡਿਕ੍ਰਿਪਸ਼ਨ ਪਾਸਵਰਡ',
 			'meta.preferOutboundDNS' => 'ਨੋਡ ਡੋਮੇਨ ਨਾਂ ਹੱਲ ਕਰਨ ਲਈ ਕੌਂਫਿਗਰੇਸ਼ਨ ਵਿੱਚ ਦਿੱਤੇ DNS ਨੂੰ ਤਰਜੀਹ ਦਿਓ',
-			'meta.required' => 'आवश्यक',
-			'meta.type' => 'प्रकार',
-			'meta.path' => 'पथ',
-			'meta.local' => 'स्थानीय',
-			'meta.remote' => 'रिमोट',
-			'meta.other' => 'अन्य',
+			'meta.required' => 'ਲੋੜੀਂਦਾ',
+			'meta.type' => 'ਕਿਸਮ',
+			'meta.path' => 'ਮਾਰਗ',
+			'meta.local' => 'ਸਥਾਨਕ',
+			'meta.remote' => 'ਰਿਮੋਟ',
+			'meta.other' => 'ਹੋਰ',
 			'meta.dns' => 'DNS',
 			'meta.url' => 'URL',
-			'meta.urlInvalid' => 'अमान्य URL',
-			'meta.urlCannotEmpty' => 'लिंक खाली नहीं हो सकता',
-			'meta.urlTooLong' => 'URL बहुत लंबा है (>8182)',
-			'meta.copyUrl' => 'लिंक कॉपी करें',
-			'meta.openUrl' => 'लिंक खोलें',
-			'meta.shareUrl' => 'लिंक साझा करें',
-			'meta.speedTestUrl' => 'गति परीक्षण URL',
+			'meta.urlInvalid' => 'ਅਵੈਧ URL',
+			'meta.urlCannotEmpty' => 'ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'meta.urlTooLong' => 'URL ਬਹੁਤ ਲੰਮਾ ਹੈ (>8182)',
+			'meta.copyUrl' => 'ਲਿੰਕ ਕਾਪੀ ਕਰੋ',
+			'meta.openUrl' => 'ਲਿੰਕ ਖੋਲ੍ਹੋ',
+			'meta.shareUrl' => 'ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ',
+			'meta.speedTestUrl' => 'ਸਪੀਡ ਟੈਸਟ URL',
 			'meta.tls' => 'TLS',
 			'meta.userAgent' => 'UserAgent',
-			'meta.staticIP' => 'स्थिर IP',
-			'meta.staticIPTips' => 'आपको [TUN HijackDNS] या [${_root.SettingsScreen.inboundDomainResolve}] सक्षम करने की आवश्यकता है।',
+			'meta.staticIP' => 'ਸਥਿਰ IP',
+			'meta.staticIPTips' => 'ਤੁਹਾਨੂੰ [TUN HijackDNS] ਜਾਂ [${_root.SettingsScreen.inboundDomainResolve}] ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਦੀ ਲੋੜ ਹੈ.',
 			'meta.isp' => _root.loginScreen.provider,
-			'meta.domainSuffix' => 'डोमेन प्रत्यय',
-			'meta.domain' => 'डोमेन',
-			'meta.domainKeyword' => 'डोमेन कीवर्ड',
-			'meta.domainRegex' => 'डोमेन Regex',
+			'meta.domainSuffix' => 'ਡੋਮੇਨ ਪਿਛੇਤਰ',
+			'meta.domain' => 'ਡੋਮੇਨ',
+			'meta.domainKeyword' => 'ਡੋਮੇਨ ਕੀਵਰਡ',
+			'meta.domainRegex' => 'ਡੋਮੇਨ Regex',
 			'meta.ip' => 'IP',
-			'meta.port' => 'पोर्ट',
-			'meta.portRange' => 'पोर्ट रेंज',
-			'meta.appPackage' => 'ऐप पैकेज ID',
-			'meta.processName' => 'प्रक्रिया नाम',
-			'meta.processPath' => 'प्रक्रिया पथ',
-			'meta.processDir' => 'प्रक्रिया निर्देशिका',
-			'meta.systemProxy' => 'सिस्टम प्रॉक्सी',
-			'meta.percentage' => 'प्रतिशत',
-			'meta.statistics' => 'सांख्यिकी',
-			'meta.statisticsAndAnalysis' => 'सांख्यिकी और विश्लेषण',
-			'meta.statisticsDataDesensitize' => 'डेटा विसंवेदीकरण',
-			'meta.statisticsDataDesensitizeTips' => 'प्रक्रिया/पैकेज ID/लक्ष्य डोमेन नाम/लक्ष्य IP आदि को * से बदल दिया जाएगा और विसंवेदीकरण के बाद सहेजा जाएगा',
-			'meta.records' => 'रिकॉर्ड',
-			'meta.requestRecords' => 'अनुरोध रिकॉर्ड',
-			'meta.netInterfaces' => 'नेटवर्क इंटरफेस',
-			'meta.netSpeed' => 'गति',
-			'meta.memoryTrendChart' => 'मेमोरी ट्रेंड चार्ट',
-			'meta.goroutinesTrendChart' => 'GoRoutines ट्रेंड चार्ट',
-			'meta.trafficTrendChart' => 'ट्रैफ़िक ट्रेंड चार्ट',
-			'meta.trafficDistributionChart' => 'ट्रैफ़िक वितरण चार्ट',
-			'meta.connectionChart' => 'कनेक्शन ट्रेंड चार्ट',
-			'meta.memoryChart' => 'मेमोरी ट्रेंड चार्ट',
-			'meta.trafficStatistics' => 'ट्रैफ़िक सांख्यिकी',
-			'meta.traffic' => 'ट्रैफ़िक',
-			'meta.trafficTotal' => 'कुल ट्रैफ़िक',
-			'meta.trafficProxy' => 'प्रॉक्सी ट्रैफ़िक',
-			'meta.trafficDirect' => 'सीधा ट्रैफ़िक',
-			'meta.website' => 'वेबसाइट',
-			'meta.memory' => 'मेमोरी',
-			'meta.outboundMode' => 'आउटबाउंड मोड',
-			'meta.rule' => 'नियम',
-			'meta.global' => 'वैश्विक',
-			'meta.qrcode' => 'QR कोड',
-			'meta.qrcodeTooLong' => 'टेक्स्ट प्रदर्शित करने के लिए बहुत लंबा है',
-			'meta.qrcodeShare' => 'QR कोड साझा करें',
-			'meta.textToQrcode' => 'टेक्स्ट से QR कोड',
-			'meta.qrcodeScan' => 'QR कोड स्कैन करें',
-			'meta.qrcodeScanResult' => 'स्कैन परिणाम',
-			'meta.qrcodeScanFromImage' => 'छवि से स्कैन करें',
-			'meta.qrcodeScanResultFailed' => 'छवि का विश्लेषण करने में विफल, कृपया सुनिश्चित करें कि स्क्रीनशॉट एक मान्य QR कोड है',
-			'meta.qrcodeScanResultEmpty' => 'स्कैन परिणाम खाली है',
-			'meta.screenshot' => 'स्क्रीनशॉट',
-			'meta.backupAndSync' => 'बैकअप और सिंक',
-			'meta.autoBackup' => 'स्वचालित बैकअप',
-			'meta.noProfileGotAutoBackup' => 'यदि [${_root.meta.myProfiles}] जैसा डेटा खो जाता है, तो आप इसे [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] या अन्य बैकअप स्रोतों (जैसे iCloud या Webdav आदि) से पुनर्स्थापित कर सकते हैं',
-			'meta.autoBackupAddProfile' => 'प्रोफ़ाइल जोड़ने के बाद',
-			'meta.autoBackupRemoveProfile' => 'प्रोफ़ाइल हटाने के बाद',
-			'meta.profile' => 'प्रोफ़ाइल',
-			'meta.currentProfile' => 'वर्तमान प्रोफ़ाइल',
-			'meta.importAndExport' => 'आयात और निर्यात',
-			'meta.import' => 'आयात',
-			'meta.importFromUrl' => 'URL से आयात करें',
-			'meta.export' => 'निर्यात',
-			'meta.send' => 'भेजें',
-			'meta.receive' => 'प्राप्त करें',
-			'meta.sendConfirm' => 'भेजने की पुष्टि करें?',
-			'meta.termOfUse' => 'सेवा की शर्तें',
-			'meta.privacyPolicy' => 'गोपनीयता और नीति',
-			'meta.about' => 'के बारे में',
-			'meta.name' => 'नाम',
-			'meta.version' => 'संस्करण',
-			'meta.notice' => 'सूचना',
-			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'कार्रवाई:${p}\nकारण:${p1}',
-			'meta.sort' => 'पुनर्व्यवस्थित करें',
-			'meta.novice' => 'नौसिखिया मोड',
-			'meta.willCompleteAfterRebootInstall' => 'सिस्टम एक्सटेंशन का इंस्टॉलेशन पूरा करने के लिए कृपया अपने डिवाइस को पुनरारंभ करें',
-			'meta.willCompleteAfterRebootUninstall' => 'सिस्टम एक्सटेंशन का अनइंस्टॉलेशन पूरा करने के लिए कृपया अपने डिवाइस को पुनरारंभ करें',
-			'meta.requestNeedsUserApproval' => '1. कृपया Karing को [सिस्टम सेटिंग्स]-[गोपनीयता और सुरक्षा] में सिस्टम एक्सटेंशन इंस्टॉल करने की [अनुमति दें]\n2. [सिस्टम सेटिंग्स]-[सामान्य]-[लॉगिन आइटम और एक्सटेंशन]-[नेटवर्क एक्सटेंशन] [karingServiceSE] सक्षम करें\nपूरा होने के बाद फिर से कनेक्ट करें\n3. [सिस्टम सेटिंग्स]-[सामान्य]-[लॉगिन आइटम और एक्सटेंशन]-[एक्सटेंशन] [karingServiceSE] सक्षम करें\nपूरा होने के बाद फिर से कनेक्ट करें',
-			'meta.FullDiskAccessPermissionRequired' => 'कृपया [सिस्टम सेटिंग्स]-[गोपनीयता और सुरक्षा]-[पूर्ण डिस्क एक्सेस अनुमति] में [karingServiceSE] अनुमति सक्षम करें और फिर से कनेक्ट करें',
-			'meta.tvMode' => 'TV मोड',
-			'meta.recommended' => 'अनुशंसित',
-			'meta.innerError' => ({required Object p}) => 'आंतरिक त्रुटि:${p}',
-			'meta.logicOperation' => 'तार्किक संचालन',
-			'meta.share' => 'साझा करें',
-			'meta.candidateWord' => 'उम्मीदवार शब्द',
-			'meta.keywordOrRegx' => 'कीवर्ड/नियमित',
+			'meta.port' => 'ਪੋਰਟ',
+			'meta.portRange' => 'ਪੋਰਟ ਰੇਂਜ',
+			'meta.appPackage' => 'ਐਪ ਪੈਕੇਜ ID',
+			'meta.processName' => 'ਪ੍ਰਕਿਰਿਆ ਦਾ ਨਾਮ',
+			'meta.processPath' => 'ਪ੍ਰਕਿਰਿਆ ਮਾਰਗ',
+			'meta.processDir' => 'ਪ੍ਰਕਿਰਿਆ ਡਾਇਰੈਕਟਰੀ',
+			'meta.systemProxy' => 'ਸਿਸਟਮ ਪ੍ਰੌਕਸੀ',
+			'meta.percentage' => 'ਪ੍ਰਤੀਸ਼ਤ',
+			'meta.statistics' => 'ਅੰਕੜੇ',
+			'meta.statisticsAndAnalysis' => 'ਅੰਕੜੇ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ',
+			'meta.statisticsDataDesensitize' => 'ਡੇਟਾ ਡੀਸੈਂਸੀਟਾਈਜ਼ੇਸ਼ਨ',
+			'meta.statisticsDataDesensitizeTips' => 'ਪ੍ਰਕਿਰਿਆ/ਪੈਕੇਜ ID/ਟਾਰਗੇਟ ਡੋਮੇਨ ਨਾਮ/ਟਾਰਗੇਟ IP ਆਦਿ ਨੂੰ * ਨਾਲ ਬਦਲਿਆ ਜਾਵੇਗਾ ਅਤੇ ਡੀਸੈਂਸੀਟਾਈਜ਼ੇਸ਼ਨ ਤੋਂ ਬਾਅਦ ਸੰਭਾਲਿਆ ਜਾਵੇਗਾ',
+			'meta.records' => 'ਰਿਕਾਰਡ',
+			'meta.requestRecords' => 'ਬੇਨਤੀ ਰਿਕਾਰਡ',
+			'meta.netInterfaces' => 'ਨੈੱਟਵਰਕ ਇੰਟਰਫੇਸ',
+			'meta.netSpeed' => 'ਗਤੀ',
+			'meta.memoryTrendChart' => 'ਮੈਮੋਰੀ ਟਰੈਂਡ ਚਾਰਟ',
+			'meta.goroutinesTrendChart' => 'GoRoutines ਟਰੈਂਡ ਚਾਰਟ',
+			'meta.trafficTrendChart' => 'ਟ੍ਰੈਫਿਕ ਟਰੈਂਡ ਚਾਰਟ',
+			'meta.trafficDistributionChart' => 'ਟ੍ਰੈਫਿਕ ਵੰਡ ਚਾਰਟ',
+			'meta.connectionChart' => 'ਕਨੈਕਸ਼ਨ ਟਰੈਂਡ ਚਾਰਟ',
+			'meta.memoryChart' => 'ਮੈਮੋਰੀ ਟਰੈਂਡ ਚਾਰਟ',
+			'meta.trafficStatistics' => 'ਟ੍ਰੈਫਿਕ ਅੰਕੜੇ',
+			'meta.traffic' => 'ਟ੍ਰੈਫਿਕ',
+			'meta.trafficTotal' => 'ਕੁੱਲ ਟ੍ਰੈਫਿਕ',
+			'meta.trafficProxy' => 'ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ',
+			'meta.trafficDirect' => 'ਸਿੱਧਾ ਟ੍ਰੈਫਿਕ',
+			'meta.website' => 'ਵੈੱਬਸਾਈਟ',
+			'meta.memory' => 'ਮੈਮੋਰੀ',
+			'meta.outboundMode' => 'ਆਊਟਬਾਊਂਡ ਮੋਡ',
+			'meta.rule' => 'ਨਿਯਮ',
+			'meta.global' => 'ਗਲੋਬਲ',
+			'meta.qrcode' => 'QR ਕੋਡ',
+			'meta.qrcodeTooLong' => 'ਟੈਕਸਟ ਦਿਖਾਉਣ ਲਈ ਬਹੁਤ ਲੰਮਾ ਹੈ',
+			'meta.qrcodeShare' => 'QR ਕੋਡ ਸਾਂਝਾ ਕਰੋ',
+			'meta.textToQrcode' => 'ਟੈਕਸਟ ਤੋਂ QR ਕੋਡ',
+			'meta.qrcodeScan' => 'QR ਕੋਡ ਸਕੈਨ ਕਰੋ',
+			'meta.qrcodeScanResult' => 'ਸਕੈਨ ਨਤੀਜਾ',
+			'meta.qrcodeScanFromImage' => 'ਤਸਵੀਰ ਤੋਂ ਸਕੈਨ ਕਰੋ',
+			'meta.qrcodeScanResultFailed' => 'ਤਸਵੀਰ ਨੂੰ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ, ਕਿਰਪਾ ਕਰਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਕ੍ਰੀਨਸ਼ਾਟ ਇੱਕ ਵੈਧ QR ਕੋਡ ਹੈ',
+			'meta.qrcodeScanResultEmpty' => 'ਸਕੈਨ ਨਤੀਜਾ ਖਾਲੀ ਹੈ',
+			'meta.screenshot' => 'ਸਕ੍ਰੀਨਸ਼ਾਟ',
+			'meta.backupAndSync' => 'ਬੈਕਅੱਪ ਅਤੇ ਸਿੰਕ',
+			'meta.autoBackup' => 'ਆਟੋ ਬੈਕਅੱਪ',
+			'meta.noProfileGotAutoBackup' => 'ਜੇਕਰ [${_root.meta.myProfiles}] ਵਰਗਾ ਡੇਟਾ ਗੁੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਇਸਨੂੰ [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] ਜਾਂ ਹੋਰ ਬੈਕਅੱਪ ਸਰੋਤਾਂ (ਜਿਵੇਂ iCloud ਜਾਂ Webdav ਆਦਿ) ਤੋਂ ਮੁੜ-ਬਹਾਲ ਕਰ ਸਕਦੇ ਹੋ',
+			'meta.autoBackupAddProfile' => 'ਪ੍ਰੋਫਾਈਲ ਜੋੜਨ ਤੋਂ ਬਾਅਦ',
+			'meta.autoBackupRemoveProfile' => 'ਪ੍ਰੋਫਾਈਲ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ',
+			'meta.profile' => 'ਪ੍ਰੋਫਾਈਲ',
+			'meta.currentProfile' => 'ਮੌਜੂਦਾ ਪ੍ਰੋਫਾਈਲ',
+			'meta.importAndExport' => 'ਆਯਾਤ ਅਤੇ ਨਿਰਯਾਤ',
+			'meta.import' => 'ਆਯਾਤ',
+			'meta.importFromUrl' => 'URL ਤੋਂ ਆਯਾਤ ਕਰੋ',
+			'meta.export' => 'ਨਿਰਯਾਤ',
+			'meta.send' => 'ਭੇਜੋ',
+			'meta.receive' => 'ਪ੍ਰਾਪਤ ਕਰੋ',
+			'meta.sendConfirm' => 'ਭੇਜਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ?',
+			'meta.termOfUse' => 'ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ',
+			'meta.privacyPolicy' => 'ਗੋਪਨੀਯਤਾ ਅਤੇ ਨੀਤੀ',
+			'meta.about' => 'ਬਾਰੇ',
+			'meta.name' => 'ਨਾਮ',
+			'meta.version' => 'ਸੰਸਕਰਣ',
+			'meta.notice' => 'ਸੂਚਨਾ',
+			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'ਕਾਰਵਾਈ:${p}\nਕਾਰਨ:${p1}',
+			'meta.sort' => 'ਮੁੜ-ਕ੍ਰਮਬੱਧ ਕਰੋ',
+			'meta.novice' => 'ਨੌਸਿਖੀਆ ਮੋਡ',
+			'meta.willCompleteAfterRebootInstall' => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ',
+			'meta.willCompleteAfterRebootUninstall' => 'ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਅਨਇੰਸਟਾਲੇਸ਼ਨ ਪੂਰੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡਿਵਾਈਸ ਮੁੜ-ਚਾਲੂ ਕਰੋ',
+			'meta.requestNeedsUserApproval' => '1. ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ] ਵਿੱਚ Karing ਨੂੰ ਸਿਸਟਮ ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰਨ ਦੀ [ਇਜਾਜ਼ਤ] ਦਿਓ\n2. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਨੈੱਟਵਰਕ ਐਕਸਟੈਂਸ਼ਨ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ\n3. [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਆਮ]-[ਲੌਗਇਨ ਆਈਟਮਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ]-[ਐਕਸਟੈਂਸ਼ਨਾਂ] ਵਿੱਚ [karingServiceSE] ਸਮਰੱਥ ਕਰੋ\nਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕਨੈਕਟ ਕਰੋ',
+			'meta.FullDiskAccessPermissionRequired' => 'ਕਿਰਪਾ ਕਰਕੇ [ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ]-[ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ]-[ਪੂਰੀ ਡਿਸਕ ਪਹੁੰਚ ਇਜਾਜ਼ਤ] ਵਿੱਚ [karingServiceSE] ਇਜਾਜ਼ਤ ਸਮਰੱਥ ਕਰੋ ਅਤੇ ਮੁੜ ਕਨੈਕਟ ਕਰੋ',
+			'meta.tvMode' => 'TV ਮੋਡ',
+			'meta.recommended' => 'ਸਿਫਾਰਸ਼ੀ',
+			'meta.innerError' => ({required Object p}) => 'ਅੰਦਰੂਨੀ ਗਲਤੀ:${p}',
+			'meta.logicOperation' => 'ਲਾਜਿਕ ਕਾਰਵਾਈ',
+			'meta.share' => 'ਸਾਂਝਾ ਕਰੋ',
+			'meta.candidateWord' => 'ਸੰਭਾਵੀ ਸ਼ਬਦ',
+			'meta.keywordOrRegx' => 'ਕੀਵਰਡ/ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ',
 			'meta.matchAttribute' => 'ਮੇਲ ਵਿਸ਼ੇਸ਼ਤਾ',
-			'meta.importFromClipboard' => 'क्लिपबोर्ड से आयात करें',
-			'meta.exportToClipboard' => 'क्लिपबोर्ड पर निर्यात करें',
-			'meta.server' => 'सर्वर',
-			'meta.ads' => 'विज्ञापन',
-			'meta.adsRemove' => 'विज्ञापन हटाएं',
-			'meta.donate' => 'दान करें',
-			'meta.diversion' => 'विचलन',
-			'meta.diversionRules' => 'विचलन नियम',
-			'meta.diversionCustomGroup' => 'कस्टम विचलन समूह',
+			'meta.importFromClipboard' => 'ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਆਯਾਤ ਕਰੋ',
+			'meta.exportToClipboard' => 'ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਨਿਰਯਾਤ ਕਰੋ',
+			'meta.server' => 'ਸਰਵਰ',
+			'meta.ads' => 'ਇਸ਼ਤਿਹਾਰ',
+			'meta.adsRemove' => 'ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ',
+			'meta.donate' => 'ਦਾਨ ਕਰੋ',
+			'meta.diversion' => 'ਡਾਇਵਰਸ਼ਨ',
+			'meta.diversionRules' => 'ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ',
+			'meta.diversionCustomGroup' => 'ਕਸਟਮ ਡਾਇਵਰਸ਼ਨ ਗਰੁੱਪ',
 			'meta.circularDependency' => 'ਚੱਕਰੀ ਨਿਰਭਰਤਾ',
-			'meta.urlTestCustomGroup' => 'कस्टम ऑटो चयन',
+			'meta.urlTestCustomGroup' => 'ਕਸਟਮ ਆਟੋ ਚੋਣ',
 			'meta.urlTestCustomGroupPreProxyWarn' => 'ਧਿਆਨ ਦਿਓ: ਜੇਕਰ ਤੁਸੀਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਸੈੱਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਉਪਲਬਧ ਨਹੀਂ ਰਹੇਗੀ ਅਤੇ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ',
-			'meta.urlTestCustomGroupChainProxyDeprecated' => 'ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ ਥਾਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਵਰਤੋ',
-			'meta.setting' => 'सेटिंग्स',
+			'meta.urlTestCustomGroupChainProxyDeprecated' => 'ਮੂਲ \'[${_root.SettingsScreen.chainProxy}]\' ਵਿਸ਼ੇਸ਼ਤਾ ਆਉਣ ਵਾਲੇ ਸੰਸਕਰਣ ਵਿੱਚ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ. ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ ਥਾਂ \'[${_root.meta.urlTestCustomGroup}]\' ਲਈ \'[${_root.SettingsScreen.frontProxy}]\' ਵਰਤੋ',
+			'meta.setting' => 'ਸੈਟਿੰਗਾਂ',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
 			'meta.webdav' => 'Webdav',
-			'meta.lanSync' => 'LAN सिंक',
-			'meta.lanSyncNotQuitTips' => 'सिंक पूरा होने से पहले इस इंटरफ़ेस को न छोड़ें',
-			'meta.deviceNoSpace' => 'डिस्क स्थान अपर्याप्त है',
-			'meta.hideSystemApp' => 'सिस्टम ऐप छिपाएं',
-			'meta.hideAppIcon' => 'ऐप आइकन छिपाएं',
-			'meta.hideDockIcon' => 'डॉक आइकन छिपाएं',
-			'meta.remark' => 'टिप्पणी',
-			'meta.remarkExist' => 'टिप्पणी पहले से मौजूद है, कृपया दूसरा नाम उपयोग करें',
-			'meta.remarkCannotEmpty' => 'टिप्पणियाँ खाली नहीं हो सकतीं',
-			'meta.remarkTooLong' => '32 वर्णों तक की टिप्पणियाँ',
-			'meta.openDir' => 'फ़ाइल निर्देशिका खोलें',
-			'meta.fileChoose' => 'फ़ाइल चुनें',
-			'meta.filePathCannotEmpty' => 'फ़ाइल पथ खाली नहीं हो सकता',
-			'meta.fileNotExist' => ({required Object p}) => 'फ़ाइल मौजूद नहीं है:${p}',
-			'meta.fileTypeInvalid' => ({required Object p}) => 'अमान्य फ़ाइल प्रकार:${p}',
-			'meta.uwpExemption' => 'UWP नेटवर्क अलगाव छूट',
+			'meta.lanSync' => 'LAN ਸਿੰਕ',
+			'meta.lanSyncNotQuitTips' => 'ਸਿੰਕ ਪੂਰਾ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਇੰਟਰਫੇਸ ਤੋਂ ਬਾਹਰ ਨਾ ਨਿਕਲੋ',
+			'meta.deviceNoSpace' => 'ਡਿਸਕ ਵਿੱਚ ਲੋੜੀਂਦੀ ਥਾਂ ਨਹੀਂ ਹੈ',
+			'meta.hideSystemApp' => 'ਸਿਸਟਮ ਐਪਾਂ ਲੁਕਾਓ',
+			'meta.hideAppIcon' => 'ਐਪ ਆਈਕਨ ਲੁਕਾਓ',
+			'meta.hideDockIcon' => 'ਡੌਕ ਆਈਕਨ ਲੁਕਾਓ',
+			'meta.remark' => 'ਟਿੱਪਣੀ',
+			'meta.remarkExist' => 'ਟਿੱਪਣੀ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਨਾਮ ਵਰਤੋ',
+			'meta.remarkCannotEmpty' => 'ਟਿੱਪਣੀ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ',
+			'meta.remarkTooLong' => 'ਟਿੱਪਣੀ ਵੱਧ ਤੋਂ ਵੱਧ 32 ਅੱਖਰਾਂ ਦੀ ਹੋ ਸਕਦੀ ਹੈ',
+			'meta.openDir' => 'ਫਾਈਲ ਡਾਇਰੈਕਟਰੀ ਖੋਲ੍ਹੋ',
+			'meta.fileChoose' => 'ਫਾਈਲ ਚੁਣੋ',
+			'meta.filePathCannotEmpty' => 'ਫਾਈਲ ਪਾਥ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'meta.fileNotExist' => ({required Object p}) => 'ਫਾਈਲ ਮੌਜੂਦ ਨਹੀਂ ਹੈ:${p}',
+			'meta.fileTypeInvalid' => ({required Object p}) => 'ਅਵੈਧ ਫਾਈਲ ਕਿਸਮ:${p}',
+			'meta.uwpExemption' => 'UWP ਨੈੱਟਵਰਕ ਆਈਸੋਲੇਸ਼ਨ ਛੋਟਾਂ',
 			'meta.rulesetGeoSite' => 'GeoSite',
 			'meta.rulesetGeoIp' => 'GeoIP',
 			'meta.rulesetAcl' => 'ACL',
-			'meta.getProfile' => 'प्रोफ़ाइल प्राप्त करें',
-			'meta.addProfile' => 'प्रोफ़ाइल जोड़ें',
-			'meta.myProfiles' => 'मेरी प्रोफ़ाइल',
-			'meta.profileEdit' => 'प्रोफ़ाइल संपादित करें',
-			'meta.profileEditUrlExist' => 'URL पहले से मौजूद है, कृपया दूसरा URL उपयोग करें',
-			'meta.profileEditReloadAfterProfileUpdate' => 'प्रोफ़ाइल अपडेट के बाद पुनः लोड करें',
-			'meta.profileEditTestLatencyAfterProfileUpdate' => 'स्वचालित प्रोफ़ाइल अपडेट के बाद विलंबता परीक्षण शुरू करें',
-			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN कनेक्ट होना चाहिए और [प्रोफ़ाइल अपडेट के बाद पुनः लोड करें] सक्षम होना चाहिए',
-			'meta.profileEditTestLatencyAutoRemove' => 'विलंबता परीक्षण में विफल होने वाले सर्वरों को स्वचालित रूप से हटा दें',
-			'meta.profileEditTestLatencyAutoRemoveTips' => '3 बार तक प्रयास करें',
-			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
-			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
+			'meta.getProfile' => 'ਪ੍ਰੋਫਾਈਲ ਪ੍ਰਾਪਤ ਕਰੋ',
+			'meta.addProfile' => 'ਪ੍ਰੋਫਾਈਲ ਜੋੜੋ',
+			'meta.myProfiles' => 'ਮੇਰੀਆਂ ਪ੍ਰੋਫਾਈਲਾਂ',
+			'meta.profileEdit' => 'ਪ੍ਰੋਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ',
+			'meta.profileEditUrlExist' => 'URL ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ URL ਵਰਤੋ',
+			'meta.profileEditReloadAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ',
+			'meta.profileEditTestLatencyAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਦੇ ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਲੇਟੈਂਸੀ ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ',
+			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN ਕਨੈਕਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ [ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ] ਸਮਰੱਥ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
+			'meta.profileEditTestLatencyAutoRemove' => 'ਲੇਟੈਂਸੀ ਟੈਸਟ ਵਿੱਚ ਅਸਫਲ ਹੋਣ ਵਾਲੇ ਸਰਵਰਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਹਟਾਓ',
+			'meta.profileEditTestLatencyAutoRemoveTips' => 'ਵੱਧ ਤੋਂ ਵੱਧ 3 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'meta.profileImport' => 'ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਆਯਾਤ ਕਰੋ',
+			'meta.profileAddUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ',
 			_ => null,
 		} ?? switch (path) {
-			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
-			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',
-			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',
-			'meta.profileUrlOrContentCannotEmpty' => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता',
-			'meta.profileAddFailedFormatException' => ({required Object p}) => 'प्रारूप गलत है, कृपया इसे ठीक करें और फिर से जोड़ें:${p}',
-			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया [UserAgent] को संशोधित करने का प्रयास करें और फिर से प्रयास करें, या कॉन्फ़िगरेशन लिंक खोलने के लिए डिवाइस के अंतर्निहित ब्राउज़र का उपयोग करें और ब्राउज़र द्वारा डाउनलोड की गई कॉन्फ़िगरेशन फ़ाइल को इस एप्लिकेशन में आयात करें',
-			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया प्रॉक्सी चालू करें या वर्तमान प्रॉक्सी नोड को संशोधित करें और फिर से प्रयास करें',
-			'meta.profileAddParseFailed' => 'प्रोफ़ाइल को पार्स करने में विफल',
-			'meta.profileAddNoServerAvaliable' => 'कोई सर्वर उपलब्ध नहीं है, सुनिश्चित करें कि प्रोफ़ाइल लिंक या प्रोफ़ाइल फ़ाइल मान्य है; यदि आपकी प्रोफ़ाइल GitHub से है, तो कृपया पृष्ठ पर [Raw] बटन के माध्यम से लिंक प्राप्त करें',
-			'meta.profileAddWrapSuccess' => 'प्रोफ़ाइल सफलतापूर्वक उत्पन्न हुई, कृपया देखने के लिए [${_root.meta.myProfiles}] पर जाएं',
-			'diversionRulesKeep' => '[${_root.meta.isp}] के [${_root.meta.diversionRules}] को बनाए रखें',
-			'diversionCustomGroupPreset' => 'प्रीसेट [${_root.meta.diversionCustomGroup}]',
-			'diversionCustomGroupPresetTips' => 'नोट: सक्षम किए गए आइटम [${_root.meta.diversionCustomGroup}] और [${_root.meta.diversionRules}] में जोड़े/ओवरराइट किए जाएंगे',
-			'diversionCustomGroupAddTips' => 'नोट: जोड़ने के बाद, आपको क्रम को मैन्युअल रूप से समायोजित करने की आवश्यकता हो सकती है, अन्यथा नया जोड़ा गया विचलन प्रभावी नहीं हो सकता है',
-			'rulesetEnableTips' => 'टिप: विकल्पों को चालू करने के बाद, कृपया प्रासंगिक नियम सेट करने के लिए [${_root.meta.diversionRules}] पर जाएं, अन्यथा वे प्रभावी नहीं होंगे',
-			'ispUserAgentTips' => '[${_root.meta.isp}] [HTTP] अनुरोध में [UserAgent] के आधार पर विभिन्न सदस्यता प्रकारों का डेटा भेजेगा',
-			'ispDiversionTips' => '[${_root.meta.isp}] ट्रैफ़िक विचलन नियम प्रदान करता है; [V2Ray] प्रकार की सदस्यता ट्रैफ़िक विचलन नियमों का समर्थन नहीं करती है',
-			'isp.bind' => '[${_root.meta.isp}] से बांधें ',
-			'isp.unbind' => ({required Object p}) => 'अनबाइंड करें[${p}]',
+			'meta.profileExists' => 'ਪ੍ਰੋਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਨਾ ਜੋੜੋ',
+			'meta.profileUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ',
+			'meta.profileUrlOrContentHit' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)',
+			'meta.profileUrlOrContentCannotEmpty' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'meta.profileAddFailedFormatException' => ({required Object p}) => 'ਫਾਰਮੈਟ ਗਲਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਜੋੜੋ:${p}',
+			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ [UserAgent] ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕੌਂਫਿਗਰੇਸ਼ਨ ਲਿੰਕ ਖੋਲ੍ਹਣ ਲਈ ਡਿਵਾਈਸ ਦੇ ਬਿਲਟ-ਇਨ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਡਾਊਨਲੋਡ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਨੂੰ ਇਸ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਯਾਤ ਕਰੋ',
+			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰੌਕਸੀ ਚਾਲੂ ਕਰੋ ਜਾਂ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'meta.profileAddParseFailed' => 'ਪ੍ਰੋਫਾਈਲ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ',
+			'meta.profileAddNoServerAvaliable' => 'ਕੋਈ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਵੈਧ ਹੈ; ਜੇਕਰ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ GitHub ਤੋਂ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਪੰਨੇ \'ਤੇ [Raw] ਬਟਨ ਤੋਂ ਲਿੰਕ ਪ੍ਰਾਪਤ ਕਰੋ',
+			'meta.profileAddWrapSuccess' => 'ਪ੍ਰੋਫਾਈਲ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਈ ਗਈ, ਕਿਰਪਾ ਕਰਕੇ ਦੇਖਣ ਲਈ [${_root.meta.myProfiles}] \'ਤੇ ਜਾਓ',
+			'diversionRulesKeep' => '[${_root.meta.isp}] ਦੇ ${_root.meta.diversionRules} ਰੱਖੋ',
+			'diversionCustomGroupPreset' => 'ਪ੍ਰੀਸੈੱਟ [${_root.meta.diversionCustomGroup}]',
+			'diversionCustomGroupPresetTips' => 'ਨੋਟ: ਸਮਰੱਥ ਕੀਤੀਆਂ ਆਈਟਮਾਂ [${_root.meta.diversionCustomGroup}] ਅਤੇ [${_root.meta.diversionRules}] ਵਿੱਚ ਜੋੜੀਆਂ/ਓਵਰਰਾਈਟ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ',
+			'diversionCustomGroupAddTips' => 'ਨੋਟ: ਜੋੜਨ ਤੋਂ ਬਾਅਦ, ਤੁਹਾਨੂੰ ਕ੍ਰਮ ਨੂੰ ਖੁਦ ਵਿਵਸਥਿਤ ਕਰਨ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਨਵਾਂ ਜੋੜਿਆ ਗਿਆ ਡਾਇਵਰਸ਼ਨ ਲਾਗੂ ਨਹੀਂ ਹੋ ਸਕਦਾ',
+			'rulesetEnableTips' => 'ਸੁਝਾਅ: ਵਿਕਲਪਾਂ ਨੂੰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਿਰਪਾ ਕਰਕੇ ਸੰਬੰਧਿਤ ਨਿਯਮ ਸੈੱਟ ਕਰਨ ਲਈ [${_root.meta.diversionRules}] \'ਤੇ ਜਾਓ, ਨਹੀਂ ਤਾਂ ਉਹ ਲਾਗੂ ਨਹੀਂ ਹੋਣਗੇ',
+			'ispUserAgentTips' => '[${_root.meta.isp}] [HTTP] ਬੇਨਤੀ ਵਿੱਚ [UserAgent] ਦੇ ਆਧਾਰ \'ਤੇ ਵੱਖ-ਵੱਖ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਕਿਸਮਾਂ ਦਾ ਡੇਟਾ ਭੇਜੇਗਾ',
+			'ispDiversionTips' => '[${_root.meta.isp}] ਟ੍ਰੈਫਿਕ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ; [V2Ray] ਕਿਸਮ ਦੀਆਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ ਟ੍ਰੈਫਿਕ ਡਾਇਵਰਸ਼ਨ ਨਿਯਮਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀਆਂ',
+			'isp.bind' => '[${_root.meta.isp}] ਨਾਲ ਜੋੜੋ ',
+			'isp.unbind' => ({required Object p}) => 'ਅਨਬਾਈਂਡ[${p}]',
 			'isp.faq' => ({required Object p}) => 'FAQ[${p}]',
 			'isp.customerService' => ({required Object p}) => 'Telegram[${p}]',
-			'isp.follow' => ({required Object p}) => 'फॉलो करें[${p}]',
-			'isp.invalidOrExpired' => '[${_root.meta.isp}] अमान्य या समाप्त हो गया',
-			'permission.camera' => 'कैमरा',
-			'permission.screen' => 'स्क्रीन रिकॉर्डिंग',
-			'permission.appQuery' => 'ऐप सूची प्राप्त करें',
-			'permission.request' => ({required Object p}) => '[${p}] अनुमति चालू करें',
-			'permission.requestNeed' => ({required Object p}) => 'कृपया [${p}] अनुमति चालू करें',
-			'tls.insecure' => 'प्रमाणपत्र सत्यापन छोड़ें',
+			'isp.follow' => ({required Object p}) => 'ਫਾਲੋ ਕਰੋ[${p}]',
+			'isp.invalidOrExpired' => '[${_root.meta.isp}] ਅਵੈਧ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਗਈ',
+			'permission.camera' => 'ਕੈਮਰਾ',
+			'permission.screen' => 'ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ',
+			'permission.appQuery' => 'ਐਪਲੀਕੇਸ਼ਨ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰੋ',
+			'permission.request' => ({required Object p}) => '[${p}] ਇਜਾਜ਼ਤ ਚਾਲੂ ਕਰੋ',
+			'permission.requestNeed' => ({required Object p}) => 'ਕਿਰਪਾ ਕਰਕੇ [${p}] ਇਜਾਜ਼ਤ ਚਾਲੂ ਕਰੋ',
+			'tls.insecure' => 'ਸਰਟੀਫਿਕੇਟ ਤਸਦੀਕ ਛੱਡੋ',
 			'tls.ignoreBadCertificate' => 'ਸਰਟੀਫਿਕੇਟ ਦੀਆਂ ਗਲਤੀਆਂ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ',
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
-			'tls.fragmentEnable' => 'TLS फ्रैगमेंट सक्षम करें',
-			'tls.fragmentSize' => 'TLS फ्रैगमेंट आकार',
-			'tls.fragmentSleep' => 'TLS फ्रैगमेंट स्लीप',
-			'tls.mixedCaseSNIEnable' => 'TLS मिक्स्ड केस SNI सक्षम करें',
-			'tls.paddingEnable' => 'TLS पैडिंग सक्षम करें',
-			'tls.paddingSize' => 'TLS पैडिंग आकार',
-			'outboundRuleMode.currentSelected' => 'वर्तमान में चयनित',
-			'outboundRuleMode.urltest' => 'स्वचालित चयन',
-			'outboundRuleMode.direct' => 'सीधा',
-			'outboundRuleMode.block' => 'ब्लॉक करें',
+			'tls.fragmentEnable' => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਸਮਰੱਥ ਕਰੋ',
+			'tls.fragmentSize' => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਆਕਾਰ',
+			'tls.fragmentSleep' => 'TLS ਫ੍ਰੈਗਮੈਂਟ ਸਲੀਪ',
+			'tls.mixedCaseSNIEnable' => 'TLS ਮਿਕਸਡ SNI ਸਮਰੱਥ ਕਰੋ',
+			'tls.paddingEnable' => 'TLS ਪੈਡਿੰਗ ਸਮਰੱਥ ਕਰੋ',
+			'tls.paddingSize' => 'TLS ਪੈਡਿੰਗ ਆਕਾਰ',
+			'outboundRuleMode.currentSelected' => 'ਮੌਜੂਦਾ ਚੁਣਿਆ ਗਿਆ',
+			'outboundRuleMode.urltest' => 'ਆਟੋ ਚੋਣ',
+			'outboundRuleMode.direct' => 'ਸਿੱਧਾ',
+			'outboundRuleMode.block' => 'ਬਲਾਕ ਕਰੋ',
 			'dnsProxyResolveMode.proxy' => _root.outboundRuleMode.currentSelected,
 			'dnsProxyResolveMode.direct' => _root.outboundRuleMode.direct,
 			'dnsProxyResolveMode.fakeip' => 'FakeIP',
@@ -1550,34 +1550,34 @@ extension on TranslationsPa {
 			'proxyStrategy.onlyProxy' => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}',
 			'proxyStrategy.onlyDirect' => '${_root.meta.only} ${_root.outboundRuleMode.direct}',
 			'reloadReason.latencyTest' => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}',
-			'reloadReason.profileUpdate' => 'प्रोफ़ाइल अपडेट',
-			'theme.light' => 'लाइट',
-			'theme.dark' => 'डार्क',
-			'theme.auto' => 'ऑटो',
-			'downloadProxyStrategy' => 'डाउनलोड चैनल',
-			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: डोमेन नाम को हल करने के लिए प्रॉक्सी सर्वर के माध्यम से DNS सर्वर से जुड़ें\n[${_root.dnsProxyResolveMode.direct}]: डोमेन नाम को हल करने के लिए सीधे DNS सर्वर से जुड़ें\n[${_root.dnsProxyResolveMode.fakeip}]: प्रॉक्सी सर्वर आपकी ओर से डोमेन नाम हल करता है; यदि आप VPN कनेक्शन डिस्कनेक्ट करते हैं, तो आपके एप्लिकेशन को पुनरारंभ करने की आवश्यकता हो सकती है; केवल [TUN] इनबाउंड ट्रैफ़िक के लिए प्रभावी',
+			'reloadReason.profileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ',
+			'theme.light' => 'ਲਾਈਟ',
+			'theme.dark' => 'ਡਾਰਕ',
+			'theme.auto' => 'ਆਟੋ',
+			'downloadProxyStrategy' => 'ਡਾਊਨਲੋਡ ਚੈਨਲ',
+			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਨ ਲਈ ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ\n[${_root.dnsProxyResolveMode.direct}]: ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਨ ਲਈ ਸਿੱਧੇ DNS ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ\n[${_root.dnsProxyResolveMode.fakeip}]: ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਤੁਹਾਡੀ ਤਰਫੋਂ ਡੋਮੇਨ ਨਾਮ ਹੱਲ ਕਰਦਾ ਹੈ; ਜੇਕਰ ਤੁਸੀਂ VPN ਕਨੈਕਸ਼ਨ ਡਿਸਕਨੈਕਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰਨ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ; ਸਿਰਫ਼ [TUN] ਇਨਬਾਊਂਡ ਟ੍ਰੈਫਿਕ ਲਈ ਪ੍ਰਭਾਵੀ',
 			'routeFinal' => 'final',
-			'protocolSniff' => 'प्रोटोकॉल स्निफ',
-			'sendOrReceiveNotMatch' => ({required Object p}) => 'कृपया [${p}] का उपयोग करें',
-			'turnOffPrivateDirect' => 'कृपया पहले [निजी नेटवर्क सीधा कनेक्शन] चालू करें',
-			'targetConnectFailed' => ({required Object p}) => '[${p}] से जुड़ने में विफल। कृपया सुनिश्चित करें कि डिवाइस एक ही LAN में हैं',
-			'appleTVSync' => 'Apple TV - Karing में वर्तमान कोर कॉन्फ़िगरेशन को सिंक करें',
-			'appleTVSyncDone' => 'सिंक पूरा हो गया है। कनेक्शन शुरू करने/पुनरारंभ करने के लिए कृपया Apple TV - Karing पर जाएं',
-			'appleTVRemoveCoreConfig' => 'Apple TV - Karing कोर कॉन्फ़िगरेशन हटाएं',
-			'appleTVRemoveCoreConfigDone' => 'Apple TV - Karing कोर कॉन्फ़िगरेशन हटा दिया गया; VPN सेवा डिस्कनेक्ट हो गई',
-			'appleTVUrlInvalid' => 'अमान्य URL, कृपया Apple TV - Karing खोलें और Karing द्वारा प्रदर्शित QR कोड स्कैन करें',
-			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] में यह सुविधा नहीं है, कृपया अपडेट करें और फिर से प्रयास करें',
-			'appleCoreVersionNotMatch' => ({required Object p}) => 'कोर मुख्य संस्करण मेल नहीं खाता, कृपया [${p}] अपडेट करें और फिर से प्रयास करें',
-			'remoteProfileEditConfirm' => 'प्रोफ़ाइल अपडेट होने के बाद, नोड परिवर्तन बहाल हो जाएंगे। जारी रखें?',
+			'protocolSniff' => 'ਪ੍ਰੋਟੋਕੋਲ ਸਨੀਫ',
+			'sendOrReceiveNotMatch' => ({required Object p}) => 'ਕਿਰਪਾ ਕਰਕੇ [${p}] ਵਰਤੋ',
+			'turnOffPrivateDirect' => 'ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ [ਨਿੱਜੀ ਨੈੱਟਵਰਕ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ] ਚਾਲੂ ਕਰੋ',
+			'targetConnectFailed' => ({required Object p}) => '[${p}] ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ. ਕਿਰਪਾ ਕਰਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਡਿਵਾਈਸ ਇੱਕੋ LAN ਵਿੱਚ ਹਨ',
+			'appleTVSync' => 'ਮੌਜੂਦਾ ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਨੂੰ Apple TV - Karing ਨਾਲ ਸਿੰਕ ਕਰੋ',
+			'appleTVSyncDone' => 'ਸਿੰਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ. ਕਨੈਕਸ਼ਨ ਸ਼ੁਰੂ/ਮੁੜ-ਚਾਲੂ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ Apple TV - Karing \'ਤੇ ਜਾਓ',
+			'appleTVRemoveCoreConfig' => 'Apple TV - Karing ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾਓ',
+			'appleTVRemoveCoreConfigDone' => 'Apple TV - Karing ਦੀ ਕੋਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਮਿਟਾ ਦਿੱਤੀ ਗਈ; VPN ਸੇਵਾ ਡਿਸਕਨੈਕਟ ਹੋ ਗਈ',
+			'appleTVUrlInvalid' => 'ਅਵੈਧ URL, ਕਿਰਪਾ ਕਰਕੇ Apple TV - Karing ਖੋਲ੍ਹੋ ਅਤੇ Karing ਦੁਆਰਾ ਦਿਖਾਇਆ ਗਿਆ QR ਕੋਡ ਸਕੈਨ ਕਰੋ',
+			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] ਵਿੱਚ ਇਹ ਫੰਕਸ਼ਨ ਨਹੀਂ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'appleCoreVersionNotMatch' => ({required Object p}) => 'ਕੋਰ ਮੁੱਖ ਸੰਸਕਰਣ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ, ਕਿਰਪਾ ਕਰਕੇ [${p}] ਅੱਪਗ੍ਰੇਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
+			'remoteProfileEditConfirm' => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਨੋਡ ਬਦਲਾਅ ਮੁੜ-ਬਹਾਲ ਹੋ ਜਾਣਗੇ. ਜਾਰੀ ਰੱਖੋ?',
 			'continueConnectConfirm' => 'ਕੀ ਤੁਸੀਂ ਕਨੈਕਟ ਕਰਨਾ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?',
-			'mustBeValidHttpsURL' => 'एक मान्य https URL होना चाहिए',
-			'fileNotExistReinstall' => ({required Object p}) => 'फ़ाइल गायब है [${p}], कृपया फिर से इंस्टॉल करें',
-			'noNetworkConnect' => 'कोई इंटरनेट कनेक्शन नहीं',
-			'sudoPassword' => 'sudo पासवर्ड (TUN मोड के लिए आवश्यक)',
-			'turnOffNetworkBeforeInstall' => 'अपडेट इंस्टॉल करने से पहले [हवाई जहाज मोड] पर स्विच करने की अनुशंसा की जाती है',
-			'latencyTestResolveIP' => 'मैन्युअल रूप से जांच करते समय, आउटलेट IP हल करें',
-			'latencyTestConcurrency' => 'समवर्तीता',
-			'edgeRuntimeNotInstalled' => 'वर्तमान डिवाइस में Edge WebView2 रनटाइम इंस्टॉल नहीं है, इसलिए पृष्ठ प्रदर्शित नहीं किया जा सकता है। कृपया Edge WebView2 रनटाइम (x64) डाउनलोड और इंस्टॉल करें, ऐप को पुनरारंभ करें और फिर से प्रयास करें।',
+			'mustBeValidHttpsURL' => 'ਵੈਧ https URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
+			'fileNotExistReinstall' => ({required Object p}) => 'ਫਾਈਲ ਗੁੰਮ ਹੈ [${p}], ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ',
+			'noNetworkConnect' => 'ਕੋਈ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ',
+			'sudoPassword' => 'sudo ਪਾਸਵਰਡ (TUN ਮੋਡ ਲਈ ਲੋੜੀਂਦਾ)',
+			'turnOffNetworkBeforeInstall' => 'ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ [ਏਅਰਪਲੇਨ ਮੋਡ] \'ਤੇ ਸਵਿੱਚ ਕਰਨ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ',
+			'latencyTestResolveIP' => 'ਮੈਨੁਅਲ ਜਾਂਚ ਕਰਦੇ ਸਮੇਂ, ਆਊਟਲੈੱਟ IP ਹੱਲ ਕਰੋ',
+			'latencyTestConcurrency' => 'ਸਮਵਰਤੀਤਾ',
+			'edgeRuntimeNotInstalled' => 'ਮੌਜੂਦਾ ਡਿਵਾਈਸ ਵਿੱਚ Edge WebView2 ਰਨਟਾਈਮ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਪੰਨਾ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ. ਕਿਰਪਾ ਕਰਕੇ Edge WebView2 ਰਨਟਾਈਮ (x64) ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ, ਐਪ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',

@@ -217,7 +217,7 @@ class _Translations$DnsSettingsScreen$pl implements Translations$DnsSettingsScre
 	@override String get ispCanNotEmpty => 'ISP nie może być pusty';
 	@override String get urlCanNotEmpty => 'Adres URL nie może być pusty';
 	@override String error({required Object p}) => 'Nieobsługiwany typ:${p}';
-	@override String get dnsDesc => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie';
+	@override String get dnsDesc => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim';
 }
 
 // Path: FileContentViewerScreen
@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$pl implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Połączenie [${p1}] nie powiodło się\nBłąd:[${p2}]';
 	@override String get dnsServer => 'Serwer DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Zapytanie DNS [${p1}] powiodło się\nReguła DNS:[${p2}]\nOpóźnienie:[${p3} ms]\nAdres:[${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Zapytanie DNS [${p1}] powiodło się\n nReguła DNS:[${p2}]\nBłąd:[${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Zapytanie DNS [${p1}] nie powiodło się\nReguła DNS:[${p2}]\nBłąd:[${p3}]';
 	@override String get host => 'Połączenie HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegułaPrzekierowania:[${p2}]\nSerwer proxy:[${p3}]';
 	@override String get hostConnectionOk => 'połączenie powiodło się';
@@ -417,8 +417,8 @@ class _Translations$SettingsScreen$pl implements Translations$SettingsScreen$en 
 	@override String get dnsTypeResolverTips => 'Rozwiązywanie nazw domen dla [${_root.SettingsScreen.dnsTypeResolver}]';
 	@override String get dnsAutoSetServer => 'Automatyczna konfiguracja serwera';
 	@override String get dnsResetServer => 'Resetuj serwer';
-	@override String get dnsEnableStaticIPForResolver => 'Preferuj rozdzielczość statycznego IP';
-	@override String get dnsEnableStaticIPForResolverTips => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozdzielczości';
+	@override String get dnsEnableStaticIPForResolver => 'Preferuj rozwiązywanie statycznego IP';
+	@override String get dnsEnableStaticIPForResolverTips => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozwiązywania';
 	@override String get inboundDomainResolve => 'Rozwiązywanie przychodzących nazw domen';
 	@override String get privateDirect => 'Bezpośrednie połączenie z siecią prywatną';
 	@override String inboundDomainResolveTips({required Object p}) => 'Niektóre nazwy domen, które nie są skonfigurowane z regułami przekierowania, muszą zostać rozwiązane przed dopasowaniem do reguł przekierowania opartych na IP; ta funkcja wpływa na przychodzące żądania do portu proxy [${p}]';
@@ -488,7 +488,7 @@ class _Translations$SettingsScreen$pl implements Translations$SettingsScreen$en 
 	@override String get tunRouteExcludeTips => 'Ruch w wykluczonych zakresach adresów nie będzie już trafiał do TUN';
 	@override String get tunRouteExcludeMulticast => 'Multicast';
 	@override String get tunRouteExcludeTUN => 'TUN';
-	@override String get loopbackAddress => 'Adres zwrotny';
+	@override String get loopbackAddress => 'Adres pętli zwrotnej';
 	@override String get enableCluster => 'Włącz klaster proxy Socks/Http';
 	@override String get clusterAllowOtherHostsConnect => 'Zezwalaj innym na łączenie się z klastrem';
 	@override String clusterAllowOtherHostsConnectTips({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies';
@@ -563,12 +563,12 @@ class _Translations$loginScreen$pl implements Translations$loginScreen$en {
 	// Translations
 	@override String get provider => 'dostawca VPN';
 	@override String get providerName => 'Kod/alias/URL ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Wprowadz kod/alias/URL ${_root.loginScreen.provider}';
-	@override String get unsupportedProvider => 'Nieobslugiwany ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Nieobslugiwany typ ${_root.loginScreen.provider}';
+	@override String get providerNameRequired => 'Wprowadź kod/alias/URL ${_root.loginScreen.provider}';
+	@override String get unsupportedProvider => 'Nieobsługiwany ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Nieobsługiwany typ ${_root.loginScreen.provider}';
 	@override String get unActivedProvider => 'Wiązanie dostawcy nie jest aktywne';
-	@override String providerLoginSupportRequired({required Object p}) => 'Aby uzyskac kod/alias, skontaktuj sie z ${_root.loginScreen.provider}\nIntegracja ${_root.loginScreen.provider}: ${p}';
-	@override String get providerDisclaimer => 'Zastrzezenie: ${_root.loginScreen.provider} to usluga strony trzeciej i nie jest zwiazana z ta aplikacja';
+	@override String providerLoginSupportRequired({required Object p}) => 'Aby uzyskać kod/alias, skontaktuj się z ${_root.loginScreen.provider}\nIntegracja ${_root.loginScreen.provider}: ${p}';
+	@override String get providerDisclaimer => 'Zastrzeżenie: ${_root.loginScreen.provider} to usługa strony trzeciej i nie jest związana z tą aplikacją';
 }
 
 // Path: CommonWidget
@@ -625,8 +625,8 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get tips => 'Info';
 	@override String get selectAll => 'Zaznacz wszystko';
 	@override String get copy => 'Kopiuj';
-	@override String get paste => 'Pasta';
-	@override String get cut => 'Cięcie';
+	@override String get paste => 'Wklej';
+	@override String get cut => 'Wytnij';
 	@override String get save => 'Zapisz';
 	@override String get ok => 'Ok';
 	@override String get cancel => 'Anuluj';
@@ -798,7 +798,7 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get logicOperation => 'Operacja logiczna';
 	@override String get share => 'Udostępnij';
 	@override String get candidateWord => 'Słowa kandydackie';
-	@override String get keywordOrRegx => 'Słowa kluczowe/Reguła';
+	@override String get keywordOrRegx => 'Słowa kluczowe/Regex';
 	@override String get matchAttribute => 'Atrybut dopasowania';
 	@override String get importFromClipboard => 'Importuj ze schowka';
 	@override String get exportToClipboard => 'Eksportuj do schowka';
@@ -1020,7 +1020,7 @@ extension on TranslationsPl {
 			'DnsSettingsScreen.ispCanNotEmpty' => 'ISP nie może być pusty',
 			'DnsSettingsScreen.urlCanNotEmpty' => 'Adres URL nie może być pusty',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Nieobsługiwany typ:${p}',
-			'DnsSettingsScreen.dnsDesc' => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania o połączenie bezpośrednie',
+			'DnsSettingsScreen.dnsDesc' => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim',
 			'FileContentViewerScreen.title' => 'Przeglądarka zawartości plików',
 			'FileContentViewerScreen.clearFileContent' => 'Czy na pewno chcesz wyczyścić zawartość pliku?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Czy na pewno chcesz wyczyścić zawartość pliku profilu? Wyczyszczenie pliku profilu może spowodować utratę danych lub nieprawidłowe działanie aplikacji, prosimy o ostrożność',
@@ -1057,7 +1057,7 @@ extension on TranslationsPl {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Połączenie [${p1}] nie powiodło się\nBłąd:[${p2}]',
 			'NetCheckScreen.dnsServer' => 'Serwer DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Zapytanie DNS [${p1}] powiodło się\nReguła DNS:[${p2}]\nOpóźnienie:[${p3} ms]\nAdres:[${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Zapytanie DNS [${p1}] powiodło się\n nReguła DNS:[${p2}]\nBłąd:[${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Zapytanie DNS [${p1}] nie powiodło się\nReguła DNS:[${p2}]\nBłąd:[${p3}]',
 			'NetCheckScreen.host' => 'Połączenie HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRegułaPrzekierowania:[${p2}]\nSerwer proxy:[${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'połączenie powiodło się',
@@ -1121,8 +1121,8 @@ extension on TranslationsPl {
 			'SettingsScreen.dnsTypeResolverTips' => 'Rozwiązywanie nazw domen dla [${_root.SettingsScreen.dnsTypeResolver}]',
 			'SettingsScreen.dnsAutoSetServer' => 'Automatyczna konfiguracja serwera',
 			'SettingsScreen.dnsResetServer' => 'Resetuj serwer',
-			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Preferuj rozdzielczość statycznego IP',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozdzielczości',
+			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Preferuj rozwiązywanie statycznego IP',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Skutecznie zapobiega zanieczyszczeniu samego serwera DNS podczas rozwiązywania',
 			'SettingsScreen.inboundDomainResolve' => 'Rozwiązywanie przychodzących nazw domen',
 			'SettingsScreen.privateDirect' => 'Bezpośrednie połączenie z siecią prywatną',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Niektóre nazwy domen, które nie są skonfigurowane z regułami przekierowania, muszą zostać rozwiązane przed dopasowaniem do reguł przekierowania opartych na IP; ta funkcja wpływa na przychodzące żądania do portu proxy [${p}]',
@@ -1192,7 +1192,7 @@ extension on TranslationsPl {
 			'SettingsScreen.tunRouteExcludeTips' => 'Ruch w wykluczonych zakresach adresów nie będzie już trafiał do TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'Multicast',
 			'SettingsScreen.tunRouteExcludeTUN' => 'TUN',
-			'SettingsScreen.loopbackAddress' => 'Adres zwrotny',
+			'SettingsScreen.loopbackAddress' => 'Adres pętli zwrotnej',
 			'SettingsScreen.enableCluster' => 'Włącz klaster proxy Socks/Http',
 			'SettingsScreen.clusterAllowOtherHostsConnect' => 'Zezwalaj innym na łączenie się z klastrem',
 			'SettingsScreen.clusterAllowOtherHostsConnectTips' => ({required Object ip, required Object port}) => 'http://${ip}:${port}/get_proxies',
@@ -1240,12 +1240,12 @@ extension on TranslationsPl {
 			'VersionUpdateScreen.cancel' => 'Nie teraz',
 			'loginScreen.provider' => 'dostawca VPN',
 			'loginScreen.providerName' => 'Kod/alias/URL ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Wprowadz kod/alias/URL ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProvider' => 'Nieobslugiwany ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Nieobslugiwany typ ${_root.loginScreen.provider}',
+			'loginScreen.providerNameRequired' => 'Wprowadź kod/alias/URL ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProvider' => 'Nieobsługiwany ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Nieobsługiwany typ ${_root.loginScreen.provider}',
 			'loginScreen.unActivedProvider' => 'Wiązanie dostawcy nie jest aktywne',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Aby uzyskac kod/alias, skontaktuj sie z ${_root.loginScreen.provider}\nIntegracja ${_root.loginScreen.provider}: ${p}',
-			'loginScreen.providerDisclaimer' => 'Zastrzezenie: ${_root.loginScreen.provider} to usluga strony trzeciej i nie jest zwiazana z ta aplikacja',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Aby uzyskać kod/alias, skontaktuj się z ${_root.loginScreen.provider}\nIntegracja ${_root.loginScreen.provider}: ${p}',
+			'loginScreen.providerDisclaimer' => 'Zastrzeżenie: ${_root.loginScreen.provider} to usługa strony trzeciej i nie jest związana z tą aplikacją',
 			'CommonWidget.diableAlwayOnVPN' => 'Jeśli [Zawsze włączony VPN] jest włączony, wyłącz go i spróbuj połączyć się ponownie',
 			'CommonWidget.resetPort' => 'Zmień port na inny dostępny lub zamknij aplikację zajmującą port.',
 			'main.tray.menuOpen' => 'Otwórz',
@@ -1276,8 +1276,8 @@ extension on TranslationsPl {
 			'meta.tips' => 'Info',
 			'meta.selectAll' => 'Zaznacz wszystko',
 			'meta.copy' => 'Kopiuj',
-			'meta.paste' => 'Pasta',
-			'meta.cut' => 'Cięcie',
+			'meta.paste' => 'Wklej',
+			'meta.cut' => 'Wytnij',
 			'meta.save' => 'Zapisz',
 			'meta.ok' => 'Ok',
 			'meta.cancel' => 'Anuluj',
@@ -1449,7 +1449,7 @@ extension on TranslationsPl {
 			'meta.logicOperation' => 'Operacja logiczna',
 			'meta.share' => 'Udostępnij',
 			'meta.candidateWord' => 'Słowa kandydackie',
-			'meta.keywordOrRegx' => 'Słowa kluczowe/Reguła',
+			'meta.keywordOrRegx' => 'Słowa kluczowe/Regex',
 			'meta.matchAttribute' => 'Atrybut dopasowania',
 			'meta.importFromClipboard' => 'Importuj ze schowka',
 			'meta.exportToClipboard' => 'Eksportuj do schowka',

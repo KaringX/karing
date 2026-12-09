@@ -90,7 +90,7 @@
         "outboundFailed": "[$p1] anslutning misslyckades\nFel:[$p2]",
         "dnsServer": "DNS-server",
         "dnsOk": "[$p1] DNS-fråga lyckades\nDNS-regel:[$p2]\nLatens:[$p3 ms]\nAdress:[$p4]",
-        "dnsFailed": "[$p1] DNS-fråga lyckades\n nDNS-regel:[$p2]\nFel:[$p3]",
+        "dnsFailed": "[$p1] DNS-fråga misslyckades\nDNS-regel:[$p2]\nFel:[$p3]",
         "host": "HTTP-anslutning",
         "hostConnection": "[$p1]\nOmledningsregel:[$p2]\nProxyserver:[$p3]",
         "hostConnectionOk": "anslutning lyckades",
@@ -105,7 +105,7 @@
     "NetConnectionsScreen": {
         "copyAsCSV": "Kopierat till CSV-format",
         "selectType": "Välj omledningstyp",
-        "loopbackWarning": "Ett nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern"
+        "loopbackWarning": "En nätverksloop kan ha uppstått. Kontrollera inställningarna för nätverksadaptern"
     },
     "PerAppAndroidScreen": {
         "title": "Proxy per app",
@@ -166,7 +166,7 @@
         "dnsTypeResolverTips": "Domännamnsupplösning för [@:{SettingsScreen.dnsTypeResolver}]",
         "dnsAutoSetServer": "Ställ in server automatiskt",
         "dnsResetServer": "Återställ server",
-        "dnsEnableStaticIPForResolver": "Föredrar statisk IP-lösning",
+        "dnsEnableStaticIPForResolver": "Föredra statisk IP-upplösning",
         "dnsEnableStaticIPForResolverTips": "Effektivt förhindra att DNS-servern själv blir förorenad under upplösningen",
         "inboundDomainResolve": "Lös inkommande domännamn",
         "privateDirect": "Direktanslutning till privat nätverk",
@@ -289,14 +289,14 @@
         "cancel": "Inte nu"
     },
     "loginScreen": {
-        "provider": "VPN-leverantor",
+        "provider": "VPN-leverantör",
         "providerName": "@:{loginScreen.provider}-kod/alias/URL",
         "providerNameRequired": "Ange @:{loginScreen.provider}-kod/alias/URL",
-        "unsupportedProvider": "@:{loginScreen.provider} stods inte",
-        "unsupportedProviderType": "Typ av @:{loginScreen.provider} stods inte",
+        "unsupportedProvider": "@:{loginScreen.provider} stöds inte",
+        "unsupportedProviderType": "Typ av @:{loginScreen.provider} stöds inte",
         "unActivedProvider": "Leverantörskopplingen är inte aktiverad",
-        "providerLoginSupportRequired": "For kod/alias, kontakta din @:{loginScreen.provider}\nFor @:{loginScreen.provider}-integration, se: $p",
-        "providerDisclaimer": "Ansvarsfriskrivning: @:{loginScreen.provider} ar en tredjepartstjanst och ar inte kopplad till den har appen"
+        "providerLoginSupportRequired": "För kod/alias, kontakta din @:{loginScreen.provider}\nFör @:{loginScreen.provider}-integration, se: $p",
+        "providerDisclaimer": "Ansvarsfriskrivning: @:{loginScreen.provider} är en tredjepartstjänst och är inte kopplad till den här appen"
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "Om [Alltid på VPN] är på, stäng av det och försök ansluta igen",
@@ -335,8 +335,8 @@
         "tips": "Info",
         "selectAll": "Markera alla",
         "copy": "Kopiera",
-        "paste": "Klistra",
-        "cut": "Skära",
+        "paste": "Klistra in",
+        "cut": "Klipp ut",
         "save": "Spara",
         "ok": "Ok",
         "cancel": "Avbryt",
@@ -417,7 +417,7 @@
         "dns": "DNS",
         "url": "URL",
         "urlInvalid": "Ogiltig URL",
-        "urlCannotEmpty": "Länk får inte vara tomt",
+        "urlCannotEmpty": "Länk får inte vara tom",
         "urlTooLong": "URL är för lång (>8182)",
         "copyUrl": "Kopiera länk",
         "openUrl": "Öppna länk",
@@ -561,7 +561,7 @@
         "profileExists": "Profilen finns redan, lägg inte till den flera gånger",
         "profileUrlOrContent": "Profillänk/Innehåll",
         "profileUrlOrContentHit": "Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)",
-        "profileUrlOrContentCannotEmpty": "Profillänk får inte vara tomt",
+        "profileUrlOrContentCannotEmpty": "Profillänk får inte vara tom",
         "profileAddFailedFormatException": "Formatet är felaktigt, korrigera det och försök lägga till igen:$p",
         "profileAddFailedThenDownloadAndImport": "Misslyckades med att lägga till: $p, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen",
         "profileAddFailedHandshakeException": "Misslyckades med att lägga till: $p, slå på proxyn eller ändra den aktuella proxynoden och försök igen",

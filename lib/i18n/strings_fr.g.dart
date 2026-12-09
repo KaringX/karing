@@ -299,7 +299,7 @@ class _Translations$NetCheckScreen$fr implements Translations$NetCheckScreen$en 
 	@override String outboundFailed({required Object p1, required Object p2}) => 'Échec de la connexion à [${p1}]\nErreur : [${p2}]';
 	@override String get dnsServer => 'Serveur DNS';
 	@override String dnsOk({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Requête DNS pour [${p1}] réussie\nRègle DNS : [${p2}]\nLatence : [${p3} ms]\nAdresse : [${p4}]';
-	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Requête DNS pour [${p1}] réussie\nRègle DNS : [${p2}]\nErreur : [${p3}]';
+	@override String dnsFailed({required Object p1, required Object p2, required Object p3}) => 'Échec de la requête DNS pour [${p1}]\nRègle DNS : [${p2}]\nErreur : [${p3}]';
 	@override String get host => 'Connexion HTTP';
 	@override String hostConnection({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRègle de diversion : [${p2}]\nServeur proxy : [${p3}]';
 	@override String get hostConnectionOk => 'Connexion réussie';
@@ -475,7 +475,7 @@ class _Translations$SettingsScreen$fr implements Translations$SettingsScreen$en 
 	@override String get chainProxy => 'Proxy en chaîne';
 	@override String get frontProxy => 'Proxy Front/Chain';
 	@override String frontProxyTips({required Object p}) => 'Données -> Serveur proxy Front/Chain [Plusieurs serveurs : de haut en bas] -> Serveur proxy [${p}] -> Serveur cible';
-	@override String postProxyTips({required Object p}) => 'Donnees->Serveur proxy[${p}]->Serveur proxy en chaine[Plusieurs serveurs proxy : de haut en bas]->Serveur cible';
+	@override String postProxyTips({required Object p}) => 'Données->Serveur proxy[${p}]->Serveur proxy en chaîne[Plusieurs serveurs proxy : de haut en bas]->Serveur cible';
 	@override String get allowOtherHostsConnect => 'Autoriser les autres à se connecter';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks : ${sp}, http(s) : ${hp}';
 	@override String get allowOtherHostsConnectWarn => 'En raison des limitations du système, une fois activé, les applications de cet appareil qui utilisent le http pour accéder au réseau peuvent ne pas être en mesure de se connecter correctement au réseau.';
@@ -567,7 +567,7 @@ class _Translations$loginScreen$fr implements Translations$loginScreen$en {
 	@override String get unsupportedProvider => '${_root.loginScreen.provider} non pris en charge';
 	@override String get unsupportedProviderType => 'Type de ${_root.loginScreen.provider} non pris en charge';
 	@override String get unActivedProvider => 'La liaison du fournisseur n\'est pas activée';
-	@override String providerLoginSupportRequired({required Object p}) => 'Pour le code/alias, contactez votre ${_root.loginScreen.provider}\nPour l\'integration ${_root.loginScreen.provider}, consultez : ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'Pour le code/alias, contactez votre ${_root.loginScreen.provider}\nPour l\'intégration ${_root.loginScreen.provider}, consultez : ${p}';
 	@override String get providerDisclaimer => 'Avertissement : ${_root.loginScreen.provider} est un service tiers, sans lien avec cette application';
 }
 
@@ -901,7 +901,7 @@ class _Translations$tls$fr implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'Activer le fragment TLS';
 	@override String get fragmentSize => 'Taille du fragment TLS';
-	@override String get fragmentSleep => 'Sommeil du fragment TLS';
+	@override String get fragmentSleep => 'Pause du fragment TLS';
 	@override String get mixedCaseSNIEnable => 'Activer le SNI mixte TLS';
 	@override String get paddingEnable => 'Activer le remplissage TLS';
 	@override String get paddingSize => 'Taille du remplissage TLS';
@@ -1057,7 +1057,7 @@ extension on TranslationsFr {
 			'NetCheckScreen.outboundFailed' => ({required Object p1, required Object p2}) => 'Échec de la connexion à [${p1}]\nErreur : [${p2}]',
 			'NetCheckScreen.dnsServer' => 'Serveur DNS',
 			'NetCheckScreen.dnsOk' => ({required Object p1, required Object p2, required Object p3, required Object p4}) => 'Requête DNS pour [${p1}] réussie\nRègle DNS : [${p2}]\nLatence : [${p3} ms]\nAdresse : [${p4}]',
-			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Requête DNS pour [${p1}] réussie\nRègle DNS : [${p2}]\nErreur : [${p3}]',
+			'NetCheckScreen.dnsFailed' => ({required Object p1, required Object p2, required Object p3}) => 'Échec de la requête DNS pour [${p1}]\nRègle DNS : [${p2}]\nErreur : [${p3}]',
 			'NetCheckScreen.host' => 'Connexion HTTP',
 			'NetCheckScreen.hostConnection' => ({required Object p1, required Object p2, required Object p3}) => '[${p1}]\nRègle de diversion : [${p2}]\nServeur proxy : [${p3}]',
 			'NetCheckScreen.hostConnectionOk' => 'Connexion réussie',
@@ -1179,7 +1179,7 @@ extension on TranslationsFr {
 			'SettingsScreen.chainProxy' => 'Proxy en chaîne',
 			'SettingsScreen.frontProxy' => 'Proxy Front/Chain',
 			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'Données -> Serveur proxy Front/Chain [Plusieurs serveurs : de haut en bas] -> Serveur proxy [${p}] -> Serveur cible',
-			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Donnees->Serveur proxy[${p}]->Serveur proxy en chaine[Plusieurs serveurs proxy : de haut en bas]->Serveur cible',
+			'SettingsScreen.postProxyTips' => ({required Object p}) => 'Données->Serveur proxy[${p}]->Serveur proxy en chaîne[Plusieurs serveurs proxy : de haut en bas]->Serveur cible',
 			'SettingsScreen.allowOtherHostsConnect' => 'Autoriser les autres à se connecter',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks : ${sp}, http(s) : ${hp}',
 			'SettingsScreen.allowOtherHostsConnectWarn' => 'En raison des limitations du système, une fois activé, les applications de cet appareil qui utilisent le http pour accéder au réseau peuvent ne pas être en mesure de se connecter correctement au réseau.',
@@ -1244,7 +1244,7 @@ extension on TranslationsFr {
 			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} non pris en charge',
 			'loginScreen.unsupportedProviderType' => 'Type de ${_root.loginScreen.provider} non pris en charge',
 			'loginScreen.unActivedProvider' => 'La liaison du fournisseur n\'est pas activée',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Pour le code/alias, contactez votre ${_root.loginScreen.provider}\nPour l\'integration ${_root.loginScreen.provider}, consultez : ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Pour le code/alias, contactez votre ${_root.loginScreen.provider}\nPour l\'intégration ${_root.loginScreen.provider}, consultez : ${p}',
 			'loginScreen.providerDisclaimer' => 'Avertissement : ${_root.loginScreen.provider} est un service tiers, sans lien avec cette application',
 			'CommonWidget.diableAlwayOnVPN' => 'Si [VPN toujours activé] est activé, veuillez le désactiver et essayer de vous reconnecter',
 			'CommonWidget.resetPort' => 'Veuillez changer le port pour un autre port disponible ou fermer l\'application occupant le port.',
@@ -1534,7 +1534,7 @@ extension on TranslationsFr {
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'Activer le fragment TLS',
 			'tls.fragmentSize' => 'Taille du fragment TLS',
-			'tls.fragmentSleep' => 'Sommeil du fragment TLS',
+			'tls.fragmentSleep' => 'Pause du fragment TLS',
 			'tls.mixedCaseSNIEnable' => 'Activer le SNI mixte TLS',
 			'tls.paddingEnable' => 'Activer le remplissage TLS',
 			'tls.paddingSize' => 'Taille du remplissage TLS',

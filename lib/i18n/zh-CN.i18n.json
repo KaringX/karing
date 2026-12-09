@@ -1,6 +1,6 @@
 ﻿{
     "AboutScreen": {
-        "installRefer": "安装参考",
+        "installRefer": "安装来源",
         "installTime": "安装时间",
         "versionChannel": "自动更新通道",
         "checkByProxy": "仅经由当前代理节点检查更新",
@@ -76,7 +76,7 @@
         "title": "网络检测",
         "warn": "注意:由于受网络环境及分流规则等影响,测试结果并不完全等价实际中使用的效果",
         "invalidDomain": "无效域名",
-        "connectivity": "网络联通性",
+        "connectivity": "网络连通性",
         "connectivityTestIpv4AllFailed": "Ipv4 连接测试[$p]全部失败",
         "connectivityTestIpv4Ok": "Ipv4 连接成功",
         "connectivityTestIpv6AllFailed": "Ipv6 连接测试[$p]全部失败, 你的网络可能不支持ipv6",
@@ -232,7 +232,7 @@
         "tunDefaultRoute": "默认路由",
         "tunAutoRedirect": "自动重定向",
         "tunStrictRoute": "严格路由",
-        "tunStrictRouteTips": "如果开启共享后,其他无法接入此设备,请尝试关闭此开关",
+        "tunStrictRouteTips": "如果开启共享后,其他设备无法接入此设备,请尝试关闭此开关",
         "tunRouteExclude": "排除路由",
         "tunRouteExcludeTips": "排除地址段的流量将不再进入TUN",
         "tunRouteExcludeMulticast": "组播",
