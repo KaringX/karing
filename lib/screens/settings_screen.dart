@@ -468,11 +468,6 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                 pushOptions: GroupItemPushOptions(
                   name: tcontext.SettingsScreen.proxyLeakDetection,
                   onPush: () async {
-                    /*AnalyticsUtils.logEvent(
-                      analyticsEventType: analyticsEventTypeUA,
-                      name: 'SSS_proxyLeakDetection',
-                      repeatable: true,
-                    );*/
                     if (Platform.isAndroid) {
                       //disable x-requested-with: com.nebula.karing on android
                       await UrlLauncherUtils.loadUrl(

@@ -150,8 +150,8 @@ class TrayMenuDisconnected {
 
 class Tray {
   TrayIcon? _trayIcon;
-  TrayMenuConnected trayConnected = TrayMenuConnected();
-  TrayMenuDisconnected trayDisconnected = TrayMenuDisconnected();
+  final TrayMenuConnected _trayConnected = TrayMenuConnected();
+  final TrayMenuDisconnected _trayDisconnected = TrayMenuDisconnected();
   bool _isConnected = false;
 
   void init({
@@ -188,7 +188,7 @@ class Tray {
       Log.e("Tray Icon initialization exception: $e");
     }
 
-    trayConnected.init(
+    _trayConnected.init(
       openExitOnly: openExitOnly,
       onOpen: onOpen,
       onExit: onExit,
@@ -196,7 +196,7 @@ class Tray {
         VpnActionHandler.vpnDisconnect?.call("menu", false);
       },
     );
-    trayDisconnected.init(
+    _trayDisconnected.init(
       openExitOnly: openExitOnly,
       onOpen: onOpen,
       onExit: onExit,
@@ -212,13 +212,13 @@ class Tray {
   }
 
   void dispose() {
-    trayConnected.uninit();
-    trayDisconnected.uninit();
+    _trayConnected.uninit();
+    _trayDisconnected.uninit();
   }
 
   void _updateContextMenu() {
     _trayIcon?.setContextMenu(
-      _isConnected ? trayConnected.getMenu() : trayDisconnected.getMenu(),
+      _isConnected ? _trayConnected.getMenu() : _trayDisconnected.getMenu(),
     );
   }
 

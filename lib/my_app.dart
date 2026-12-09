@@ -18,6 +18,7 @@ import 'package:karing/app/utils/move_to_background_utils.dart';
 import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/sentry_utils.dart';
 import 'package:karing/app/utils/system_scheme_utils.dart';
+import 'package:karing/app/utils/window_message_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/home_screen.dart';
 import 'package:karing/screens/launch_failed_screen.dart';
@@ -81,12 +82,6 @@ class MyAppState extends State<MyApp>
       orElse: () => '',
     );
     _launchAtStartup = launchStartupArg.isNotEmpty;
-    /*AnalyticsUtils.logEvent(
-      analyticsEventType: analyticsEventTypeApp,
-      name: 'launch',
-      parameters: {"value": _launchAtStartup},
-      forceSubmit: true,
-    );*/
 
     AppLifecycleStateNofity.stateLaunch(_launchAtStartup);
     _init();
@@ -302,20 +297,6 @@ class MyAppState extends State<MyApp>
     }
   }
 
-  @override
-  void onWindowDeviceShutdown() {
-    Log.d("main.dart onWindowDeviceShutdown");
-    _quit();
-  }
-
-  @override
-  void onWindowUserSessionDisconnect() {
-    Log.d("main.dart onWindowUserSessionDisconnect");
-    if (SettingManager.getConfig().quitWhenSwitchSystemUser) {
-      _quit();
-    }
-  }
-
   void firstShowWindow(bool forceShow) {
     if (!PlatformUtils.isPC()) {
       return;
@@ -360,10 +341,30 @@ class MyAppState extends State<MyApp>
       _themes.setTheme(SettingManager.getConfig().ui.theme, false);
       setState(() {});
     });
+    if (Platform.isWindows) {
+      WindowMessageUtils.setMessageEventCallback(
+        WindowMessageUtils.WTS_CONSOLE_DISCONNECT,
+        (message, wparam, lparam) async {
+          await _quit();
+        },
+      );
+      WindowMessageUtils.setMessageEventCallback(
+        WindowMessageUtils.WM_WTSSESSION_CHANGE,
+        (message, wparam, lparam) async {
+          if (WindowMessageUtils.WTS_CONSOLE_DISCONNECT == wparam) {
+            if (SettingManager.getConfig().quitWhenSwitchSystemUser) {
+              await _quit();
+            }
+          }
+        },
+      );
+    }
   }
 
   Future<void> _uninit() async {
     if (PlatformUtils.isPC()) {
+      WindowMessageUtils.cancelAllMessageEventCallback();
+
       await WindowBounds.saveWindowBounds();
       await windowManager.hide();
     }

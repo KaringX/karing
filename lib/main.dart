@@ -45,7 +45,7 @@ void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverridesUtils.install();
   await LocaleSettings.useDeviceLocale();
-  await VPNService.initABI();
+  await VPNService.preInit();
   await RemoteConfigManager.init();
   await SettingManager.init();
   await BoardProviderManager.init();

@@ -2263,12 +2263,11 @@ packages:
   window_manager:
     dependency: "direct main"
     description:
-      path: "packages/window_manager"
-      ref: bf21977eaa4e6035b1d81e249f91525a74f86ffd
-      resolved-ref: bf21977eaa4e6035b1d81e249f91525a74f86ffd
-      url: "https://github.com/KaringX/window_manager.git"
-    source: git
-    version: "0.5.0"
+      name: window_manager
+      sha256: "05c231fd7b23d2380f14c5cc10b7b93d60d4fa4a2fb4e0f032de27e44b5560e9"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.5.2"
   xdg_directories:
     dependency: transitive
     description:

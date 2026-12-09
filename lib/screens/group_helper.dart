@@ -1257,11 +1257,6 @@ class GroupHelper {
   }
 
   static Future<void> showHtmlBoard(BuildContext context, String from) async {
-    /*AnalyticsUtils.logEvent(
-      analyticsEventType: analyticsEventTypeUA,
-      name: "htmlBoard:$from",
-      repeatable: true,
-    );*/
     ReturnResult<String> result = await Zashboard.start();
     if (result.error != null) {
       if (!context.mounted) {

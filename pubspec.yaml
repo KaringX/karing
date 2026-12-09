@@ -2,7 +2,7 @@ name: karing
 description: karing
 
 publish_to: none 
-version: 1.2.27+3007
+version: 1.2.27+3008
 environment:
   sdk: ">=3.12.2 <4.0.0"
   flutter: ">=3.44.0"
@@ -124,7 +124,7 @@ dependencies:
   quick_actions: 1.1.1
   #overrides
   flutter_inappwebview: 6.2.0-beta.3
-  window_manager: 0.5.0
+  window_manager: 0.5.2
   webdav_client_plus: 1.0.2
   android_package_manager: 0.7.1
   move_to_background: 1.0.2
@@ -153,12 +153,6 @@ dependency_overrides:
       path: flutter_inappwebview
   flutter_inappwebview_linux:
     path: third_party/flutter_inappwebview_linux_stub
-  window_manager: #0.5.0
-    #path: ../window_manager/packages/
-    git:
-      url: https://github.com/KaringX/window_manager.git
-      ref: bf21977eaa4e6035b1d81e249f91525a74f86ffd 
-      path: packages/window_manager
   webdav_client_plus:
     #path: ../webdav_client/
     git:
