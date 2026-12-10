@@ -1,13 +1,14 @@
 import 'dart:io';
-import 'package:karing/app/utils/package_manager_android.dart';
-import 'package:network_info_plus/network_info_plus.dart';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/utils/network_utils.dart';
+import 'package:karing/app/utils/package_manager_android.dart';
 import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/ruleset_codes_utils.dart';
+import 'package:karing/app/utils/singbox_config_builder.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/listview_multi_parts_builder.dart';
@@ -17,15 +18,18 @@ import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/text_field.dart';
+import 'package:network_info_plus/network_info_plus.dart';
 import 'package:path/path.dart' as path;
 import 'package:tuple/tuple.dart';
 
 class DiversionGroupCustomEditOptions {
   bool showLogicOperations = false;
+  String? inbound;
   String? ruleSetBuildIn;
   String? ruleSet;
   String? packageName;
   String? packageNameRegex;
+  int? userId;
   String? processName;
   String? processPath;
   String? processDir;
@@ -67,14 +71,17 @@ enum LogicOperations { or, and }
 class _DiversionGroupCustomEditScreenState
     extends LasyRenderingState<DiversionGroupCustomEditScreen> {
   LogicOperations? _logicOperation;
+  List<String> _invert = [];
   final List<PackageInfoEx> _installedApps = [];
 
   final List<ListViewMultiPartsItem> _listViewParts = [];
 
+  final _textControllerLinkInbound = TextEditingController();
   final _textControllerLinkRuleSetBuildIn = TextEditingController();
   final _textControllerLinkRuleSet = TextEditingController();
   final _textControllerLinkPackageName = TextEditingController();
   final _textControllerLinkPackageNameRegex = TextEditingController();
+  final _textControllerLinkUserId = TextEditingController();
   final _textControllerLinkProcessName = TextEditingController();
   final _textControllerLinkProcessPath = TextEditingController();
   final _textControllerLinkProcessDir = TextEditingController();
@@ -118,6 +125,18 @@ class _DiversionGroupCustomEditScreenState
   }
 
   void _initTextController(DiversionRulesGroup group) {
+    _invert = group.invert;
+    if (widget.options.inbound != null) {
+      if (group.inbound.isNotEmpty) {
+        _textControllerLinkInbound.text = group.inbound.join("\n");
+        _textControllerLinkInbound.text += "\n";
+      }
+      if (widget.options.inbound!.isNotEmpty &&
+          !group.inbound.contains(widget.options.inbound!)) {
+        _textControllerLinkInbound.text += widget.options.inbound!;
+        _textControllerLinkInbound.text += "\n";
+      }
+    }
     if (widget.options.ruleSetBuildIn != null) {
       if (group.ruleSetBuildIn.isNotEmpty) {
         _textControllerLinkRuleSetBuildIn.text = group.ruleSetBuildIn.join(
@@ -127,7 +146,8 @@ class _DiversionGroupCustomEditScreenState
       }
       if (widget.options.ruleSetBuildIn!.isNotEmpty &&
           !group.ruleSetBuildIn.contains(widget.options.ruleSetBuildIn!)) {
-        _textControllerLinkRuleSetBuildIn.text += widget.options.ruleSet!;
+        _textControllerLinkRuleSetBuildIn.text +=
+            widget.options.ruleSetBuildIn!;
         _textControllerLinkRuleSetBuildIn.text += "\n";
       }
     }
@@ -143,68 +163,73 @@ class _DiversionGroupCustomEditScreenState
       }
     }
 
-    if (Platform.isAndroid) {
-      if (widget.options.packageName != null) {
-        if (group.packageName.isNotEmpty) {
-          _textControllerLinkPackageName.text = group.packageName.join("\n");
-          _textControllerLinkPackageName.text += "\n";
-        }
-        if (widget.options.packageName!.isNotEmpty &&
-            !group.packageName.contains(widget.options.packageName)) {
-          _textControllerLinkPackageName.text += widget.options.packageName!;
-          _textControllerLinkPackageName.text += "\n";
-        }
+    if (widget.options.packageName != null) {
+      if (group.packageName.isNotEmpty) {
+        _textControllerLinkPackageName.text = group.packageName.join("\n");
+        _textControllerLinkPackageName.text += "\n";
       }
-      if (widget.options.packageNameRegex != null) {
-        if (group.packageNameRegex.isNotEmpty) {
-          _textControllerLinkPackageNameRegex.text = group.packageNameRegex
-              .join("\n");
-          _textControllerLinkPackageNameRegex.text += "\n";
-        }
-        if (widget.options.packageNameRegex!.isNotEmpty &&
-            !group.packageNameRegex.contains(widget.options.packageNameRegex)) {
-          _textControllerLinkPackageNameRegex.text +=
-              widget.options.packageNameRegex!;
-          _textControllerLinkPackageNameRegex.text += "\n";
-        }
+      if (widget.options.packageName!.isNotEmpty &&
+          !group.packageName.contains(widget.options.packageName)) {
+        _textControllerLinkPackageName.text += widget.options.packageName!;
+        _textControllerLinkPackageName.text += "\n";
       }
     }
-    if (PlatformUtils.isPC()) {
-      if (widget.options.processName != null) {
-        if (group.processName.isNotEmpty) {
-          _textControllerLinkProcessName.text = group.processName.join("\n");
-          _textControllerLinkProcessName.text += "\n";
-        }
-        if (widget.options.processName!.isNotEmpty &&
-            !group.processName.contains(widget.options.processName)) {
-          _textControllerLinkProcessName.text += widget.options.processName!;
-          _textControllerLinkProcessName.text += "\n";
-        }
+    if (widget.options.packageNameRegex != null) {
+      if (group.packageNameRegex.isNotEmpty) {
+        _textControllerLinkPackageNameRegex.text = group.packageNameRegex.join(
+          "\n",
+        );
+        _textControllerLinkPackageNameRegex.text += "\n";
       }
+      if (widget.options.packageNameRegex!.isNotEmpty &&
+          !group.packageNameRegex.contains(widget.options.packageNameRegex)) {
+        _textControllerLinkPackageNameRegex.text +=
+            widget.options.packageNameRegex!;
+        _textControllerLinkPackageNameRegex.text += "\n";
+      }
+    }
+    if (widget.options.userId != null) {
+      if (group.userId.isNotEmpty) {
+        _textControllerLinkUserId.text = group.userId.join("\n");
+        _textControllerLinkUserId.text += "\n";
+      }
+    }
 
-      if (widget.options.processPath != null) {
-        if (group.processPath.isNotEmpty) {
-          _textControllerLinkProcessPath.text = group.processPath.join("\n");
-          _textControllerLinkProcessPath.text += "\n";
-        }
-        if (widget.options.processPath!.isNotEmpty &&
-            !group.processPath.contains(widget.options.processPath)) {
-          _textControllerLinkProcessPath.text += widget.options.processPath!;
-          _textControllerLinkProcessPath.text += "\n";
-        }
+    if (widget.options.processName != null) {
+      if (group.processName.isNotEmpty) {
+        _textControllerLinkProcessName.text = group.processName.join("\n");
+        _textControllerLinkProcessName.text += "\n";
       }
-      if (widget.options.processDir != null) {
-        if (group.processDir.isNotEmpty) {
-          _textControllerLinkProcessDir.text = group.processDir.join("\n");
-          _textControllerLinkProcessDir.text += "\n";
-        }
-        if (widget.options.processDir!.isNotEmpty &&
-            !group.processDir.contains(widget.options.processDir)) {
-          _textControllerLinkProcessDir.text += widget.options.processDir!;
-          _textControllerLinkProcessDir.text += "\n";
-        }
+      if (widget.options.processName!.isNotEmpty &&
+          !group.processName.contains(widget.options.processName)) {
+        _textControllerLinkProcessName.text += widget.options.processName!;
+        _textControllerLinkProcessName.text += "\n";
       }
     }
+
+    if (widget.options.processPath != null) {
+      if (group.processPath.isNotEmpty) {
+        _textControllerLinkProcessPath.text = group.processPath.join("\n");
+        _textControllerLinkProcessPath.text += "\n";
+      }
+      if (widget.options.processPath!.isNotEmpty &&
+          !group.processPath.contains(widget.options.processPath)) {
+        _textControllerLinkProcessPath.text += widget.options.processPath!;
+        _textControllerLinkProcessPath.text += "\n";
+      }
+    }
+    if (widget.options.processDir != null) {
+      if (group.processDir.isNotEmpty) {
+        _textControllerLinkProcessDir.text = group.processDir.join("\n");
+        _textControllerLinkProcessDir.text += "\n";
+      }
+      if (widget.options.processDir!.isNotEmpty &&
+          !group.processDir.contains(widget.options.processDir)) {
+        _textControllerLinkProcessDir.text += widget.options.processDir!;
+        _textControllerLinkProcessDir.text += "\n";
+      }
+    }
+
     if (widget.options.domainSuffix != null) {
       if (group.domainSuffix.isNotEmpty) {
         _textControllerLinkDomainSuffix.text = group.domainSuffix.join("\n");
@@ -346,6 +371,47 @@ class _DiversionGroupCustomEditScreenState
     _listViewParts.clear();
 
     _logicOperation = group.or ? LogicOperations.or : LogicOperations.and;
+    if (widget.options.inbound != null) {
+      _listViewParts.add(createInvert("Inbound", "inbound"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        return createTextFieldWithSelect(
+          _textControllerLinkInbound,
+          "Inbound",
+          "tun_in",
+          () async {
+            List<String> selectedData = convertToList(
+              _textControllerLinkInbound.text,
+            );
+            return await Navigator.push(
+              context,
+              MaterialPageRoute(
+                settings: MultiSelectScreen.routeSettings(),
+                builder: (context) => MultiSelectScreen(
+                  title: 'Inbound',
+                  getData: () async {
+                    List<MultiSelectScreenDateItem> allData = [
+                      MultiSelectScreenDateItem(
+                        key: SingboxInboundTunOptions.tag,
+                        text: SingboxInboundTunOptions.tag,
+                      ),
+                    ];
+                    return allData;
+                  },
+                  selectedData: selectedData,
+                ),
+              ),
+            );
+          },
+        );
+      };
+      _listViewParts.add(item);
+    }
+    if (widget.options.ruleSetBuildIn != null ||
+        widget.options.ruleSet != null) {
+      _listViewParts.add(createInvert("Rule Set", "rule_set"));
+    }
     if (widget.options.ruleSetBuildIn != null) {
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
@@ -414,14 +480,17 @@ class _DiversionGroupCustomEditScreenState
       };
       _listViewParts.add(item);
     }
-    if (Platform.isAndroid) {
-      if (widget.options.packageName != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          final tcontext = Translations.of(context);
+
+    if (widget.options.packageName != null) {
+      _listViewParts.add(createInvert(t.meta.packageName, "package_name"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        final tcontext = Translations.of(context);
+        if (Platform.isAndroid) {
           return createTextFieldWithSelect(
             _textControllerLinkPackageName,
-            tcontext.meta.packageName,
+            "${tcontext.meta.packageName} [android]",
             "com.google.chrome\ncom.facebook.katana",
             () async {
               List<String> selectedData = convertToList(
@@ -440,123 +509,152 @@ class _DiversionGroupCustomEditScreenState
               );
             },
           );
-        };
-        _listViewParts.add(item);
-      }
-      if (widget.options.packageNameRegex != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          final tcontext = Translations.of(context);
-          return createTextField(
-            _textControllerLinkPackageNameRegex,
-            tcontext.meta.packageNameRegex,
-            "^com\\.google\\.\n^com\\.facebook\\.",
-          );
-        };
-        _listViewParts.add(item);
-      }
+        }
+        return createTextField(
+          _textControllerLinkPackageName,
+          "${tcontext.meta.packageName} [android]",
+          "com.google.chrome\ncom.facebook.katana",
+        );
+      };
+      _listViewParts.add(item);
     }
-    if (PlatformUtils.isPC()) {
-      if (widget.options.processName != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          final tcontext = Translations.of(context);
-          String processName = Platform.isWindows
-              ? "Telegram.exe\nchrome.com"
-              : "Google Chrome Helper\nCode Helper";
-          if (Platform.isWindows) {
-            return createTextFieldWithSelect(
-              _textControllerLinkProcessName,
-              tcontext.meta.processName,
-              processName,
-              () async {
-                try {
-                  List<String> extensions = Platform.isWindows ? ["exe"] : [""];
-                  FilePickerResult? result = await FilePicker.pickFiles(
-                    type: FileType.custom,
-                    allowedExtensions: extensions,
-                  );
-                  if (result != null) {
-                    String filePath = result.files.first.path!;
-                    return [path.basename(filePath)];
-                  }
-                } catch (err, stacktrace) {
-                  if (!mounted) {
-                    return null;
-                  }
-                  DialogUtils.showExceptionDialog(context, err, stacktrace);
-                }
-                return null;
-              },
-            );
-          }
+    if (widget.options.packageNameRegex != null) {
+      _listViewParts.add(
+        createInvert(t.meta.packageNameRegex, "package_name_regex"),
+      );
 
-          return createTextField(
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        final tcontext = Translations.of(context);
+        return createTextField(
+          _textControllerLinkPackageNameRegex,
+          "${tcontext.meta.packageNameRegex} [android]",
+          "^com\\.google\\.\n^com\\.facebook\\.",
+        );
+      };
+      _listViewParts.add(item);
+    }
+    if (widget.options.userId != null) {
+      _listViewParts.add(createInvert("userId", "user_id"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        return createTextField(
+          _textControllerLinkUserId,
+          "userId [android]",
+          "0\n1000\n1002",
+        );
+      };
+      _listViewParts.add(item);
+    }
+
+    if (widget.options.processName != null) {
+      _listViewParts.add(createInvert(t.meta.processName, "process_name"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        final tcontext = Translations.of(context);
+        String processName = Platform.isWindows
+            ? "Telegram.exe\nchrome.com"
+            : "Google Chrome Helper\nCode Helper";
+        if (Platform.isWindows) {
+          return createTextFieldWithSelect(
             _textControllerLinkProcessName,
-            tcontext.meta.processName,
+            "${tcontext.meta.processName} [windows,macos,linux]",
             processName,
-          );
-        };
-        _listViewParts.add(item);
-      }
-
-      if (widget.options.processPath != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          final tcontext = Translations.of(context);
-          String processPath = Platform.isWindows
-              ? "C:\\Program Files (x86)\\Telegram Desktop\\Telegram.exe\nC:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-              : "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/130.0.6723.92/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper\n/Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper";
-          if (Platform.isWindows) {
-            return createTextFieldWithSelect(
-              _textControllerLinkProcessPath,
-              tcontext.meta.processPath,
-              processPath,
-              () async {
-                try {
-                  List<String> extensions = Platform.isWindows ? ["exe"] : [""];
-                  FilePickerResult? result = await FilePicker.pickFiles(
-                    type: FileType.custom,
-                    allowedExtensions: extensions,
-                  );
-                  if (result != null) {
-                    String filePath = result.files.first.path!;
-                    return [filePath];
-                  }
-                } catch (err, stacktrace) {
-                  if (!mounted) {
-                    return null;
-                  }
-                  DialogUtils.showExceptionDialog(context, err, stacktrace);
+            () async {
+              try {
+                List<String> extensions = Platform.isWindows ? ["exe"] : [""];
+                FilePickerResult? result = await FilePicker.pickFiles(
+                  type: FileType.custom,
+                  allowedExtensions: extensions,
+                );
+                if (result != null) {
+                  String filePath = result.files.first.path!;
+                  return [path.basename(filePath)];
                 }
-                return null;
-              },
-            );
-          }
-
-          return createTextField(
-            _textControllerLinkProcessPath,
-            tcontext.meta.processPath,
-            processPath,
+              } catch (err, stacktrace) {
+                if (!mounted) {
+                  return null;
+                }
+                DialogUtils.showExceptionDialog(context, err, stacktrace);
+              }
+              return null;
+            },
           );
-        };
-        _listViewParts.add(item);
-      }
+        }
 
-      if (widget.options.processDir != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          final tcontext = Translations.of(context);
-          String processDir = Platform.isWindows
-              ? "C:\\Program Files (x86)\\Telegram Desktop\nC:\\Program Files\\Google\\Chrome"
-              : "/Applications/Google Chrome.app\n/Applications/Visual Studio Code.app";
-          if (Platform.isMacOS) {
-            return createTextFieldWithSelect(
-              _textControllerLinkProcessDir,
-              tcontext.meta.processDir,
-              processDir,
-              () async {
-                try {
+        return createTextField(
+          _textControllerLinkProcessName,
+          "${tcontext.meta.processName} [windows,macos,linux]",
+          processName,
+        );
+      };
+      _listViewParts.add(item);
+    }
+
+    if (widget.options.processPath != null) {
+      _listViewParts.add(createInvert(t.meta.processPath, "process_path"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        final tcontext = Translations.of(context);
+        String processPath = Platform.isWindows
+            ? "C:\\Program Files (x86)\\Telegram Desktop\\Telegram.exe\nC:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+            : "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/130.0.6723.92/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper\n/Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper";
+        if (Platform.isWindows) {
+          return createTextFieldWithSelect(
+            _textControllerLinkProcessPath,
+            "${tcontext.meta.processPath} [windows,macos,linux]",
+            processPath,
+            () async {
+              try {
+                List<String> extensions = Platform.isWindows ? ["exe"] : [""];
+                FilePickerResult? result = await FilePicker.pickFiles(
+                  type: FileType.custom,
+                  allowedExtensions: extensions,
+                );
+                if (result != null) {
+                  String filePath = result.files.first.path!;
+                  return [filePath];
+                }
+              } catch (err, stacktrace) {
+                if (!mounted) {
+                  return null;
+                }
+                DialogUtils.showExceptionDialog(context, err, stacktrace);
+              }
+              return null;
+            },
+          );
+        }
+
+        return createTextField(
+          _textControllerLinkProcessPath,
+          "${tcontext.meta.processPath} [windows,macos,linux]",
+          processPath,
+        );
+      };
+      _listViewParts.add(item);
+    }
+
+    if (widget.options.processDir != null) {
+      _listViewParts.add(createInvert(t.meta.processDir, "process_path_regex"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        final tcontext = Translations.of(context);
+        String processDir = Platform.isWindows
+            ? "C:\\Program Files (x86)\\Telegram Desktop\nC:\\Program Files\\Google\\Chrome"
+            : "/Applications/Google Chrome.app\n/Applications/Visual Studio Code.app";
+        if (PlatformUtils.isPC()) {
+          return createTextFieldWithSelect(
+            _textControllerLinkProcessDir,
+            "${tcontext.meta.processDir} [windows,macos,linux]",
+            processDir,
+            () async {
+              try {
+                if (Platform.isMacOS) {
                   List<String> extensions = ["app"];
                   FilePickerResult? result = await FilePicker.pickFiles(
                     type: FileType.custom,
@@ -572,25 +670,9 @@ class _DiversionGroupCustomEditScreenState
                         break;
                       }
                     }
-
                     return [filePath];
                   }
-                } catch (err, stacktrace) {
-                  if (!mounted) {
-                    return null;
-                  }
-                  DialogUtils.showExceptionDialog(context, err, stacktrace);
-                }
-                return null;
-              },
-            );
-          } else {
-            return createTextFieldWithSelect(
-              _textControllerLinkProcessDir,
-              tcontext.meta.processDir,
-              processDir,
-              () async {
-                try {
+                } else {
                   String? result = await FilePicker.getDirectoryPath(
                     dialogTitle: tcontext.meta.processDir,
                     lockParentWindow: false,
@@ -598,24 +680,30 @@ class _DiversionGroupCustomEditScreenState
                   if (result != null) {
                     return [result];
                   }
-                } catch (err, stacktrace) {
-                  if (!mounted) {
-                    return null;
-                  }
-                  DialogUtils.showExceptionDialog(context, err, stacktrace);
                 }
-                return null;
-              },
-            );
-          }
+              } catch (err, stacktrace) {
+                if (!mounted) {
+                  return null;
+                }
+                DialogUtils.showExceptionDialog(context, err, stacktrace);
+              }
 
-          //return createTextField(_textControllerLinkProcessDir,
-          //  tcontext.meta.processDir, processDir);
-        };
-        _listViewParts.add(item);
-      }
+              return null;
+            },
+          );
+        }
+        return createTextField(
+          _textControllerLinkProcessDir,
+          "${tcontext.meta.processDir} [windows,macos,linux]",
+          processDir,
+        );
+      };
+      _listViewParts.add(item);
     }
+
     if (widget.options.domainSuffix != null) {
+      _listViewParts.add(createInvert(t.meta.domainSuffix, "domain_suffix"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -628,6 +716,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.domain != null) {
+      _listViewParts.add(createInvert(t.meta.domain, "domain"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -640,6 +730,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.domainKeyword != null) {
+      _listViewParts.add(createInvert(t.meta.domainKeyword, "domain_keyword"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -652,6 +744,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.domainRegex != null) {
+      _listViewParts.add(createInvert(t.meta.domainRegex, "domain_regex"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -664,6 +758,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.ipCidr != null) {
+      _listViewParts.add(createInvert("IP Cidr", "ip_cidr"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         return createTextField(
@@ -675,6 +771,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.networkType != null) {
+      _listViewParts.add(createInvert("Network Type", "network_type"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         return createTextFieldWithSelect(
@@ -715,6 +813,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.network != null) {
+      _listViewParts.add(createInvert("Network", "network"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         return createTextFieldWithSelect(
@@ -747,106 +847,108 @@ class _DiversionGroupCustomEditScreenState
       };
       _listViewParts.add(item);
     }
-    if (Platform.isIOS /*|| Platform.isMacOS*/ ||
-        Platform.isAndroid ||
-        Platform.isWindows ||
-        Platform.isLinux) {
-      if (widget.options.wifiSsid != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          return createTextFieldWithSelect(
-            _textControllerLinkWifiSsid,
-            "WIFI SSID",
-            "My WIFI\nWifi ssid",
-            () async {
-              List<String> selectedData = convertToList(
-                _textControllerLinkWifiSsid.text,
-              );
-              return await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  settings: MultiSelectScreen.routeSettings(),
-                  builder: (context) => MultiSelectScreen(
-                    title: 'WIFI SSID',
-                    getData: () async {
-                      final info = NetworkInfo();
-                      String? wifiName = await info.getWifiName();
-                      if (wifiName != null) {
-                        if (wifiName.endsWith("\"")) {
-                          wifiName = wifiName.substring(0, wifiName.length - 1);
-                        }
-                        if (wifiName.startsWith("\"")) {
-                          wifiName = wifiName.substring(1, wifiName.length);
-                        }
-                        wifiName = wifiName.trim();
-                      }
-                      return wifiName != null && wifiName.isNotEmpty
-                          ? [
-                              MultiSelectScreenDateItem(
-                                key: wifiName,
-                                text: wifiName,
-                              ),
-                            ]
-                          : [];
-                    },
-                    selectedData: selectedData,
-                  ),
-                ),
-              );
-            },
-          );
-        };
-        _listViewParts.add(item);
-      }
-      if (widget.options.wifiBssid != null) {
-        ListViewMultiPartsItem item = ListViewMultiPartsItem();
-        item.creator = (data, index, bindNO) {
-          return createTextFieldWithSelect(
-            _textControllerLinkWifiBSsid,
-            "WIFI BSSID",
-            "00:00:00:00:00:00\n0f:0f:0f:0f:0f:0f",
-            () async {
-              List<String> selectedData = convertToList(
-                _textControllerLinkWifiBSsid.text,
-              );
-              return await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  settings: MultiSelectScreen.routeSettings(),
-                  builder: (context) => MultiSelectScreen(
-                    title: 'WIFI BSSID',
-                    getData: () async {
-                      final info = NetworkInfo();
-                      String? wifiBSSID = await info.getWifiBSSID();
-                      wifiBSSID = wifiBSSID?.trim();
-                      if (Platform.isAndroid) {
-                        if (wifiBSSID == "02:00:00:00:00:00") {
-                          //android
-                          wifiBSSID = "";
-                        }
-                      }
 
-                      return wifiBSSID != null && wifiBSSID.isNotEmpty
-                          ? [
-                              MultiSelectScreenDateItem(
-                                key: wifiBSSID,
-                                text: wifiBSSID,
-                              ),
-                            ]
-                          : [];
-                    },
-                    selectedData: selectedData,
-                  ),
+    if (widget.options.wifiSsid != null) {
+      _listViewParts.add(createInvert("WIFI SSID", "wifi_ssid"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        return createTextFieldWithSelect(
+          _textControllerLinkWifiSsid,
+          "WIFI SSID [ios,android,windows,linux]",
+          "My WIFI\nWifi ssid",
+          () async {
+            List<String> selectedData = convertToList(
+              _textControllerLinkWifiSsid.text,
+            );
+            return await Navigator.push(
+              context,
+              MaterialPageRoute(
+                settings: MultiSelectScreen.routeSettings(),
+                builder: (context) => MultiSelectScreen(
+                  title: 'WIFI SSID',
+                  getData: () async {
+                    final info = NetworkInfo();
+                    String? wifiName = await info.getWifiName();
+                    if (wifiName != null) {
+                      if (wifiName.endsWith("\"")) {
+                        wifiName = wifiName.substring(0, wifiName.length - 1);
+                      }
+                      if (wifiName.startsWith("\"")) {
+                        wifiName = wifiName.substring(1, wifiName.length);
+                      }
+                      wifiName = wifiName.trim();
+                    }
+                    return wifiName != null && wifiName.isNotEmpty
+                        ? [
+                            MultiSelectScreenDateItem(
+                              key: wifiName,
+                              text: wifiName,
+                            ),
+                          ]
+                        : [];
+                  },
+                  selectedData: selectedData,
                 ),
-              );
-            },
-          );
-        };
-        _listViewParts.add(item);
-      }
+              ),
+            );
+          },
+        );
+      };
+      _listViewParts.add(item);
+    }
+    if (widget.options.wifiBssid != null) {
+      _listViewParts.add(createInvert("WIFI BSSID", "wifi_bssid"));
+
+      ListViewMultiPartsItem item = ListViewMultiPartsItem();
+      item.creator = (data, index, bindNO) {
+        return createTextFieldWithSelect(
+          _textControllerLinkWifiBSsid,
+          "WIFI BSSID [ios,android,windows,linux]",
+          "00:00:00:00:00:00\n0f:0f:0f:0f:0f:0f",
+          () async {
+            List<String> selectedData = convertToList(
+              _textControllerLinkWifiBSsid.text,
+            );
+            return await Navigator.push(
+              context,
+              MaterialPageRoute(
+                settings: MultiSelectScreen.routeSettings(),
+                builder: (context) => MultiSelectScreen(
+                  title: 'WIFI BSSID',
+                  getData: () async {
+                    final info = NetworkInfo();
+                    String? wifiBSSID = await info.getWifiBSSID();
+                    wifiBSSID = wifiBSSID?.trim();
+                    if (Platform.isAndroid) {
+                      if (wifiBSSID == "02:00:00:00:00:00") {
+                        //android
+                        wifiBSSID = "";
+                      }
+                    }
+
+                    return wifiBSSID != null && wifiBSSID.isNotEmpty
+                        ? [
+                            MultiSelectScreenDateItem(
+                              key: wifiBSSID,
+                              text: wifiBSSID,
+                            ),
+                          ]
+                        : [];
+                  },
+                  selectedData: selectedData,
+                ),
+              ),
+            );
+          },
+        );
+      };
+      _listViewParts.add(item);
     }
 
     if (widget.options.port != null) {
+      _listViewParts.add(createInvert(t.meta.port, "port"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -859,6 +961,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.portRange != null) {
+      _listViewParts.add(createInvert(t.meta.portRange, "port_range"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         final tcontext = Translations.of(context);
@@ -871,6 +975,8 @@ class _DiversionGroupCustomEditScreenState
       _listViewParts.add(item);
     }
     if (widget.options.protocol != null) {
+      _listViewParts.add(createInvert("Protocol", "protocol"));
+
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.creator = (data, index, bindNO) {
         return createTextFieldWithSelect(
@@ -912,6 +1018,32 @@ class _DiversionGroupCustomEditScreenState
       };
       _listViewParts.add(item);
     }
+  }
+
+  ListViewMultiPartsItem createInvert(String text, String key) {
+    return ListViewMultiPartsItem(
+      creator: (data, index, bindNO) {
+        return Row(
+          children: [
+            SizedBox(width: 8),
+            Text("Invert: $text"),
+            Switch.adaptive(
+              value: _invert.contains(key),
+              activeThumbColor: Colors.white,
+              activeTrackColor: ThemeDefine.kColorGreenBright,
+              onChanged: (value) {
+                if (value) {
+                  _invert.add(key);
+                } else {
+                  _invert.remove(key);
+                }
+                setState(() {});
+              },
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -1137,6 +1269,9 @@ class _DiversionGroupCustomEditScreenState
         continue;
       }
       DiversionRulesGroup newGroup = group.clone();
+      if (widget.options.inbound != null) {
+        newGroup.inbound = convertToList(_textControllerLinkInbound.text);
+      }
 
       if (widget.options.ruleSetBuildIn != null) {
         newGroup.ruleSetBuildIn = convertToList(
@@ -1236,48 +1371,50 @@ class _DiversionGroupCustomEditScreenState
           }
         }
       }
-      if (Platform.isAndroid) {
-        if (widget.options.packageName != null) {
-          newGroup.packageName = convertToList(
-            _textControllerLinkPackageName.text,
-          );
-          for (int i = 0; i < newGroup.packageName.length; i++) {
-            if (newGroup.packageName[i].contains(RegExp(r':|\"|{|}|\[|\]|/')) ||
-                !newGroup.packageName[i].contains(".")) {
-              DialogUtils.showAlertDialog(
-                context,
-                tcontext.DiversionGroupCustomEditScreen.invalidPackageId(
-                  p: newGroup.packageName[i],
-                ),
-              );
-              return;
-            }
+
+      if (widget.options.packageName != null) {
+        newGroup.packageName = convertToList(
+          _textControllerLinkPackageName.text,
+        );
+        for (int i = 0; i < newGroup.packageName.length; i++) {
+          if (newGroup.packageName[i].contains(RegExp(r':|\"|{|}|\[|\]|/')) ||
+              !newGroup.packageName[i].contains(".")) {
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.DiversionGroupCustomEditScreen.invalidPackageId(
+                p: newGroup.packageName[i],
+              ),
+            );
+            return;
           }
         }
-        if (widget.options.packageNameRegex != null) {
-          newGroup.packageNameRegex = convertToList(
-            _textControllerLinkPackageNameRegex.text,
-          );
-        }
       }
-      if (PlatformUtils.isPC()) {
-        if (widget.options.processName != null) {
-          newGroup.processName = convertToList(
-            _textControllerLinkProcessName.text,
-          );
-        }
+      if (widget.options.packageNameRegex != null) {
+        newGroup.packageNameRegex = convertToList(
+          _textControllerLinkPackageNameRegex.text,
+        );
+      }
 
-        if (widget.options.processPath != null) {
-          newGroup.processPath = convertToList(
-            _textControllerLinkProcessPath.text,
-          );
-        }
+      if (widget.options.userId != null) {
+        newGroup.userId = convertToList(
+          _textControllerLinkUserId.text,
+        ).map((e) => int.tryParse(e) ?? 0).toList();
+      }
 
-        if (widget.options.processDir != null) {
-          newGroup.processDir = convertToList(
-            _textControllerLinkProcessDir.text,
-          );
-        }
+      if (widget.options.processName != null) {
+        newGroup.processName = convertToList(
+          _textControllerLinkProcessName.text,
+        );
+      }
+
+      if (widget.options.processPath != null) {
+        newGroup.processPath = convertToList(
+          _textControllerLinkProcessPath.text,
+        );
+      }
+
+      if (widget.options.processDir != null) {
+        newGroup.processDir = convertToList(_textControllerLinkProcessDir.text);
       }
 
       for (var ruleSet in newGroup.ruleSet) {
@@ -1397,10 +1534,13 @@ class _DiversionGroupCustomEditScreenState
       }
 
       group.or = _logicOperation == LogicOperations.or;
+      group.invert = _invert;
+      group.inbound = newGroup.inbound;
       group.ruleSetBuildIn = newGroup.ruleSetBuildIn;
       group.ruleSet = newGroup.ruleSet;
       group.packageName = newGroup.packageName;
       group.packageNameRegex = newGroup.packageNameRegex;
+      group.userId = newGroup.userId;
       group.processName = newGroup.processName;
       group.processPath = newGroup.processPath;
       group.processDir = newGroup.processDir;

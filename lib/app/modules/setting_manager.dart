@@ -545,7 +545,6 @@ class SettingConfigItemTUN {
   List<String> routeExcludeAddress = [];
   bool macAddressInclude = false; //linux
   List<String> macAddress = []; //linux
-  List<dynamic> rules = [];
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> ret = {
@@ -578,7 +577,6 @@ class SettingConfigItemTUN {
       'route_exclude_address': routeExcludeAddress,
       'mac_address_include': macAddressInclude,
       'mac_address': macAddress,
-      'rules': rules,
     };
     return ret;
   }
@@ -659,7 +657,6 @@ class SettingConfigItemTUN {
       true,
       [],
     )!;
-    rules = map["rules"] ?? [];
   }
 
   List<String> getAddress(IPStrategy ipStrategy) {

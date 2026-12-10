@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 class ListViewMultiPartsItem {
+  ListViewMultiPartsItem({this.bindNO, this.data, this.creator});
   int? bindNO;
   dynamic data;
   Widget Function(dynamic, int index, int? bindNO)? creator;

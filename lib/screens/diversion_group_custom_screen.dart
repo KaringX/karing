@@ -553,10 +553,12 @@ class _DiversionGroupCustomScreenState
     DiversionGroupCustomEditOptions newOptions =
         DiversionGroupCustomEditOptions();
     newOptions.showLogicOperations = true;
+    newOptions.inbound = "";
     newOptions.ruleSetBuildIn = "";
     newOptions.ruleSet = "";
     newOptions.packageName = "";
     newOptions.packageNameRegex = "";
+    newOptions.userId = 0;
     newOptions.processName = "";
     newOptions.processPath = "";
     newOptions.processDir = "";
