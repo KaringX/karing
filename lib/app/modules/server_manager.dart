@@ -446,6 +446,7 @@ class ServerManager {
   static final FileSaver _fileSaverDiversionGroupConfig = FileSaver();
   static bool _updatingSubscription = false;
   static bool _updateLatencyByHistory = false;
+  static int _updateLatencyCount = 0;
   static bool _dirty = false;
   static bool _updatedDirty = false;
   static Timer? _timerChecker;
@@ -847,12 +848,12 @@ class ServerManager {
       if (use.serverGroupId == getUrltestGroupId()) {
         if (kOutboundTagUrltest == use.serverName) {
           ProxyConfig pc = getUrltest();
-          diversionGroups.add(Tuple3(rg, pc, use.dnsServers));
+          diversionGroups.add(Tuple3(rg.clone(), pc, use.dnsServers));
         } else {
           for (var urltest in custom.urltests) {
             if (urltest.remark == use.serverName) {
               ProxyConfig pc = getUrltest(tag: urltest.remark);
-              diversionGroups.add(Tuple3(rg, pc, use.dnsServers));
+              diversionGroups.add(Tuple3(rg.clone(), pc, use.dnsServers));
               break;
             }
           }
@@ -866,7 +867,7 @@ class ServerManager {
         if (pc == null) {
           continue;
         }
-        diversionGroups.add(Tuple3(rg, pc, use.dnsServers));
+        diversionGroups.add(Tuple3(rg.clone(), pc, use.dnsServers));
       }
     }
     return ReturnResult(data: diversionGroups);
@@ -1235,6 +1236,9 @@ class ServerManager {
     if (item.testLatency.isNotEmpty) {
       return ReturnResultError("already testing");
     }
+    if (_testingOutboundServerLatency.isEmpty) {
+      _updateLatencyCount = 0;
+    }
     for (var server in item.servers) {
       if (item.testLatency.contains(server.tag)) {
         continue;
@@ -1388,6 +1392,7 @@ class ServerManager {
       _onEventTestOutboundLatency.forEach((key, valueCallback) {
         valueCallback("", "", false, true);
       });
+      _updateLatencyCount = 0;
       saveServerConfig();
     }
     var testOutboundServerLatencying = {};
@@ -1481,6 +1486,10 @@ class ServerManager {
 
         break;
       }
+    }
+    _updateLatencyCount++;
+    if (_updateLatencyCount % 200 == 0) {
+      saveServerConfig();
     }
 
     if (result.error != null) {

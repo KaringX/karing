@@ -283,7 +283,7 @@ class _PerAppMacosScreenState extends LasyRenderingState<PerAppMacosScreen> {
                         : SizedBox(width: 48, height: 48),
                   ),
                   const SizedBox(width: 10),
-                  Flexible(
+                  Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,

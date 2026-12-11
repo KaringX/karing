@@ -63,7 +63,7 @@ class _TvModeScreenState extends LasyRenderingState<TvModeScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const SizedBox(width: 50),
-                              Flexible(
+                              Expanded(
                                 child: Text(
                                   "TV ${tcontext.meta.setting}",
                                   textAlign: TextAlign.center,

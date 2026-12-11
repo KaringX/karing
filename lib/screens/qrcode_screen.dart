@@ -199,7 +199,7 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
     String savePath = path.join(await PathUtils.cacheDir(), 'qrcode_share.png');
     await FileUtils.deletePath(savePath);
     await QrcodeUtils.saveAsImage(_content, savePath);
-    if (!context.mounted) {
+    if (!mounted) {
       return;
     }
     try {
@@ -211,7 +211,7 @@ class _QrcodeScreenState extends LasyRenderingState<QrcodeScreen> {
         ShareParams(files: [XFile(savePath)], sharePositionOrigin: rect),
       );
     } catch (err, stacktrace) {
-      if (!context.mounted) {
+      if (!mounted) {
         return;
       }
       DialogUtils.showExceptionDialog(context, err, stacktrace);

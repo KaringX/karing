@@ -62,7 +62,7 @@ class _NoviceScreenState extends LasyRenderingState<NoviceScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const SizedBox(width: 50),
-                              Flexible(
+                              Expanded(
                                 child: Text(
                                   tcontext.meta.setting,
                                   textAlign: TextAlign.center,

@@ -65,7 +65,7 @@ class _AccessibilityScreenState
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const SizedBox(width: 50),
-                              Flexible(
+                              Expanded(
                                 child: Text(
                                   tcontext.SettingsScreen.accessibility,
                                   textAlign: TextAlign.center,

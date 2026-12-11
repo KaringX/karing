@@ -137,7 +137,7 @@ class _MapStringAndStringAddScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Flexible(
+                  Expanded(
                     child: Text(
                       current.item1,
                       overflow: TextOverflow.ellipsis,

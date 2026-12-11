@@ -1026,7 +1026,6 @@ class _DiversionGroupCustomEditScreenState
         return Row(
           children: [
             SizedBox(width: 8),
-            Text("Invert: $text"),
             Switch.adaptive(
               value: _invert.contains(key),
               activeThumbColor: Colors.white,
@@ -1039,6 +1038,14 @@ class _DiversionGroupCustomEditScreenState
                 }
                 setState(() {});
               },
+            ),
+            SizedBox(width: 5),
+            Expanded(
+              child: Text(
+                "Invert: $text",
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         );
@@ -1112,6 +1119,7 @@ class _DiversionGroupCustomEditScreenState
                     style: const TextStyle(
                       fontSize: ThemeConfig.kFontSizeListSubItem,
                       fontWeight: ThemeConfig.kFontWeightListSubItem,
+                      color: Colors.red,
                     ),
                   ),
                 ),
@@ -1212,7 +1220,7 @@ class _DiversionGroupCustomEditScreenState
         padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
         child: Row(
           children: [
-            Flexible(
+            Expanded(
               child: SingleChildScrollView(
                 child: TextFieldEx(
                   textInputAction: TextInputAction.newline,

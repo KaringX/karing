@@ -1014,7 +1014,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
                   size: 15,
                 ),
                 const SizedBox(width: 5),
-                Flexible(
+                Expanded(
                   child: Text(
                     result.error == null ? result.data! : result.error!.message,
                     style: TextStyle(

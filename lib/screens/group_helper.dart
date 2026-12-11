@@ -371,23 +371,25 @@ class GroupHelper {
               },
             ),
           ),
-          GroupItemOptions(
-            textFormFieldOptions: GroupItemTextFieldOptions(
-              name: tcontext.SettingsScreen.loopbackAddress,
-              text: settingConfig.tun.loopbackAddress,
-              hint: "10.7.0.1",
-              textWidthPercent: 0.5,
-              enabled: tunMode,
-              onChanged: (String value) {
-                if (NetworkUtils.isIpv4(value) ||
-                    NetworkUtils.isIpv6(value) ||
-                    value.isEmpty) {
-                  settingConfig.tun.loopbackAddress = value;
-                  SettingManager.setDirty(true);
-                }
-              },
+          if (!Platform.isIOS) ...[
+            GroupItemOptions(
+              textFormFieldOptions: GroupItemTextFieldOptions(
+                name: tcontext.SettingsScreen.loopbackAddress,
+                text: settingConfig.tun.loopbackAddress,
+                hint: "10.7.0.1",
+                textWidthPercent: 0.5,
+                enabled: tunMode,
+                onChanged: (String value) {
+                  if (NetworkUtils.isIpv4(value) ||
+                      NetworkUtils.isIpv6(value) ||
+                      value.isEmpty) {
+                    settingConfig.tun.loopbackAddress = value;
+                    SettingManager.setDirty(true);
+                  }
+                },
+              ),
             ),
-          ),
+          ],
         ],
         if (!settingConfig.novice) ...[
           GroupItemOptions(

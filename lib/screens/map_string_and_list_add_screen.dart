@@ -148,7 +148,7 @@ class _MapStringAndListAddScreenState
             children: [
               Row(
                 children: [
-                  Flexible(
+                  Expanded(
                     child: Text(
                       current.item1,
                       overflow: TextOverflow.ellipsis,

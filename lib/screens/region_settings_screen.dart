@@ -154,7 +154,7 @@ class _RegionSetingsScreenState
                                 ),
                               )
                             : const SizedBox(width: 50, height: 30),
-                        Flexible(
+                        Expanded(
                           child: Text(
                             tcontext.RegionSettingsScreen.title,
                             textAlign: TextAlign.center,

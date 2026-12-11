@@ -473,6 +473,25 @@ class _DiversionGroupCustomScreenState
     if (!mounted) {
       return;
     }
+    DiversionGroupConfig diversionGroupConfig =
+        ServerManager.getDiversionGroupConfig();
+
+    if (rules != null) {
+      for (var rule in rules.rules) {
+        rule.enable = false;
+        for (var item in diversionGroupConfig.items) {
+          for (var group in item.groups) {
+            if (group.name == rule.name) {
+              rule.enable = true;
+              break;
+            }
+          }
+          if (rule.enable) {
+            break;
+          }
+        }
+      }
+    }
     await Navigator.push(
       context,
       MaterialPageRoute(
