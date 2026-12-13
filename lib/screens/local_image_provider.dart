@@ -59,7 +59,7 @@ class LocalImageProvider extends ImageProvider<LocalImageProvider> {
   @override
   bool operator ==(Object other) {
     if (other is LocalImageProvider) {
-      return ((path) == (path)) && scale == other.scale;
+      return path == other.path && scale == other.scale;
     }
     return false;
   }
