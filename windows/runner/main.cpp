@@ -1,9 +1,8 @@
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
-#include <protocol_handler/protocol_handler_plugin.h>
+#include <protocol_handler/protocol_handler_plugin_c_api.h>
 #include <windows.h>
 #include <winuser.h>
-// #include <protocol_handler_windows/protocol_handler_windows_plugin_c_api.h>
 #include "flutter_window.h"
 #include "utils.h"
 // #include <sentry.h>
@@ -43,6 +42,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance,
   sentry_options_set_release(options, "my-project-name@2.3.12");
   sentry_options_set_debug(options, 1);
   sentry_init(options);*/
+  if (ProtocolHandlerForwardToRunningInstance()) {
+    return EXIT_SUCCESS;
+  }
 
   const wchar_t* kWindowName = L"Karing";
   // Attach to console when present (e.g., 'flutter run') or create a

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
@@ -2957,12 +2957,12 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
     }
     try {
       List<String> extensions = ["png", "jpg", "gif", "bmp"];
-      FilePickerResult? result = await FilePicker.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
       );
-      if (result != null) {
-        String filePath = result.files.first.path!;
+      if (result.isNotEmpty) {
+        String filePath = result.first.path!;
         String ext = path.extension(filePath).replaceAll('.', '').toLowerCase();
         if (!extensions.contains(ext)) {
           return;

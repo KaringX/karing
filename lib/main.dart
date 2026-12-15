@@ -4,7 +4,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
@@ -30,6 +29,8 @@ import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/my_app.dart';
 import 'package:karing/screens/launch_failed_screen.dart';
 import 'package:karing/windows_bounds.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:vpn_service/vpn_service.dart';
@@ -72,7 +73,14 @@ Future<void> run(List<String> args) async {
       }
       await Log.init();
       String buildVersion = AppUtils.getBuildinVersion();
-      String exePath = Platform.resolvedExecutable;
+      String exePath = "";
+      try {
+        exePath = Platform.resolvedExecutable;
+      } catch (err, stacktrace) {
+        startFailedReason = StartFailedReason.invalidProcess;
+        startFailedReasonDesc = "Failed to resolve executable path";
+        break;
+      }
       Log.w(
         'launch $buildVersion $exePath, $args, ${Directory.current.absolute.path}, $profileDir',
       );
@@ -144,18 +152,21 @@ Future<void> run(List<String> args) async {
     } while (false);
 
     if (PlatformUtils.isPC()) {
-      await windowManager.ensureInitialized();
-      const inProduction = bool.fromEnvironment("dart.vm.product");
-      if (inProduction) {
-        //await windowManager.setResizable(false);
-        //await windowManager.setMaximizable(false);
-        await windowManager.setMinimumSize(
-          SettingConfigItemWindow.kMinWindowSize,
-        );
-      }
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        const inProduction = bool.fromEnvironment("dart.vm.product");
+        if (inProduction) {
+          //await windowManager.setResizable(false);
+          //await windowManager.setMaximizable(false);
+          window.maximumSize = Size(
+            width: SettingConfigItemWindow.kMinWindowSize.width,
+            height: SettingConfigItemWindow.kMinWindowSize.height,
+          );
+        }
 
-      if (!await WindowBounds.loadWindowBounds()) {
-        await windowManager.center();
+        if (!await WindowBounds.loadWindowBounds()) {
+          window.center();
+        }
       }
     }
 
@@ -220,7 +231,10 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
   // path (e.g. xdg-open/AppImage), which breaks single-instance detection.
   FlutterSingleInstance.processName = AppUtils.getId();
   FlutterSingleInstance.onFocus = (metadata) async {
-    await windowManager.show();
+    final window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      window.show();
+    }
     var args = metadata["args"] as List<dynamic>?;
     if (args != null && args.isNotEmpty) {
       String schemeArg = args.firstWhere((element) {
@@ -234,6 +248,28 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
       }
     }
   };
+  // flutter_single_instance keeps its pid/lock file in the app temporary
+  // directory and opens it without creating the parent directory. When that
+  // directory is missing (purged by the system or by a cleaner tool), opening
+  // the lock file throws, the error is swallowed by the plugin, the instance
+  // is reported as a second one, and this process exits without any message.
+  var lockDirReady = false;
+  try {
+    final lockDir = await getTemporaryDirectory();
+    if (!await lockDir.exists()) {
+      await lockDir.create(recursive: true);
+    }
+    lockDirReady = await lockDir.exists();
+  } catch (err) {
+    Log.w("ensure single instance lock dir exception: ${err.toString()}");
+  }
+  if (!lockDirReady) {
+    // Without a usable lock directory the check can only report a false
+    // "second instance" and quit on every launch. Skip it instead.
+    Log.w("single instance check skipped, lock dir unavailable");
+    return;
+  }
+
   final singleInstance = FlutterSingleInstance();
   var isFirst = true;
   try {

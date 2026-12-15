@@ -1,8 +1,8 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:karing/screens/theme_config.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tuple/tuple.dart';
 import 'package:board_datetime_picker/board_datetime_picker.dart';

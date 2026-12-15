@@ -1,6 +1,6 @@
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/theme_config.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:re_editor/re_editor.dart';
 import 'package:re_highlight/languages/json.dart';

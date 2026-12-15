@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/utils/log.dart';
 import 'package:karing/app/utils/package_manager_android.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';

@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/runtime/return_result.dart';
 import 'package:karing/app/utils/auto_conf_utils.dart';
@@ -258,13 +258,13 @@ class _AddProfileByImportFromFileScreenState
       extensions = extensionsAll;
     }
     try {
-      FilePickerResult? fresult = await FilePicker.pickFiles(
+      final fresult = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
       );
-      if (fresult != null) {
+      if (fresult.isNotEmpty) {
         String ext = path
-            .extension(fresult.files.first.name)
+            .extension(fresult.first.name)
             .replaceAll('.', '')
             .toLowerCase();
         if (!extensionsAll.contains(ext)) {
@@ -274,11 +274,11 @@ class _AddProfileByImportFromFileScreenState
           );
           return;
         }
-        _filePath = fresult.files.first.path!;
+        _filePath = fresult.first.path!;
 
         if (_textControllerRemark.text.isEmpty) {
           _textControllerRemark.value = _textControllerRemark.value.copyWith(
-            text: fresult.files.first.name,
+            text: fresult.first.name,
           );
           setState(() {});
         }

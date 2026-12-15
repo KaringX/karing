@@ -1,9 +1,8 @@
 import 'dart:ui';
 
-import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:karing/app/modules/setting_manager.dart';
 import 'package:karing/app/utils/platform_utils.dart';
-import 'package:screen_retriever/screen_retriever.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
 class WindowBounds {
   static bool _windowBoundsDirty = false;
@@ -33,20 +32,28 @@ class WindowBounds {
       windowConfig.height,
     );
     try {
-      final displays = await screenRetriever.getAllDisplays();
-      final fitsAnyDisplay = displays.any((display) {
-        final visiblePosition = display.visiblePosition ?? Offset.zero;
-        final visibleSize = display.visibleSize ?? display.size;
-        return (visiblePosition & visibleSize).overlaps(bounds);
-      });
+      final displays = DisplayManager.instance.getAll();
+      late final bool fitsAnyDisplay;
+      try {
+        fitsAnyDisplay = displays.any(
+          (display) => display.workArea.toRect().overlaps(bounds),
+        );
+      } finally {
+        for (final display in displays) {
+          display.dispose();
+        }
+      }
       if (!fitsAnyDisplay) {
         return false;
       }
     } catch (err) {
       return false;
     }
-
-    await windowManager.setBounds(bounds);
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      return false;
+    }
+    window.bounds = bounds.toNative();
     return true;
   }
 
@@ -62,7 +69,11 @@ class WindowBounds {
     if (!PlatformUtils.isPC()) {
       return;
     }
-    final bounds = await windowManager.getBounds();
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      return;
+    }
+    final bounds = window.bounds.toRect();
     if (bounds.width < SettingConfigItemWindow.kMinWindowSize.width - 1 ||
         bounds.height < SettingConfigItemWindow.kMinWindowSize.height - 1) {
       return;

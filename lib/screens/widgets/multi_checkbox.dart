@@ -1,5 +1,5 @@
 import 'package:extended_wrap/extended_wrap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/screens/multi_select_screen.dart';
 
 class MultiCheckBox extends StatefulWidget {

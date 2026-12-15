@@ -1,6 +1,6 @@
 import 'enum.dart';
 import 'color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:emoji_regex/emoji_regex.dart';
 
 class TooltipText extends StatelessWidget {

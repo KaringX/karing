@@ -9,8 +9,8 @@ import 'package:after_layout/after_layout.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inapp_notifications/flutter_inapp_notifications.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
@@ -83,6 +83,7 @@ import 'package:karing/screens/widgets/num.dart';
 import 'package:karing/screens/widgets/rotation.dart';
 import 'package:karing/screens/widgets/sheet.dart';
 import 'package:karing/screens/widgets/super_grid.dart';
+import 'package:nativeapi/nativeapi.dart' show WindowManager;
 import 'package:path/path.dart' as path;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:protocol_handler/protocol_handler.dart';
@@ -92,7 +93,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:tuple/tuple.dart';
 import 'package:vpn_service/state.dart';
 import 'package:vpn_service/vpn_service.dart';
-import 'package:window_manager/window_manager.dart';
 
 class WidgetImportExport {
   List<String> widgets = [];
@@ -403,7 +403,10 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         await hotKeyManager.register(
           hotKey,
           keyDownHandler: (hotKey) {
-            windowManager.hide();
+            final window = WindowManager.instance.getCurrent();
+            if (window != null) {
+              window.hide();
+            }
           },
         );
       }
@@ -1860,13 +1863,13 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     final tcontext = Translations.of(context);
     List<String> extensions = ['json'];
     try {
-      FilePickerResult? fresult = await FilePicker.pickFiles(
+      final fresult = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
       );
-      if (fresult != null) {
+      if (fresult.isNotEmpty) {
         String ext = path
-            .extension(fresult.files.first.name)
+            .extension(fresult.first.name)
             .replaceAll('.', '')
             .toLowerCase();
         if (!extensions.contains(ext)) {
@@ -1880,7 +1883,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
           return;
         }
         ReturnResult<WidgetImportExport> result = await getWidgetsFromFile(
-          fresult.files.first.path!,
+          fresult.first.path!,
         );
         if (result.error != null) {
           if (!mounted) {
@@ -1925,51 +1928,44 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   void onTapWidgetExport(BuildContext context) async {
     try {
       String fileName = "home_widgets_custom.json";
-      String? filePath;
+      final children = _superGridKey.currentState?.children ?? [];
+      WidgetImportExport data = WidgetImportExport();
+      data.widgets = children.map((item) => item.id).toList();
+      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+      String content = encoder.convert(data);
+
       if (PlatformUtils.isMobile()) {
         String dir = await PathUtils.cacheDir();
-        filePath = path.join(dir, fileName);
-      } else {
-        filePath = await FilePicker.saveFile(
-          fileName: fileName,
-          lockParentWindow: true,
-        );
-      }
-
-      if (filePath != null) {
-        File file = File(filePath);
-        final children = _superGridKey.currentState?.children ?? [];
-        WidgetImportExport data = WidgetImportExport();
-        data.widgets = children.map((item) => item.id).toList();
-
-        const JsonEncoder encoder = JsonEncoder.withIndent('  ');
-        String content = encoder.convert(data);
+        String filePath = path.join(dir, fileName);
         try {
-          await file.writeAsString(content, flush: true);
+          await File(filePath).writeAsString(content, flush: true);
         } catch (err) {
           ErrorReporterUtils.tryReportNoSpace(err.toString());
           return;
         }
-
-        if (PlatformUtils.isMobile()) {
-          try {
-            if (!mounted) {
-              return;
-            }
-            final box = context.findRenderObject() as RenderBox?;
-            final rect = box != null
-                ? box.localToGlobal(Offset.zero) & box.size
-                : null;
-            await SharePlus.instance.share(
-              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-            );
-          } catch (err, stacktrace) {
-            if (!mounted) {
-              return;
-            }
-            DialogUtils.showExceptionDialog(context, err, stacktrace);
+        try {
+          if (!mounted) {
+            return;
           }
+          final box = context.findRenderObject() as RenderBox?;
+          final rect = box != null
+              ? box.localToGlobal(Offset.zero) & box.size
+              : null;
+          await SharePlus.instance.share(
+            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
+          );
+        } catch (err, stacktrace) {
+          if (!mounted) {
+            return;
+          }
+          DialogUtils.showExceptionDialog(context, err, stacktrace);
         }
+      } else {
+        await FilePicker.saveFile(
+          fileName: fileName,
+          bytes: Uint8List.fromList(utf8.encode(content)),
+          mimeType: 'application/json',
+        );
       }
     } catch (err, stacktrace) {
       if (!mounted) {

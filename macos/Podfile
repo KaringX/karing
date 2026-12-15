@@ -47,6 +47,9 @@ post_install do |installer|
       else
         config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'NO'
       end
+      
+      # Disable module verifier to work around modules-verifier framework path issue
+      config.build_settings['ENABLE_MODULE_VERIFIER'] = 'NO'
     end
   end
   

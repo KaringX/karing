@@ -2,10 +2,10 @@ name: karing
 description: karing
 
 publish_to: none 
-version: 1.2.28+3100
+version: 1.2.29+3200
 environment:
   sdk: ">=3.12.2 <4.0.0"
-  flutter: ">=3.44.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -14,36 +14,42 @@ dependencies:
     sdk: flutter
   intl: any
 
+  material_ui: 1.13.0
+  cupertino_ui: 1.1.8
   cupertino_icons: 2.0.0
   ant_icons_plus: 2.1.0
+  build: 5.0.0
+  async: 2.13.1
+  convert: 3.1.2
   collection: 1.19.1
   flutter_emoji: 2.5.1
   emoji_regex: 0.0.5
   dash_flags: 0.1.1
-  country: 7.0.0
-  sentry_flutter: 10.6.0
-  device_info_plus: 11.3.0 #13.3.0
-  network_info_plus: 7.0.0 #8.2.1
-  connectivity_plus: 7.3.1
-  package_info_plus: 9.0.0 #10.2.1
+  country: 7.1.0
+  sentry_flutter: 10.8.0
+  device_info_plus: 13.3.0
+  network_info_plus: 8.2.2
+  connectivity_plus: 7.3.2
+  package_info_plus: 10.2.2
   build_info: 3.0.0
   build_info_android: 3.0.0
   #platform_device_id: 1.0.1
   class_to_string: 1.2.0
   ffi: 2.2.0
+  nativeapi_flutter: 0.6.3
+  nativeapi: 0.6.3
   url_launcher: 6.3.3
-
   web_socket_channel: 3.0.3 #flutter_test
   dio: 5.11.1
   sqlite_async: 0.14.8
   sqlite3: 3.9.2
   path_provider: 2.1.6
-  flutter_secure_storage: 10.3.1
-  protocol_handler: 0.1.6 #0.2.0 cause windows jam when exit
-  fl_chart: 1.3.1
-  data_table_2: 2.8.0
+  flutter_secure_storage: 11.2.0
+  protocol_handler: 0.3.1
+  fl_chart: 1.3.2
+  data_table_2: 3.0.0
   extended_wrap: 0.1.5
-  infinite_scroll_pagination: 5.1.1
+  infinite_scroll_pagination: 6.0.0
   #dart_json_mapper: 2.2.7
   #dart_json_mapper_mobx: 2.0.5
   #json_path: 0.7.4
@@ -55,40 +61,37 @@ dependencies:
   #mobx_triple: 1.1.3+1
   #local_notifier: 0.1.5
   #flutter_modular
-  permission_handler: 12.0.3
+  permission_handler: 13.1.1
   #flutter_easy_permission: 1.1.2
   #processors: 1.0.2
   #combine: 0.5.7-0.1.pre
   #isolate_manager: 4.1.5+1
   #combine: 0.5.7
   #fpdart: 1.1.0
-  launch_at_startup: 0.2.2 #0.5.1 #0.2.2 - 0.3.1 StartupApproved cause reg exceptions
-  provider: 6.1.5+1
+  launch_at_startup: 0.6.0
+  provider: 6.1.6
   zxing2: 0.2.4
   qr_code_scanner_plus: 2.5.0
-  screen_capturer: 0.2.3
-  screen_retriever: 0.2.2
   defer_pointer: 0.0.2
   image: 4.13.1
   fast_cached_network_image: 1.3.3+5
-  uuid: 4.6.0 #flutter_test 
-  slang: 4.19.2
+  uuid: 4.7.0 #flutter_test 
+  slang: 4.19.4
   slang_flutter: 4.19.0
   watcher: 1.2.1
   string_validator: 1.2.0
   punycode_converter: 0.2.1
   yaml: 3.1.4
-  scrollview_observer: 1.27.1
+  scrollview_observer: 1.27.3
   after_layout: 1.2.0
   flutter_typeahead: 6.0.0
   flutter_install_referrer: 3.0.1
-  flutter_single_instance: 1.7.0
+  flutter_single_instance: 2.0.0
   flutter_plugin_android_lifecycle: 2.0.35 #file_picker image_picker
-  file_picker: 11.0.3 #12.2.0
+  file_picker: 13.6.3
   image_picker: 1.2.4
-  board_datetime_picker: 2.8.8
-  tray_manager: 0.8.3
-  hotkey_manager: 0.3.0
+  board_datetime_picker: 3.0.0
+  hotkey_manager: 0.4.1
   #accessibility_tools: 2.2.2
   logger: 2.8.0
   tuple: 2.0.2
@@ -98,21 +101,21 @@ dependencies:
   open_dir: 0.0.2+1
   path: 1.9.1 #flutter_test
   characters: 1.4.1 #flutter_test
-  win32_registry: 1.1.5 #3.0.3 #flutter_test
-  csv: 8.0.0
+  win32_registry: 3.0.3 #flutter_test
+  csv: 8.1.0
   #home_widget: 0.4.1
-  share_plus: 12.0.2 #13.3.1
+  share_plus: 13.3.1
   open_file: 4.0.0
   app_installer: 1.3.1
   #flutter_background_service: 5.0.5
-  app_settings: 9.0.1
+  app_settings: 9.1.0
   #duraspeed_checker: 0.0.1
   #timezone_to_country: 2.2.0
   #local_auth: 2.2.0
-  win32:  5.11.0 #6.4.0
+  win32: 6.4.0
   mime: 2.1.0
-  http: 1.6.0
-  http_parser: 4.1.2
+  http: 1.7.0
+  http_parser: 4.1.3
   icloud_storage: 2.2.0 #https://github.com/lollipopkit/flutter_server_box/blob/d94b2a7805891da3e652a9a65cc0c774a2ec6db4/lib/core/utils/sync/icloud.dart#L32
   archive: 4.7.1
   #code_text_field: 1.1.0
@@ -122,19 +125,19 @@ dependencies:
   convex_bottom_bar: 3.2.0
   animations: 3.0.0
   quick_actions: 1.1.1
+  pointycastle: 3.9.1
   #overrides
+  screen_capturer: 0.2.3
   flutter_inappwebview: 6.2.0-beta.3
-  window_manager: 0.5.2
-  webdav_client_plus: 1.0.2
+  webdav_client_plus: 3.0.1
   android_package_manager: 0.7.1
   move_to_background: 1.0.2
   vpn_service: 1.0.0
-  pointycastle: 3.9.1
 
 dev_dependencies:
   source_gen: 4.3.1
   build_runner: 2.17.1
-  sentry_dart_plugin: 3.6.0
+  sentry_dart_plugin: 3.7.0
   flutter_launcher_icons: 0.14.4
   flutter_test:
     sdk: flutter
@@ -144,7 +147,12 @@ dev_dependencies:
   #json_serializable: 6.15.2 #dart run build_runner build
 
 dependency_overrides:
-  path_provider_foundation: 2.3.2
+  path_provider_foundation: 2.4.4
+  app_installer:
+    #path: ../app_installer
+    git: 
+      url: https://github.com/KaringX/app_installer.git
+      ref: 667f1a45a531f71c17a95090c73cd71f1a2c845d
   flutter_inappwebview:
     #path: ../../KaringX/flutter_inappwebview/flutter_inappwebview
     git: 
@@ -157,32 +165,34 @@ dependency_overrides:
     #path: ../webdav_client/
     git:
       url: https://github.com/KaringX/webdav_client.git
-      ref: 31a595825988621d0037fcca935e6020a57475dc
-  android_package_manager: #0.7.1
+      ref: a87bafcaa3d31adfa698243a5d98a6dd6832f9f7
+  android_package_manager:
     #path: ../android_package_manager
     git:
       url: https://github.com/KaringX/android_package_manager.git
-      ref: 7b6be178b17c55e715a3575330d2330cbc812b1d
-  move_to_background: #1.0.2
+      ref: 7290054c962a7534cf59fab79fd5942d71a299ef
+  move_to_background:
     #path: ../move_to_background/
     git:
       url: https://github.com/KaringX/move_to_background.git
-      ref: 9720fa00946af134caf04b05702230d4329f857f
+      ref: d86729b113f315a73adb331a2a1544c84df36896
   vpn_service:
     path: ../vpn-service/
     #git:
       #url: https://github.com/KaringX/vpn-service.git
       #ref: main
-  #launch_at_startup: #0.5.1
-  #  path: ../launch_at_startup
-  #protocol_handler:
-  #  path: ../protocol_handler/packages/protocol_handler
-  #protocol_handler_windows:
-  #  path: ../protocol_handler/packages/protocol_handler_windows
-  #screen_capturer:
-  #  path: ../screen_capturer/packages/screen_capturer
-  #screen_capturer_windows:
-  #  path: ../screen_capturer/packages/screen_capturer_windows
+  screen_capturer:
+    #path: ../screen_capturer/packages/screen_capturer
+    git:
+      url: https://github.com/KaringX/screen_capturer.git
+      ref: 4ee090fc0ddb33d206def614a043641f5a6ef091
+      path: packages/screen_capturer
+  screen_capturer_windows:
+    #path: ../screen_capturer/packages/screen_capturer_windows
+    git:
+      url: https://github.com/KaringX/screen_capturer.git
+      ref: 4ee090fc0ddb33d206def614a043641f5a6ef091
+      path: packages/screen_capturer_windows
 flutter:
   uses-material-design: true
   assets:

@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:karing/app/modules/biz.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
@@ -1498,7 +1498,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       case "anytls":
         sbOptions.anytls = SingboxOutboundAnyTlsOptions();
         break;
-
       case "naive":
         sbOptions.naive = SingboxOutboundNaiveOptions();
         break;

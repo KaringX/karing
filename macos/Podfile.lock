@@ -6,11 +6,6 @@ PODS:
     - FlutterMacOS
   - open_dir_macos (0.0.1):
     - FlutterMacOS
-  - path_provider_foundation (0.0.1):
-    - Flutter
-    - FlutterMacOS
-  - protocol_handler (0.0.1):
-    - FlutterMacOS
   - screen_capturer_macos (0.0.1):
     - FlutterMacOS
   - vpn_service (0.1.0):
@@ -21,8 +16,6 @@ DEPENDENCIES:
   - FlutterMacOS (from `Flutter/ephemeral`)
   - icloud_storage (from `Flutter/ephemeral/.symlinks/plugins/icloud_storage/macos`)
   - open_dir_macos (from `Flutter/ephemeral/.symlinks/plugins/open_dir_macos/macos`)
-  - path_provider_foundation (from `Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin`)
-  - protocol_handler (from `Flutter/ephemeral/.symlinks/plugins/protocol_handler/macos`)
   - screen_capturer_macos (from `Flutter/ephemeral/.symlinks/plugins/screen_capturer_macos/macos`)
   - vpn_service (from `Flutter/ephemeral/.symlinks/plugins/vpn_service/macos`)
 
@@ -35,10 +28,6 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral/.symlinks/plugins/icloud_storage/macos
   open_dir_macos:
     :path: Flutter/ephemeral/.symlinks/plugins/open_dir_macos/macos
-  path_provider_foundation:
-    :path: Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin
-  protocol_handler:
-    :path: Flutter/ephemeral/.symlinks/plugins/protocol_handler/macos
   screen_capturer_macos:
     :path: Flutter/ephemeral/.symlinks/plugins/screen_capturer_macos/macos
   vpn_service:
@@ -49,11 +38,9 @@ SPEC CHECKSUMS:
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
   icloud_storage: eb5b0f20687cf5a4fabc0b541f3b079cd6df7dcb
   open_dir_macos: 79810d7921d777f8732bf6358b3a0839a8fad9b5
-  path_provider_foundation: 608fcb11be570ce83519b076ab6a1fffe2474f05
-  protocol_handler: f4d1317b2b828d6370e140077be5155feb3f06c7
   screen_capturer_macos: 229306903c56767a7c7d3a48167ba303e95c6d29
   vpn_service: 3626ec035ad20ecabaf5c8edf10b684c422a6614
 
-PODFILE CHECKSUM: 15080bd17b9c17789e489637cc85a823a745e0c9
+PODFILE CHECKSUM: d52f7cfdacabfa25cdea689b155dea6be2839d61
 
 COCOAPODS: 1.17.0

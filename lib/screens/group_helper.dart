@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:country/country.dart' as country;
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
@@ -1199,13 +1199,13 @@ class GroupHelper {
   ) async {
     try {
       List<String> extensions = ["db"];
-      FilePickerResult? result = await FilePicker.pickFiles(
+      final result = await FilePicker.pickFiles(
         initialDirectory: path.dirname(dbPath),
         type: FileType.custom,
         allowedExtensions: extensions,
       );
-      if (result != null) {
-        String filePath = result.files.first.path!;
+      if (result.isNotEmpty) {
+        String filePath = result.first.path!;
         String ext = path.extension(filePath).replaceAll('.', '').toLowerCase();
         if (!extensions.contains(ext)) {
           return dbPath;
@@ -3334,15 +3334,15 @@ class GroupHelper {
     final tcontext = Translations.of(context);
     List<String> extensions = [BackupAndSyncUtils.zipExtension];
     try {
-      FilePickerResult? pickResult = await FilePicker.pickFiles(
+      final pickResult = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
       );
       if (!context.mounted) {
         return;
       }
-      if (pickResult != null) {
-        String filePath = pickResult.files.first.path!;
+      if (pickResult.isNotEmpty) {
+        String filePath = pickResult.first.path!;
         String ext = path.extension(filePath).replaceAll('.', '').toLowerCase();
         if (!extensions.contains(ext)) {
           DialogUtils.showAlertDialog(
@@ -3401,54 +3401,60 @@ class GroupHelper {
 
   static Future<void> onTapExport(BuildContext context) async {
     try {
-      String? filePath;
+      late String filePath;
       if (PlatformUtils.isMobile()) {
         String dir = await PathUtils.cacheDir();
         filePath = path.join(dir, BackupAndSyncUtils.getZipFileName());
       } else {
-        filePath = await FilePicker.saveFile(
-          fileName: BackupAndSyncUtils.getZipFileName(),
-          lockParentWindow: true,
+        final directory = await FilePicker.pickDirectory(
+          dialogTitle: Translations.of(context).meta.export,
+        );
+        final directoryPath = directory?.toFilePath();
+        if (directoryPath == null) {
+          return;
+        }
+        filePath = path.join(
+          directoryPath,
+          BackupAndSyncUtils.getZipFileName(),
         );
       }
 
-      if (filePath != null) {
-        if (!context.mounted) {
-          return;
-        }
-        ReturnResultError? error = await ServerManager.backupToZip(
+      if (!context.mounted) {
+        return;
+      }
+      ReturnResultError? error = await ServerManager.backupToZip(
+        context,
+        filePath,
+      );
+      if (!context.mounted) {
+        await FileUtils.deletePath(filePath);
+        return;
+      }
+      if (error != null) {
+        DialogUtils.showAlertDialog(
           context,
-          filePath,
+          error.message,
+          showCopy: true,
+          showFAQ: true,
+          withVersion: true,
         );
-        if (!context.mounted) {
-          await FileUtils.deletePath(filePath);
-          return;
-        }
-        if (error != null) {
-          DialogUtils.showAlertDialog(
-            context,
-            error.message,
-            showCopy: true,
-            showFAQ: true,
-            withVersion: true,
+        return;
+      }
+      if (PlatformUtils.isMobile()) {
+        try {
+          final box = context.findRenderObject() as RenderBox?;
+          final rect = box != null
+              ? box.localToGlobal(Offset.zero) & box.size
+              : null;
+          await SharePlus.instance.share(
+            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
           );
-          return;
-        }
-        if (PlatformUtils.isMobile()) {
-          try {
-            final box = context.findRenderObject() as RenderBox?;
-            final rect = box != null
-                ? box.localToGlobal(Offset.zero) & box.size
-                : null;
-            await SharePlus.instance.share(
-              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-            );
-          } catch (err, stacktrace) {
-            if (!context.mounted) {
-              return;
-            }
-            DialogUtils.showExceptionDialog(context, err, stacktrace);
+        } catch (err, stacktrace) {
+          if (!context.mounted) {
+            return;
           }
+          DialogUtils.showExceptionDialog(context, err, stacktrace);
+          return;
         }
       }
     } catch (err, stacktrace) {

@@ -6,11 +6,6 @@ PODS:
     - Flutter
   - move_to_background (0.0.1):
     - Flutter
-  - path_provider_foundation (0.0.1):
-    - Flutter
-    - FlutterMacOS
-  - protocol_handler (0.0.1):
-    - Flutter
   - vpn_service (0.1.0):
     - Flutter
 
@@ -19,8 +14,6 @@ DEPENDENCIES:
   - Flutter (from `Flutter`)
   - icloud_storage (from `.symlinks/plugins/icloud_storage/ios`)
   - move_to_background (from `.symlinks/plugins/move_to_background/ios`)
-  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
-  - protocol_handler (from `.symlinks/plugins/protocol_handler/ios`)
   - vpn_service (from `.symlinks/plugins/vpn_service/ios`)
 
 EXTERNAL SOURCES:
@@ -32,10 +25,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/icloud_storage/ios"
   move_to_background:
     :path: ".symlinks/plugins/move_to_background/ios"
-  path_provider_foundation:
-    :path: ".symlinks/plugins/path_provider_foundation/darwin"
-  protocol_handler:
-    :path: ".symlinks/plugins/protocol_handler/ios"
   vpn_service:
     :path: ".symlinks/plugins/vpn_service/ios"
 
@@ -44,8 +33,6 @@ SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   icloud_storage: e55639f0c0d7cb2b0ba9c0b3d5968ccca9cd9aa2
   move_to_background: 155f7bfbd34d43ad847cb630d2d2d87c17199710
-  path_provider_foundation: 608fcb11be570ce83519b076ab6a1fffe2474f05
-  protocol_handler: 1da40ea1d5e307f725c72fbec4781d234ef46f66
   vpn_service: 4633caa8f51d2832ab04c203359bcefda4a0a629
 
 PODFILE CHECKSUM: 8474f7b3d90d4aa9da30c235f20c60cf0eb88028

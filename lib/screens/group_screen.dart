@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:karing/screens/group_item_options.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:after_layout/after_layout.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_item_creator.dart';
@@ -45,8 +45,6 @@ class GroupScreen extends LasyRenderingStatefulWidget {
 
 class GroupScreenState extends LasyRenderingState<GroupScreen>
     with AfterLayoutMixin {
-  static int _adsCount = 0;
-  bool _hasAds = false;
   @override
   void initState() {
     super.initState();
@@ -54,11 +52,6 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
 
   @override
   void dispose() {
-    if (_hasAds) {
-      --GroupScreenState._adsCount;
-      _hasAds = false;
-    }
-
     super.dispose();
   }
 

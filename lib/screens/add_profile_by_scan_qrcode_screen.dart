@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as path;
 import 'package:karing/app/utils/platform_utils.dart';
@@ -462,13 +462,13 @@ class _AddProfileByScanQrcodeScanScreenState
 
     try {
       List<String> extensions = ['png', 'jpg'];
-      FilePickerResult? result = await FilePicker.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
       );
-      if (result != null) {
+      if (result.isNotEmpty) {
         String ext = path
-            .extension(result.files.first.name)
+            .extension(result.first.name)
             .replaceAll('.', '')
             .toLowerCase();
         if (!extensions.contains(ext)) {
@@ -478,7 +478,7 @@ class _AddProfileByScanQrcodeScanScreenState
           );
           return;
         }
-        String filePath = result.files.first.path!;
+        String filePath = result.first.path!;
         var file = File(filePath);
         if (await file.exists()) {
           _image = Image.file(file);

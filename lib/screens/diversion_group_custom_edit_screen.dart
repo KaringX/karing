@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/utils/network_utils.dart';
 import 'package:karing/app/utils/package_manager_android.dart';
@@ -565,12 +565,12 @@ class _DiversionGroupCustomEditScreenState
             () async {
               try {
                 List<String> extensions = Platform.isWindows ? ["exe"] : [""];
-                FilePickerResult? result = await FilePicker.pickFiles(
+                final result = await FilePicker.pickFiles(
                   type: FileType.custom,
                   allowedExtensions: extensions,
                 );
-                if (result != null) {
-                  String filePath = result.files.first.path!;
+                if (result.isNotEmpty) {
+                  String filePath = result.first.path!;
                   return [path.basename(filePath)];
                 }
               } catch (err, stacktrace) {
@@ -610,12 +610,12 @@ class _DiversionGroupCustomEditScreenState
             () async {
               try {
                 List<String> extensions = Platform.isWindows ? ["exe"] : [""];
-                FilePickerResult? result = await FilePicker.pickFiles(
+                final result = await FilePicker.pickFiles(
                   type: FileType.custom,
                   allowedExtensions: extensions,
                 );
-                if (result != null) {
-                  String filePath = result.files.first.path!;
+                if (result.isNotEmpty) {
+                  String filePath = result.first.path!;
                   return [filePath];
                 }
               } catch (err, stacktrace) {
@@ -656,12 +656,12 @@ class _DiversionGroupCustomEditScreenState
               try {
                 if (Platform.isMacOS) {
                   List<String> extensions = ["app"];
-                  FilePickerResult? result = await FilePicker.pickFiles(
+                  final result = await FilePicker.pickFiles(
                     type: FileType.custom,
                     allowedExtensions: extensions,
                   );
-                  if (result != null) {
-                    String filePath = result.files.first.path!;
+                  if (result.isNotEmpty) {
+                    String filePath = result.first.path!;
                     final dirs = ["/Applications/", "/Users/"];
                     for (var dir in dirs) {
                       int index = filePath.indexOf(dir);
@@ -673,10 +673,10 @@ class _DiversionGroupCustomEditScreenState
                     return [filePath];
                   }
                 } else {
-                  String? result = await FilePicker.getDirectoryPath(
+                  final directory = await FilePicker.pickDirectory(
                     dialogTitle: tcontext.meta.processDir,
-                    lockParentWindow: false,
                   );
+                  final result = directory?.toFilePath();
                   if (result != null) {
                     return [result];
                   }

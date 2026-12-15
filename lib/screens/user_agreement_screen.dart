@@ -1,6 +1,6 @@
 // ignore_for_file: unused_catch_stack
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/remote_config_manager.dart';
 
 import 'package:karing/app/utils/app_utils.dart';

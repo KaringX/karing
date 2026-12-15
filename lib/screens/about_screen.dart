@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:build_info/build_info.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/auto_update_manager.dart';
 import 'package:karing/app/modules/biz.dart';
 import 'package:karing/app/modules/remote_config_manager.dart';
@@ -555,12 +555,12 @@ class _AboutScreenState extends LasyRenderingState<AboutScreen> {
     }
     try {
       List<String> extensions = ["json"];
-      FilePickerResult? result = await FilePicker.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
       );
-      if (result != null) {
-        String filePath = result.files.first.path!;
+      if (result.isNotEmpty) {
+        String filePath = result.first.path!;
         String ext = path.extension(filePath).replaceAll('.', '').toLowerCase();
         if (!extensions.contains(ext)) {
           return;

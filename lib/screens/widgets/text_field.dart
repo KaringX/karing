@@ -1,7 +1,7 @@
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'dart:ui' as ui show BoxHeightStyle, BoxWidthStyle;
 

@@ -1,6 +1,6 @@
 import 'package:board_datetime_picker/board_datetime_picker.dart';
 import 'package:data_table_2/data_table_2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:karing/app/modules/setting_manager.dart';
 import 'package:karing/i18n/strings.g.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/runtime/return_result.dart';
@@ -12,7 +12,7 @@ import 'package:karing/app/utils/vpn_action_handler.dart';
 import 'package:karing/screens/add_profile_by_link_or_content_screen.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:nativeapi/nativeapi.dart';
 
 class SchemeHandler {
   static Future<ReturnResultError?> handle(
@@ -90,7 +90,10 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      await windowManager.show();
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.show();
+      }
     }
     String? name;
     String? url;
@@ -194,7 +197,10 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      await windowManager.show();
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.show();
+      }
     }
     String? url = uri.queryParameters["url"];
     if (url != null) {

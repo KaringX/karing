@@ -56,8 +56,7 @@
     <application android:label="Karing" android:name=".MyApplication"
         android:usesCleartextTraffic="true"
         android:banner="@mipmap/ic_tv_banner"
-        android:icon="@mipmap/ic_launcher"
-        android:extractNativeLibs="true">
+        android:icon="@mipmap/ic_launcher">
         <activity android:name=".MainActivity" 
             android:exported="true" 
             android:launchMode="singleTask" 
@@ -71,6 +70,7 @@
                  to determine the Window background behind the Flutter UI. -->
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme"/>
             <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

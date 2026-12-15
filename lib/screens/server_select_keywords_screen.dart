@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
