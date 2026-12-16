@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:country/country.dart' as country;
 import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
@@ -3406,17 +3407,12 @@ class GroupHelper {
         String dir = await PathUtils.cacheDir();
         filePath = path.join(dir, BackupAndSyncUtils.getZipFileName());
       } else {
-        final directory = await FilePicker.pickDirectory(
-          dialogTitle: Translations.of(context).meta.export,
+        final savePath = await getSaveLocation(
+          suggestedName: BackupAndSyncUtils.getZipFileName(),
         );
-        final directoryPath = directory?.toFilePath();
-        if (directoryPath == null) {
-          return;
+        if (savePath != null) {
+          filePath = savePath.path;
         }
-        filePath = path.join(
-          directoryPath,
-          BackupAndSyncUtils.getZipFileName(),
-        );
       }
 
       if (!context.mounted) {

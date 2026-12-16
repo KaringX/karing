@@ -68,7 +68,6 @@ dependencies:
   #isolate_manager: 4.1.5+1
   #combine: 0.5.7
   #fpdart: 1.1.0
-  launch_at_startup: 0.6.0
   provider: 6.1.6
   zxing2: 0.2.4
   qr_code_scanner_plus: 2.5.0
@@ -88,6 +87,7 @@ dependencies:
   flutter_install_referrer: 3.0.1
   flutter_single_instance: 2.0.0
   flutter_plugin_android_lifecycle: 2.0.35 #file_picker image_picker
+  file_selector: 1.1.0
   file_picker: 13.6.3
   image_picker: 1.2.4
   board_datetime_picker: 3.0.0
@@ -176,11 +176,6 @@ dependency_overrides:
     git:
       url: https://github.com/KaringX/move_to_background.git
       ref: d86729b113f315a73adb331a2a1544c84df36896
-  vpn_service:
-    path: ../vpn-service/
-    #git:
-      #url: https://github.com/KaringX/vpn-service.git
-      #ref: main
   screen_capturer:
     #path: ../screen_capturer/packages/screen_capturer
     git:
@@ -193,6 +188,11 @@ dependency_overrides:
       url: https://github.com/KaringX/screen_capturer.git
       ref: 4ee090fc0ddb33d206def614a043641f5a6ef091
       path: packages/screen_capturer_windows
+  vpn_service:
+    path: ../vpn-service/
+    #git:
+      #url: https://github.com/KaringX/vpn-service.git
+      #ref: main
 flutter:
   uses-material-design: true
   assets:

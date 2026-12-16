@@ -64,7 +64,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override String get diversionRulesKeep => 'Сохранить [${_root.meta.isp}] ${_root.meta.diversionRules}';
 	@override String get diversionCustomGroupPreset => 'Шаблоны для личных правил';
 	@override String get diversionCustomGroupPresetTips => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в [${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].';
-	@override String get diversionCustomGroupAddTips => 'Примечание. Возможно, вам придется вручную настроить порядок правил после их добавления, иначе добавленное перенаправление может работать не так, как ожидалось.';
+	@override String get diversionCustomGroupAddTips => 'Примечание. Возможно, придется вручную настроить порядок правил после их добавления, иначе маршрутизация может работать не так, как ожидалось.';
 	@override String get rulesetEnableTips => 'Совет: После включения опции перейдите в [${_root.meta.diversionRules}] и установите их, иначе опция не будет действовать';
 	@override String get ispUserAgentTips => '[${_root.meta.isp}] будет доставлять различные типы данных о подписке на основе [UserAgent] в запросе [HTTP].';
 	@override String get ispDiversionTips => '[${_root.meta.isp}] предоставляет правила маршрутизации трафика; подписки типа [V2Ray] не поддерживают правила маршрутизации трафика';
@@ -79,7 +79,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override String get downloadProxyStrategy => 'Канал загрузки';
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]';
 	@override String get routeFinal => 'Final';
-	@override String get protocolSniff => 'Перехват и анализ протокола (Sniffing)';
+	@override String get protocolSniff => 'Определение протокола (Sniffing)';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Используйте [${p}]';
 	@override String get turnOffPrivateDirect => 'Сначала включите [Прямое подключение к частной сети]';
 	@override String targetConnectFailed({required Object p}) => 'Не удалось подключиться к [${p}]. Убедитесь, что устройство находится в той же локальной сети.';
@@ -283,7 +283,7 @@ class _Translations$NetCheckScreen$ru implements Translations$NetCheckScreen$en 
 
 	// Translations
 	@override String get title => 'Диагностика сети';
-	@override String get warn => 'Примечание. Из-за влияния сетевой среды и правил перенаправления результаты теста не полностью эквивалентны реальным результатам.';
+	@override String get warn => 'Примечание. Из-за влияния сетевой среды и правил маршрутизации результаты теста не полностью эквивалентны реальным результатам.';
 	@override String get invalidDomain => 'Неверное имя домена';
 	@override String get connectivity => 'Подключение к сети';
 	@override String connectivityTestIpv4AllFailed({required Object p}) => 'Ipv4 Тест подключения[${p}] неудачен';
@@ -395,7 +395,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get portSettingCluster => 'Кластерный сервис';
 	@override String get modifyPort => 'Изменить порт';
 	@override String get modifyPortOccupied => 'Порт занят, используйте другой порт';
-	@override String get ipStrategyTips => 'Перед включением убедитесь, что ваша сеть поддерживает IPv6,  иначе часть трафика будет недоступна.';
+	@override String get ipStrategyTips => 'Перед включением убедитесь, что ваша сеть поддерживает IPv6, иначе часть трафика будет недоступна.';
 	@override String get tunAppendHttpProxy => 'Добавить HTTP-прокси в VPN.';
 	@override String get tunAppendHttpProxyTips => 'Некоторые приложения будут обходить виртуальный адаптер и подключаться к HTTP-прокси напрямую.';
 	@override String get tunAllowBypassHttpProxy => 'Разрешить обход HTTP-прокси';
@@ -418,7 +418,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get dnsAutoSetServer => 'Автоматически настроить сервер';
 	@override String get dnsResetServer => 'Сбросить сервер';
 	@override String get dnsEnableStaticIPForResolver => 'Предпочитать статическое разрешение IP';
-	@override String get dnsEnableStaticIPForResolverTips => 'Эффективно предотвратить загрязнение самого DNS-сервера во время разрешения';
+	@override String get dnsEnableStaticIPForResolverTips => 'Защищает от подмены адреса (загрязнения) самого DNS-сервера во время разрешения';
 	@override String get inboundDomainResolve => 'Разрешение входящих доменных имен';
 	@override String get privateDirect => 'Прямое подключение к частной сети';
 	@override String inboundDomainResolveTips({required Object p}) => 'Домены без настроенных правил маршрутизации нужно сначала разрешить в IP, чтобы сработали правила маршрутизации на основе IP. Эта функция влияет на входящие запросы к порту прокси [${p}]';
@@ -483,9 +483,9 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get tunDefaultRoute => 'Маршрут по умолчанию';
 	@override String get tunAutoRedirect => 'Автоматическое перенаправление';
 	@override String get tunStrictRoute => 'Строгая маршрутизация';
-	@override String get tunStrictRouteTips => 'Если после включения общего доступа другие люди не смогут получить доступ к этому устройству, попробуйте отключить этот переключатель.';
+	@override String get tunStrictRouteTips => 'Если после включения общего доступа другие  устройства не могут подключиться к этому устройству, попробуйте отключить этот переключатель.';
 	@override String get tunRouteExclude => 'Исключения маршрутизации';
-	@override String get tunRouteExcludeTips => 'Трафик в исключённых диапазонах адресов больше не будет попадать в TUN';
+	@override String get tunRouteExcludeTips => 'Трафик в исключённых диапазонах адресов не будет попадать в TUN';
 	@override String get tunRouteExcludeMulticast => 'Многоадресная передача (Multicast)';
 	@override String get tunRouteExcludeTUN => 'TUN';
 	@override String get loopbackAddress => 'Петлевой адрес (loopback)';
@@ -495,7 +495,7 @@ class _Translations$SettingsScreen$ru implements Translations$SettingsScreen$en 
 	@override String get clusterAuth => 'Аутентификация прокси-кластера';
 	@override String get tunMode => 'Режим TUN';
 	@override String get tuni4Address => 'IP-адрес';
-	@override String get tunModeTips => 'В режиме TUN весь трафик системы будет перенаправлен через соединение [В этом режиме вы можете оставить системный прокси отключенным]';
+	@override String get tunModeTips => 'В режиме TUN весь трафик системы будет перенаправлен через соединение [в этом режиме системный прокси можно не включать]';
 	@override String get needRunAsAdmin => 'Для этой функции требуются права администратора. Перезапустите приложение от имени администратора';
 	@override String get tunStack => 'Stack';
 	@override String get tunHijackTips => 'Если отключить, DNS-запросы из TUN будут пересылаться напрямую на соответствующий DNS-сервер.';
@@ -638,10 +638,10 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get faq => 'Часто задаваемые вопросы (FAQ)';
 	@override String get htmlTools => 'Набор HTML-утилит';
 	@override String get download => 'Скачать';
-	@override String get upload => 'Загрузить';
-	@override String get downloadSpeed => 'Скорость загрузки';
-	@override String get uploadSpeed => 'Скорость отдачи';
-	@override String get loading => 'Загрузка...';
+	@override String get upload => 'Выгрузить';
+	@override String get downloadSpeed => 'Скорость скачивания';
+	@override String get uploadSpeed => 'Скорость выгрузки';
+	@override String get loading => 'Скачивание...';
 	@override String get convert => 'Конвертировать';
 	@override String get check => 'Тест';
 	@override String get detect => 'Тест';
@@ -662,7 +662,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get destination => 'Цель';
 	@override String get outletIpByCurrentSelected => 'Выходной IP';
 	@override String get outletIpByDirect => 'Выходной IP:${_root.outboundRuleMode.direct}';
-	@override String get connect => 'Подключить';
+	@override String get connect => 'Соединения';
 	@override String get disconnect => 'Отключить';
 	@override String get reconnect => 'Повторное подключение';
 	@override String get connected => 'Подключено';
@@ -675,7 +675,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get latency => 'Задержка';
 	@override String get latencyTest => 'Измерение задержки';
 	@override String get language => 'Язык';
-	@override String get next => 'Дальше';
+	@override String get next => 'Далее';
 	@override String get done => 'Готово';
 	@override String get apply => 'Применить';
 	@override String get refresh => 'Обновить';
@@ -716,7 +716,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get tls => 'TLS';
 	@override String get userAgent => 'UserAgent';
 	@override String get staticIP => 'Статический IP';
-	@override String get staticIPTips => 'Вам необходимо включить [TUN HijackDNS] или [${_root.SettingsScreen.inboundDomainResolve}].';
+	@override String get staticIPTips => 'Необходимо включить [TUN HijackDNS] или [${_root.SettingsScreen.inboundDomainResolve}].';
 	@override String get isp => _root.loginScreen.provider;
 	@override String get domainSuffix => 'Суффикс доменного имени';
 	@override String get domain => 'Имя домена';
@@ -734,18 +734,18 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get percentage => 'процент';
 	@override String get statistics => 'статистика';
 	@override String get statisticsAndAnalysis => 'Статистика и анализ';
-	@override String get statisticsDataDesensitize => 'Анонимизация данных';
+	@override String get statisticsDataDesensitize => 'Очистка от личных данных';
 	@override String get statisticsDataDesensitizeTips => 'Имена процессов, ID пакетов, целевые домены и IP будут заменены на * при сохранении';
 	@override String get records => 'Записи';
 	@override String get requestRecords => 'История запросов';
 	@override String get netInterfaces => 'Сетевые интерфейсы';
 	@override String get netSpeed => 'Скорость';
-	@override String get memoryTrendChart => 'Диаграмма тренда памяти';
-	@override String get goroutinesTrendChart => 'График трендов GoRoutines';
-	@override String get trafficTrendChart => 'График тенденций трафика';
-	@override String get trafficDistributionChart => 'Карта распределения трафика';
-	@override String get connectionChart => 'Диаграмма тренда подключений';
-	@override String get memoryChart => 'Диаграмма тренда памяти';
+	@override String get memoryTrendChart => 'График потребления памяти';
+	@override String get goroutinesTrendChart => 'График GoRoutines';
+	@override String get trafficTrendChart => 'График трафика';
+	@override String get trafficDistributionChart => 'Распределение трафика';
+	@override String get connectionChart => 'График подключений';
+	@override String get memoryChart => 'График потребления памяти';
 	@override String get trafficStatistics => 'Статистика трафика';
 	@override String get traffic => 'Трафик';
 	@override String get trafficTotal => 'Трафик всего';
@@ -789,8 +789,8 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String appNotifyWithReason({required Object p, required Object p1}) => 'Действие:${p}\nПричина:${p1}';
 	@override String get sort => 'Отсортировать';
 	@override String get novice => 'Режим новичка';
-	@override String get willCompleteAfterRebootInstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.';
-	@override String get willCompleteAfterRebootUninstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.';
+	@override String get willCompleteAfterRebootInstall => 'Перезагрузите устройство, чтобы завершить установку системного расширения.';
+	@override String get willCompleteAfterRebootUninstall => 'Перезагрузите устройство, чтобы завершить удаление системного расширения.';
 	@override String get requestNeedsUserApproval => '1. [Разрешить] Karing устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевое расширение] включите [karingServiceSE]\nподключитесь снова после завершения\n3. [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Расширения] включите [karingServiceSE]\nподключитесь снова после завершения';
 	@override String get FullDiskAccessPermissionRequired => 'Включите разрешение [karingServiceSE] в [Системные настройки]-[Конфиденциальность и безопасность]-[Разрешение на полный доступ к диску] и переподключитесь.';
 	@override String get tvMode => 'Режим ТВ';
@@ -827,13 +827,13 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get remark => 'Примечание';
 	@override String get remarkExist => 'Примечание уже существует, используйте другое имя';
 	@override String get remarkCannotEmpty => 'Примечание не может быть пустым';
-	@override String get remarkTooLong => 'Примечания до 32 символов';
+	@override String get remarkTooLong => 'Примечание до 32 символов';
 	@override String get openDir => 'Открыть каталог файлов';
 	@override String get fileChoose => 'Выбрать файл';
 	@override String get filePathCannotEmpty => 'Путь к файлу не может быть пустым';
 	@override String fileNotExist({required Object p}) => 'Файла не существует:${p}';
 	@override String fileTypeInvalid({required Object p}) => 'Неверный тип файла:${p}';
-	@override String get uwpExemption => 'Исключение приложений UWP из изоляции сети';
+	@override String get uwpExemption => 'Исключение приложений UWP из сетевой изоляции';
 	@override String get rulesetGeoSite => 'GeoSite';
 	@override String get rulesetGeoIp => 'GeoIP';
 	@override String get rulesetAcl => 'ACL';
@@ -851,7 +851,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get profileAddUrlOrContent => 'Добавление подписки';
 	@override String get profileExists => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно';
 	@override String get profileUrlOrContent => 'Ссылка на подписку/содержание';
-	@override String get profileUrlOrContentHit => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).';
+	@override String get profileUrlOrContentHit => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(несколько ссылок сразу), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).';
 	@override String get profileUrlOrContentCannotEmpty => 'Ссылка на подписку не может быть пустой';
 	@override String profileAddFailedFormatException({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.';
@@ -887,7 +887,7 @@ class _Translations$permission$ru implements Translations$permission$en {
 	@override String get screen => 'Запись экрана';
 	@override String get appQuery => 'Получить список приложений';
 	@override String request({required Object p}) => 'Включить разрешения [${p}]';
-	@override String requestNeed({required Object p}) => 'Пожалуйста, включите разрешение [${p}]';
+	@override String requestNeed({required Object p}) => 'Включите разрешение [${p}]';
 }
 
 // Path: tls
@@ -902,7 +902,7 @@ class _Translations$tls$ru implements Translations$tls$en {
 	@override String get affectProtocolTips => 'vless, vmess, trojan';
 	@override String get fragmentEnable => 'Включить TLS Fragment';
 	@override String get fragmentSize => 'Размер фрагмента TLS';
-	@override String get fragmentSleep => 'Задержка фрагментации TLS';
+	@override String get fragmentSleep => 'Пауза между фрагментами TLS';
 	@override String get mixedCaseSNIEnable => 'Включить TLS Mixed SNI';
 	@override String get paddingEnable => 'Включить TLS Padding';
 	@override String get paddingSize => 'Размер TLS Padding';
@@ -954,7 +954,7 @@ class _Translations$reloadReason$ru implements Translations$reloadReason$en {
 
 	// Translations
 	@override String get latencyTest => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}';
-	@override String get profileUpdate => 'Обновления конфигурации';
+	@override String get profileUpdate => 'Обновление конфигурации';
 }
 
 // Path: theme
@@ -1042,7 +1042,7 @@ extension on TranslationsRu {
 			'MyProfilesMergeScreen.profilesMergeSource' => 'Профили - источники',
 			'MyProfilesMergeScreen.profilesMergeTips' => 'Совет: Настройки маршрутизации для профилей - источников будут удалены.',
 			'NetCheckScreen.title' => 'Диагностика сети',
-			'NetCheckScreen.warn' => 'Примечание. Из-за влияния сетевой среды и правил перенаправления результаты теста не полностью эквивалентны реальным результатам.',
+			'NetCheckScreen.warn' => 'Примечание. Из-за влияния сетевой среды и правил маршрутизации результаты теста не полностью эквивалентны реальным результатам.',
 			'NetCheckScreen.invalidDomain' => 'Неверное имя домена',
 			'NetCheckScreen.connectivity' => 'Подключение к сети',
 			'NetCheckScreen.connectivityTestIpv4AllFailed' => ({required Object p}) => 'Ipv4 Тест подключения[${p}] неудачен',
@@ -1100,7 +1100,7 @@ extension on TranslationsRu {
 			'SettingsScreen.portSettingCluster' => 'Кластерный сервис',
 			'SettingsScreen.modifyPort' => 'Изменить порт',
 			'SettingsScreen.modifyPortOccupied' => 'Порт занят, используйте другой порт',
-			'SettingsScreen.ipStrategyTips' => 'Перед включением убедитесь, что ваша сеть поддерживает IPv6,  иначе часть трафика будет недоступна.',
+			'SettingsScreen.ipStrategyTips' => 'Перед включением убедитесь, что ваша сеть поддерживает IPv6, иначе часть трафика будет недоступна.',
 			'SettingsScreen.tunAppendHttpProxy' => 'Добавить HTTP-прокси в VPN.',
 			'SettingsScreen.tunAppendHttpProxyTips' => 'Некоторые приложения будут обходить виртуальный адаптер и подключаться к HTTP-прокси напрямую.',
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'Разрешить обход HTTP-прокси',
@@ -1123,7 +1123,7 @@ extension on TranslationsRu {
 			'SettingsScreen.dnsAutoSetServer' => 'Автоматически настроить сервер',
 			'SettingsScreen.dnsResetServer' => 'Сбросить сервер',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'Предпочитать статическое разрешение IP',
-			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Эффективно предотвратить загрязнение самого DNS-сервера во время разрешения',
+			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'Защищает от подмены адреса (загрязнения) самого DNS-сервера во время разрешения',
 			'SettingsScreen.inboundDomainResolve' => 'Разрешение входящих доменных имен',
 			'SettingsScreen.privateDirect' => 'Прямое подключение к частной сети',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'Домены без настроенных правил маршрутизации нужно сначала разрешить в IP, чтобы сработали правила маршрутизации на основе IP. Эта функция влияет на входящие запросы к порту прокси [${p}]',
@@ -1188,9 +1188,9 @@ extension on TranslationsRu {
 			'SettingsScreen.tunDefaultRoute' => 'Маршрут по умолчанию',
 			'SettingsScreen.tunAutoRedirect' => 'Автоматическое перенаправление',
 			'SettingsScreen.tunStrictRoute' => 'Строгая маршрутизация',
-			'SettingsScreen.tunStrictRouteTips' => 'Если после включения общего доступа другие люди не смогут получить доступ к этому устройству, попробуйте отключить этот переключатель.',
+			'SettingsScreen.tunStrictRouteTips' => 'Если после включения общего доступа другие  устройства не могут подключиться к этому устройству, попробуйте отключить этот переключатель.',
 			'SettingsScreen.tunRouteExclude' => 'Исключения маршрутизации',
-			'SettingsScreen.tunRouteExcludeTips' => 'Трафик в исключённых диапазонах адресов больше не будет попадать в TUN',
+			'SettingsScreen.tunRouteExcludeTips' => 'Трафик в исключённых диапазонах адресов не будет попадать в TUN',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'Многоадресная передача (Multicast)',
 			'SettingsScreen.tunRouteExcludeTUN' => 'TUN',
 			'SettingsScreen.loopbackAddress' => 'Петлевой адрес (loopback)',
@@ -1200,7 +1200,7 @@ extension on TranslationsRu {
 			'SettingsScreen.clusterAuth' => 'Аутентификация прокси-кластера',
 			'SettingsScreen.tunMode' => 'Режим TUN',
 			'SettingsScreen.tuni4Address' => 'IP-адрес',
-			'SettingsScreen.tunModeTips' => 'В режиме TUN весь трафик системы будет перенаправлен через соединение [В этом режиме вы можете оставить системный прокси отключенным]',
+			'SettingsScreen.tunModeTips' => 'В режиме TUN весь трафик системы будет перенаправлен через соединение [в этом режиме системный прокси можно не включать]',
 			'SettingsScreen.needRunAsAdmin' => 'Для этой функции требуются права администратора. Перезапустите приложение от имени администратора',
 			'SettingsScreen.tunStack' => 'Stack',
 			'SettingsScreen.tunHijackTips' => 'Если отключить, DNS-запросы из TUN будут пересылаться напрямую на соответствующий DNS-сервер.',
@@ -1290,10 +1290,10 @@ extension on TranslationsRu {
 			'meta.faq' => 'Часто задаваемые вопросы (FAQ)',
 			'meta.htmlTools' => 'Набор HTML-утилит',
 			'meta.download' => 'Скачать',
-			'meta.upload' => 'Загрузить',
-			'meta.downloadSpeed' => 'Скорость загрузки',
-			'meta.uploadSpeed' => 'Скорость отдачи',
-			'meta.loading' => 'Загрузка...',
+			'meta.upload' => 'Выгрузить',
+			'meta.downloadSpeed' => 'Скорость скачивания',
+			'meta.uploadSpeed' => 'Скорость выгрузки',
+			'meta.loading' => 'Скачивание...',
 			'meta.convert' => 'Конвертировать',
 			'meta.check' => 'Тест',
 			'meta.detect' => 'Тест',
@@ -1314,7 +1314,7 @@ extension on TranslationsRu {
 			'meta.destination' => 'Цель',
 			'meta.outletIpByCurrentSelected' => 'Выходной IP',
 			'meta.outletIpByDirect' => 'Выходной IP:${_root.outboundRuleMode.direct}',
-			'meta.connect' => 'Подключить',
+			'meta.connect' => 'Соединения',
 			'meta.disconnect' => 'Отключить',
 			'meta.reconnect' => 'Повторное подключение',
 			'meta.connected' => 'Подключено',
@@ -1327,7 +1327,7 @@ extension on TranslationsRu {
 			'meta.latency' => 'Задержка',
 			'meta.latencyTest' => 'Измерение задержки',
 			'meta.language' => 'Язык',
-			'meta.next' => 'Дальше',
+			'meta.next' => 'Далее',
 			'meta.done' => 'Готово',
 			'meta.apply' => 'Применить',
 			'meta.refresh' => 'Обновить',
@@ -1368,7 +1368,7 @@ extension on TranslationsRu {
 			'meta.tls' => 'TLS',
 			'meta.userAgent' => 'UserAgent',
 			'meta.staticIP' => 'Статический IP',
-			'meta.staticIPTips' => 'Вам необходимо включить [TUN HijackDNS] или [${_root.SettingsScreen.inboundDomainResolve}].',
+			'meta.staticIPTips' => 'Необходимо включить [TUN HijackDNS] или [${_root.SettingsScreen.inboundDomainResolve}].',
 			'meta.isp' => _root.loginScreen.provider,
 			'meta.domainSuffix' => 'Суффикс доменного имени',
 			'meta.domain' => 'Имя домена',
@@ -1386,18 +1386,18 @@ extension on TranslationsRu {
 			'meta.percentage' => 'процент',
 			'meta.statistics' => 'статистика',
 			'meta.statisticsAndAnalysis' => 'Статистика и анализ',
-			'meta.statisticsDataDesensitize' => 'Анонимизация данных',
+			'meta.statisticsDataDesensitize' => 'Очистка от личных данных',
 			'meta.statisticsDataDesensitizeTips' => 'Имена процессов, ID пакетов, целевые домены и IP будут заменены на * при сохранении',
 			'meta.records' => 'Записи',
 			'meta.requestRecords' => 'История запросов',
 			'meta.netInterfaces' => 'Сетевые интерфейсы',
 			'meta.netSpeed' => 'Скорость',
-			'meta.memoryTrendChart' => 'Диаграмма тренда памяти',
-			'meta.goroutinesTrendChart' => 'График трендов GoRoutines',
-			'meta.trafficTrendChart' => 'График тенденций трафика',
-			'meta.trafficDistributionChart' => 'Карта распределения трафика',
-			'meta.connectionChart' => 'Диаграмма тренда подключений',
-			'meta.memoryChart' => 'Диаграмма тренда памяти',
+			'meta.memoryTrendChart' => 'График потребления памяти',
+			'meta.goroutinesTrendChart' => 'График GoRoutines',
+			'meta.trafficTrendChart' => 'График трафика',
+			'meta.trafficDistributionChart' => 'Распределение трафика',
+			'meta.connectionChart' => 'График подключений',
+			'meta.memoryChart' => 'График потребления памяти',
 			'meta.trafficStatistics' => 'Статистика трафика',
 			'meta.traffic' => 'Трафик',
 			'meta.trafficTotal' => 'Трафик всего',
@@ -1441,8 +1441,8 @@ extension on TranslationsRu {
 			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'Действие:${p}\nПричина:${p1}',
 			'meta.sort' => 'Отсортировать',
 			'meta.novice' => 'Режим новичка',
-			'meta.willCompleteAfterRebootInstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.',
-			'meta.willCompleteAfterRebootUninstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.',
+			'meta.willCompleteAfterRebootInstall' => 'Перезагрузите устройство, чтобы завершить установку системного расширения.',
+			'meta.willCompleteAfterRebootUninstall' => 'Перезагрузите устройство, чтобы завершить удаление системного расширения.',
 			'meta.requestNeedsUserApproval' => '1. [Разрешить] Karing устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевое расширение] включите [karingServiceSE]\nподключитесь снова после завершения\n3. [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Расширения] включите [karingServiceSE]\nподключитесь снова после завершения',
 			'meta.FullDiskAccessPermissionRequired' => 'Включите разрешение [karingServiceSE] в [Системные настройки]-[Конфиденциальность и безопасность]-[Разрешение на полный доступ к диску] и переподключитесь.',
 			'meta.tvMode' => 'Режим ТВ',
@@ -1479,13 +1479,13 @@ extension on TranslationsRu {
 			'meta.remark' => 'Примечание',
 			'meta.remarkExist' => 'Примечание уже существует, используйте другое имя',
 			'meta.remarkCannotEmpty' => 'Примечание не может быть пустым',
-			'meta.remarkTooLong' => 'Примечания до 32 символов',
+			'meta.remarkTooLong' => 'Примечание до 32 символов',
 			'meta.openDir' => 'Открыть каталог файлов',
 			'meta.fileChoose' => 'Выбрать файл',
 			'meta.filePathCannotEmpty' => 'Путь к файлу не может быть пустым',
 			'meta.fileNotExist' => ({required Object p}) => 'Файла не существует:${p}',
 			'meta.fileTypeInvalid' => ({required Object p}) => 'Неверный тип файла:${p}',
-			'meta.uwpExemption' => 'Исключение приложений UWP из изоляции сети',
+			'meta.uwpExemption' => 'Исключение приложений UWP из сетевой изоляции',
 			'meta.rulesetGeoSite' => 'GeoSite',
 			'meta.rulesetGeoIp' => 'GeoIP',
 			'meta.rulesetAcl' => 'ACL',
@@ -1505,7 +1505,7 @@ extension on TranslationsRu {
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',
-			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(пакетом), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
+			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(несколько ссылок сразу), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.',
@@ -1516,7 +1516,7 @@ extension on TranslationsRu {
 			'diversionRulesKeep' => 'Сохранить [${_root.meta.isp}] ${_root.meta.diversionRules}',
 			'diversionCustomGroupPreset' => 'Шаблоны для личных правил',
 			'diversionCustomGroupPresetTips' => 'На основе выбранных шаблонов будут созданы/перезаписаны правила в [${_root.meta.diversionCustomGroup}] и в [${_root.meta.diversionRules}].',
-			'diversionCustomGroupAddTips' => 'Примечание. Возможно, вам придется вручную настроить порядок правил после их добавления, иначе добавленное перенаправление может работать не так, как ожидалось.',
+			'diversionCustomGroupAddTips' => 'Примечание. Возможно, придется вручную настроить порядок правил после их добавления, иначе маршрутизация может работать не так, как ожидалось.',
 			'rulesetEnableTips' => 'Совет: После включения опции перейдите в [${_root.meta.diversionRules}] и установите их, иначе опция не будет действовать',
 			'ispUserAgentTips' => '[${_root.meta.isp}] будет доставлять различные типы данных о подписке на основе [UserAgent] в запросе [HTTP].',
 			'ispDiversionTips' => '[${_root.meta.isp}] предоставляет правила маршрутизации трафика; подписки типа [V2Ray] не поддерживают правила маршрутизации трафика',
@@ -1530,13 +1530,13 @@ extension on TranslationsRu {
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',
 			'permission.request' => ({required Object p}) => 'Включить разрешения [${p}]',
-			'permission.requestNeed' => ({required Object p}) => 'Пожалуйста, включите разрешение [${p}]',
+			'permission.requestNeed' => ({required Object p}) => 'Включите разрешение [${p}]',
 			'tls.insecure' => 'Пропустить проверку сертификата',
 			'tls.ignoreBadCertificate' => 'Игнорировать ошибки сертификата',
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
 			'tls.fragmentEnable' => 'Включить TLS Fragment',
 			'tls.fragmentSize' => 'Размер фрагмента TLS',
-			'tls.fragmentSleep' => 'Задержка фрагментации TLS',
+			'tls.fragmentSleep' => 'Пауза между фрагментами TLS',
 			'tls.mixedCaseSNIEnable' => 'Включить TLS Mixed SNI',
 			'tls.paddingEnable' => 'Включить TLS Padding',
 			'tls.paddingSize' => 'Размер TLS Padding',
@@ -1552,14 +1552,14 @@ extension on TranslationsRu {
 			'proxyStrategy.onlyProxy' => '${_root.meta.only} ${_root.outboundRuleMode.currentSelected}',
 			'proxyStrategy.onlyDirect' => '${_root.meta.only} ${_root.outboundRuleMode.direct}',
 			'reloadReason.latencyTest' => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}',
-			'reloadReason.profileUpdate' => 'Обновления конфигурации',
+			'reloadReason.profileUpdate' => 'Обновление конфигурации',
 			'theme.light' => 'Светлая',
 			'theme.dark' => 'Тёмная',
 			'theme.auto' => 'Автоматически',
 			'downloadProxyStrategy' => 'Канал загрузки',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: подключиться к DNS-серверу через прокси-сервер для разрешения доменного имени\n[${_root.dnsProxyResolveMode.direct}]: подключиться напрямую к DNS-серверу для разрешения доменного имени\n[${_root.dnsProxyResolveMode.fakeip}]: прокси-сервер разрешает доменное имя от вашего имени; если вы отключитесь от VPN, может потребоваться перезапуск вашего приложения; применяется только к входящему трафику из [TUN]',
 			'routeFinal' => 'Final',
-			'protocolSniff' => 'Перехват и анализ протокола (Sniffing)',
+			'protocolSniff' => 'Определение протокола (Sniffing)',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Используйте [${p}]',
 			'turnOffPrivateDirect' => 'Сначала включите [Прямое подключение к частной сети]',
 			'targetConnectFailed' => ({required Object p}) => 'Не удалось подключиться к [${p}]. Убедитесь, что устройство находится в той же локальной сети.',

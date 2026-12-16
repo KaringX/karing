@@ -10,6 +10,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inapp_notifications/flutter_inapp_notifications.dart';
@@ -1928,44 +1929,51 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   void onTapWidgetExport(BuildContext context) async {
     try {
       String fileName = "home_widgets_custom.json";
-      final children = _superGridKey.currentState?.children ?? [];
-      WidgetImportExport data = WidgetImportExport();
-      data.widgets = children.map((item) => item.id).toList();
-      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
-      String content = encoder.convert(data);
-
+      String? filePath;
       if (PlatformUtils.isMobile()) {
         String dir = await PathUtils.cacheDir();
-        String filePath = path.join(dir, fileName);
+        filePath = path.join(dir, fileName);
+      } else {
+        final savePath = await getSaveLocation(suggestedName: fileName);
+        if (savePath != null) {
+          filePath = savePath.path;
+        }
+      }
+
+      if (filePath != null) {
+        File file = File(filePath);
+        final children = _superGridKey.currentState?.children ?? [];
+        WidgetImportExport data = WidgetImportExport();
+        data.widgets = children.map((item) => item.id).toList();
+
+        const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+        String content = encoder.convert(data);
         try {
-          await File(filePath).writeAsString(content, flush: true);
+          await file.writeAsString(content, flush: true);
         } catch (err) {
           ErrorReporterUtils.tryReportNoSpace(err.toString());
           return;
         }
-        try {
-          if (!mounted) {
-            return;
+
+        if (PlatformUtils.isMobile()) {
+          try {
+            if (!mounted) {
+              return;
+            }
+            final box = context.findRenderObject() as RenderBox?;
+            final rect = box != null
+                ? box.localToGlobal(Offset.zero) & box.size
+                : null;
+            await SharePlus.instance.share(
+              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
+            );
+          } catch (err, stacktrace) {
+            if (!mounted) {
+              return;
+            }
+            DialogUtils.showExceptionDialog(context, err, stacktrace);
           }
-          final box = context.findRenderObject() as RenderBox?;
-          final rect = box != null
-              ? box.localToGlobal(Offset.zero) & box.size
-              : null;
-          await SharePlus.instance.share(
-            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-          );
-        } catch (err, stacktrace) {
-          if (!mounted) {
-            return;
-          }
-          DialogUtils.showExceptionDialog(context, err, stacktrace);
         }
-      } else {
-        await FilePicker.saveFile(
-          fileName: fileName,
-          bytes: Uint8List.fromList(utf8.encode(content)),
-          mimeType: 'application/json',
-        );
       }
     } catch (err, stacktrace) {
       if (!mounted) {

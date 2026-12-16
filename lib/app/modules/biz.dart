@@ -7,7 +7,6 @@ import 'package:karing/app/modules/board_provider_notice_manager.dart';
 import 'package:karing/app/modules/notice_manager.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/runtime/return_result.dart';
-import 'package:karing/app/utils/app_lifecycle_state_notify.dart';
 import 'package:karing/app/utils/log.dart';
 import 'package:karing/app/utils/main_channel_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
@@ -48,7 +47,6 @@ class Biz {
     BoardProviderNoticeManager.uninit();
     await NoticeManager.uninit();
     await AutoUpdateManager.uninit();
-    AppLifecycleStateNofity.uninit();
     MainChannel.uninit();
     await VPNService.uninit();
     await ServerManager.uninit();

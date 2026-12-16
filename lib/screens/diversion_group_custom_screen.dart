@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:ant_icons_plus/ant_icons_plus.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:file_selector/file_selector.dart';
 //import 'package:icons_plus/icons_plus.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/modules/setting_manager.dart';
@@ -14,7 +14,6 @@ import 'package:karing/app/utils/path_utils.dart';
 import 'package:karing/app/utils/platform_utils.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
-import 'package:ant_icons_plus/ant_icons_plus.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/diversion_group_custom_edit_screen.dart';
 import 'package:karing/screens/diversion_rules_custom_set_screen.dart';
@@ -22,6 +21,7 @@ import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 import 'package:share_plus/share_plus.dart';
 
@@ -363,42 +363,48 @@ class _DiversionGroupCustomScreenState
   Future<void> onTapExport() async {
     try {
       String fileName = "diversion_rules_custom.json";
-      DiversionCustomRules rules = DiversionCustomRules.exportRules();
-      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
-      String content = encoder.convert(rules);
-
+      String? filePath;
       if (PlatformUtils.isMobile()) {
         String dir = await PathUtils.cacheDir();
-        String filePath = path.join(dir, fileName);
+        filePath = path.join(dir, fileName);
+      } else {
+        final savePath = await getSaveLocation(suggestedName: fileName);
+        if (savePath != null) {
+          filePath = savePath.path;
+        }
+      }
+
+      if (filePath != null) {
+        File file = File(filePath);
+        DiversionCustomRules rules = DiversionCustomRules.exportRules();
+        const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+        String content = encoder.convert(rules);
         try {
-          await File(filePath).writeAsString(content, flush: true);
+          await file.writeAsString(content, flush: true);
         } catch (err) {
           ErrorReporterUtils.tryReportNoSpace(err.toString());
           return;
         }
-        try {
-          if (!mounted) {
-            return;
+
+        if (PlatformUtils.isMobile()) {
+          try {
+            if (!mounted) {
+              return;
+            }
+            final box = context.findRenderObject() as RenderBox?;
+            final rect = box != null
+                ? box.localToGlobal(Offset.zero) & box.size
+                : null;
+            await SharePlus.instance.share(
+              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
+            );
+          } catch (err, stacktrace) {
+            if (!mounted) {
+              return;
+            }
+            DialogUtils.showExceptionDialog(context, err, stacktrace);
           }
-          final box = context.findRenderObject() as RenderBox?;
-          final rect = box != null
-              ? box.localToGlobal(Offset.zero) & box.size
-              : null;
-          await SharePlus.instance.share(
-            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-          );
-        } catch (err, stacktrace) {
-          if (!mounted) {
-            return;
-          }
-          DialogUtils.showExceptionDialog(context, err, stacktrace);
         }
-      } else {
-        await FilePicker.saveFile(
-          fileName: fileName,
-          bytes: Uint8List.fromList(utf8.encode(content)),
-          mimeType: 'application/json',
-        );
       }
     } catch (err, stacktrace) {
       if (!mounted) {

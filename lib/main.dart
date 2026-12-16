@@ -185,8 +185,6 @@ Future<void> run(List<String> args) async {
         SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
       }
     }
-    //bool first = await Did.getFirstTime();
-    //AdsPrivate.init(first);
   } catch (err, stacktrace) {
     startFailedReason = StartFailedReason.exception;
     startFailedReasonDesc = err.toString();
