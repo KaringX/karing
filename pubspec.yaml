@@ -2,7 +2,7 @@ name: karing
 description: karing
 
 publish_to: none 
-version: 1.2.29+3200
+version: 1.2.29+3201
 environment:
   sdk: ">=3.12.2 <4.0.0"
   flutter: ">=3.50.0"
@@ -81,6 +81,7 @@ dependencies:
   string_validator: 1.2.0
   punycode_converter: 0.2.1
   yaml: 3.1.4
+  dump_yaml: 0.1.0-beta.7
   scrollview_observer: 1.27.3
   after_layout: 1.2.0
   flutter_typeahead: 6.0.0

@@ -467,6 +467,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.2.0"
+  dump_yaml:
+    dependency: "direct main"
+    description:
+      name: dump_yaml
+      sha256: bed87a55067a6a87400fd61703d77a5788a506bf0d852f7e17b53473169f47aa
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.1.0-beta.7"
   emoji_regex:
     dependency: "direct main"
     description:
@@ -1816,6 +1824,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.1"
+  rookie_yaml:
+    dependency: transitive
+    description:
+      name: rookie_yaml
+      sha256: b3c5b5925202cebf8c338f9d8192d691beb71cec2d6fc05f6f132c1ed1a45ba9
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.7.0"
   screen_capturer:
     dependency: "direct main"
     description:

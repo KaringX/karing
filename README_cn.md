@@ -77,6 +77,7 @@
   - https://github.com/KaringX/karing/releases/latest
   - `brew install karing`
   - Linux 应用内更新失败时，关闭错误提示，点击**暂不更新**即可返回设置。
+  - Linux Wayland 会话中，App 优先使用 XWayland，避免重新打开窗口时黑屏；XWayland 不可用时回退到 Wayland。可设置 `GDK_BACKEND=wayland` 覆盖此行为。
 
 ### 常见问题
 

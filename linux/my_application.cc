@@ -12,6 +12,16 @@ struct _MyApplication {
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 // #define ICON_PATH "./karing.png"
 
+bool is_environment_variable_true(const gchar* name) {
+  const gchar* enable_impeller = g_getenv(name);
+  const gboolean impeller_enabled =
+      enable_impeller != nullptr &&
+      (g_ascii_strcasecmp(enable_impeller, "1") == 0 ||
+       g_ascii_strcasecmp(enable_impeller, "true") == 0 ||
+       g_ascii_strcasecmp(enable_impeller, "yes") == 0);
+
+  return impeller_enabled;
+}
 static gboolean desktop_uses_gtk_header_bar() {
   const gchar* desktops = g_getenv("XDG_CURRENT_DESKTOP");
   if (desktops == nullptr || *desktops == '\0') {
@@ -35,6 +45,16 @@ static gboolean desktop_uses_gtk_header_bar() {
 }
 
 void my_application_configure_windowing() {
+  // Avoid Flutter's Wayland subsurface failures when reopening a hidden window.
+  const gchar* session_type = g_getenv("XDG_SESSION_TYPE");
+  const gchar* wayland_display = g_getenv("WAYLAND_DISPLAY");
+  if (g_getenv("GDK_BACKEND") == nullptr &&
+      ((session_type != nullptr &&
+        g_ascii_strcasecmp(session_type, "wayland") == 0) ||
+       (session_type == nullptr && wayland_display != nullptr &&
+        *wayland_display != '\0'))) {
+    g_setenv("GDK_BACKEND", "x11,wayland", FALSE);
+  }
   g_setenv("GTK_CSD", desktop_uses_gtk_header_bar() ? "1" : "0", TRUE);
 }
 
@@ -61,7 +81,8 @@ static void my_application_activate(GApplication* application) {
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(
       project, self->dart_entrypoint_arguments);
-  fl_dart_project_set_enable_impeller(project, FALSE);
+  fl_dart_project_set_enable_impeller(
+      project, is_environment_variable_true("KARING_ENABLE_IMPELLER"));
 
   FlView* view = fl_view_new(project);
   gtk_widget_show(GTK_WIDGET(view));
