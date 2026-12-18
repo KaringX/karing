@@ -1204,6 +1204,8 @@ class GroupHelper {
         initialDirectory: path.dirname(dbPath),
         type: FileType.custom,
         allowedExtensions: extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (result.isNotEmpty) {
         String filePath = result.first.path!;
@@ -3338,6 +3340,8 @@ class GroupHelper {
       final pickResult = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (!context.mounted) {
         return;
@@ -3402,7 +3406,7 @@ class GroupHelper {
 
   static Future<void> onTapExport(BuildContext context) async {
     try {
-      late String filePath;
+      String? filePath;
       if (PlatformUtils.isMobile()) {
         String dir = await PathUtils.cacheDir();
         filePath = path.join(dir, BackupAndSyncUtils.getZipFileName());
@@ -3414,7 +3418,9 @@ class GroupHelper {
           filePath = savePath.path;
         }
       }
-
+      if (filePath == null) {
+        return;
+      }
       if (!context.mounted) {
         return;
       }

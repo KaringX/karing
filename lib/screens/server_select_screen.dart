@@ -968,6 +968,30 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                             }
                           });
                         },
+                        onLongPress: () async {
+                          bool ok = await startVPN();
+                          if (!ok) {
+                            return;
+                          }
+                          ServerManager.testOutboundLatencyForGroup(
+                            item.groupid,
+                            excludePassed: true,
+                          ).then((err) {
+                            if (err != null) {
+                              if (mounted) {
+                                setState(() {});
+
+                                DialogUtils.showAlertDialog(
+                                  context,
+                                  err.message,
+                                  showCopy: true,
+                                  showFAQ: true,
+                                  withVersion: true,
+                                );
+                              }
+                            }
+                          });
+                        },
                         child: const Icon(Icons.bolt_outlined, size: 26),
                       ),
                     )
@@ -1559,6 +1583,9 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                                   onTap: () async {
                                     onTapTestOutboundLatencyAll();
                                   },
+                                  onLongPress: () {
+                                    onTapTestOutboundLatencyAllExcludePassed();
+                                  },
                                   child: const SizedBox(
                                     width: 50,
                                     height: 30,
@@ -1719,6 +1746,19 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     }
     for (var group in ServerManager.getConfig().items) {
       ServerManager.testOutboundLatencyForGroup(group.groupid);
+    }
+  }
+
+  void onTapTestOutboundLatencyAllExcludePassed() async {
+    bool ok = await startVPN();
+    if (!ok) {
+      return;
+    }
+    for (var group in ServerManager.getConfig().items) {
+      ServerManager.testOutboundLatencyForGroup(
+        group.groupid,
+        excludePassed: true,
+      );
     }
   }
 

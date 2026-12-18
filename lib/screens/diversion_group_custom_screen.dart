@@ -296,6 +296,8 @@ class _DiversionGroupCustomScreenState
       final fresult = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (fresult.isNotEmpty) {
         String ext = path
@@ -373,37 +375,37 @@ class _DiversionGroupCustomScreenState
           filePath = savePath.path;
         }
       }
+      if (filePath == null) {
+        return;
+      }
+      File file = File(filePath);
+      DiversionCustomRules rules = DiversionCustomRules.exportRules();
+      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+      String content = encoder.convert(rules);
+      try {
+        await file.writeAsString(content, flush: true);
+      } catch (err) {
+        ErrorReporterUtils.tryReportNoSpace(err.toString());
+        return;
+      }
 
-      if (filePath != null) {
-        File file = File(filePath);
-        DiversionCustomRules rules = DiversionCustomRules.exportRules();
-        const JsonEncoder encoder = JsonEncoder.withIndent('  ');
-        String content = encoder.convert(rules);
+      if (PlatformUtils.isMobile()) {
         try {
-          await file.writeAsString(content, flush: true);
-        } catch (err) {
-          ErrorReporterUtils.tryReportNoSpace(err.toString());
-          return;
-        }
-
-        if (PlatformUtils.isMobile()) {
-          try {
-            if (!mounted) {
-              return;
-            }
-            final box = context.findRenderObject() as RenderBox?;
-            final rect = box != null
-                ? box.localToGlobal(Offset.zero) & box.size
-                : null;
-            await SharePlus.instance.share(
-              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-            );
-          } catch (err, stacktrace) {
-            if (!mounted) {
-              return;
-            }
-            DialogUtils.showExceptionDialog(context, err, stacktrace);
+          if (!mounted) {
+            return;
           }
+          final box = context.findRenderObject() as RenderBox?;
+          final rect = box != null
+              ? box.localToGlobal(Offset.zero) & box.size
+              : null;
+          await SharePlus.instance.share(
+            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
+          );
+        } catch (err, stacktrace) {
+          if (!mounted) {
+            return;
+          }
+          DialogUtils.showExceptionDialog(context, err, stacktrace);
         }
       }
     } catch (err, stacktrace) {

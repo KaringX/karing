@@ -26,4 +26,4 @@ generic_name: Karing
 categories:
   - Network
 
-startup_notify: true
+startup_notify: false

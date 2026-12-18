@@ -8,6 +8,6 @@ Exec=karing %u
 TryExec=karing
 Terminal=false
 Categories=Network;
-StartupNotify=true
+StartupNotify=false
 Icon=com.nebula.karing
 MimeType=x-scheme-handler/karing;

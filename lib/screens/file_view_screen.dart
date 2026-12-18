@@ -1,7 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:re_editor/re_editor.dart';
 import 'package:re_highlight/languages/json.dart';
 import 'package:re_highlight/languages/yaml.dart';
@@ -74,6 +74,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -229,6 +230,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
                     // toolbarController: _toolbarController,
                     style: CodeEditorStyle(
                       fontSize: 14,
+                      textColor: theme.colorScheme.onSurface,
                       codeTheme: CodeHighlightTheme(
                         languages: {
                           'yaml': CodeHighlightThemeMode(mode: langYaml),

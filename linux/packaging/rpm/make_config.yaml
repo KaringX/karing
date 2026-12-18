@@ -19,7 +19,7 @@ generic_name: Karing
 categories:
   - Applications/Internet
 
-startup_notify: true
+startup_notify: false
 
 # Exclude Debian/Ubuntu-specific libcurl symbol versions (e.g. CURL_OPENSSL_4)
 # to prevent RPM dependency resolution failures on Fedora/RHEL/openSUSE

@@ -2960,6 +2960,8 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
       final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (result.isNotEmpty) {
         String filePath = result.first.path!;

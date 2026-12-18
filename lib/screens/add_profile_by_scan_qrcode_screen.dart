@@ -465,6 +465,8 @@ class _AddProfileByScanQrcodeScanScreenState
       final result = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (result.isNotEmpty) {
         String ext = path

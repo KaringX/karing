@@ -1216,8 +1216,9 @@ class ServerManager {
   }
 
   static Future<ReturnResultError?> testOutboundLatencyForGroup(
-    String groupid,
-  ) async {
+    String groupid, {
+    bool excludePassed = false,
+  }) async {
     bool started = await VPNService.getStarted();
     if (!started) {
       return ReturnResultError("service is not running");
@@ -1241,6 +1242,11 @@ class ServerManager {
     }
     for (var server in item.servers) {
       if (item.testLatency.contains(server.tag)) {
+        continue;
+      }
+      if (excludePassed &&
+          server.latency.isNotEmpty &&
+          int.tryParse(server.latency) != null) {
         continue;
       }
       item.testLatency.add(server.tag);
@@ -1831,9 +1837,9 @@ class ServerManager {
     SubscriptionLinkType type,
     ProxyFilter filter,
     bool preferOutboundDns,
-    bool supportX25519MLKEM768,
     bool keepDiversionRules,
     bool testLatencyAutoRemove,
+    bool supportX25519MLKEM768,
   ) async {
     if (filePath.isEmpty) {
       return ReturnResultError(t.meta.filePathCannotEmpty);
