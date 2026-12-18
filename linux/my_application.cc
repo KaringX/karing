@@ -44,7 +44,37 @@ static gboolean desktop_uses_gtk_header_bar() {
   return FALSE;
 }
 
+static gboolean desktop_is_cinnamon() {
+  const gchar* desktops = g_getenv("XDG_CURRENT_DESKTOP");
+  if (desktops == nullptr || *desktops == '\0') {
+    desktops = g_getenv("DESKTOP_SESSION");
+  }
+  if (desktops == nullptr) {
+    return FALSE;
+  }
+
+  g_auto(GStrv) values = g_strsplit(desktops, ":", -1);
+  for (gchar** value = values; *value != nullptr; value++) {
+    if (g_ascii_strcasecmp(*value, "x-cinnamon") == 0 ||
+        g_ascii_strcasecmp(*value, "cinnamon") == 0 ||
+        g_ascii_strncasecmp(*value, "cinnamon-", 9) == 0) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
 void my_application_configure_windowing() {
+  if (desktop_is_cinnamon() &&
+      g_getenv("NO_AT_BRIDGE") == nullptr &&
+      !is_environment_variable_true("KARING_ENABLE_ACCESSIBILITY")) {
+    // Work around Flutter GTK text-input stalls on Cinnamon/LMDE when AT-SPI
+    // D-Bus does not respond. Set KARING_ENABLE_ACCESSIBILITY=1 to restore
+    // the accessibility bridge explicitly.
+    g_setenv("NO_AT_BRIDGE", "1", TRUE);
+  }
+
   // Avoid Flutter's Wayland subsurface failures when reopening a hidden window.
   const gchar* session_type = g_getenv("XDG_SESSION_TYPE");
   const gchar* wayland_display = g_getenv("WAYLAND_DISPLAY");

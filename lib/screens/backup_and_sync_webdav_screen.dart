@@ -1,6 +1,7 @@
 // ignore_for_file: empty_catches, unused_catch_stack
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:after_layout/after_layout.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +43,7 @@ class _BackupAndSyncWebdavScreenState
     extends LasyRenderingState<BackupAndSyncWebdavScreen>
     with AfterLayoutMixin {
   bool _connecting = true;
-  bool _loading = true;
+  bool _loading = false;
   bool _uploading = false;
 
   ProxyStrategy _connectMode = ProxyStrategy.preferDirect;
@@ -292,12 +293,17 @@ class _BackupAndSyncWebdavScreenState
     List<String?> proxyUrls = [null];
     final connectMode = settingConfig.webdav.connectMode;
     var started = await VPNService.getStarted();
+    // WebDAV backup/sync must use native sockets on Windows. Routing it through
+    // mixed/direct ports can bind direct_out to the wrong NIC on multi-NIC
+    // machines and break 100.x/Tailscale or other VPN-segment destinations.
+    // #2023
     if (started) {
       if (connectMode == ProxyStrategy.onlyDirect) {
         proxyUrls = [
           settingConfig.proxy.getsocksLocalProxyUrl(
             settingConfig.proxy.mixedDirectPort,
           ),
+          if (Platform.isWindows) null,
         ];
       } else if (connectMode == ProxyStrategy.onlyProxy) {
         proxyUrls = [
@@ -310,6 +316,7 @@ class _BackupAndSyncWebdavScreenState
           settingConfig.proxy.getsocksLocalProxyUrl(
             settingConfig.proxy.mixedDirectPort,
           ),
+          if (Platform.isWindows) null,
           settingConfig.proxy.getsocksLocalProxyUrl(
             settingConfig.proxy.mixedForwardPort,
           ),
@@ -322,6 +329,7 @@ class _BackupAndSyncWebdavScreenState
           settingConfig.proxy.getsocksLocalProxyUrl(
             settingConfig.proxy.mixedDirectPort,
           ),
+          if (Platform.isWindows) null,
         ];
       }
     }
@@ -368,7 +376,6 @@ class _BackupAndSyncWebdavScreenState
     if (!mounted) {
       return;
     }
-    _loading = false;
     if (_webdavClient == null) {
       return;
     }

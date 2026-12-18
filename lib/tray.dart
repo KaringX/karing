@@ -165,6 +165,10 @@ class Tray {
     if (!PlatformUtils.isPC()) {
       return;
     }
+    if (!TrayManager.instance.isSupported()) {
+      Log.w("Tray icon is not supported on this desktop/session");
+      return;
+    }
     _openExitOnly = openExitOnly;
     _onOpen = onOpen;
     _onExit = onExit;
@@ -184,7 +188,9 @@ class Tray {
         }
       });
       _trayIcon!.icon = ImageAsset.fromAsset(_getIconDisconnected());
-      _trayIcon!.setVisible(true);
+      if (!_trayIcon!.setVisible(true)) {
+        Log.w("Tray icon could not be shown");
+      }
 
       if (!Platform.isLinux) {
         _trayIcon!.setTooltip(AppUtils.getName());
