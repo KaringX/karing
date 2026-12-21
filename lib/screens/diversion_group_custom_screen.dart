@@ -345,6 +345,7 @@ class _DiversionGroupCustomScreenState
               nextText: null,
               nextIcon: Icons.done_outlined,
               rules: result.data!,
+              removeOld: true,
             ),
           ),
         );
@@ -506,6 +507,7 @@ class _DiversionGroupCustomScreenState
           nextText: null,
           nextIcon: Icons.done_outlined,
           rules: rules ?? DiversionCustomRules(),
+          removeOld: false,
         ),
       ),
     );

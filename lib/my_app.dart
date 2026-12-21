@@ -26,7 +26,7 @@ import 'package:karing/screens/theme_data_dark.dart';
 import 'package:karing/screens/themes.dart';
 import 'package:karing/screens/widgets/routes.dart';
 import 'package:karing/tray.dart';
-import 'package:karing/windows_bounds.dart';
+import 'package:karing/app/utils/window_bounds_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:vpn_service/vpn_service.dart';
 import 'package:nativeapi/nativeapi.dart';
@@ -70,7 +70,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
             if (window.isMinimized) {
               window.restore();
             } else {
-              window.show();
+              WindowBoundsUtil.showWindow();
               onWindowRestore();
             }
           }
@@ -264,23 +264,24 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
       Log.d("onWindowMinimize");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("minimize");
-      WindowBounds.saveWindowBounds();
+      WindowBoundsUtil.saveWindowBounds();
     } else if (event is WindowMaximizedEvent) {
-      WindowBounds.updateWindowBounds();
+      WindowBoundsUtil.updateWindowBounds();
     } else if (event is WindowRestoredEvent) {
       onWindowRestore();
-      WindowBounds.updateWindowBounds();
+      WindowBoundsUtil.updateWindowBounds();
+    } else if (event is WindowCreatedEvent) {
     } else if (event is WindowMovedEvent) {
-      WindowBounds.updateWindowBounds();
+      WindowBoundsUtil.updateWindowBounds();
     } else if (event is WindowResizedEvent) {
-      WindowBounds.updateWindowBounds();
+      WindowBoundsUtil.updateWindowBounds();
     } else if (event is WindowCloseRequestedEvent) {
       event.request.cancel();
       Log.d("onWindowClose");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("close");
-      WindowBounds.saveWindowBounds();
-
+      WindowBoundsUtil.updateWindowBounds();
+      WindowBoundsUtil.saveWindowBounds();
       final window = WindowManager.instance.getCurrent();
       if (window != null) {
         window.hide();
@@ -289,7 +290,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
       Log.d("onWindowClosed");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("close");
-      WindowBounds.saveWindowBounds();
+      WindowBoundsUtil.saveWindowBounds();
     }
   }
 
@@ -312,7 +313,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
       return;
     }
     if (forceShow || !ui.hideAfterLaunch) {
-      window.show();
+      WindowBoundsUtil.showWindow();
       onWindowRestore();
     } else {
       window.hide();
@@ -369,7 +370,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (PlatformUtils.isPC()) {
       WindowMessageUtils.cancelAllMessageEventCallback();
 
-      await WindowBounds.saveWindowBounds();
+      await WindowBoundsUtil.saveWindowBounds();
       final window = WindowManager.instance.getCurrent();
       if (window != null) {
         window.hide();

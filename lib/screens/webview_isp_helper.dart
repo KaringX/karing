@@ -80,7 +80,12 @@ class WebviewISPHelper {
               provider,
               true,
               false,
+              null,
+              null,
+              null,
+              null,
               provider.outboundDns,
+              null,
             );
         if (error != null) {
           result = error.message;

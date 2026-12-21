@@ -22,6 +22,7 @@ class DiversionRulesCustomSetScreen extends LasyRenderingStatefulWidget {
   final String? nextText;
   final IconData? nextIcon;
   final DiversionCustomRules rules;
+  final bool removeOld;
 
   const DiversionRulesCustomSetScreen({
     super.key,
@@ -31,6 +32,7 @@ class DiversionRulesCustomSetScreen extends LasyRenderingStatefulWidget {
     required this.nextText,
     required this.nextIcon,
     required this.rules,
+    required this.removeOld,
   });
 
   @override
@@ -238,7 +240,10 @@ class _DiversionRulesCustomSetScreenState
   }
 
   void onTapDone() async {
-    await DiversionCustomRules.importRules(widget.rules);
+    await DiversionCustomRules.importRules(
+      widget.rules,
+      removeOld: widget.removeOld,
+    );
     if (!mounted) {
       return;
     }

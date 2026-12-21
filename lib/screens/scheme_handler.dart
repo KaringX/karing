@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/runtime/return_result.dart';
@@ -9,10 +8,11 @@ import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/system_scheme_utils.dart';
 import 'package:karing/app/utils/url_launcher_utils.dart';
 import 'package:karing/app/utils/vpn_action_handler.dart';
+import 'package:karing/app/utils/window_bounds_utils.dart';
 import 'package:karing/screens/add_profile_by_link_or_content_screen.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
-import 'package:nativeapi/nativeapi.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SchemeHandler {
   static Future<ReturnResultError?> handle(
@@ -90,15 +90,18 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        window.show();
-      }
+      WindowBoundsUtil.showWindow();
     }
     String? name;
     String? url;
     bool? xhwid;
+    String? downloadMode;
+    Duration? updateTimeInterval;
+    bool? reloadAfterProfileUpdate;
+    bool? testLatencyAfterProfileUpdate;
     List<String> outboundDns = [];
+    bool? supportX25519MLKEM768;
+
     String? ispId;
     String? ispUser;
 
@@ -124,6 +127,20 @@ class SchemeHandler {
           xhwid = false;
         }
       }
+      downloadMode = uri.queryParameters["download-mode"];
+      final ui = uri.queryParameters["update-interval"];
+      if (ui != null && ui.isNotEmpty) {
+        final hours = int.tryParse(ui);
+        if (hours != null && hours > 0) {
+          updateTimeInterval = Duration(hours: hours);
+        }
+      }
+      reloadAfterProfileUpdate =
+          uri.queryParameters["reload-after-profile-update"] == "true";
+      testLatencyAfterProfileUpdate =
+          uri.queryParameters["test-latency-after-profile-update"] == "true";
+      supportX25519MLKEM768 =
+          uri.queryParameters["support-x25519mlkem768"] == "true";
     } catch (err, stacktrace) {
       if (!context.mounted) {
         return null;
@@ -181,7 +198,12 @@ class SchemeHandler {
       provider,
       false,
       xhwid,
+      downloadMode,
+      updateTimeInterval,
+      reloadAfterProfileUpdate,
+      testLatencyAfterProfileUpdate,
       outboundDns,
+      supportX25519MLKEM768,
     );
     if (result == null) {
       if (provider != null) {
@@ -197,10 +219,7 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        window.show();
-      }
+      WindowBoundsUtil.showWindow();
     }
     String? url = uri.queryParameters["url"];
     if (url != null) {
@@ -225,7 +244,12 @@ class SchemeHandler {
     BoardProviderConfig? ispConfig,
     bool autoAdd,
     bool? xhwid,
+    String? downloadMode,
+    Duration? updateTimeInterval,
+    bool? reloadAfterProfileUpdate,
+    bool? testLatencyAfterProfileUpdate,
     List<String> outboundDns,
+    bool? supportX25519MLKEM768,
   ) async {
     ServerConfigGroupItem? item = ServerManager.getGroupByUrlOrPath(
       urlOrContent,
@@ -254,7 +278,12 @@ class SchemeHandler {
           ispUser: ispUser,
           autoAdd: autoAdd,
           xhwid: xhwid,
+          downloadMode: downloadMode,
+          updateTimeInterval: updateTimeInterval,
+          reloadAfterProfileUpdate: reloadAfterProfileUpdate,
+          testLatencyAfterProfileUpdate: testLatencyAfterProfileUpdate,
           outboundDns: outboundDns,
+          supportX25519MLKEM768: supportX25519MLKEM768,
         ),
       ),
     );

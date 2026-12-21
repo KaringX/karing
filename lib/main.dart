@@ -30,7 +30,7 @@ import 'package:karing/app/utils/windows_version_helper.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/my_app.dart';
 import 'package:karing/screens/launch_failed_screen.dart';
-import 'package:karing/windows_bounds.dart';
+import 'package:karing/app/utils/window_bounds_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nativeapi/nativeapi.dart';
 import 'package:path/path.dart' as path;
@@ -154,6 +154,29 @@ Future<void> run(List<String> args) async {
     } while (false);
 
     if (PlatformUtils.isPC()) {
+      WindowBoundsUtil.getBounds = () {
+        final windowConfig = SettingManager.getConfig().window;
+        return Rect.fromLTWH(
+          windowConfig.x,
+          windowConfig.y,
+          windowConfig.width,
+          windowConfig.height,
+        );
+      };
+      WindowBoundsUtil.saveBounds = () async {
+        await SettingManager.save();
+      };
+      WindowBoundsUtil.updateBounds = (x, y, width, height) {
+        final windowConfig = SettingManager.getConfig().window;
+        windowConfig.x = x;
+        windowConfig.y = y;
+        windowConfig.width = width;
+        windowConfig.height = height;
+      };
+      WindowBoundsUtil.getMinWidth = () =>
+          SettingConfigItemWindow.kMinWindowSize.width;
+      WindowBoundsUtil.getMinHeight = () =>
+          SettingConfigItemWindow.kMinWindowSize.height;
       final window = WindowManager.instance.getCurrent();
       if (window != null) {
         const inProduction = bool.fromEnvironment("dart.vm.product");
@@ -166,7 +189,7 @@ Future<void> run(List<String> args) async {
           );
         }
 
-        if (!await WindowBounds.loadWindowBounds()) {
+        if (!await WindowBoundsUtil.loadWindowBounds()) {
           window.center();
         }
       }
@@ -236,7 +259,7 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
       if (Platform.isLinux && window.isMinimized) {
         window.restore();
       } else {
-        window.show();
+        WindowBoundsUtil.showWindow();
         if (Platform.isLinux) {
           AppLifecycleStateNofity.stateResumed("restore");
         }

@@ -540,6 +540,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
           nextText: tcontext.meta.next,
           nextIcon: null,
           rules: rules,
+          removeOld: true,
         ),
       ),
     );

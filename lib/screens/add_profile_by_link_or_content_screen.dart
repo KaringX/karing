@@ -35,7 +35,12 @@ class AddProfileByLinkOrContentScreen extends LasyRenderingStatefulWidget {
   final String? ispUser;
   final bool? autoAdd;
   final bool? xhwid;
+  final String? downloadMode;
+  final Duration? updateTimeInterval;
+  final bool? reloadAfterProfileUpdate;
+  final bool? testLatencyAfterProfileUpdate;
   final List<String> outboundDns;
+  final bool? supportX25519MLKEM768;
 
   const AddProfileByLinkOrContentScreen({
     super.key,
@@ -45,7 +50,12 @@ class AddProfileByLinkOrContentScreen extends LasyRenderingStatefulWidget {
     this.ispUser,
     this.autoAdd,
     this.xhwid,
+    this.downloadMode,
+    this.updateTimeInterval,
+    this.reloadAfterProfileUpdate,
+    this.testLatencyAfterProfileUpdate,
     this.outboundDns = const [],
+    this.supportX25519MLKEM768,
   });
 
   @override
@@ -63,9 +73,6 @@ class _AddProfileByLinkOrContentScreenState
   bool _append = true;
   List<String> _compatible = [];
   bool _xhwid = false;
-  bool _preferOutboundDns = true;
-  bool _supportX25519MLKEM768 = false;
-  List<String> outboundDns = [];
   String _website = "";
   String _decryptPasswordAES = "";
   String _decryptPasswordAGE = "";
@@ -76,11 +83,39 @@ class _AddProfileByLinkOrContentScreenState
   bool _reloadAfterProfileUpdate = false;
   bool _testLatencyAfterProfileUpdate = false;
   bool _testLatencyAutoRemove = false;
+  bool _preferOutboundDns = true;
+  List<String> outboundDns = [];
+  bool _supportX25519MLKEM768 = false;
   @override
   void initState() {
     ++AddProfileByLinkOrContentScreen.pushed;
     _compatible = HttpUtils.getUserAgents();
-    _xhwid = widget.xhwid == true;
+    if (widget.xhwid != null) {
+      _xhwid = widget.xhwid == true;
+    }
+    if (widget.downloadMode != null) {
+      if (ProxyStrategy.toList().contains(widget.downloadMode)) {
+        _downloadMode = ProxyStrategy.values.firstWhere(
+          (e) => e.name == widget.downloadMode,
+        );
+      }
+    }
+    if (widget.updateTimeInterval != null) {
+      _updateTimeInterval = widget.updateTimeInterval;
+      if (_updateTimeInterval!.inMinutes < 5) {
+        _updateTimeInterval = const Duration(minutes: 5);
+      }
+    }
+    if (widget.reloadAfterProfileUpdate != null) {
+      _reloadAfterProfileUpdate = widget.reloadAfterProfileUpdate == true;
+    }
+    if (widget.testLatencyAfterProfileUpdate != null) {
+      _testLatencyAfterProfileUpdate =
+          widget.testLatencyAfterProfileUpdate == true;
+    }
+    if (widget.supportX25519MLKEM768 != null) {
+      _supportX25519MLKEM768 = widget.supportX25519MLKEM768 == true;
+    }
     String name = widget.name != null ? widget.name!.trim() : "";
     String urlOrContent = widget.urlOrContent.trim();
     _textControllerLink.text = urlOrContent;
