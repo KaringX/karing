@@ -2,7 +2,7 @@ name: karing
 description: karing
 
 publish_to: none 
-version: 1.2.29+3207
+version: 1.2.29+3208
 environment:
   sdk: ">=3.12.2 <4.0.0"
   flutter: ">=3.50.0"

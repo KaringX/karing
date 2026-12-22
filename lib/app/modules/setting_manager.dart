@@ -1728,7 +1728,7 @@ class SettingConfig {
   SettingConfigItemAutobackup autoBackup = SettingConfigItemAutobackup();
   SettingConfigItemStatistics statistics = SettingConfigItemStatistics();
 
-  bool autoConnectAfterLaunch = true;
+  bool autoConnectAfterLaunch = false;
   bool autoConnectAtBoot = false; //android
   List<String> allowedSenderPackages = []; //android
   IPStrategy ipStrategy = IPStrategy.ipv4Only;
@@ -1854,8 +1854,8 @@ class SettingConfig {
     autoBackup = SettingConfigItemAutobackup.fromJsonStatic(map["auto_backup"]);
     statistics = SettingConfigItemStatistics.fromJsonStatic(map["statistics"]);
 
-    autoConnectAfterLaunch = map["auto_connect_after_launch"] ?? true;
-    autoConnectAtBoot = map["auto_connect_at_boot"] ?? true;
+    autoConnectAfterLaunch = map["auto_connect_after_launch"] ?? false;
+    autoConnectAtBoot = map["auto_connect_at_boot"] ?? false;
     allowedSenderPackages = ConvertUtils.getListStringFromDynamic(
       map["allowed_sender_packages"],
       true,

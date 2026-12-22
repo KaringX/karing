@@ -1082,17 +1082,12 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         }
       }
     }
-    if (PlatformUtils.isPC()) {
-      if (SettingManager.getConfig().autoConnectAfterLaunch) {
-        var state = await VPNService.getState();
-        if (state == FlutterVpnServiceState.invalid ||
-            state == FlutterVpnServiceState.disconnected) {
-          await start("launch");
-        }
-      }
-    } else if (Platform.isAndroid) {
+
+    bool isCmd = false;
+    if (Platform.isAndroid) {
       String? command = await MainChannel.call("getCommand", {});
       if (command == "connect") {
+        isCmd = true;
         ReturnResultError? err = await start("launch");
         if (err == null) {
           MoveToBackgroundUtils.moveToBackground(
@@ -1100,11 +1095,13 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
           );
         }
       } else if (command == "disconnect") {
+        isCmd = true;
         await stop();
         MoveToBackgroundUtils.moveToBackground(
           duration: const Duration(milliseconds: 300),
         );
       } else if (command == "reconnect") {
+        isCmd = true;
         await stop();
         ReturnResultError? err = await start("launch");
         if (err == null) {
@@ -1114,9 +1111,17 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         }
       }
     }
-    if (_initUrl.isNotEmpty) {
-      await SchemeHandler.handle(context, _initUrl);
+    if (_initUrl.isNotEmpty && !isCmd) {
+      final result = await SchemeHandler.handle(context, _initUrl);
+      isCmd = result.item2;
       _initUrl = "";
+    }
+    if (SettingManager.getConfig().autoConnectAfterLaunch && !isCmd) {
+      var state = await VPNService.getState();
+      if (state == FlutterVpnServiceState.invalid ||
+          state == FlutterVpnServiceState.disconnected) {
+        await start("launch");
+      }
     }
 
     setState(() {});

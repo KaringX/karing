@@ -817,10 +817,10 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
         ),
       );
     }
-    if (PlatformUtils.isPC()) {
-      groupOptions.add(
-        GroupItem(
-          options: [
+    groupOptions.add(
+      GroupItem(
+        options: [
+          if (PlatformUtils.isPC()) ...[
             GroupItemOptions(
               switchOptions: GroupItemSwitchOptions(
                 name: tcontext.SettingsScreen.hideAfterLaunch,
@@ -831,16 +831,18 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                 },
               ),
             ),
-            GroupItemOptions(
-              switchOptions: GroupItemSwitchOptions(
-                name: tcontext.SettingsScreen.autoConnectAfterLaunch,
-                switchValue: settingConfig.autoConnectAfterLaunch,
-                onSwitch: (bool value) async {
-                  settingConfig.autoConnectAfterLaunch = value;
-                  setState(() {});
-                },
-              ),
+          ],
+          GroupItemOptions(
+            switchOptions: GroupItemSwitchOptions(
+              name: tcontext.SettingsScreen.autoConnectAfterLaunch,
+              switchValue: settingConfig.autoConnectAfterLaunch,
+              onSwitch: (bool value) async {
+                settingConfig.autoConnectAfterLaunch = value;
+                setState(() {});
+              },
             ),
+          ),
+          if (PlatformUtils.isPC()) ...[
             GroupItemOptions(
               switchOptions: GroupItemSwitchOptions(
                 name: tcontext.SettingsScreen.autoSetSystemProxy,
@@ -851,76 +853,74 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                 },
               ),
             ),
-            if (PlatformUtils.isPC()) ...[
-              GroupItemOptions(
-                switchOptions: GroupItemSwitchOptions(
-                  name: tcontext.SettingsScreen.bypassSystemProxy,
-                  switchValue: settingConfig.proxy.bypassSystemProxy,
-                  onSwitch: (bool value) async {
-                    settingConfig.proxy.bypassSystemProxy = value;
-                    setState(() {});
-                  },
-                ),
+            GroupItemOptions(
+              switchOptions: GroupItemSwitchOptions(
+                name: tcontext.SettingsScreen.bypassSystemProxy,
+                switchValue: settingConfig.proxy.bypassSystemProxy,
+                onSwitch: (bool value) async {
+                  settingConfig.proxy.bypassSystemProxy = value;
+                  setState(() {});
+                },
               ),
-              GroupItemOptions(
-                pushOptions: GroupItemPushOptions(
-                  name: tcontext.SettingsScreen.bypassSystemProxyDomain,
-                  onPush: () async {
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        settings: ListAddScreen.routeSettings(
-                          "systemProxyBypassDomain",
-                        ),
-                        builder: (context) => ListAddScreen(
-                          title:
-                              tcontext.SettingsScreen.bypassSystemProxyDomain,
-                          data: settingConfig.proxy.systemProxyBypassDomain,
-                        ),
+            ),
+            GroupItemOptions(
+              pushOptions: GroupItemPushOptions(
+                name: tcontext.SettingsScreen.bypassSystemProxyDomain,
+                onPush: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      settings: ListAddScreen.routeSettings(
+                        "systemProxyBypassDomain",
                       ),
-                    );
-                  },
-                ),
+                      builder: (context) => ListAddScreen(
+                        title: tcontext.SettingsScreen.bypassSystemProxyDomain,
+                        data: settingConfig.proxy.systemProxyBypassDomain,
+                      ),
+                    ),
+                  );
+                },
               ),
-              GroupItemOptions(
-                switchOptions: GroupItemSwitchOptions(
-                  name: tcontext.SettingsScreen.disconnectWhenQuit,
-                  switchValue: settingConfig.proxy.disconnectWhenQuit,
-                  onSwitch: (bool value) async {
-                    settingConfig.proxy.disconnectWhenQuit = value;
-                    setState(() {});
-                  },
-                ),
+            ),
+            GroupItemOptions(
+              switchOptions: GroupItemSwitchOptions(
+                name: tcontext.SettingsScreen.disconnectWhenQuit,
+                switchValue: settingConfig.proxy.disconnectWhenQuit,
+                onSwitch: (bool value) async {
+                  settingConfig.proxy.disconnectWhenQuit = value;
+                  setState(() {});
+                },
               ),
-            ],
-            if (Platform.isWindows) ...[
-              GroupItemOptions(
-                switchOptions: GroupItemSwitchOptions(
-                  name: tcontext.SettingsScreen.autoAddToFirewall,
-                  switchValue: settingConfig.proxy.autoAddToFirewall,
-                  onSwitch: (bool value) async {
-                    if (value) {
-                      bool admin = VPNService.isRunAsAdmin();
-                      if (!admin) {
-                        final tcontext = Translations.of(context);
-                        await DialogUtils.showAlertDialog(
-                          context,
-                          tcontext.SettingsScreen.needRunAsAdmin,
-                        );
-                        return;
-                      }
-                    }
-
-                    settingConfig.proxy.autoAddToFirewall = value;
-                    setState(() {});
-                  },
-                ),
-              ),
-            ],
+            ),
           ],
-        ),
-      );
-    }
+          if (Platform.isWindows) ...[
+            GroupItemOptions(
+              switchOptions: GroupItemSwitchOptions(
+                name: tcontext.SettingsScreen.autoAddToFirewall,
+                switchValue: settingConfig.proxy.autoAddToFirewall,
+                onSwitch: (bool value) async {
+                  if (value) {
+                    bool admin = VPNService.isRunAsAdmin();
+                    if (!admin) {
+                      final tcontext = Translations.of(context);
+                      await DialogUtils.showAlertDialog(
+                        context,
+                        tcontext.SettingsScreen.needRunAsAdmin,
+                      );
+                      return;
+                    }
+                  }
+
+                  settingConfig.proxy.autoAddToFirewall = value;
+                  setState(() {});
+                },
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+
     if (Platform.isWindows || Platform.isLinux) {
       groupOptions.add(
         GroupItem(

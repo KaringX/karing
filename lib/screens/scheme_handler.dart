@@ -13,9 +13,10 @@ import 'package:karing/screens/add_profile_by_link_or_content_screen.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tuple/tuple.dart';
 
 class SchemeHandler {
-  static Future<ReturnResultError?> handle(
+  static Future<Tuple2<ReturnResultError?, bool>> handle(
     BuildContext context,
     String url,
   ) async {
@@ -32,15 +33,17 @@ class SchemeHandler {
     //karing://tvos?ips=192.168.1.102&port=4040&uuid=728EC1AB-7AC8-4E8F-8406-3856F6C70506&cport=3057&secret=0191eee9f89d7cd29fda94c0b663efb2&version=1.0.29.293
     Uri? uri = Uri.tryParse(url);
     if (uri == null) {
-      return ReturnResultError("parse url failed: $url");
+      return Tuple2(ReturnResultError("parse url failed: $url"), false);
     }
     if (uri.isScheme(SystemSchemeUtils.getClashScheme())) {
       if (uri.host == "install-config") {
-        return await _installConfig(context, uri);
+        final result = await _installConfig(context, uri);
+        return Tuple2(result, false);
       }
     } else if (uri.isScheme(SystemSchemeUtils.getSingboxScheme())) {
       if (uri.host == "import-remote-profile") {
-        return await _installConfig(context, uri);
+        final result = await _installConfig(context, uri);
+        return Tuple2(result, false);
       }
     } else if (uri.isScheme(SystemSchemeUtils.getKaringScheme())) {
       if (uri.host == AppSchemeActions.connectAction()) {
@@ -51,7 +54,7 @@ class SchemeHandler {
           } catch (err) {}
           VpnActionHandler.vpnConnect!.call("scheme", background);
         }
-        return null;
+        return Tuple2(null, true);
       } else if (uri.host == AppSchemeActions.disconnectAction()) {
         if (VpnActionHandler.vpnDisconnect != null) {
           bool background = false;
@@ -60,7 +63,7 @@ class SchemeHandler {
           } catch (err) {}
           VpnActionHandler.vpnDisconnect!.call("scheme", background);
         }
-        return null;
+        return Tuple2(null, true);
       } else if (uri.host == AppSchemeActions.reconnectAction()) {
         if (VpnActionHandler.vpnReconnect != null) {
           bool background = false;
@@ -69,20 +72,26 @@ class SchemeHandler {
           } catch (err) {}
           VpnActionHandler.vpnReconnect!.call("scheme", background);
         }
-        return null;
+        return Tuple2(null, true);
       } else if (uri.host == AppSchemeActions.installConfigAction()) {
-        return await _installConfig(context, uri);
+        final result = await _installConfig(context, uri);
+        return Tuple2(result, false);
       } else if (uri.host == AppSchemeActions.restoreBackup()) {
-        return await _restoreBackup(context, uri);
+        final result = await _restoreBackup(context, uri);
+        return Tuple2(result, false);
       } else if (uri.host == AppSchemeActions.appleTVHost()) {
         if (PlatformUtils.isMobile()) {
-          return GroupHelper.showAppleTVByUrl(context, url);
+          final result = await GroupHelper.showAppleTVByUrl(context, url);
+          return Tuple2(result, false);
         }
       } else {
-        return ReturnResultError("unsupport action: ${uri.host}");
+        return Tuple2(
+          ReturnResultError("unsupport action: ${uri.host}"),
+          false,
+        );
       }
     }
-    return ReturnResultError("unsupport scheme: ${uri.scheme}");
+    return Tuple2(ReturnResultError("unsupport scheme: ${uri.scheme}"), false);
   }
 
   static Future<ReturnResultError?> _installConfig(
