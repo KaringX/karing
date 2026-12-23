@@ -8,7 +8,7 @@ import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/app/utils/system_scheme_utils.dart';
 import 'package:karing/app/utils/url_launcher_utils.dart';
 import 'package:karing/app/utils/vpn_action_handler.dart';
-import 'package:karing/app/utils/window_bounds_utils.dart';
+import 'package:karing/app/utils/window_utils.dart';
 import 'package:karing/screens/add_profile_by_link_or_content_screen.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
@@ -99,7 +99,7 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      WindowBoundsUtil.showWindow();
+      WindowUtils.showWindow();
     }
     String? name;
     String? url;
@@ -228,7 +228,7 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      WindowBoundsUtil.showWindow();
+      WindowUtils.showWindow();
     }
     String? url = uri.queryParameters["url"];
     if (url != null) {

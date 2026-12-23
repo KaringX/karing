@@ -6,12 +6,12 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:after_layout/after_layout.dart';
-import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:ant_icons_plus/ant_icons_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:file_selector/file_selector.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inapp_notifications/flutter_inapp_notifications.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
@@ -52,9 +52,9 @@ import 'package:karing/app/utils/stacktrace_utils.dart';
 import 'package:karing/app/utils/system_scheme_utils.dart';
 import 'package:karing/app/utils/url_launcher_utils.dart';
 import 'package:karing/app/utils/vpn_action_handler.dart';
+import 'package:karing/app/utils/window_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/accessibility_screen.dart';
-import 'package:ant_icons_plus/ant_icons_plus.dart';
 import 'package:karing/screens/common_dialog.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/diversion_rules_custom_set_screen.dart';
@@ -84,7 +84,7 @@ import 'package:karing/screens/widgets/num.dart';
 import 'package:karing/screens/widgets/rotation.dart';
 import 'package:karing/screens/widgets/sheet.dart';
 import 'package:karing/screens/widgets/super_grid.dart';
-import 'package:nativeapi/nativeapi.dart' show WindowManager;
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:protocol_handler/protocol_handler.dart';
@@ -404,10 +404,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         await hotKeyManager.register(
           hotKey,
           keyDownHandler: (hotKey) {
-            final window = WindowManager.instance.getCurrent();
-            if (window != null) {
-              window.hide();
-            }
+            WindowUtils.hideWindow();
           },
         );
       }

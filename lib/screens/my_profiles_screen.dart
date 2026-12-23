@@ -219,9 +219,10 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
         return createGroupProfile(provider, group);
       };
       _listViewParts.add(item);
-
-      if (!_expandGroup.contains(group.groupid)) {
-        continue;
+      if (_searchText.isEmpty) {
+        if (!_expandGroup.contains(group.groupid)) {
+          continue;
+        }
       }
       /*Set<String> detours = {};
       for (int i = 0; i < group.servers.length; ++i) {
