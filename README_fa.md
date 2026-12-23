@@ -11,9 +11,7 @@
 یک رابط کاربری گرافیکی برای <a href="https://github.com/SagerNet/sing-box">singbox</a> بر پایه <a href="https://github.com/flutter/flutter">flutter</a>.
 </h3>
 
-<p align="center">
 [English](./README.md) | [简体中文](./README_cn.md) | [繁體中文](./README_tw.md) | [日本語](./README_ja.md) | [한국어](./README_ko.md) | [Español](./README_es.md) | [Français](./README_fr.md) | [Deutsch](./README_de.md) | [Italiano](./README_it.md) | [Tiếng Việt](./README_vi.md) | [Türkçe](./README_tr.md) | [Русский](./README_ru.md) | فارسی | [العربية](./README_ar.md) | [Português](./README_pt.md) | [Português (BR)](./README_pt_BR.md) | [Українська](./README_uk.md) | [Polski](./README_pl.md) | [اردو](./README_ur.md) | [Svenska](./README_sv.md) | [Norsk](./README_no.md) | [Nederlands](./README_nl.md) | [हिन्दी](./README_hi.md) | [Ελληνικά](./README_el.md) | [Dansk](./README_da.md) | [বাংলা](./README_bn.md) | [ไทย](./README_th.md) | [ਪੰਜਾਬੀ](./README_pa.md)
-</p>
 
 ### نکته: Karing هیچ کانالی در هیچ پلتفرم ویدیویی در رابطه با Karing باز نکرده است.
 
@@ -21,9 +19,9 @@
 - سازگار با اشتراک‌های Clash، V2ray/V2fly، Sing-box، Shadowsocks، Sub، Github.
   - پشتیبانی کامل از پیکربندی `clash` و پشتیبانی نسبی از پیکربندی `clash.meta`.
 
-- مجموعه‌ای از قوانین مسیریابی اعمال شده بر چندین منبع اشتراک، به طور خودکار گره‌های کارآمد را انتخاب می‌کند.
+- مجموعه‌ای از قوانین مسیریابی اعمال شده بر چندین منبع اشتراک، به‌طور خودکار گره‌های کارآمد را انتخاب می‌کند.
 - پشتیبانی از گروه‌های قوانین مسیریابی و گروه‌های گره سفارشی.
-  - گروه‌های قوانین مسیریابی پیش‌فرض را برای کاربران مبتدی سفارشی می‌کند - آماده استفاده بلافاصله پس از نصب.
+  - گروه‌های پیش‌فرض قوانین مسیریابی برای کاربران مبتدی از پیش تنظیم شده‌اند و بلافاصله پس از نصب آمادهٔ استفاده هستند.
   - دارای geo-IP، geo-site، ACL و [سایر مجموعه‌های قوانین](https://github.com/KaringX/karing-ruleset/) داخلی.
 
 - پشتیبان‌گیری و همگام‌سازی، همگام‌سازی چندین دستگاه با یک پیکربندی واحد.
@@ -34,7 +32,7 @@
 
 - پشتیبانی داخلی از [هسته sing-box اصلاح شده](https://github.com/KaringX/sing-box).
 - معرفی حالت مبتدی برای پیکربندی ساده‌تر.
-- برنامه برای پشتیبانی از پلتفرم‌های بیشتر.
+- پشتیبانی از پلتفرم‌های بیشتر در برنامهٔ توسعه قرار دارد.
 
 ## تبلیغات
 <details>
@@ -44,13 +42,13 @@
 
 [Doggygo VPN —— شتاب‌دهنده برای متخصصان](https://2.x31415926.top/redir.html?url=aHR0cHM6Ly93d3cuZGc2LnRvcC8jL3JlZ2lzdGVyP2NvZGU9bEZINGlpOUQ=&i=3eb&t=1723644053)
 
-- ارائه‌دهنده خدمات (Airport) با کارایی بالا در خارج از کشور، تیم بین‌المللی، بدون خطر بسته شدن.
+- ارائه‌دهندهٔ سرویس VPN (Airport) با کارایی بالا در خارج از کشور، تیم بین‌المللی، بدون خطر بسته شدن.
 - ثبت‌نام با لینک اختصاصی ۳ روز و ۱ گیگابایت ترافیک روزانه هدیه می‌دهد [امتحان رایگان](https://2.x31415926.top/redir.html?url=aHR0cHM6Ly93d3cuZGc2LnRvcC8jL3JlZ2lzdGVyP2NvZGU9bEZINGlpOUQ=&i=3eb&t=1723644053).
 - بسته‌های تخفیفی فقط از ۱۵.۸ یوان در ماه، ۱۶۰ گیگابایت ترافیک، ۲۰٪ تخفیف برای پرداخت سالانه.
-- اولین در جهان با پشتیبانی از پروتکل `Hysteria2` ، طراحی متعادل‌سازی بار خوشه‌ای، خط اختصاصی پرسرعت، تأخیر بسیار کم، نادیده گرفتن پیک شبانه، پخش آنی 4K.
+- اولین سرویس در جهان که از پروتکل `Hysteria2` ، طراحی متعادل‌سازی بار خوشه‌ای، خط اختصاصی پرسرعت، تأخیر بسیار پایین، نادیده گرفتن پیک شبانه، پخش آنی 4K پشتیبانی می‌کند.
 - باز کردن قفل رسانه‌های جریانی و ChatGPT.
 
-[👉 پیشنهادات بیشتر که روزانه به روز می‌شوند](https://2.x31415926.top/)
+[👉 پیشنهادهای بیشتر با به‌روزرسانی روزانه](https://2.x31415926.top/)
 
 </summary>
 
@@ -59,12 +57,12 @@
 </details>
 
 ## سیستم مورد نیاز
-- Windows >= 10 (فقط ۶۴ بیتی)
-- Android >= 8 (arm64-v8a, armeabi-v7a)
-- Linux (فقط ۶۴ بیتی)
-- IOS >= 15
-- MacOS >= 12 (Intel, Apple Silicon)
-- TvOS >= 17
+- Windows 10 یا بالاتر (فقط ۶۴ بیتی)
+- Android 8 یا بالاتر (arm64-v8a, armeabi-v7a)
+- Linux (فقط ۶۴ بیتی؛ برای بسته‌های `.deb` فعلی، glibc نسخهٔ 2.38 یا بالاتر)
+- iOS 15 یا بالاتر
+- macOS 12 یا بالاتر (Intel و Apple Silicon)
+- tvOS 17 یا بالاتر
 
 ## نصب
 - **IOS/TvOS AppStore**: (کلمات کلیدی جستجو: karing vpn)
@@ -80,6 +78,8 @@
   - [https://karing.app/download](https://karing.app/download)
   - https://github.com/KaringX/karing/releases/latest
   - `brew install karing`
+  - در لینوکس، اگر به‌روزرسانی از داخل برنامه با خطا مواجه شد، پیام خطا را ببندید و گزینهٔ **Not Now** را انتخاب کنید تا به تنظیمات برگردید.
+  - در محیط‌های Wayland لینوکس، برنامه برای جلوگیری از نمایش پنجرهٔ سیاه پس از بازگشایی، استفاده از XWayland را ترجیح می‌دهد. اگر XWayland در دسترس نباشد، از Wayland استفاده می‌شود. برای اجبار برنامه به استفاده از Wayland، متغیر محیطی `GDK_BACKEND=wayland` را تنظیم کنید.
 
 ### سوالات متداول (FAQ)
 
