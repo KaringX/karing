@@ -62,11 +62,11 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$main$fa main = _Translations$main$fa._(_root);
 	@override late final _Translations$meta$fa meta = _Translations$meta$fa._(_root);
 	@override String get diversionRulesKeep => '${_root.meta.diversionRules} [${_root.meta.isp}] را نگه دارید';
-	@override String get diversionCustomGroupPreset => 'از پیش تنظیم شده [گروه انحراف سفارشی]';
+	@override String get diversionCustomGroupPreset => 'از پیش تنظیم‌شده [${_root.meta.diversionCustomGroup}]';
 	@override String get diversionCustomGroupPresetTips => 'توجه: موارد فعال به [${_root.meta.diversionCustomGroup}] و [${_root.meta.diversionRules}] اضافه/بازنویسی خواهند شد';
 	@override String get diversionCustomGroupAddTips => 'توجه: ممکن است لازم باشد پس از افزودن، ترتیب را به‌صورت دستی تنظیم کنید، در غیر این صورت انحراف تازه اضافه‌شده ممکن است اعمال نشود.';
-	@override String get rulesetEnableTips => 'راهنمایی: پس‌از فعال کردن گزینه‌ها لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد';
-	@override String get ispUserAgentTips => '[${_root.meta.isp}] انواع مختلف داده های اشتراک را بر اساس [UserAgent] در درخواست [HTTP] ارائه خواهد کرد.';
+	@override String get rulesetEnableTips => 'راهنمایی: پس از فعال‌کردن گزینه‌ها، به [${_root.meta.diversionRules}] بروید و قوانین مربوط را تنظیم کنید؛ در غیر این صورت اعمال نخواهند شد';
+	@override String get ispUserAgentTips => '[${_root.meta.isp}] انواع مختلف داده‌های اشتراک را بر اساس [UserAgent] در درخواست [HTTP] ارائه خواهد کرد.';
 	@override String get ispDiversionTips => '[${_root.meta.isp}] قوانین انحراف ترافیک را ارائه می‌دهد؛ اشتراک‌های نوع [V2Ray] از قوانین انحراف ترافیک پشتیبانی نمی‌کنند';
 	@override late final _Translations$isp$fa isp = _Translations$isp$fa._(_root);
 	@override late final _Translations$permission$fa permission = _Translations$permission$fa._(_root);
@@ -80,26 +80,26 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override String get dnsProxyResolveModeTips => '[${_root.dnsProxyResolveMode.proxy}]: اتصال به سرور DNS از طریق سرور پروکسی برای حل نام دامنه\n[${_root.dnsProxyResolveMode.direct}]: برای حل نام دامنه مستقیماً به سرور DNS متصل شوید\n[${_root.dnsProxyResolveMode.fakeip}]: سرور پروکسی از طرف شما نام دامنه را حل می‌کند؛ در صورت قطع ارتباط VPN، ممکن است برنامه شما نیاز به راه‌اندازی مجدد داشته باشد؛ فقط برای ترافیک ورودی [TUN] اعمال می‌شود.';
 	@override String get routeFinal => 'نهایی';
 	@override String get protocolSniff => 'تشخیص پروتکل';
-	@override String sendOrReceiveNotMatch({required Object p}) => 'لطفا از [${p}] استفاده کنید';
-	@override String get turnOffPrivateDirect => 'لطفاً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید';
-	@override String targetConnectFailed({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاً مطمئن شوید که دستگاه در همان LAN است';
-	@override String get appleTVSync => 'همگام سازی پیکربندی هسته فعلی با Apple TV - Karing';
-	@override String get appleTVSyncDone => 'همگام سازی کامل شد، لطفاً برای باز کردن/راه اندازی مجدد اتصال به Apple TV - Karing بروید';
+	@override String sendOrReceiveNotMatch({required Object p}) => 'لطفاً از [${p}] استفاده کنید';
+	@override String get turnOffPrivateDirect => 'لطفاًً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید';
+	@override String targetConnectFailed({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاًً مطمئن شوید که دستگاه در همان LAN است';
+	@override String get appleTVSync => 'همگام‌سازی پیکربندی هسته فعلی با Apple TV - Karing';
+	@override String get appleTVSyncDone => 'همگام‌سازی کامل شد، لطفاًً برای باز کردن/راه‌اندازی مجدد اتصال به Apple TV - Karing بروید';
 	@override String get appleTVRemoveCoreConfig => 'حذف پیکربندی هسته Apple TV - Karing';
 	@override String get appleTVRemoveCoreConfigDone => 'پیکربندی هسته Apple TV - Karing حذف شد؛ سرویس VPN قطع شد';
-	@override String get appleTVUrlInvalid => 'URL نامعتبر است، لطفاً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید';
-	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفا ارتقا دهید و دوباره امتحان کنید';
-	@override String appleCoreVersionNotMatch({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاً [${p}] را ارتقا دهید و دوباره امتحان کنید';
-	@override String get remoteProfileEditConfirm => 'پس از به روز رسانی تنظیمات، تغییرات گره بازیابی می شوند آیا می خواهید ادامه دهید؟';
+	@override String get appleTVUrlInvalid => 'URL نامعتبر است، لطفاًً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید';
+	@override String appleTV404({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفاً ارتقا دهید و دوباره امتحان کنید';
+	@override String appleCoreVersionNotMatch({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاًً [${p}] را ارتقا دهید و دوباره امتحان کنید';
+	@override String get remoteProfileEditConfirm => 'پس از به‌روز رسانی تنظیمات، تغییرات گره بازیابی می شوند آیا می خواهید ادامه دهید؟';
 	@override String get continueConnectConfirm => 'آیا می‌خواهید اتصال را ادامه دهید؟';
 	@override String get mustBeValidHttpsURL => 'باید یک URL معتبر https باشد';
-	@override String fileNotExistReinstall({required Object p}) => 'فایل [${p}] وجود ندارد، لطفا دوباره نصب کنید';
+	@override String fileNotExistReinstall({required Object p}) => 'فایل [${p}] وجود ندارد، لطفاً دوباره نصب کنید';
 	@override String get noNetworkConnect => 'بدون اتصال به اینترنت';
 	@override String get sudoPassword => 'رمز عبور sudo (برای حالت TUN لازم است)';
 	@override String get turnOffNetworkBeforeInstall => 'توصیه می‌شود قبل از نصب به‌روزرسانی، به [حالت هواپیما] بروید';
 	@override String get latencyTestResolveIP => 'در هنگام بررسی دستی، IP خروجی حل شود';
 	@override String get latencyTestConcurrency => 'همزمانی';
-	@override String get edgeRuntimeNotInstalled => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه اندازی کنید و دوباره امتحان کنید.';
+	@override String get edgeRuntimeNotInstalled => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاًً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
@@ -139,16 +139,16 @@ class _Translations$AboutScreen$fa implements Translations$AboutScreen$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get installRefer => 'مرجع نصب';
+	@override String get installRefer => 'منبع نصب';
 	@override String get installTime => 'زمان نصب';
 	@override String get versionChannel => 'کانال به‌روزرسانی خودکار';
-	@override String get checkByProxy => 'فقط از طریق گره پراکسی فعلی به‌روزرسانی‌ها را بررسی کنید';
+	@override String get checkByProxy => 'فقط از طریق گره پروکسی فعلی به‌روزرسانی‌ها را بررسی کنید';
 	@override String get autoDownloadPkg => 'دانلود خودکار بسته‌های به‌روزرسانی';
-	@override String get disableAppImproveData => 'داده‌های بهبود برنامه';
+	@override String get disableAppImproveData => 'داده‌های بهبود کیفیت برنامه';
 	@override String get disableUAReportTip => 'فعال کردن [${_root.AboutScreen.disableAppImproveData}] به ما کمک می‌کند تا پایداری و قابلیت استفاده از محصول را بهبود بخشیم؛ ما هیچ گونه اطلاعات شخصی مربوط به حریم خصوصی را جمع‌آوری نمی‌کنیم. غیرفعال کردن آن مانع از جمع‌آوری هرگونه داده توسط برنامه می‌شود.';
 	@override String get devOptions => 'تنظیمات توسعه‌دهندگان';
 	@override String get logLevel => 'سطح گزارش';
-	@override String get viewFilsContent => 'مشاهده فایل‌ها';
+	@override String get viewFilsContent => 'مشاهدهٔ محتوای فایل';
 	@override String get enablePprof => 'فعال‌سازی pprof';
 	@override String get pprofPanel => 'پنل pprof';
 	@override String get allowRemoteAccessPprof => 'اجازه دسترسی از راه دور به ${_root.AboutScreen.pprofPanel}';
@@ -182,7 +182,7 @@ class _Translations$DiversionGroupCustomEditScreen$fa implements Translations$Di
 	@override String invalidRuleSet({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs باشد';
 	@override String invalidRuleSetBuildIn({required Object p}) => 'نامعتبر [Rule Set(build-in)]:${p}، قالب geosite:xxx یا geoip:xxx یا acl:xxx است و xxx باید یک نام قانون معتبر باشد';
 	@override String invalidPackageId({required Object p}) => 'نامعتبر [${_root.meta.packageName}]:${p}';
-	@override String get setDiversionRule => 'راهنمایی: پس‌از ذخیره کردن لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد';
+	@override String get setDiversionRule => 'راهنمایی: پس از ذخیره، به [${_root.meta.diversionRules}] بروید و قوانین مربوط را تنظیم کنید؛ در غیر این صورت اعمال نخواهند شد';
 }
 
 // Path: DiversionRuleDetectScreen
@@ -227,9 +227,9 @@ class _Translations$FileContentViewerScreen$fa implements Translations$FileConte
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'نمایش دهنده محتوای فایل';
+	@override String get title => 'نمایش‌دهندهٔ محتوای فایل';
 	@override String get clearFileContent => 'آیا از پاکسازی محتوای فایل اطمینان دارید؟';
-	@override String get clearFileContentTips => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفا با احتیاط عمل کنید.';
+	@override String get clearFileContentTips => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفاً با احتیاط عمل کنید.';
 }
 
 // Path: HomeScreen
@@ -239,12 +239,12 @@ class _Translations$HomeScreen$fa implements Translations$HomeScreen$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String invalidServer({required Object p}) => '[${p}] دیگر معتبر نیست، لطفا دوباره یک سرور انتخاب کنید';
-	@override String disabledServer({required Object p}) => '[${p}] غیرفعال شده است، لطفا دوباره یک سرور انتخاب کنید';
+	@override String invalidServer({required Object p}) => '[${p}] دیگر معتبر نیست، لطفاً دوباره یک سرور انتخاب کنید';
+	@override String disabledServer({required Object p}) => '[${p}] غیرفعال شده است، لطفاً دوباره یک سرور انتخاب کنید';
 	@override String get expiredServer => 'هیچ سروری در دسترس نیست: ممکن است پیکربندی قدیمی یا غیرفعال باشد';
 	@override String systemProxyTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
-	@override String get myLinkEmpty => 'لطفا قبل‌از استفاده [لینک میان‌بر] را راه‌اندازی کنید';
-	@override String tooMuchServers({required Object p, required Object p1}) => 'تعداد زیادی سرور پروکسی [${p}>${p1}] وجود دارد و ممکن است به دلیل محدودیت حافظه سیستم، اتصال امکان پذیر نباشد.';
+	@override String get myLinkEmpty => 'لطفاًً پیش از استفاده [لینک میان‌بر] را راه‌اندازی کنید';
+	@override String tooMuchServers({required Object p, required Object p1}) => 'تعداد زیادی سرور پروکسی [${p}>${p1}] وجود دارد و ممکن است به دلیل محدودیت حافظه سیستم، اتصال امکان‌پذیر نباشد.';
 	@override String tooMuchServers2({required Object p, required Object p1}) => 'تعداد زیاد سرورهای پروکسی [${p}>${p1}] ممکن است باعث کندی یا عدم دسترسی به اتصالات شود';
 }
 
@@ -255,11 +255,11 @@ class _Translations$LaunchFailedScreen$fa implements Translations$LaunchFailedSc
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get invalidProcess => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفا مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید';
-	@override String get invalidProfile => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفا مجدد نرم افزار را نصب کنید';
-	@override String get invalidVersion => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفا مجدد نرم‌افزار را نصب کنید';
-	@override String get systemVersionLow => 'راه اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]';
-	@override String get invalidInstallPath => 'مسیر نصب نامعتبر است، لطفا مجدد در مسیر معتبر نصب کنید';
+	@override String get invalidProcess => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفاً مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید';
+	@override String get invalidProfile => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفاً مجدد نرم‌افزار را نصب کنید';
+	@override String get invalidVersion => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفاً مجدد نرم‌افزار را نصب کنید';
+	@override String get systemVersionLow => 'راه‌اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]';
+	@override String get invalidInstallPath => 'مسیر نصب نامعتبر است، لطفاً مجدد در مسیر معتبر نصب کنید';
 }
 
 // Path: MyProfilesMergeScreen
@@ -328,7 +328,7 @@ class _Translations$NetConnectionsScreen$fa implements Translations$NetConnectio
 	// Translations
 	@override String get copyAsCSV => 'در فرمت CSV کپی شد';
 	@override String get selectType => 'انتخاب نوع انحراف';
-	@override String get loopbackWarning => 'ممکن است حلقه شبکه رخ داده باشد. لطفاً تنظیمات آداپتور شبکه را بررسی کنید';
+	@override String get loopbackWarning => 'ممکن است حلقه شبکه رخ داده باشد. لطفاًً تنظیمات آداپتور شبکه را بررسی کنید';
 }
 
 // Path: PerAppAndroidScreen
@@ -351,7 +351,7 @@ class _Translations$RegionSettingsScreen$fa implements Translations$RegionSettin
 
 	// Translations
 	@override String get title => 'کشور یا منطقه';
-	@override String get Regions => 'راهنمایی: لطفا کشور یا منطقه فعلی خود را انتخاب کنید درغیراین‌صورت ممکن‌است باعث مشکلات انحراف شبکه شود';
+	@override String get Regions => 'راهنمایی: لطفاً کشور یا منطقه فعلی خود را انتخاب کنید در غیر این صورت ممکن‌است باعث مشکلات انحراف شبکه شود';
 }
 
 // Path: ServerSelectScreen
@@ -362,13 +362,13 @@ class _Translations$ServerSelectScreen$fa implements Translations$ServerSelectSc
 
 	// Translations
 	@override String get title => 'انتخاب سرور';
-	@override String get autoSelectServer => 'خودکار سرور با کمترین تاخیر را انتخاب کن';
-	@override String get recentUse => 'اخیرا استفاده‌شده';
+	@override String get autoSelectServer => 'انتخاب خودکار سرور با کمترین تأخیر';
+	@override String get recentUse => 'اخیراً استفاده‌شده';
 	@override String get myFav => 'علاقه‌مندی‌های من';
 	@override String selectLocal({required Object p}) => 'سرور انتخاب شده یک آدرس محلی است و شاید به درستی عمل نکند :${p}';
 	@override String get selectRequireEnableIPv6 => 'سرور انتخاب شده یک آدرس IPv6 است و نیاز به [فعال‌سازی IPv6] دارد';
 	@override String get selectDisabled => 'این سرور غیرفعال شده است';
-	@override String get error404 => 'تشخیص تاخیر با یک اخطار مواجه شده‌است، لطفا بررسی کنید که کانفیگی با محتویات یکسان وجود دارد یا خیر';
+	@override String get error404 => 'تشخیص تأخیر با یک اخطار مواجه شده‌است، لطفاً بررسی کنید که کانفیگی با محتویات یکسان وجود دارد یا خیر';
 }
 
 // Path: SettingsScreen
@@ -387,19 +387,19 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get speedTest => 'تست سرعت';
 	@override String get rulesetDirectDownlad => 'دانلود مستقیم مجموعه قوانین';
 	@override String get hideUnusedDiversionGroup => 'قوانین غیرفعال انحراف ترافیک را پنهان کنید';
-	@override String get disableISPDiversionGroup => 'قوانین انحراف [${_root.meta.isp}] را غیرفعال کنید';
+	@override String get disableISPDiversionGroup => '[${_root.meta.isp}] ${_root.meta.diversionRules} را غیرفعال کنید';
 	@override String get portSettingRule => 'قانون محور';
 	@override String get portSettingDirectAll => 'مستقیم‌شدن همه';
 	@override String get portSettingProxyAll => 'پروکسی‌شدن همه';
 	@override String get portSettingControl => 'کنترل و همگام‌سازی';
 	@override String get portSettingCluster => 'سرویس کلاستر';
 	@override String get modifyPort => 'اصلاح پورت';
-	@override String get modifyPortOccupied => 'پورت اشغال شده است لطفا از پورت دیگری استفاده کنید';
-	@override String get ipStrategyTips => 'قبل‌از فعال‌سازی لطفا مطمئن شوید شبکه شما از IPv6 پشتیبانی می‌کند، وگرنه برخی ترافیک‌ها نمی‌توانند به‌صورت نرمال دردسترس باشند';
+	@override String get modifyPortOccupied => 'پورت اشغال شده است لطفاً از پورت دیگری استفاده کنید';
+	@override String get ipStrategyTips => 'قبل‌از فعال‌سازی لطفاً مطمئن شوید شبکه شما از IPv6 پشتیبانی می‌کند، وگرنه برخی ترافیک‌ها نمی‌توانند به‌صورت نرمال دردسترس باشند';
 	@override String get tunAppendHttpProxy => 'پیوست دادن پروکسی HTTP به وی‌پی‌ان';
 	@override String get tunAppendHttpProxyTips => 'برخی نرم‌افزار‌ها از کارت شبکه مجازی رد میشوند و مستقیم به پروکسی HTTP متصل می‌شوند';
 	@override String get tunAllowBypassHttpProxy => 'اجازه عبور از پروکسی HTTP';
-	@override String get tunAllowBypassHttpProxyDomain => 'دامنه ها مجاز به دور زدن پروکسی HTTP هستند';
+	@override String get tunAllowBypassHttpProxyDomain => 'دامنه‌ها مجاز به دور زدن پروکسی HTTP هستند';
 	@override String get dnsEnableRule => 'فعال‌سازی قوانین انحراف دی‌ان‌اس';
 	@override String get dnsEnableProxyResolveMode => '[${_root.meta.trafficProxy}] کانال حل دامنه';
 	@override String get dnsEnableClientSubnet => '[${_root.meta.trafficDirect}] ECS را فعال کنید';
@@ -415,11 +415,11 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get dnsTypeDirectTips => 'حل نام دامنه برای [${_root.meta.trafficDirect}]';
 	@override String get dnsTypeProxyTips => 'حل نام دامنه برای [${_root.meta.trafficProxy}]';
 	@override String get dnsTypeResolverTips => 'حل نام دامنه برای [${_root.SettingsScreen.dnsTypeResolver}]';
-	@override String get dnsAutoSetServer => 'به طور خودکار سرور را راه اندازی کنید';
+	@override String get dnsAutoSetServer => 'به طور خودکار سرور را راه‌اندازی کنید';
 	@override String get dnsResetServer => 'بازنشانی سرور';
 	@override String get dnsEnableStaticIPForResolver => 'ترجیح حل IP ثابت';
 	@override String get dnsEnableStaticIPForResolverTips => 'به طور موثر از آلوده شدن خود سرور DNS در طول حل و فصل جلوگیری کنید';
-	@override String get inboundDomainResolve => 'حل نام دامنه های ورودی';
+	@override String get inboundDomainResolve => 'حل نام دامنه‌های ورودی';
 	@override String get privateDirect => 'اتصال مستقیم شبکه خصوصی';
 	@override String inboundDomainResolveTips({required Object p}) => 'برخی از نام‌های دامنه که قوانین انحراف برای آن‌ها پیکربندی نشده است، باید ابتدا حل شوند تا با قوانین انحراف مبتنی بر IP مطابقت داشته باشند؛ این قابلیت بر درخواست‌های ورودی به پورت پروکسی [${p}] تأثیر می‌گذارد.';
 	@override String get useRomoteRes => 'از منابع راه‌دور استفاده کنید';
@@ -430,8 +430,8 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get autoSelectServerInterval => 'بازه زمانی بررسی تاخیر';
 	@override String get autoSelectSelectedHealthCheckInterval => 'فاصله بررسی سلامت سرور فعلی';
 	@override String get autoSelectServerReTestIfNetworkUpdate => 'بررسی مجدد تأخیر هنگام تغییر شبکه';
-	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'سرور فعلی را پس از تشخیص تأخیر دستی به روز کنید';
-	@override String get autoSelectServerIntervalTips => 'هرچه فاصله تشخیص تاخیر کمتر باشد، داده های تاخیر سرور به موقع به روز می شود، اما منابع بیشتری را اشغال می کند و برق را سریعتر مصرف می کند';
+	@override String get autoSelectServerUpdateCurrentServerAfterManualUrltest => 'سرور فعلی را پس از تشخیص تأخیر دستی به‌روز کنید';
+	@override String get autoSelectServerIntervalTips => 'هرچه فاصله تشخیص تاخیر کمتر باشد، داده‌های تاخیر سرور به موقع به‌روز می شود، اما منابع بیشتری را اشغال می کند و برق را سریعتر مصرف می کند';
 	@override String get autoSelectSelectedHealthCheckIntervalTips => 'اگر تشخیص ناموفق باشد، گره تغییر می کند. اگر هنگام تعویض گره هیچ گره در دسترس پیدا نشد، گروه با تاخیر دوباره شناسایی می شود';
 	@override String get autoSelectServerFavFirst => 'اولویت استفاده از [علاقه‌مندی‌های من]';
 	@override String get autoSelectServerFavFirstTips => 'اگر لیست [علاقه‌مندی‌های من] خالی نبود از سرور‌های داخل [علاقه‌مندی‌های من] استفاده کن';
@@ -452,14 +452,14 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get widgetsEmpty => 'هیچ ویجتی موجود نیست';
 	@override String get backgroundImage => 'تصویر پس زمینه';
 	@override String get myLink => 'لینک میان‌بر';
-	@override String get autoConnectAfterLaunch => 'اتصال خودکار پس‌از راه‌اندازی';
+	@override String get autoConnectAfterLaunch => 'اتصال خودکار پس از راه‌اندازی';
 	@override String get autoConnectAtBoot => 'اتصال خودکار پس از روشن شدن سیستم';
 	@override String get automationWhitelist => 'فهرست سفید خودکارسازی';
 	@override String get autoConnectAtBootTips => 'پشتیبانی سیستم مورد نیاز است؛ برخی سیستم‌ها ممکن است نیاز به فعال بودن [شروع خودکار] نیز داشته باشند.';
-	@override String get hideAfterLaunch => 'پنهان کردن پنجره پس از راه اندازی';
-	@override String get autoSetSystemProxy => 'تنظیم خودکار حالت پروکسی سیستم پس‌از اتصال';
-	@override String get bypassSystemProxy => 'اجازه عبور از پراکسی سیستم';
-	@override String get bypassSystemProxyDomain => 'نام های دامنه ای که مجاز به دور زدن پراکسی سیستم هستند';
+	@override String get hideAfterLaunch => 'پنهان کردن پنجره پس از راه‌اندازی';
+	@override String get autoSetSystemProxy => 'تنظیم خودکار حالت پروکسی سیستم پس از اتصال';
+	@override String get bypassSystemProxy => 'اجازه عبور از پروکسی سیستم';
+	@override String get bypassSystemProxyDomain => 'نام های دامنه ای که مجاز به دور زدن پروکسی سیستم هستند';
 	@override String get disconnectWhenQuit => 'قطع اتصال هنگام خروج از نرم‌افزار';
 	@override String get autoAddToFirewall => 'اضافه کردن خودکار قوانین فایروال';
 	@override String get excludeFromRecent => 'پنهان شدن از وظایف اخیر';
@@ -474,7 +474,7 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get networkShare => 'اشتراک‌گذاری شبکه';
 	@override String get chainProxy => 'پروکسی زنجیره‌ای';
 	@override String get frontProxy => 'پروکسی جلو/زنجیره';
-	@override String frontProxyTips({required Object p}) => 'داده-> سرور پروکسی جلویی/زنجیری [پراکسی سرورهای چندگانه: از بالا به پایین]-> سرور پروکسی [${p}]-> سرور هدف';
+	@override String frontProxyTips({required Object p}) => 'داده-> سرور پروکسی جلویی/زنجیری [پروکسی سرورهای چندگانه: از بالا به پایین]-> سرور پروکسی [${p}]-> سرور هدف';
 	@override String postProxyTips({required Object p}) => 'داده->سرور پروکسی[${p}]->سرور پروکسی زنجیره‌ای[چند سرور پروکسی: از بالا به پایین]->سرور مقصد';
 	@override String get allowOtherHostsConnect => 'اجازه اتصال دیگران';
 	@override String allowOtherHostsConnectTips({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}';
@@ -483,7 +483,7 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get tunDefaultRoute => 'مسیر پیش‌فرض';
 	@override String get tunAutoRedirect => 'تغییر مسیر خودکار';
 	@override String get tunStrictRoute => 'مسیر سخت‌گیرانه';
-	@override String get tunStrictRouteTips => 'اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاً این سوئیچ را خاموش کنید.';
+	@override String get tunStrictRouteTips => 'اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاًً این سوئیچ را خاموش کنید.';
 	@override String get tunRouteExclude => 'استثنای مسیر';
 	@override String get tunRouteExcludeTips => 'ترافیک محدوده‌های آدرس مستثنا دیگر وارد TUN نخواهد شد';
 	@override String get tunRouteExcludeMulticast => 'چندپخشی';
@@ -496,14 +496,14 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get tunMode => 'حالت TUN';
 	@override String get tuni4Address => 'آدرس آی‌پی';
 	@override String get tunModeTips => 'حالت TUN تمام ترافیک سیستم را تحت کنترل خواهد گرفت [در این حالت می‌توانید پروکسی سیستم را غیرفعال نگه دارید]';
-	@override String get needRunAsAdmin => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید';
+	@override String get needRunAsAdmin => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفاً نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید';
 	@override String get tunStack => 'Stack';
 	@override String get tunHijackTips => 'پس از بسته شدن، درخواست های DNS از TUN مستقیماً به سرور DNS مربوطه ارسال می شود';
 	@override String get launchAtStartup => 'اجرا در راه‌اندازی';
 	@override String get quitWhenSwitchSystemUser => 'خروج از نرم‌افزار هنگام تعویض کاربران سیستم';
 	@override String get handleScheme => 'فراخوانی Scheme سیستم';
 	@override String get portableMode => 'حالت قابل‌حمل';
-	@override String get portableModeDisableTips => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفا از [Karing] خارج شده و به‌صورت دستی پوشه [Profiles] هم مسیر با فایل [karing.exe] را حذف کنید';
+	@override String get portableModeDisableTips => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفاً از [Karing] خارج شده و به‌صورت دستی پوشه [Profiles] هم مسیر با فایل [karing.exe] را حذف کنید';
 	@override String get accessibility => 'دسترسی‌پذیری';
 	@override String get handleKaringScheme => 'رسیدگی به فراخوانی karing://';
 	@override String get handleClashScheme => 'رسیدگی به فراخوانی clash://';
@@ -512,7 +512,7 @@ class _Translations$SettingsScreen$fa implements Translations$SettingsScreen$en 
 	@override String get disconnectAfterSleep => 'قطع اتصال پس از خواب سیستم';
 	@override String get removeSystemVPNConfig => 'حذف پیکربندی وی‌پی‌ان سیستم';
 	@override String get timeConnectOrDisconnect => 'اتصال/قطع اتصال برنامه‌ریزی شده';
-	@override String get timeConnectOrDisconnectTips => 'برای اعمال شدن وی‌پی‌ان باید متصل باشد. پس‌از روشن‌شدن [خواب خودکار] غیرفعال می‌شود';
+	@override String get timeConnectOrDisconnectTips => 'برای اعمال شدن وی‌پی‌ان باید متصل باشد. پس از روشن‌شدن [خواب خودکار] غیرفعال می‌شود';
 	@override String timeConnectAndDisconnectInterval({required Object p}) => 'فاصله اتصال/قطع اتصال نمی تواند کمتر از ${p} دقیقه باشد';
 	@override String get disableFontScaler => 'غیرفعال‌سازی مقیاس‌بندی فونت(با راه‌اندازی مجدد اعمال می‌شود)';
 	@override String get autoOrientation => 'چرخش صفحه را دنبال کنید';
@@ -563,7 +563,7 @@ class _Translations$loginScreen$fa implements Translations$loginScreen$en {
 	// Translations
 	@override String get provider => 'ارائه‌دهنده VPN';
 	@override String get providerName => 'کد/نام مستعار/URL برای ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'لطفا کد/نام مستعار/URL مربوط به ${_root.loginScreen.provider} را وارد کنید';
+	@override String get providerNameRequired => 'لطفاً کد/نام مستعار/URL مربوط به ${_root.loginScreen.provider} را وارد کنید';
 	@override String get unsupportedProvider => '${_root.loginScreen.provider} پشتیبانی نمی‌شود';
 	@override String get unsupportedProviderType => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی‌شود';
 	@override String get unActivedProvider => 'قابلیت اتصال ارائه‌دهنده فعال نشده است';
@@ -578,8 +578,8 @@ class _Translations$CommonWidget$fa implements Translations$CommonWidget$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get diableAlwayOnVPN => 'اگر [وی‌پی‌ان همیشه روشن] روشن است لطفا [وی‌پی‌ان همیشه روشن] را خاموش کنید و مجدد برای اتصال تلاش کنید';
-	@override String get resetPort => 'لطفاً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید.';
+	@override String get diableAlwayOnVPN => 'اگر [وی‌پی‌ان همیشه روشن] روشن است لطفاً [وی‌پی‌ان همیشه روشن] را خاموش کنید و مجدد برای اتصال تلاش کنید';
+	@override String get resetPort => 'لطفاًً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید.';
 }
 
 // Path: main
@@ -669,11 +669,11 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get disconnected => 'قطع شد';
 	@override String get connecting => 'درحال اتصال';
 	@override String get connectTimeout => 'اتمام مهلت اتصال';
-	@override String get timeout => 'تایم اوت';
+	@override String get timeout => 'مهلت زمانی';
 	@override String get timeoutDuration => 'مدت زمان وقفه';
 	@override String get runDuration => 'زمان اجرا';
-	@override String get latency => 'تاخیر';
-	@override String get latencyTest => 'بررسی تاخیر';
+	@override String get latency => 'تأخیر';
+	@override String get latencyTest => 'بررسی تأخیر';
 	@override String get language => 'زبان';
 	@override String get next => 'بعدی';
 	@override String get done => 'انجام‌شد';
@@ -685,7 +685,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get updateInterval5mTips => 'حداقل: 5 دقیقه';
 	@override String updateFailed({required Object p}) => 'به‌روزرسانی ناموفق بود:${p}';
 	@override String get samplingUnit => 'واحد زمان نمونه‌برداری';
-	@override String get queryResultCount => 'تعداد نتایج پرس و جو';
+	@override String get queryResultCount => 'تعداد نتایج پرس‌وجو';
 	@override String queryLimit({required Object p}) => 'نمایش داده‌ها تا ${p}';
 	@override String get none => 'هیچ‌کدام';
 	@override String get start => 'شروع کنید';
@@ -747,7 +747,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get connectionChart => 'نمودار روند اتصال';
 	@override String get memoryChart => 'نمودار روند حافظه';
 	@override String get trafficStatistics => 'آمار ترافیک';
-	@override String get traffic => 'جریان';
+	@override String get traffic => 'ترافیک';
 	@override String get trafficTotal => 'کل ترافیک';
 	@override String get trafficProxy => 'ترافیک پروکسی';
 	@override String get trafficDirect => 'ترافیک مستقیم';
@@ -763,11 +763,11 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get qrcodeScan => 'اسکن QRکد';
 	@override String get qrcodeScanResult => 'نتایج اسکن';
 	@override String get qrcodeScanFromImage => 'اسکن از عکس';
-	@override String get qrcodeScanResultFailed => 'تجزیه عکس ناموفق بود، لطفا مطمئن شوید اسکرین‌شات یک کدQR معتبر است';
+	@override String get qrcodeScanResultFailed => 'تجزیه عکس ناموفق بود، لطفاً مطمئن شوید اسکرین‌شات یک کدQR معتبر است';
 	@override String get qrcodeScanResultEmpty => 'نتیجه اسکن خالی است';
 	@override String get screenshot => 'اسکرین‌شات';
 	@override String get backupAndSync => 'پشتیبان‌گیری و همگام‌سازی';
-	@override String get autoBackup => 'پشتیبان گیری خودکار';
+	@override String get autoBackup => 'پشتیبان‌گیری خودکار';
 	@override String get noProfileGotAutoBackup => 'اگر داده‌هایی مانند [${_root.meta.myProfiles}] از بین بروند، می‌توانید آن‌ها را از [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] یا سایر منابع پشتیبان (مانند iCloud یا Webdav و غیره) بازیابی کنید.';
 	@override String get autoBackupAddProfile => 'بعد از اضافه کردن تنظیمات';
 	@override String get autoBackupRemoveProfile => 'پس از حذف تنظیمات';
@@ -789,15 +789,15 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String appNotifyWithReason({required Object p, required Object p1}) => 'اقدام: ${p}\nدلیل: ${p1}';
 	@override String get sort => 'مرتب‌سازی';
 	@override String get novice => 'حالت مبتدی';
-	@override String get willCompleteAfterRebootInstall => 'لطفاً دستگاه خود را مجدداً راه اندازی کنید تا نصب افزونه سیستم تکمیل شود.';
-	@override String get willCompleteAfterRebootUninstall => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود';
+	@override String get willCompleteAfterRebootInstall => 'لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود.';
+	@override String get willCompleteAfterRebootUninstall => 'لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود';
 	@override String get requestNeedsUserApproval => '۱. [تنظیمات سیستم]-[حریم خصوصی و امنیت] - [مجاز کردن] Karing برای نصب افزونه‌های سیستم\n۲. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید\n۳. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌ها] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید';
-	@override String get FullDiskAccessPermissionRequired => 'لطفاً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.';
+	@override String get FullDiskAccessPermissionRequired => 'لطفاًً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.';
 	@override String get tvMode => 'حالت تلویزیون';
 	@override String get recommended => 'پیشنهادی';
 	@override String innerError({required Object p}) => 'خطای داخلی: ${p}';
 	@override String get logicOperation => 'عملیات منطقی';
-	@override String get share => 'اشتراک گذاری';
+	@override String get share => 'اشتراک‌گذاری';
 	@override String get candidateWord => 'کلمات پیشنهادی';
 	@override String get keywordOrRegx => 'کلمات کلیدی / عبارت باقاعده';
 	@override String get matchAttribute => 'ویژگی تطبیق';
@@ -813,7 +813,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get circularDependency => 'وابستگی چرخه‌ای';
 	@override String get urlTestCustomGroup => 'انتخاب خودکار سفارشی';
 	@override String get urlTestCustomGroupPreProxyWarn => 'توجه: اگر \'[${_root.SettingsScreen.frontProxy}]\' را برای \'[${_root.meta.urlTestCustomGroup}]\' تنظیم کنید، قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' غیرفعال می‌شود و در نسخه‌ای از آینده منسوخ خواهد شد';
-	@override String get urlTestCustomGroupChainProxyDeprecated => 'قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاً به‌جای آن از \'[${_root.SettingsScreen.frontProxy}]\' برای \'[${_root.meta.urlTestCustomGroup}]\' استفاده کنید';
+	@override String get urlTestCustomGroupChainProxyDeprecated => 'قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاًً به‌جای آن از \'[${_root.SettingsScreen.frontProxy}]\' برای \'[${_root.meta.urlTestCustomGroup}]\' استفاده کنید';
 	@override String get setting => 'تنظیمات';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
@@ -825,7 +825,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get hideAppIcon => 'پنهان کردن نماد برنامه';
 	@override String get hideDockIcon => 'پنهان کردن آیکون داک';
 	@override String get remark => 'ملاحظات';
-	@override String get remarkExist => 'ملاحظات از‌قبل وجود دارد، لطفا از نام دیگری استفاده کنید';
+	@override String get remarkExist => 'ملاحظات از‌قبل وجود دارد، لطفاً از نام دیگری استفاده کنید';
 	@override String get remarkCannotEmpty => 'ملاحظات نمی‌تواند خالی باشد';
 	@override String get remarkTooLong => 'ملاحظات تا ۳۲ حرف';
 	@override String get openDir => 'بازکردن دایرکتوری فایل';
@@ -841,24 +841,24 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get addProfile => 'افزودن پروفایل';
 	@override String get myProfiles => 'پروفایل‌ها';
 	@override String get profileEdit => 'ویرایش پروفایل';
-	@override String get profileEditUrlExist => 'آدرس URL از‌قبل وجود دارد، لطفا از URL دیگری استفاده کنید';
-	@override String get profileEditReloadAfterProfileUpdate => 'بارگذاری مجدد پس‌از به‌روزرسانی پروفایل';
-	@override String get profileEditTestLatencyAfterProfileUpdate => 'شروع تست تاخیر پس‌از به‌روزرسانی خودکار پروفایل';
-	@override String get profileEditTestLatencyAfterProfileUpdateTips => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس‌از به‌روزرسانی پروفایل] فعال باشد';
+	@override String get profileEditUrlExist => 'آدرس URL از‌قبل وجود دارد، لطفاً از URL دیگری استفاده کنید';
+	@override String get profileEditReloadAfterProfileUpdate => 'بارگذاری مجدد پس از به‌روزرسانی پروفایل';
+	@override String get profileEditTestLatencyAfterProfileUpdate => 'شروع تست تاخیر پس از به‌روزرسانی خودکار پروفایل';
+	@override String get profileEditTestLatencyAfterProfileUpdateTips => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس از به‌روزرسانی پروفایل] فعال باشد';
 	@override String get profileEditTestLatencyAutoRemove => 'خودکار سرورهای ناموفق در تست تاخیر را حذف کن';
 	@override String get profileEditTestLatencyAutoRemoveTips => 'تا سه بار امتحان کنید';
 	@override String get profileImport => 'وارد‌کردن فایل پروفایل';
 	@override String get profileAddUrlOrContent => 'افزودن لینک پروفایل';
-	@override String get profileExists => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید';
+	@override String get profileExists => 'پروفایل از‌قبل وجود دارد، لطفاً آن را به‌طور مکرر اضافه نکنید';
 	@override String get profileUrlOrContent => 'لینک/محتوای پروفایل';
 	@override String get profileUrlOrContentHit => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'لینک پروفایل نمی‌تواند خالی باشد';
-	@override String profileAddFailedFormatException({required Object p}) => 'فرمت اشتباه است، لطفا آن را اصلاح کرده و مجدد اضافه کنید:${p}';
-	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'افزودن نشد: ${p}، لطفاً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.';
-	@override String profileAddFailedHandshakeException({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید';
+	@override String profileAddFailedFormatException({required Object p}) => 'فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:${p}';
+	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'افزودن نشد: ${p}، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.';
+	@override String profileAddFailedHandshakeException({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید';
 	@override String get profileAddParseFailed => 'تجزیه پروفایل انجام نشد';
-	@override String get profileAddNoServerAvaliable => 'هیچ سروری در دسترس نیست، لطفاً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید';
-	@override String get profileAddWrapSuccess => 'پیکربندی با موفقیت ایجاد شد، لطفاً برای مشاهده به [${_root.meta.myProfiles}] بروید';
+	@override String get profileAddNoServerAvaliable => 'هیچ سروری در دسترس نیست، لطفاًً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاًً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید';
+	@override String get profileAddWrapSuccess => 'پیکربندی با موفقیت ایجاد شد، لطفاًً برای مشاهده به [${_root.meta.myProfiles}] بروید';
 }
 
 // Path: isp
@@ -887,7 +887,7 @@ class _Translations$permission$fa implements Translations$permission$en {
 	@override String get screen => 'ضبط صفحه';
 	@override String get appQuery => 'دریافت فهرست برنامه‌ها';
 	@override String request({required Object p}) => 'مجوزهای [${p}] را فعال کنید';
-	@override String requestNeed({required Object p}) => 'لطفاً مجوز [${p}] را فعال کنید';
+	@override String requestNeed({required Object p}) => 'لطفاًً مجوز [${p}] را فعال کنید';
 }
 
 // Path: tls
@@ -965,7 +965,7 @@ class _Translations$theme$fa implements Translations$theme$en {
 
 	// Translations
 	@override String get light => 'رنگ روشن';
-	@override String get dark => 'سیاه';
+	@override String get dark => 'تیره';
 	@override String get auto => 'خودکار';
 }
 
@@ -988,16 +988,16 @@ class _Translations$main$tray$fa implements Translations$main$tray$en {
 extension on TranslationsFa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'AboutScreen.installRefer' => 'مرجع نصب',
+			'AboutScreen.installRefer' => 'منبع نصب',
 			'AboutScreen.installTime' => 'زمان نصب',
 			'AboutScreen.versionChannel' => 'کانال به‌روزرسانی خودکار',
-			'AboutScreen.checkByProxy' => 'فقط از طریق گره پراکسی فعلی به‌روزرسانی‌ها را بررسی کنید',
+			'AboutScreen.checkByProxy' => 'فقط از طریق گره پروکسی فعلی به‌روزرسانی‌ها را بررسی کنید',
 			'AboutScreen.autoDownloadPkg' => 'دانلود خودکار بسته‌های به‌روزرسانی',
-			'AboutScreen.disableAppImproveData' => 'داده‌های بهبود برنامه',
+			'AboutScreen.disableAppImproveData' => 'داده‌های بهبود کیفیت برنامه',
 			'AboutScreen.disableUAReportTip' => 'فعال کردن [${_root.AboutScreen.disableAppImproveData}] به ما کمک می‌کند تا پایداری و قابلیت استفاده از محصول را بهبود بخشیم؛ ما هیچ گونه اطلاعات شخصی مربوط به حریم خصوصی را جمع‌آوری نمی‌کنیم. غیرفعال کردن آن مانع از جمع‌آوری هرگونه داده توسط برنامه می‌شود.',
 			'AboutScreen.devOptions' => 'تنظیمات توسعه‌دهندگان',
 			'AboutScreen.logLevel' => 'سطح گزارش',
-			'AboutScreen.viewFilsContent' => 'مشاهده فایل‌ها',
+			'AboutScreen.viewFilsContent' => 'مشاهدهٔ محتوای فایل',
 			'AboutScreen.enablePprof' => 'فعال‌سازی pprof',
 			'AboutScreen.pprofPanel' => 'پنل pprof',
 			'AboutScreen.allowRemoteAccessPprof' => 'اجازه دسترسی از راه دور به ${_root.AboutScreen.pprofPanel}',
@@ -1013,7 +1013,7 @@ extension on TranslationsFa {
 			'DiversionGroupCustomEditScreen.invalidRuleSet' => ({required Object p}) => 'نامعتبر [Rule Set]:${p} باید URL یک URL معتبر https باشد و یک فایل دودویی(binary) با پسوند فایل .srs باشد',
 			'DiversionGroupCustomEditScreen.invalidRuleSetBuildIn' => ({required Object p}) => 'نامعتبر [Rule Set(build-in)]:${p}، قالب geosite:xxx یا geoip:xxx یا acl:xxx است و xxx باید یک نام قانون معتبر باشد',
 			'DiversionGroupCustomEditScreen.invalidPackageId' => ({required Object p}) => 'نامعتبر [${_root.meta.packageName}]:${p}',
-			'DiversionGroupCustomEditScreen.setDiversionRule' => 'راهنمایی: پس‌از ذخیره کردن لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد',
+			'DiversionGroupCustomEditScreen.setDiversionRule' => 'راهنمایی: پس از ذخیره، به [${_root.meta.diversionRules}] بروید و قوانین مربوط را تنظیم کنید؛ در غیر این صورت اعمال نخواهند شد',
 			'DiversionRuleDetectScreen.title' => 'کشف قانون انحراف',
 			'DiversionRuleDetectScreen.rule' => 'قانون:',
 			'DiversionRuleDetectScreen.outbound' => 'سرور پروکسی:',
@@ -1022,21 +1022,21 @@ extension on TranslationsFa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL نمی‌تواند خالی باشد',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'نوع پشتیبانی نشده:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'ستون اول داده‌های تأخیر، تأخیر استعلام اتصال مستقیم است؛\nستون دوم: اگر [[ترافیک پروکسی] حل DNS از طریق سرور پروکسی] روشن باشد: داده‌های تأخیر، تأخیر استعلام ارسال‌شده از طریق سرور پروکسی فعلی است؛ اگر [[ترافیک پروکسی] حل DNS از طریق سرور پروکسی] خاموش باشد: داده‌های تأخیر، تأخیر استعلام اتصال مستقیم است',
-			'FileContentViewerScreen.title' => 'نمایش دهنده محتوای فایل',
+			'FileContentViewerScreen.title' => 'نمایش‌دهندهٔ محتوای فایل',
 			'FileContentViewerScreen.clearFileContent' => 'آیا از پاکسازی محتوای فایل اطمینان دارید؟',
-			'FileContentViewerScreen.clearFileContentTips' => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفا با احتیاط عمل کنید.',
-			'HomeScreen.invalidServer' => ({required Object p}) => '[${p}] دیگر معتبر نیست، لطفا دوباره یک سرور انتخاب کنید',
-			'HomeScreen.disabledServer' => ({required Object p}) => '[${p}] غیرفعال شده است، لطفا دوباره یک سرور انتخاب کنید',
+			'FileContentViewerScreen.clearFileContentTips' => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفاً با احتیاط عمل کنید.',
+			'HomeScreen.invalidServer' => ({required Object p}) => '[${p}] دیگر معتبر نیست، لطفاً دوباره یک سرور انتخاب کنید',
+			'HomeScreen.disabledServer' => ({required Object p}) => '[${p}] غیرفعال شده است، لطفاً دوباره یک سرور انتخاب کنید',
 			'HomeScreen.expiredServer' => 'هیچ سروری در دسترس نیست: ممکن است پیکربندی قدیمی یا غیرفعال باشد',
 			'HomeScreen.systemProxyTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
-			'HomeScreen.myLinkEmpty' => 'لطفا قبل‌از استفاده [لینک میان‌بر] را راه‌اندازی کنید',
-			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'تعداد زیادی سرور پروکسی [${p}>${p1}] وجود دارد و ممکن است به دلیل محدودیت حافظه سیستم، اتصال امکان پذیر نباشد.',
+			'HomeScreen.myLinkEmpty' => 'لطفاًً پیش از استفاده [لینک میان‌بر] را راه‌اندازی کنید',
+			'HomeScreen.tooMuchServers' => ({required Object p, required Object p1}) => 'تعداد زیادی سرور پروکسی [${p}>${p1}] وجود دارد و ممکن است به دلیل محدودیت حافظه سیستم، اتصال امکان‌پذیر نباشد.',
 			'HomeScreen.tooMuchServers2' => ({required Object p, required Object p1}) => 'تعداد زیاد سرورهای پروکسی [${p}>${p1}] ممکن است باعث کندی یا عدم دسترسی به اتصالات شود',
-			'LaunchFailedScreen.invalidProcess' => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفا مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید',
-			'LaunchFailedScreen.invalidProfile' => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفا مجدد نرم افزار را نصب کنید',
-			'LaunchFailedScreen.invalidVersion' => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفا مجدد نرم‌افزار را نصب کنید',
-			'LaunchFailedScreen.systemVersionLow' => 'راه اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]',
-			'LaunchFailedScreen.invalidInstallPath' => 'مسیر نصب نامعتبر است، لطفا مجدد در مسیر معتبر نصب کنید',
+			'LaunchFailedScreen.invalidProcess' => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفاً مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید',
+			'LaunchFailedScreen.invalidProfile' => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفاً مجدد نرم‌افزار را نصب کنید',
+			'LaunchFailedScreen.invalidVersion' => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفاً مجدد نرم‌افزار را نصب کنید',
+			'LaunchFailedScreen.systemVersionLow' => 'راه‌اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]',
+			'LaunchFailedScreen.invalidInstallPath' => 'مسیر نصب نامعتبر است، لطفاً مجدد در مسیر معتبر نصب کنید',
 			'MyProfilesMergeScreen.profilesMerge' => 'ادغام پروفایل‌ها',
 			'MyProfilesMergeScreen.profilesMergeTarget' => 'پروفایل هدف',
 			'MyProfilesMergeScreen.profilesMergeSource' => 'پروفایل مرجع',
@@ -1069,20 +1069,20 @@ extension on TranslationsFa {
 			'NetConnectionsFilterScreen.chain' => 'Outbound',
 			'NetConnectionsScreen.copyAsCSV' => 'در فرمت CSV کپی شد',
 			'NetConnectionsScreen.selectType' => 'انتخاب نوع انحراف',
-			'NetConnectionsScreen.loopbackWarning' => 'ممکن است حلقه شبکه رخ داده باشد. لطفاً تنظیمات آداپتور شبکه را بررسی کنید',
+			'NetConnectionsScreen.loopbackWarning' => 'ممکن است حلقه شبکه رخ داده باشد. لطفاًً تنظیمات آداپتور شبکه را بررسی کنید',
 			'PerAppAndroidScreen.title' => 'پروکسی به‌تفکیک برنامه',
 			'PerAppAndroidScreen.whiteListMode' => 'حالت لیست سفید',
 			'PerAppAndroidScreen.whiteListModeTip' => 'وقتی فعال باشد: فقط برنامه‌هایی که انتخاب شده‌اند پروکسی می‌شوند؛ وقتی فعال نباشد: فقط برنامه‌هایی که انتخاب نشده‌اند پروکسی می‌شوند',
 			'RegionSettingsScreen.title' => 'کشور یا منطقه',
-			'RegionSettingsScreen.Regions' => 'راهنمایی: لطفا کشور یا منطقه فعلی خود را انتخاب کنید درغیراین‌صورت ممکن‌است باعث مشکلات انحراف شبکه شود',
+			'RegionSettingsScreen.Regions' => 'راهنمایی: لطفاً کشور یا منطقه فعلی خود را انتخاب کنید در غیر این صورت ممکن‌است باعث مشکلات انحراف شبکه شود',
 			'ServerSelectScreen.title' => 'انتخاب سرور',
-			'ServerSelectScreen.autoSelectServer' => 'خودکار سرور با کمترین تاخیر را انتخاب کن',
-			'ServerSelectScreen.recentUse' => 'اخیرا استفاده‌شده',
+			'ServerSelectScreen.autoSelectServer' => 'انتخاب خودکار سرور با کمترین تأخیر',
+			'ServerSelectScreen.recentUse' => 'اخیراً استفاده‌شده',
 			'ServerSelectScreen.myFav' => 'علاقه‌مندی‌های من',
 			'ServerSelectScreen.selectLocal' => ({required Object p}) => 'سرور انتخاب شده یک آدرس محلی است و شاید به درستی عمل نکند :${p}',
 			'ServerSelectScreen.selectRequireEnableIPv6' => 'سرور انتخاب شده یک آدرس IPv6 است و نیاز به [فعال‌سازی IPv6] دارد',
 			'ServerSelectScreen.selectDisabled' => 'این سرور غیرفعال شده است',
-			'ServerSelectScreen.error404' => 'تشخیص تاخیر با یک اخطار مواجه شده‌است، لطفا بررسی کنید که کانفیگی با محتویات یکسان وجود دارد یا خیر',
+			'ServerSelectScreen.error404' => 'تشخیص تأخیر با یک اخطار مواجه شده‌است، لطفاً بررسی کنید که کانفیگی با محتویات یکسان وجود دارد یا خیر',
 			'SettingsScreen.getTranffic' => 'دریافت ترافیک',
 			'SettingsScreen.tutorial' => 'آموزش',
 			'SettingsScreen.commonlyUsedRulesets' => 'قوانین رایج',
@@ -1092,19 +1092,19 @@ extension on TranslationsFa {
 			'SettingsScreen.speedTest' => 'تست سرعت',
 			'SettingsScreen.rulesetDirectDownlad' => 'دانلود مستقیم مجموعه قوانین',
 			'SettingsScreen.hideUnusedDiversionGroup' => 'قوانین غیرفعال انحراف ترافیک را پنهان کنید',
-			'SettingsScreen.disableISPDiversionGroup' => 'قوانین انحراف [${_root.meta.isp}] را غیرفعال کنید',
+			'SettingsScreen.disableISPDiversionGroup' => '[${_root.meta.isp}] ${_root.meta.diversionRules} را غیرفعال کنید',
 			'SettingsScreen.portSettingRule' => 'قانون محور',
 			'SettingsScreen.portSettingDirectAll' => 'مستقیم‌شدن همه',
 			'SettingsScreen.portSettingProxyAll' => 'پروکسی‌شدن همه',
 			'SettingsScreen.portSettingControl' => 'کنترل و همگام‌سازی',
 			'SettingsScreen.portSettingCluster' => 'سرویس کلاستر',
 			'SettingsScreen.modifyPort' => 'اصلاح پورت',
-			'SettingsScreen.modifyPortOccupied' => 'پورت اشغال شده است لطفا از پورت دیگری استفاده کنید',
-			'SettingsScreen.ipStrategyTips' => 'قبل‌از فعال‌سازی لطفا مطمئن شوید شبکه شما از IPv6 پشتیبانی می‌کند، وگرنه برخی ترافیک‌ها نمی‌توانند به‌صورت نرمال دردسترس باشند',
+			'SettingsScreen.modifyPortOccupied' => 'پورت اشغال شده است لطفاً از پورت دیگری استفاده کنید',
+			'SettingsScreen.ipStrategyTips' => 'قبل‌از فعال‌سازی لطفاً مطمئن شوید شبکه شما از IPv6 پشتیبانی می‌کند، وگرنه برخی ترافیک‌ها نمی‌توانند به‌صورت نرمال دردسترس باشند',
 			'SettingsScreen.tunAppendHttpProxy' => 'پیوست دادن پروکسی HTTP به وی‌پی‌ان',
 			'SettingsScreen.tunAppendHttpProxyTips' => 'برخی نرم‌افزار‌ها از کارت شبکه مجازی رد میشوند و مستقیم به پروکسی HTTP متصل می‌شوند',
 			'SettingsScreen.tunAllowBypassHttpProxy' => 'اجازه عبور از پروکسی HTTP',
-			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'دامنه ها مجاز به دور زدن پروکسی HTTP هستند',
+			'SettingsScreen.tunAllowBypassHttpProxyDomain' => 'دامنه‌ها مجاز به دور زدن پروکسی HTTP هستند',
 			'SettingsScreen.dnsEnableRule' => 'فعال‌سازی قوانین انحراف دی‌ان‌اس',
 			'SettingsScreen.dnsEnableProxyResolveMode' => '[${_root.meta.trafficProxy}] کانال حل دامنه',
 			'SettingsScreen.dnsEnableClientSubnet' => '[${_root.meta.trafficDirect}] ECS را فعال کنید',
@@ -1120,11 +1120,11 @@ extension on TranslationsFa {
 			'SettingsScreen.dnsTypeDirectTips' => 'حل نام دامنه برای [${_root.meta.trafficDirect}]',
 			'SettingsScreen.dnsTypeProxyTips' => 'حل نام دامنه برای [${_root.meta.trafficProxy}]',
 			'SettingsScreen.dnsTypeResolverTips' => 'حل نام دامنه برای [${_root.SettingsScreen.dnsTypeResolver}]',
-			'SettingsScreen.dnsAutoSetServer' => 'به طور خودکار سرور را راه اندازی کنید',
+			'SettingsScreen.dnsAutoSetServer' => 'به طور خودکار سرور را راه‌اندازی کنید',
 			'SettingsScreen.dnsResetServer' => 'بازنشانی سرور',
 			'SettingsScreen.dnsEnableStaticIPForResolver' => 'ترجیح حل IP ثابت',
 			'SettingsScreen.dnsEnableStaticIPForResolverTips' => 'به طور موثر از آلوده شدن خود سرور DNS در طول حل و فصل جلوگیری کنید',
-			'SettingsScreen.inboundDomainResolve' => 'حل نام دامنه های ورودی',
+			'SettingsScreen.inboundDomainResolve' => 'حل نام دامنه‌های ورودی',
 			'SettingsScreen.privateDirect' => 'اتصال مستقیم شبکه خصوصی',
 			'SettingsScreen.inboundDomainResolveTips' => ({required Object p}) => 'برخی از نام‌های دامنه که قوانین انحراف برای آن‌ها پیکربندی نشده است، باید ابتدا حل شوند تا با قوانین انحراف مبتنی بر IP مطابقت داشته باشند؛ این قابلیت بر درخواست‌های ورودی به پورت پروکسی [${p}] تأثیر می‌گذارد.',
 			'SettingsScreen.useRomoteRes' => 'از منابع راه‌دور استفاده کنید',
@@ -1135,8 +1135,8 @@ extension on TranslationsFa {
 			'SettingsScreen.autoSelectServerInterval' => 'بازه زمانی بررسی تاخیر',
 			'SettingsScreen.autoSelectSelectedHealthCheckInterval' => 'فاصله بررسی سلامت سرور فعلی',
 			'SettingsScreen.autoSelectServerReTestIfNetworkUpdate' => 'بررسی مجدد تأخیر هنگام تغییر شبکه',
-			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'سرور فعلی را پس از تشخیص تأخیر دستی به روز کنید',
-			'SettingsScreen.autoSelectServerIntervalTips' => 'هرچه فاصله تشخیص تاخیر کمتر باشد، داده های تاخیر سرور به موقع به روز می شود، اما منابع بیشتری را اشغال می کند و برق را سریعتر مصرف می کند',
+			'SettingsScreen.autoSelectServerUpdateCurrentServerAfterManualUrltest' => 'سرور فعلی را پس از تشخیص تأخیر دستی به‌روز کنید',
+			'SettingsScreen.autoSelectServerIntervalTips' => 'هرچه فاصله تشخیص تاخیر کمتر باشد، داده‌های تاخیر سرور به موقع به‌روز می شود، اما منابع بیشتری را اشغال می کند و برق را سریعتر مصرف می کند',
 			'SettingsScreen.autoSelectSelectedHealthCheckIntervalTips' => 'اگر تشخیص ناموفق باشد، گره تغییر می کند. اگر هنگام تعویض گره هیچ گره در دسترس پیدا نشد، گروه با تاخیر دوباره شناسایی می شود',
 			'SettingsScreen.autoSelectServerFavFirst' => 'اولویت استفاده از [علاقه‌مندی‌های من]',
 			'SettingsScreen.autoSelectServerFavFirstTips' => 'اگر لیست [علاقه‌مندی‌های من] خالی نبود از سرور‌های داخل [علاقه‌مندی‌های من] استفاده کن',
@@ -1157,14 +1157,14 @@ extension on TranslationsFa {
 			'SettingsScreen.widgetsEmpty' => 'هیچ ویجتی موجود نیست',
 			'SettingsScreen.backgroundImage' => 'تصویر پس زمینه',
 			'SettingsScreen.myLink' => 'لینک میان‌بر',
-			'SettingsScreen.autoConnectAfterLaunch' => 'اتصال خودکار پس‌از راه‌اندازی',
+			'SettingsScreen.autoConnectAfterLaunch' => 'اتصال خودکار پس از راه‌اندازی',
 			'SettingsScreen.autoConnectAtBoot' => 'اتصال خودکار پس از روشن شدن سیستم',
 			'SettingsScreen.automationWhitelist' => 'فهرست سفید خودکارسازی',
 			'SettingsScreen.autoConnectAtBootTips' => 'پشتیبانی سیستم مورد نیاز است؛ برخی سیستم‌ها ممکن است نیاز به فعال بودن [شروع خودکار] نیز داشته باشند.',
-			'SettingsScreen.hideAfterLaunch' => 'پنهان کردن پنجره پس از راه اندازی',
-			'SettingsScreen.autoSetSystemProxy' => 'تنظیم خودکار حالت پروکسی سیستم پس‌از اتصال',
-			'SettingsScreen.bypassSystemProxy' => 'اجازه عبور از پراکسی سیستم',
-			'SettingsScreen.bypassSystemProxyDomain' => 'نام های دامنه ای که مجاز به دور زدن پراکسی سیستم هستند',
+			'SettingsScreen.hideAfterLaunch' => 'پنهان کردن پنجره پس از راه‌اندازی',
+			'SettingsScreen.autoSetSystemProxy' => 'تنظیم خودکار حالت پروکسی سیستم پس از اتصال',
+			'SettingsScreen.bypassSystemProxy' => 'اجازه عبور از پروکسی سیستم',
+			'SettingsScreen.bypassSystemProxyDomain' => 'نام های دامنه ای که مجاز به دور زدن پروکسی سیستم هستند',
 			'SettingsScreen.disconnectWhenQuit' => 'قطع اتصال هنگام خروج از نرم‌افزار',
 			'SettingsScreen.autoAddToFirewall' => 'اضافه کردن خودکار قوانین فایروال',
 			'SettingsScreen.excludeFromRecent' => 'پنهان شدن از وظایف اخیر',
@@ -1179,7 +1179,7 @@ extension on TranslationsFa {
 			'SettingsScreen.networkShare' => 'اشتراک‌گذاری شبکه',
 			'SettingsScreen.chainProxy' => 'پروکسی زنجیره‌ای',
 			'SettingsScreen.frontProxy' => 'پروکسی جلو/زنجیره',
-			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'داده-> سرور پروکسی جلویی/زنجیری [پراکسی سرورهای چندگانه: از بالا به پایین]-> سرور پروکسی [${p}]-> سرور هدف',
+			'SettingsScreen.frontProxyTips' => ({required Object p}) => 'داده-> سرور پروکسی جلویی/زنجیری [پروکسی سرورهای چندگانه: از بالا به پایین]-> سرور پروکسی [${p}]-> سرور هدف',
 			'SettingsScreen.postProxyTips' => ({required Object p}) => 'داده->سرور پروکسی[${p}]->سرور پروکسی زنجیره‌ای[چند سرور پروکسی: از بالا به پایین]->سرور مقصد',
 			'SettingsScreen.allowOtherHostsConnect' => 'اجازه اتصال دیگران',
 			'SettingsScreen.allowOtherHostsConnectTips' => ({required Object sp, required Object hp}) => 'socks:${sp},http(s):${hp}',
@@ -1188,7 +1188,7 @@ extension on TranslationsFa {
 			'SettingsScreen.tunDefaultRoute' => 'مسیر پیش‌فرض',
 			'SettingsScreen.tunAutoRedirect' => 'تغییر مسیر خودکار',
 			'SettingsScreen.tunStrictRoute' => 'مسیر سخت‌گیرانه',
-			'SettingsScreen.tunStrictRouteTips' => 'اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاً این سوئیچ را خاموش کنید.',
+			'SettingsScreen.tunStrictRouteTips' => 'اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاًً این سوئیچ را خاموش کنید.',
 			'SettingsScreen.tunRouteExclude' => 'استثنای مسیر',
 			'SettingsScreen.tunRouteExcludeTips' => 'ترافیک محدوده‌های آدرس مستثنا دیگر وارد TUN نخواهد شد',
 			'SettingsScreen.tunRouteExcludeMulticast' => 'چندپخشی',
@@ -1201,14 +1201,14 @@ extension on TranslationsFa {
 			'SettingsScreen.tunMode' => 'حالت TUN',
 			'SettingsScreen.tuni4Address' => 'آدرس آی‌پی',
 			'SettingsScreen.tunModeTips' => 'حالت TUN تمام ترافیک سیستم را تحت کنترل خواهد گرفت [در این حالت می‌توانید پروکسی سیستم را غیرفعال نگه دارید]',
-			'SettingsScreen.needRunAsAdmin' => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید',
+			'SettingsScreen.needRunAsAdmin' => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفاً نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید',
 			'SettingsScreen.tunStack' => 'Stack',
 			'SettingsScreen.tunHijackTips' => 'پس از بسته شدن، درخواست های DNS از TUN مستقیماً به سرور DNS مربوطه ارسال می شود',
 			'SettingsScreen.launchAtStartup' => 'اجرا در راه‌اندازی',
 			'SettingsScreen.quitWhenSwitchSystemUser' => 'خروج از نرم‌افزار هنگام تعویض کاربران سیستم',
 			'SettingsScreen.handleScheme' => 'فراخوانی Scheme سیستم',
 			'SettingsScreen.portableMode' => 'حالت قابل‌حمل',
-			'SettingsScreen.portableModeDisableTips' => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفا از [Karing] خارج شده و به‌صورت دستی پوشه [Profiles] هم مسیر با فایل [karing.exe] را حذف کنید',
+			'SettingsScreen.portableModeDisableTips' => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفاً از [Karing] خارج شده و به‌صورت دستی پوشه [Profiles] هم مسیر با فایل [karing.exe] را حذف کنید',
 			'SettingsScreen.accessibility' => 'دسترسی‌پذیری',
 			'SettingsScreen.handleKaringScheme' => 'رسیدگی به فراخوانی karing://',
 			'SettingsScreen.handleClashScheme' => 'رسیدگی به فراخوانی clash://',
@@ -1217,7 +1217,7 @@ extension on TranslationsFa {
 			'SettingsScreen.disconnectAfterSleep' => 'قطع اتصال پس از خواب سیستم',
 			'SettingsScreen.removeSystemVPNConfig' => 'حذف پیکربندی وی‌پی‌ان سیستم',
 			'SettingsScreen.timeConnectOrDisconnect' => 'اتصال/قطع اتصال برنامه‌ریزی شده',
-			'SettingsScreen.timeConnectOrDisconnectTips' => 'برای اعمال شدن وی‌پی‌ان باید متصل باشد. پس‌از روشن‌شدن [خواب خودکار] غیرفعال می‌شود',
+			'SettingsScreen.timeConnectOrDisconnectTips' => 'برای اعمال شدن وی‌پی‌ان باید متصل باشد. پس از روشن‌شدن [خواب خودکار] غیرفعال می‌شود',
 			'SettingsScreen.timeConnectAndDisconnectInterval' => ({required Object p}) => 'فاصله اتصال/قطع اتصال نمی تواند کمتر از ${p} دقیقه باشد',
 			'SettingsScreen.disableFontScaler' => 'غیرفعال‌سازی مقیاس‌بندی فونت(با راه‌اندازی مجدد اعمال می‌شود)',
 			'SettingsScreen.autoOrientation' => 'چرخش صفحه را دنبال کنید',
@@ -1241,14 +1241,14 @@ extension on TranslationsFa {
 			'VersionUpdateScreen.cancel' => 'الان‌ نه',
 			'loginScreen.provider' => 'ارائه‌دهنده VPN',
 			'loginScreen.providerName' => 'کد/نام مستعار/URL برای ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'لطفا کد/نام مستعار/URL مربوط به ${_root.loginScreen.provider} را وارد کنید',
+			'loginScreen.providerNameRequired' => 'لطفاً کد/نام مستعار/URL مربوط به ${_root.loginScreen.provider} را وارد کنید',
 			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} پشتیبانی نمی‌شود',
 			'loginScreen.unsupportedProviderType' => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی‌شود',
 			'loginScreen.unActivedProvider' => 'قابلیت اتصال ارائه‌دهنده فعال نشده است',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'برای دریافت کد/نام مستعار با ${_root.loginScreen.provider} تماس بگیرید\nبرای یکپارچه‌سازی ${_root.loginScreen.provider} به اینجا مراجعه کنید: ${p}',
 			'loginScreen.providerDisclaimer' => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و با این برنامه مرتبط نیست',
-			'CommonWidget.diableAlwayOnVPN' => 'اگر [وی‌پی‌ان همیشه روشن] روشن است لطفا [وی‌پی‌ان همیشه روشن] را خاموش کنید و مجدد برای اتصال تلاش کنید',
-			'CommonWidget.resetPort' => 'لطفاً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید.',
+			'CommonWidget.diableAlwayOnVPN' => 'اگر [وی‌پی‌ان همیشه روشن] روشن است لطفاً [وی‌پی‌ان همیشه روشن] را خاموش کنید و مجدد برای اتصال تلاش کنید',
+			'CommonWidget.resetPort' => 'لطفاًً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید.',
 			'main.tray.menuOpen' => 'بازکردن',
 			'main.tray.menuExit' => 'بستن',
 			'meta.enable' => 'فعال‌سازی',
@@ -1321,11 +1321,11 @@ extension on TranslationsFa {
 			'meta.disconnected' => 'قطع شد',
 			'meta.connecting' => 'درحال اتصال',
 			'meta.connectTimeout' => 'اتمام مهلت اتصال',
-			'meta.timeout' => 'تایم اوت',
+			'meta.timeout' => 'مهلت زمانی',
 			'meta.timeoutDuration' => 'مدت زمان وقفه',
 			'meta.runDuration' => 'زمان اجرا',
-			'meta.latency' => 'تاخیر',
-			'meta.latencyTest' => 'بررسی تاخیر',
+			'meta.latency' => 'تأخیر',
+			'meta.latencyTest' => 'بررسی تأخیر',
 			'meta.language' => 'زبان',
 			'meta.next' => 'بعدی',
 			'meta.done' => 'انجام‌شد',
@@ -1337,7 +1337,7 @@ extension on TranslationsFa {
 			'meta.updateInterval5mTips' => 'حداقل: 5 دقیقه',
 			'meta.updateFailed' => ({required Object p}) => 'به‌روزرسانی ناموفق بود:${p}',
 			'meta.samplingUnit' => 'واحد زمان نمونه‌برداری',
-			'meta.queryResultCount' => 'تعداد نتایج پرس و جو',
+			'meta.queryResultCount' => 'تعداد نتایج پرس‌وجو',
 			'meta.queryLimit' => ({required Object p}) => 'نمایش داده‌ها تا ${p}',
 			'meta.none' => 'هیچ‌کدام',
 			'meta.start' => 'شروع کنید',
@@ -1399,7 +1399,7 @@ extension on TranslationsFa {
 			'meta.connectionChart' => 'نمودار روند اتصال',
 			'meta.memoryChart' => 'نمودار روند حافظه',
 			'meta.trafficStatistics' => 'آمار ترافیک',
-			'meta.traffic' => 'جریان',
+			'meta.traffic' => 'ترافیک',
 			'meta.trafficTotal' => 'کل ترافیک',
 			'meta.trafficProxy' => 'ترافیک پروکسی',
 			'meta.trafficDirect' => 'ترافیک مستقیم',
@@ -1415,11 +1415,11 @@ extension on TranslationsFa {
 			'meta.qrcodeScan' => 'اسکن QRکد',
 			'meta.qrcodeScanResult' => 'نتایج اسکن',
 			'meta.qrcodeScanFromImage' => 'اسکن از عکس',
-			'meta.qrcodeScanResultFailed' => 'تجزیه عکس ناموفق بود، لطفا مطمئن شوید اسکرین‌شات یک کدQR معتبر است',
+			'meta.qrcodeScanResultFailed' => 'تجزیه عکس ناموفق بود، لطفاً مطمئن شوید اسکرین‌شات یک کدQR معتبر است',
 			'meta.qrcodeScanResultEmpty' => 'نتیجه اسکن خالی است',
 			'meta.screenshot' => 'اسکرین‌شات',
 			'meta.backupAndSync' => 'پشتیبان‌گیری و همگام‌سازی',
-			'meta.autoBackup' => 'پشتیبان گیری خودکار',
+			'meta.autoBackup' => 'پشتیبان‌گیری خودکار',
 			'meta.noProfileGotAutoBackup' => 'اگر داده‌هایی مانند [${_root.meta.myProfiles}] از بین بروند، می‌توانید آن‌ها را از [${_root.meta.backupAndSync}-${_root.meta.autoBackup}] یا سایر منابع پشتیبان (مانند iCloud یا Webdav و غیره) بازیابی کنید.',
 			'meta.autoBackupAddProfile' => 'بعد از اضافه کردن تنظیمات',
 			'meta.autoBackupRemoveProfile' => 'پس از حذف تنظیمات',
@@ -1441,15 +1441,15 @@ extension on TranslationsFa {
 			'meta.appNotifyWithReason' => ({required Object p, required Object p1}) => 'اقدام: ${p}\nدلیل: ${p1}',
 			'meta.sort' => 'مرتب‌سازی',
 			'meta.novice' => 'حالت مبتدی',
-			'meta.willCompleteAfterRebootInstall' => 'لطفاً دستگاه خود را مجدداً راه اندازی کنید تا نصب افزونه سیستم تکمیل شود.',
-			'meta.willCompleteAfterRebootUninstall' => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود',
+			'meta.willCompleteAfterRebootInstall' => 'لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود.',
+			'meta.willCompleteAfterRebootUninstall' => 'لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود',
 			'meta.requestNeedsUserApproval' => '۱. [تنظیمات سیستم]-[حریم خصوصی و امنیت] - [مجاز کردن] Karing برای نصب افزونه‌های سیستم\n۲. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید\n۳. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌ها] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید',
-			'meta.FullDiskAccessPermissionRequired' => 'لطفاً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.',
+			'meta.FullDiskAccessPermissionRequired' => 'لطفاًً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.',
 			'meta.tvMode' => 'حالت تلویزیون',
 			'meta.recommended' => 'پیشنهادی',
 			'meta.innerError' => ({required Object p}) => 'خطای داخلی: ${p}',
 			'meta.logicOperation' => 'عملیات منطقی',
-			'meta.share' => 'اشتراک گذاری',
+			'meta.share' => 'اشتراک‌گذاری',
 			'meta.candidateWord' => 'کلمات پیشنهادی',
 			'meta.keywordOrRegx' => 'کلمات کلیدی / عبارت باقاعده',
 			'meta.matchAttribute' => 'ویژگی تطبیق',
@@ -1465,7 +1465,7 @@ extension on TranslationsFa {
 			'meta.circularDependency' => 'وابستگی چرخه‌ای',
 			'meta.urlTestCustomGroup' => 'انتخاب خودکار سفارشی',
 			'meta.urlTestCustomGroupPreProxyWarn' => 'توجه: اگر \'[${_root.SettingsScreen.frontProxy}]\' را برای \'[${_root.meta.urlTestCustomGroup}]\' تنظیم کنید، قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' غیرفعال می‌شود و در نسخه‌ای از آینده منسوخ خواهد شد',
-			'meta.urlTestCustomGroupChainProxyDeprecated' => 'قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاً به‌جای آن از \'[${_root.SettingsScreen.frontProxy}]\' برای \'[${_root.meta.urlTestCustomGroup}]\' استفاده کنید',
+			'meta.urlTestCustomGroupChainProxyDeprecated' => 'قابلیت اصلی \'[${_root.SettingsScreen.chainProxy}]\' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاًً به‌جای آن از \'[${_root.SettingsScreen.frontProxy}]\' برای \'[${_root.meta.urlTestCustomGroup}]\' استفاده کنید',
 			'meta.setting' => 'تنظیمات',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
@@ -1477,7 +1477,7 @@ extension on TranslationsFa {
 			'meta.hideAppIcon' => 'پنهان کردن نماد برنامه',
 			'meta.hideDockIcon' => 'پنهان کردن آیکون داک',
 			'meta.remark' => 'ملاحظات',
-			'meta.remarkExist' => 'ملاحظات از‌قبل وجود دارد، لطفا از نام دیگری استفاده کنید',
+			'meta.remarkExist' => 'ملاحظات از‌قبل وجود دارد، لطفاً از نام دیگری استفاده کنید',
 			'meta.remarkCannotEmpty' => 'ملاحظات نمی‌تواند خالی باشد',
 			'meta.remarkTooLong' => 'ملاحظات تا ۳۲ حرف',
 			'meta.openDir' => 'بازکردن دایرکتوری فایل',
@@ -1493,32 +1493,32 @@ extension on TranslationsFa {
 			'meta.addProfile' => 'افزودن پروفایل',
 			'meta.myProfiles' => 'پروفایل‌ها',
 			'meta.profileEdit' => 'ویرایش پروفایل',
-			'meta.profileEditUrlExist' => 'آدرس URL از‌قبل وجود دارد، لطفا از URL دیگری استفاده کنید',
-			'meta.profileEditReloadAfterProfileUpdate' => 'بارگذاری مجدد پس‌از به‌روزرسانی پروفایل',
-			'meta.profileEditTestLatencyAfterProfileUpdate' => 'شروع تست تاخیر پس‌از به‌روزرسانی خودکار پروفایل',
-			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس‌از به‌روزرسانی پروفایل] فعال باشد',
+			'meta.profileEditUrlExist' => 'آدرس URL از‌قبل وجود دارد، لطفاً از URL دیگری استفاده کنید',
+			'meta.profileEditReloadAfterProfileUpdate' => 'بارگذاری مجدد پس از به‌روزرسانی پروفایل',
+			'meta.profileEditTestLatencyAfterProfileUpdate' => 'شروع تست تاخیر پس از به‌روزرسانی خودکار پروفایل',
+			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس از به‌روزرسانی پروفایل] فعال باشد',
 			'meta.profileEditTestLatencyAutoRemove' => 'خودکار سرورهای ناموفق در تست تاخیر را حذف کن',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'تا سه بار امتحان کنید',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
 			_ => null,
 		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
-			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفا آن را به‌طور مکرر اضافه نکنید',
+			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفاً آن را به‌طور مکرر اضافه نکنید',
 			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',
 			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
-			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فرمت اشتباه است، لطفا آن را اصلاح کرده و مجدد اضافه کنید:${p}',
-			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'افزودن نشد: ${p}، لطفاً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.',
-			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید',
+			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:${p}',
+			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'افزودن نشد: ${p}، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.',
+			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید',
 			'meta.profileAddParseFailed' => 'تجزیه پروفایل انجام نشد',
-			'meta.profileAddNoServerAvaliable' => 'هیچ سروری در دسترس نیست، لطفاً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید',
-			'meta.profileAddWrapSuccess' => 'پیکربندی با موفقیت ایجاد شد، لطفاً برای مشاهده به [${_root.meta.myProfiles}] بروید',
+			'meta.profileAddNoServerAvaliable' => 'هیچ سروری در دسترس نیست، لطفاًً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاًً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید',
+			'meta.profileAddWrapSuccess' => 'پیکربندی با موفقیت ایجاد شد، لطفاًً برای مشاهده به [${_root.meta.myProfiles}] بروید',
 			'diversionRulesKeep' => '${_root.meta.diversionRules} [${_root.meta.isp}] را نگه دارید',
-			'diversionCustomGroupPreset' => 'از پیش تنظیم شده [گروه انحراف سفارشی]',
+			'diversionCustomGroupPreset' => 'از پیش تنظیم‌شده [${_root.meta.diversionCustomGroup}]',
 			'diversionCustomGroupPresetTips' => 'توجه: موارد فعال به [${_root.meta.diversionCustomGroup}] و [${_root.meta.diversionRules}] اضافه/بازنویسی خواهند شد',
 			'diversionCustomGroupAddTips' => 'توجه: ممکن است لازم باشد پس از افزودن، ترتیب را به‌صورت دستی تنظیم کنید، در غیر این صورت انحراف تازه اضافه‌شده ممکن است اعمال نشود.',
-			'rulesetEnableTips' => 'راهنمایی: پس‌از فعال کردن گزینه‌ها لطفا به [قوانین انحراف] رفته و قوانین مربوط را تنظیم کنید؛ درغیراین صورت اعمال نخواهند شد',
-			'ispUserAgentTips' => '[${_root.meta.isp}] انواع مختلف داده های اشتراک را بر اساس [UserAgent] در درخواست [HTTP] ارائه خواهد کرد.',
+			'rulesetEnableTips' => 'راهنمایی: پس از فعال‌کردن گزینه‌ها، به [${_root.meta.diversionRules}] بروید و قوانین مربوط را تنظیم کنید؛ در غیر این صورت اعمال نخواهند شد',
+			'ispUserAgentTips' => '[${_root.meta.isp}] انواع مختلف داده‌های اشتراک را بر اساس [UserAgent] در درخواست [HTTP] ارائه خواهد کرد.',
 			'ispDiversionTips' => '[${_root.meta.isp}] قوانین انحراف ترافیک را ارائه می‌دهد؛ اشتراک‌های نوع [V2Ray] از قوانین انحراف ترافیک پشتیبانی نمی‌کنند',
 			'isp.bind' => 'اتصال به [${_root.meta.isp}]',
 			'isp.unbind' => ({required Object p}) => 'لغو پیوند[${p}]',
@@ -1530,7 +1530,7 @@ extension on TranslationsFa {
 			'permission.screen' => 'ضبط صفحه',
 			'permission.appQuery' => 'دریافت فهرست برنامه‌ها',
 			'permission.request' => ({required Object p}) => 'مجوزهای [${p}] را فعال کنید',
-			'permission.requestNeed' => ({required Object p}) => 'لطفاً مجوز [${p}] را فعال کنید',
+			'permission.requestNeed' => ({required Object p}) => 'لطفاًً مجوز [${p}] را فعال کنید',
 			'tls.insecure' => 'رد شدن از تأیید گواهی',
 			'tls.ignoreBadCertificate' => 'نادیده گرفتن خطاهای گواهی',
 			'tls.affectProtocolTips' => 'vless, vmess, trojan',
@@ -1554,32 +1554,32 @@ extension on TranslationsFa {
 			'reloadReason.latencyTest' => '${_root.meta.latencyTest}-${_root.meta.profileEditTestLatencyAutoRemove}',
 			'reloadReason.profileUpdate' => 'به‌روزرسانی‌های پیکربندی',
 			'theme.light' => 'رنگ روشن',
-			'theme.dark' => 'سیاه',
+			'theme.dark' => 'تیره',
 			'theme.auto' => 'خودکار',
 			'downloadProxyStrategy' => 'کانال دانلود',
 			'dnsProxyResolveModeTips' => '[${_root.dnsProxyResolveMode.proxy}]: اتصال به سرور DNS از طریق سرور پروکسی برای حل نام دامنه\n[${_root.dnsProxyResolveMode.direct}]: برای حل نام دامنه مستقیماً به سرور DNS متصل شوید\n[${_root.dnsProxyResolveMode.fakeip}]: سرور پروکسی از طرف شما نام دامنه را حل می‌کند؛ در صورت قطع ارتباط VPN، ممکن است برنامه شما نیاز به راه‌اندازی مجدد داشته باشد؛ فقط برای ترافیک ورودی [TUN] اعمال می‌شود.',
 			'routeFinal' => 'نهایی',
 			'protocolSniff' => 'تشخیص پروتکل',
-			'sendOrReceiveNotMatch' => ({required Object p}) => 'لطفا از [${p}] استفاده کنید',
-			'turnOffPrivateDirect' => 'لطفاً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید',
-			'targetConnectFailed' => ({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاً مطمئن شوید که دستگاه در همان LAN است',
-			'appleTVSync' => 'همگام سازی پیکربندی هسته فعلی با Apple TV - Karing',
-			'appleTVSyncDone' => 'همگام سازی کامل شد، لطفاً برای باز کردن/راه اندازی مجدد اتصال به Apple TV - Karing بروید',
+			'sendOrReceiveNotMatch' => ({required Object p}) => 'لطفاً از [${p}] استفاده کنید',
+			'turnOffPrivateDirect' => 'لطفاًً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید',
+			'targetConnectFailed' => ({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاًً مطمئن شوید که دستگاه در همان LAN است',
+			'appleTVSync' => 'همگام‌سازی پیکربندی هسته فعلی با Apple TV - Karing',
+			'appleTVSyncDone' => 'همگام‌سازی کامل شد، لطفاًً برای باز کردن/راه‌اندازی مجدد اتصال به Apple TV - Karing بروید',
 			'appleTVRemoveCoreConfig' => 'حذف پیکربندی هسته Apple TV - Karing',
 			'appleTVRemoveCoreConfigDone' => 'پیکربندی هسته Apple TV - Karing حذف شد؛ سرویس VPN قطع شد',
-			'appleTVUrlInvalid' => 'URL نامعتبر است، لطفاً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید',
-			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفا ارتقا دهید و دوباره امتحان کنید',
-			'appleCoreVersionNotMatch' => ({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاً [${p}] را ارتقا دهید و دوباره امتحان کنید',
-			'remoteProfileEditConfirm' => 'پس از به روز رسانی تنظیمات، تغییرات گره بازیابی می شوند آیا می خواهید ادامه دهید؟',
+			'appleTVUrlInvalid' => 'URL نامعتبر است، لطفاًً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید',
+			'appleTV404' => ({required Object p}) => 'AppleTV:Karing[${p}] این عملکرد را ندارد، لطفاً ارتقا دهید و دوباره امتحان کنید',
+			'appleCoreVersionNotMatch' => ({required Object p}) => 'نسخه اصلی هسته مطابقت ندارد، لطفاًً [${p}] را ارتقا دهید و دوباره امتحان کنید',
+			'remoteProfileEditConfirm' => 'پس از به‌روز رسانی تنظیمات، تغییرات گره بازیابی می شوند آیا می خواهید ادامه دهید؟',
 			'continueConnectConfirm' => 'آیا می‌خواهید اتصال را ادامه دهید؟',
 			'mustBeValidHttpsURL' => 'باید یک URL معتبر https باشد',
-			'fileNotExistReinstall' => ({required Object p}) => 'فایل [${p}] وجود ندارد، لطفا دوباره نصب کنید',
+			'fileNotExistReinstall' => ({required Object p}) => 'فایل [${p}] وجود ندارد، لطفاً دوباره نصب کنید',
 			'noNetworkConnect' => 'بدون اتصال به اینترنت',
 			'sudoPassword' => 'رمز عبور sudo (برای حالت TUN لازم است)',
 			'turnOffNetworkBeforeInstall' => 'توصیه می‌شود قبل از نصب به‌روزرسانی، به [حالت هواپیما] بروید',
 			'latencyTestResolveIP' => 'در هنگام بررسی دستی، IP خروجی حل شود',
 			'latencyTestConcurrency' => 'همزمانی',
-			'edgeRuntimeNotInstalled' => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه اندازی کنید و دوباره امتحان کنید.',
+			'edgeRuntimeNotInstalled' => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاًً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',
