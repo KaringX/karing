@@ -203,7 +203,23 @@ class _TextFieldExState<T> extends State<TextFieldEx> {
       focusNode: focusNode,
       suggestionsCallback: _getAutocompleteSuggestions,
       itemBuilder: (BuildContext context, String suggestion) {
-        return ListTile(title: Text(suggestion));
+        final ThemeData theme = Theme.of(context);
+        return ListTile(
+          title: Text(
+            suggestion,
+            style: TextStyle(color: theme.colorScheme.onSurface),
+          ),
+        );
+      },
+      decorationBuilder: (BuildContext context, Widget child) {
+        final ThemeData theme = Theme.of(context);
+        return Material(
+          color: theme.colorScheme.surfaceContainerLow,
+          elevation: 4,
+          borderRadius: BorderRadius.circular(8),
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        );
       },
       onSelected: (String suggestion) {
         final TextEditingController? effectiveController =

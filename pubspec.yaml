@@ -2,7 +2,7 @@ name: karing
 description: karing
 
 publish_to: none 
-version: 1.2.29+3210
+version: 1.2.29+3211
 environment:
   sdk: ">=3.12.2 <4.0.0"
   flutter: ">=3.50.0"
@@ -23,7 +23,6 @@ dependencies:
   convert: 3.1.2
   collection: 1.19.1
   flutter_emoji: 2.5.1
-  emoji_regex: 0.0.5
   dash_flags: 0.1.1
   country: 7.1.0
   sentry_flutter: 10.8.0
@@ -263,3 +262,4 @@ parts: #linux flutter_secure_storage
     stage-packages:
       - libsecret-1-0
       - libjsoncpp-dev
+      - gnome-keyring

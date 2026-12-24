@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:csv/csv.dart';
+import 'package:karing/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inapp_notifications/flutter_inapp_notifications.dart';
@@ -1032,7 +1033,7 @@ class _NetConnectionsScreenState
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
+                          child: EmojiText(
                             current.showChain,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontSize: 12),
@@ -1119,7 +1120,10 @@ class _NetConnectionsScreenState
                     ),
                   ),
                   const SizedBox(width: 5),
-                  Text(current.outbound, style: const TextStyle(fontSize: 12)),
+                  EmojiText(
+                    current.outbound,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ],
               ),
             ),

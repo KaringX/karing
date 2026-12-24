@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:karing/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:karing/app/modules/biz.dart';
@@ -328,7 +329,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                 Expanded(
                   child: Tooltip(
                     message: "${item.remark}[${item.servers.length}]",
-                    child: Text(
+                    child: EmojiText(
                       "${item.remark}[${item.servers.length}]",
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -844,14 +845,11 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                 ),
               ),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   server.tag,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 3,
-                  style: TextStyle(
-                    fontSize: ThemeConfig.kFontSizeListSubItem,
-                    fontFamily: Platform.isWindows ? 'Emoji' : null,
-                  ),
+                  style: TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
                 ),
               ),
               server.attach.isEmpty
@@ -1980,9 +1978,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           textFormFieldOptions: GroupItemTextFieldOptions(
             name: "tag",
             text: sbOptions.tag,
-            textStyle: TextStyle(
-              fontFamily: Platform.isWindows ? 'Emoji' : null,
-            ),
             textWidthPercent: 0.6,
             hint: tcontext.meta.required,
             onChanged: (String value) {
@@ -2004,9 +1999,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           textFormFieldOptions: GroupItemTextFieldOptions(
             name: "detour",
             text: sbOptions.dialer?.detour ?? "",
-            textStyle: TextStyle(
-              fontFamily: Platform.isWindows ? 'Emoji' : null,
-            ),
             textWidthPercent: 0.6,
             onChanged: (String value) {
               if (value.trim().isEmpty) {

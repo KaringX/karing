@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:karing/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
@@ -1015,7 +1016,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
                 ),
                 const SizedBox(width: 5),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     result.error == null ? result.data! : result.error!.message,
                     style: TextStyle(
                       fontSize: ThemeConfig.kFontSizeListSubItem,

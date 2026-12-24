@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:karing/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:karing/app/modules/biz.dart';
@@ -440,7 +441,7 @@ class _DiversionRuleDetectScreenState
   Widget _buildWithValue(BuildContext context, String value, Widget? child) {
     return SizedBox(
       width: 200,
-      child: Text(
+      child: EmojiText(
         value,
         style: TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
       ),
@@ -454,7 +455,7 @@ class _DiversionRuleDetectScreenState
   ) {
     return SizedBox(
       width: 200,
-      child: Text(
+      child: EmojiText(
         value,
         style: TextStyle(
           fontSize: ThemeConfig.kFontSizeListSubItem,

@@ -2,9 +2,7 @@
 
 import 'dart:async';
 import 'dart:collection';
-import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
 import 'package:karing/app/modules/biz.dart';
 import 'package:karing/app/modules/server_manager.dart';
@@ -27,7 +25,9 @@ import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:karing/screens/widgets/text.dart';
 import 'package:karing/screens/widgets/text_field.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -1270,13 +1270,12 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                       ),
               ),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   tag,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 3,
                   style: TextStyle(
                     fontSize: ThemeConfig.kFontSizeListSubItem,
-                    fontFamily: Platform.isWindows ? 'Emoji' : null,
                     color: singleSelectCurrentInvalid ? Colors.red : null,
                   ),
                 ),

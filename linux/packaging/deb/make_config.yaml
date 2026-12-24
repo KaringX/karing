@@ -16,6 +16,7 @@ dependencies:
 #  - libjpeg-turbo8
   - libkeybinder-3.0-0
   - libsecret-1-0
+  - gnome-keyring | kwalletmanager | keepassxc
   - libstdc++6
 #  - libcronet
 keywords:
