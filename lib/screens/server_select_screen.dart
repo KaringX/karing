@@ -70,14 +70,12 @@ class ServerSelectScreenSingleSelectedOption {
 class ServerSelectScreenMultiSelectedOption {
   final List<ProxyConfig> selectedServers;
   final bool showSearchKeywords;
-  List<String> searchKeywords;
+  List<String>? searchKeywords;
   ServerSelectScreenMultiSelectedOption({
     required this.selectedServers,
     this.showSearchKeywords = false,
-    this.searchKeywords = const [],
-  }) {
-    searchKeywords = searchKeywords.toList();
-  }
+    this.searchKeywords,
+  });
 }
 
 class ServerSelectScreen extends LasyRenderingStatefulWidget {
@@ -111,6 +109,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
 
   final Map<String, ProxyConfig> _allOutboundTagMap = {};
   List<SingboxOutboundUrltest> _urltests = [];
+  List<String> multiSelectSearchKeywords = [];
   final List<ListViewMultiPartsItem> _listViewParts = [];
   final List<ProxyConfig> _recommend = [];
   Timer? _timer;
@@ -125,6 +124,8 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         ServerManager.getDiversionCustomGroup();
 
     itemDiversion.remark = t.meta.custom;
+    multiSelectSearchKeywords =
+        widget.multiSelect?.searchKeywords?.toList() ?? [];
 
     _loadRecommend();
     _buildData();
@@ -277,12 +278,22 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
       context,
       MaterialPageRoute(
         settings: ServerSelectKeywordsScreen.routeSettings(),
-        builder: (context) => const ServerSelectKeywordsScreen(),
+        builder: (context) => ServerSelectKeywordsScreen(
+          onDelete: (text) {},
+          onRename: (oldRemark, newRemark) {
+            for (int i = 0; i < multiSelectSearchKeywords.length; i++) {
+              if (multiSelectSearchKeywords[i] == oldRemark) {
+                multiSelectSearchKeywords[i] = newRemark;
+                break;
+              }
+            }
+          },
+        ),
       ),
     );
+    _buildData();
+    setState(() {});
     if (searchText == null) {
-      _buildData();
-      setState(() {});
       return;
     }
     _searchText = searchText;
@@ -509,6 +520,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     }
     if (widget.multiSelect != null &&
         widget.multiSelect!.showSearchKeywords &&
+        widget.multiSelect!.searchKeywords != null &&
         ServerManager.getUse().serverSelectSearchSelect.isNotEmpty) {
       ListViewMultiPartsItem item = ListViewMultiPartsItem();
       item.data = null;
@@ -528,7 +540,18 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         ListViewMultiPartsItem item = ListViewMultiPartsItem();
         item.data = null;
         item.creator = (data, index, bindNO) {
-          return createSearchKeywords(keyword);
+          return createSearchKeywords(keyword, true);
+        };
+        _listViewParts.add(item);
+      }
+      for (var keyword in multiSelectSearchKeywords) {
+        if (ServerManager.getUse().serverSelectSearchSelect.contains(keyword)) {
+          continue;
+        }
+        ListViewMultiPartsItem item = ListViewMultiPartsItem();
+        item.data = null;
+        item.creator = (data, index, bindNO) {
+          return createSearchKeywords(keyword, false);
         };
         _listViewParts.add(item);
       }
@@ -732,7 +755,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     }
   }
 
-  Widget createSearchKeywords(String keyword) {
+  Widget createSearchKeywords(String keyword, bool exists) {
     const double padding = 10;
     const double leftWidth = 30.0;
 
@@ -749,14 +772,14 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
               height: ThemeConfig.kListItemHeight,
               child: Checkbox(
                 tristate: true,
-                value: widget.multiSelect!.searchKeywords.contains(keyword),
+                value: multiSelectSearchKeywords.contains(keyword),
                 onChanged: (bool? value) {
                   if (value == true) {
-                    widget.multiSelect!.searchKeywords.add(keyword);
+                    multiSelectSearchKeywords.add(keyword);
                   } else {
-                    widget.multiSelect!.searchKeywords.remove(keyword);
+                    multiSelectSearchKeywords.remove(keyword);
                   }
-                  _searchText = widget.multiSelect!.searchKeywords.join("|");
+                  _searchText = multiSelectSearchKeywords.join("|");
                   _buildData();
                   setState(() {});
                 },
@@ -766,8 +789,9 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
               child: Text(
                 keyword,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: ThemeConfig.kFontSizeListSubItem,
+                  color: exists ? null : Colors.red,
                 ),
               ),
             ),
@@ -1558,7 +1582,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                                 onTap: () => Navigator.pop(
                                   context,
                                   Tuple2(
-                                    widget.multiSelect!.searchKeywords,
+                                    multiSelectSearchKeywords,
                                     widget.multiSelect!.selectedServers,
                                   ),
                                 ),

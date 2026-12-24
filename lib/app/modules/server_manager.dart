@@ -2872,6 +2872,7 @@ class ServerManager {
     await loadServerConfig();
     await loadDiversionGroupConfig();
     await loadUse();
+
     await SettingManager.init(fromBackupRestore: true);
     await BoardProviderManager.init();
 

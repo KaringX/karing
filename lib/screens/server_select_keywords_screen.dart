@@ -13,7 +13,9 @@ class ServerSelectKeywordsScreen extends LasyRenderingStatefulWidget {
     return const RouteSettings(name: "ServerSelectKeywordsScreen");
   }
 
-  const ServerSelectKeywordsScreen({super.key});
+  final Function(String remark)? onDelete;
+  final Function(String oldRemark, String newRemark)? onRename;
+  const ServerSelectKeywordsScreen({super.key, this.onDelete, this.onRename});
 
   @override
   State<ServerSelectKeywordsScreen> createState() =>
@@ -198,7 +200,6 @@ class _ServerSelectKeywordsScreenState
     ServerManager.getUse().serverSelectSearchSelect.remove(text);
     ServerManager.saveUse();
     _buildData();
-
     setState(() {});
 
     ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
@@ -206,12 +207,16 @@ class _ServerSelectKeywordsScreenState
     for (int i = 0; i < item.urltests.length; ++i) {
       for (int j = 0; j < item.urltests[i].regexs.length; ++j) {
         if (item.urltests[i].regexs[j] == text) {
-          item.urltests[i].regexs.removeAt(j);
-          --j;
           dirty = true;
+          break;
         }
       }
+      if (dirty) {
+        break;
+      }
     }
+    widget.onDelete?.call(text);
+    ServerManager.saveServerConfig();
     if (item.enable && dirty) {
       ServerManager.setDirty(true);
     }
@@ -256,6 +261,8 @@ class _ServerSelectKeywordsScreenState
           }
         }
       }
+      widget.onRename?.call(text, newText);
+      ServerManager.saveServerConfig();
       if (item.enable && dirty) {
         ServerManager.setDirty(true);
       }

@@ -498,7 +498,6 @@ class _UrlTestGroupCustomScreenState
     for (int i = 0; i < item.urltests.length; ++i) {
       if (item.urltests[i].remark == current) {
         item.urltests.removeAt(i);
-
         break;
       }
     }
