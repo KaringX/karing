@@ -817,7 +817,7 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get setting => '設定';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => '區域網路同步';
 	@override String get lanSyncNotQuitTips => '同步完成前請勿退出此介面';
 	@override String get deviceNoSpace => '磁碟空間不足';
@@ -1469,7 +1469,7 @@ extension on TranslationsZhTw {
 			'meta.setting' => '設定',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => '區域網路同步',
 			'meta.lanSyncNotQuitTips' => '同步完成前請勿退出此介面',
 			'meta.deviceNoSpace' => '磁碟空間不足',

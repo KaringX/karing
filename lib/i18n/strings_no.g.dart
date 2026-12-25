@@ -817,7 +817,7 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get setting => 'Innstillinger';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN-synkronisering';
 	@override String get lanSyncNotQuitTips => 'Ikke forlat dette grensesnittet før synkroniseringen er fullført';
 	@override String get deviceNoSpace => 'Ikke nok diskplass';
@@ -1469,7 +1469,7 @@ extension on TranslationsNo {
 			'meta.setting' => 'Innstillinger',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN-synkronisering',
 			'meta.lanSyncNotQuitTips' => 'Ikke forlat dette grensesnittet før synkroniseringen er fullført',
 			'meta.deviceNoSpace' => 'Ikke nok diskplass',

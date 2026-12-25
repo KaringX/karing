@@ -817,7 +817,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get setting => '設定';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN 同期';
 	@override String get lanSyncNotQuitTips => '同期が完了するまでこの画面を閉じないでください';
 	@override String get deviceNoSpace => 'ディスク容量が不足しています';
@@ -1469,7 +1469,7 @@ extension on TranslationsJa {
 			'meta.setting' => '設定',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN 同期',
 			'meta.lanSyncNotQuitTips' => '同期が完了するまでこの画面を閉じないでください',
 			'meta.deviceNoSpace' => 'ディスク容量が不足しています',

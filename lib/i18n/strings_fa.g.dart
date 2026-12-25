@@ -817,7 +817,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get setting => 'تنظیمات';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN Sync';
 	@override String get lanSyncNotQuitTips => 'قبل از تکمیل همگام‌سازی از این قسمت خارج نشوید';
 	@override String get deviceNoSpace => 'فضای خالی کافی ندارید';
@@ -1469,7 +1469,7 @@ extension on TranslationsFa {
 			'meta.setting' => 'تنظیمات',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN Sync',
 			'meta.lanSyncNotQuitTips' => 'قبل از تکمیل همگام‌سازی از این قسمت خارج نشوید',
 			'meta.deviceNoSpace' => 'فضای خالی کافی ندارید',

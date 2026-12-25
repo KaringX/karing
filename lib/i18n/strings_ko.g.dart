@@ -817,7 +817,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get setting => '설정';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN 동기화';
 	@override String get lanSyncNotQuitTips => '동기화가 완료될 때까지 이 화면을 닫지 마십시오';
 	@override String get deviceNoSpace => '디스크 공간 부족';
@@ -1469,7 +1469,7 @@ extension on TranslationsKo {
 			'meta.setting' => '설정',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN 동기화',
 			'meta.lanSyncNotQuitTips' => '동기화가 완료될 때까지 이 화면을 닫지 마십시오',
 			'meta.deviceNoSpace' => '디스크 공간 부족',

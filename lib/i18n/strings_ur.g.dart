@@ -817,7 +817,7 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get setting => 'ترتیبات';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN سنکرونائزیشن';
 	@override String get lanSyncNotQuitTips => 'سنکرونائزیشن مکمل ہونے سے پہلے اس انٹرفیس کو نہ چھوڑیں';
 	@override String get deviceNoSpace => 'ڈسک کی جگہ ناکافی ہے';
@@ -1469,7 +1469,7 @@ extension on TranslationsUr {
 			'meta.setting' => 'ترتیبات',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN سنکرونائزیشن',
 			'meta.lanSyncNotQuitTips' => 'سنکرونائزیشن مکمل ہونے سے پہلے اس انٹرفیس کو نہ چھوڑیں',
 			'meta.deviceNoSpace' => 'ڈسک کی جگہ ناکافی ہے',

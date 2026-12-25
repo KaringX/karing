@@ -817,7 +817,7 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get setting => 'Налаштування';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'Синхронізація через LAN';
 	@override String get lanSyncNotQuitTips => 'Не виходьте з цього інтерфейсу до завершення синхронізації';
 	@override String get deviceNoSpace => 'Недостатньо місця на диску';
@@ -1469,7 +1469,7 @@ extension on TranslationsUk {
 			'meta.setting' => 'Налаштування',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'Синхронізація через LAN',
 			'meta.lanSyncNotQuitTips' => 'Не виходьте з цього інтерфейсу до завершення синхронізації',
 			'meta.deviceNoSpace' => 'Недостатньо місця на диску',

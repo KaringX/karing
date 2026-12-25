@@ -817,7 +817,7 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get setting => 'Pengaturan';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'Sinkronisasi LAN';
 	@override String get lanSyncNotQuitTips => 'Jangan keluar dari halaman ini sebelum sinkronisasi selesai';
 	@override String get deviceNoSpace => 'Ruang disk tidak cukup';
@@ -1469,7 +1469,7 @@ extension on TranslationsId {
 			'meta.setting' => 'Pengaturan',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'Sinkronisasi LAN',
 			'meta.lanSyncNotQuitTips' => 'Jangan keluar dari halaman ini sebelum sinkronisasi selesai',
 			'meta.deviceNoSpace' => 'Ruang disk tidak cukup',

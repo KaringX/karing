@@ -817,7 +817,7 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get setting => 'সেটিংস';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN সিঙ্ক';
 	@override String get lanSyncNotQuitTips => 'সিঙ্ক শেষ হওয়ার আগে এই ইন্টারফেস থেকে বের হবেন না';
 	@override String get deviceNoSpace => 'ডিস্কে পর্যাপ্ত জায়গা নেই';
@@ -1469,7 +1469,7 @@ extension on TranslationsBn {
 			'meta.setting' => 'সেটিংস',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN সিঙ্ক',
 			'meta.lanSyncNotQuitTips' => 'সিঙ্ক শেষ হওয়ার আগে এই ইন্টারফেস থেকে বের হবেন না',
 			'meta.deviceNoSpace' => 'ডিস্কে পর্যাপ্ত জায়গা নেই',

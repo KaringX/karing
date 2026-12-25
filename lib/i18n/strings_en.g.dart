@@ -1843,8 +1843,8 @@ class Translations$meta$en {
 	/// en: 'Apple TV'
 	String get appleTV => 'Apple TV';
 
-	/// en: 'Webdav'
-	String get webdav => 'Webdav';
+	/// en: 'WebDAV'
+	String get webdav => 'WebDAV';
 
 	/// en: 'LAN Sync'
 	String get lanSync => 'LAN Sync';
@@ -2654,7 +2654,7 @@ extension on Translations {
 			'meta.setting' => 'Settings',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN Sync',
 			'meta.lanSyncNotQuitTips' => 'Do not exit this interface before synchronization is completed',
 			'meta.deviceNoSpace' => 'Not enough disk space',

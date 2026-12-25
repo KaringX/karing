@@ -527,7 +527,7 @@
         "setting": "Settings",
         "iCloud": "iCloud",
         "appleTV": "Apple TV",
-        "webdav": "Webdav",
+        "webdav": "WebDAV",
         "lanSync": "LAN Sync",
         "lanSyncNotQuitTips": "Do not exit this interface before synchronization is completed",
         "deviceNoSpace": "Not enough disk space",

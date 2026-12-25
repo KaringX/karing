@@ -817,7 +817,7 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get setting => 'Cài đặt';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'Đồng bộ LAN';
 	@override String get lanSyncNotQuitTips => 'Không thoát giao diện này trước khi đồng bộ hoàn tất';
 	@override String get deviceNoSpace => 'Không đủ không gian đĩa';
@@ -1469,7 +1469,7 @@ extension on TranslationsVi {
 			'meta.setting' => 'Cài đặt',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'Đồng bộ LAN',
 			'meta.lanSyncNotQuitTips' => 'Không thoát giao diện này trước khi đồng bộ hoàn tất',
 			'meta.deviceNoSpace' => 'Không đủ không gian đĩa',

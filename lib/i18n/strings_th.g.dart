@@ -817,7 +817,7 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get setting => 'การตั้งค่า';
 	@override String get iCloud => 'iCloud';
 	@override String get appleTV => 'Apple TV';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'การซิงค์ LAN';
 	@override String get lanSyncNotQuitTips => 'อย่าออกจากอินเทอร์เฟซนี้ก่อนที่การซิงค์จะเสร็จสิ้น';
 	@override String get deviceNoSpace => 'พื้นที่ดิสก์ไม่เพียงพอ';
@@ -1469,7 +1469,7 @@ extension on TranslationsTh {
 			'meta.setting' => 'การตั้งค่า',
 			'meta.iCloud' => 'iCloud',
 			'meta.appleTV' => 'Apple TV',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'การซิงค์ LAN',
 			'meta.lanSyncNotQuitTips' => 'อย่าออกจากอินเทอร์เฟซนี้ก่อนที่การซิงค์จะเสร็จสิ้น',
 			'meta.deviceNoSpace' => 'พื้นที่ดิสก์ไม่เพียงพอ',
