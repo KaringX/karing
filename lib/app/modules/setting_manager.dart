@@ -1984,6 +1984,8 @@ class SettingConfig {
     map["language_tag"] = languageTag;
     map["region_code"] = regionCode;
     fromJson(map);
+    // Reset NTP explicitly; the legacy scalar loader preserves its server.
+    ntp = SettingConfigItemNTP();
     webdav = webdav_;
     warp = warp_;
   }
