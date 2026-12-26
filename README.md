@@ -59,7 +59,7 @@ English | [简体中文](./README_cn.md) | [繁體中文](./README_tw.md) | [日
 - Android >= 8 (arm64-v8a, armeabi-v7a)
 - Linux (64-bit only, glibc >= 2.38 for current .deb packages)
 - IOS >= 15
-- MacOS >= 12 (Intel, Apple Silicon)
+- macOS: GitHub release v1.2.29.3212 PKG and DMG require macOS 13 or later (Intel, Apple Silicon); requirements may differ by release and distribution channel.
 - TvOS >= 17
 
 ## Install
