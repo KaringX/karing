@@ -414,21 +414,24 @@ class _AddProfileByScanQrcodeScanScreenState
     }
     final tcontext = Translations.of(context);
     try {
-      _image = null;
-      _qrContent = "";
-      setState(() {});
-
       final ImagePicker picker = ImagePicker();
       final XFile? result = await picker.pickImage(source: ImageSource.gallery);
 
+      if (!mounted) {
+        return;
+      }
       if ((result != null) && result.path.isNotEmpty) {
+        _image = null;
+        _qrContent = "";
+        setState(() {});
         String filePath = result.path;
         var file = File(filePath);
-        if (await file.exists()) {
-          _image = Image.file(file);
-        }
+        final exists = await file.exists();
         if (!mounted) {
           return;
+        }
+        if (exists) {
+          _image = Image.file(file);
         }
         setState(() {});
 
@@ -456,10 +459,6 @@ class _AddProfileByScanQrcodeScanScreenState
 
   Future<void> onPressScanFromImagePC() async {
     final tcontext = Translations.of(context);
-    _image = null;
-    _qrContent = "";
-    setState(() {});
-
     try {
       List<String> extensions = ['png', 'jpg'];
       final result = await FilePicker.pickFiles(
@@ -468,6 +467,9 @@ class _AddProfileByScanQrcodeScanScreenState
         windowsOptions: const WindowsOptions(lockParentWindow: true),
         linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
+      if (!mounted) {
+        return;
+      }
       if (result.isNotEmpty) {
         String ext = path
             .extension(result.first.name)
@@ -481,8 +483,15 @@ class _AddProfileByScanQrcodeScanScreenState
           return;
         }
         String filePath = result.first.path!;
+        _image = null;
+        _qrContent = "";
+        setState(() {});
         var file = File(filePath);
-        if (await file.exists()) {
+        final exists = await file.exists();
+        if (!mounted) {
+          return;
+        }
+        if (exists) {
           _image = Image.file(file);
         }
         setState(() {});
