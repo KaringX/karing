@@ -16,12 +16,14 @@ class FileViewScreen extends StatefulWidget {
 
   final String title;
   final String content;
+  final Widget? header;
   final Function(BuildContext context, String content)? onSave;
 
   const FileViewScreen({
     super.key,
     required this.title,
     required this.content,
+    this.header,
     this.onSave,
   });
 
@@ -123,6 +125,16 @@ class _FileViewScreenState extends State<FileViewScreen> {
                   if (widget.onSave == null) ...[const SizedBox(width: 50)],
                 ],
               ),
+              if (widget.header != null) ...[
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 84),
+                    child: SingleChildScrollView(child: widget.header),
+                  ),
+                ),
+              ],
               const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
