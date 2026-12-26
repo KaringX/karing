@@ -387,16 +387,42 @@ class DiversionRulesScreenState
     setState(() {});
   }
 
+  List<String> _customDnsForRule(DiversionRulesGroup group) {
+    if (group.groupid.isEmpty) {
+      return [];
+    }
+    for (final assignment in ServerManager.getUse().diversionGroup) {
+      if (assignment.diversionGroupId == group.groupid &&
+          assignment.diversionName == group.name) {
+        return List.of(assignment.dnsServers);
+      }
+    }
+    return [];
+  }
+
   Future<void> onTapItemName(DiversionRulesGroup group) async {
     const JsonEncoder encoder = JsonEncoder.withIndent('  ');
     String? content = encoder.convert(group.toJson(noGroupId: true));
+    final tcontext = Translations.of(context);
+    final dnsServers = _customDnsForRule(group);
+    final dnsText = dnsServers.isEmpty
+        ? tcontext.meta.none
+        : dnsServers.join("\n");
 
     Navigator.push(
       context,
       MaterialPageRoute(
         settings: FileViewScreen.routeSettings(),
-        builder: (context) =>
-            FileViewScreen(title: group.name, content: content),
+        builder: (context) => FileViewScreen(
+          title: group.name,
+          content: content,
+          header: Align(
+            alignment: Alignment.centerLeft,
+            child: SelectableText(
+              "${tcontext.meta.custom} ${tcontext.meta.dns}: $dnsText",
+            ),
+          ),
+        ),
       ),
     );
   }
