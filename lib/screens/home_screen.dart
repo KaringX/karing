@@ -1612,6 +1612,14 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     } else {
       await VPNService.stop();
       await Zashboard.stop();
+      final err = result.item1!;
+      if (mounted) {
+        AccessibilityUtils.announce(context, err.message);
+        if (!disableShowAlertDialog) {
+          CommonDialog.handleStartError(context, err);
+        }
+      }
+      return err;
     }
 
     return null;
