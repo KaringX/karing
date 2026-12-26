@@ -1929,6 +1929,30 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
     }
   }
 
+  void _updateFavoriteTag(
+    ServerConfigGroupItem item,
+    ProxyConfig server,
+    String oldTag,
+  ) {
+    if (oldTag == server.tag || server.groupid != item.groupid) {
+      return;
+    }
+    if (item.servers.any((candidate) => candidate.tag == oldTag)) {
+      return;
+    }
+    final newMatches = item.servers
+        .where((candidate) => candidate.tag == server.tag)
+        .toList();
+    if (newMatches.length != 1 || !identical(newMatches.single, server)) {
+      return;
+    }
+    for (final favorite in ServerManager.getUse().fav) {
+      if (favorite.groupid == server.groupid && favorite.tag == oldTag) {
+        favorite.tag = server.tag;
+      }
+    }
+  }
+
   void onTapEditServer(ServerConfigGroupItem item, ProxyConfig server) async {
     final tcontext = Translations.of(context);
     if (item.isRemote()) {
@@ -2025,6 +2049,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           title: tcontext.meta.edit,
           getOptions: getOptions,
           onDone: (BuildContext context, SetStateCallback? setstate) async {
+            final oldTag = server.tag;
             if (!mounted) {
               return false;
             }
@@ -2032,6 +2057,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             server.raw = sbOptions.toJson();
             server.server = sbOptions.server;
             server.serverport = sbOptions.server_port;
+            _updateFavoriteTag(item, server, oldTag);
             if (item.enable) {
               ServerManager.setDirty(true);
             }
