@@ -1412,9 +1412,22 @@ class _DiversionGroupCustomEditScreenState
       }
 
       if (widget.options.userId != null) {
-        newGroup.userId = convertToList(
-          _textControllerLinkUserId.text,
-        ).map((e) => int.tryParse(e) ?? 0).toList();
+        final userIds = <int>[];
+        for (final value in convertToList(_textControllerLinkUserId.text)) {
+          final userId = int.tryParse(value);
+          if (userId == null) {
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.DiversionGroupCustomEditScreen.invalid(
+                p0: 'userId',
+                p: value,
+              ),
+            );
+            return;
+          }
+          userIds.add(userId);
+        }
+        newGroup.userId = userIds;
       }
 
       if (widget.options.processName != null) {
