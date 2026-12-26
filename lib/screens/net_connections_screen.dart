@@ -1293,10 +1293,12 @@ class _NetConnectionsScreenState
             NetConnectionsFilterScreen(options: options, filter: _filter),
       ),
     );
-    if (newFilter == null) {
+    if (!mounted || newFilter == null) {
       return;
     }
-    _filter = newFilter;
+    setState(() {
+      _filter = newFilter;
+    });
   }
 
   void onTapCopy() async {
