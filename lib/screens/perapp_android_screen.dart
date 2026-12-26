@@ -496,6 +496,9 @@ class _PerAppAndroidScreenState
   void onTapImport() async {
     try {
       ClipboardData? data = await Clipboard.getData("text/plain");
+      if (!mounted || ModalRoute.of(context)?.isActive != true) {
+        return;
+      }
       if (data == null || data.text == null || data.text!.isEmpty) {
         return;
       }
@@ -503,16 +506,21 @@ class _PerAppAndroidScreenState
       if (list.isEmpty) {
         return;
       }
+      final packages = SettingManager.getConfig().perapp.list;
+      final originalCount = packages.length;
       for (var app in list) {
         app = app.trim();
-        if (SettingManager.getConfig().perapp.list.contains(app)) {
+        if (packages.contains(app)) {
           continue;
         }
-        SettingManager.getConfig().perapp.list.add(app);
+        packages.add(app);
+      }
+      if (packages.length != originalCount) {
+        SettingManager.setDirty(true);
       }
       setState(() {});
     } catch (err, stacktrace) {
-      if (!mounted) {
+      if (!mounted || ModalRoute.of(context)?.isActive != true) {
         return;
       }
       DialogUtils.showExceptionDialog(context, err, stacktrace);
