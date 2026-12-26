@@ -1438,7 +1438,15 @@ class _DiversionGroupCustomEditScreenState
             ServerDiversionGroupRuleSetItem();
         item.type = "remote";
         item.tag = ruleSet;
-        item.format = ruleSet.endsWith(".json") ? "source" : "binary";
+        final ruleSetUri = Uri.tryParse(ruleSet);
+        final ruleSetPath = ruleSetUri?.isScheme("https") == true
+            ? ruleSetUri!.path
+            : "";
+        item.format = ruleSetPath.endsWith(".json")
+            ? "source"
+            : ruleSetPath.endsWith(".srs")
+            ? "binary"
+            : (ruleSet.endsWith(".json") ? "source" : "binary");
         item.url = ruleSet;
         if (!ServerManager.getDiversionGroupConfig().ruleSetItems.contains(
           item,
