@@ -624,9 +624,13 @@ class ServerManager {
           } finally {
             _remoteReloading.remove(item.groupid);
           }
-          if (result?.error != null) {
+          // An exception leaves no result; only a completed update can succeed.
+          if (result == null) {
+            continue;
+          }
+          if (result.error != null) {
             Log.w(
-              "ServerManager.updateSubscription err ${item.urlOrPath} ${result!.error!.message}",
+              "ServerManager.updateSubscription err ${item.urlOrPath} ${result.error!.message}",
             );
           } else {
             _updatedConfigs.removeWhere(
