@@ -1981,9 +1981,6 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             textWidthPercent: 0.6,
             hint: tcontext.meta.required,
             onChanged: (String value) {
-              if (value.isEmpty) {
-                return;
-              }
               sbOptions.tag = value.trim();
             },
           ),
@@ -2028,6 +2025,15 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             if (!mounted) {
               return false;
             }
+            final tag = sbOptions.tag.trim();
+            if (tag.isEmpty) {
+              DialogUtils.showAlertDialog(
+                context,
+                "tag ${tcontext.meta.required}",
+              );
+              return false;
+            }
+            sbOptions.tag = tag;
             server.tag = sbOptions.tag;
             server.raw = sbOptions.toJson();
             server.server = sbOptions.server;
