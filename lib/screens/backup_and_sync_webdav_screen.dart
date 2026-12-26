@@ -429,6 +429,8 @@ class _BackupAndSyncWebdavScreenState
         return;
       }
       if (error != null) {
+        _uploading = false;
+        setState(() {});
         DialogUtils.showAlertDialog(
           context,
           error.message,
