@@ -2043,14 +2043,16 @@ class SettingManager {
         }
       }
     } else {
-      String planguageTag = [
-        WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-        WidgetsBinding.instance.platformDispatcher.locale.countryCode ?? "",
-      ].join("-");
-      for (var locale in AppLocale.values) {
-        if (locale.languageTag == planguageTag) {
+      final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+      final regionalTag =
+          "${deviceLocale.languageCode}-${deviceLocale.countryCode ?? ""}";
+      for (final locale in AppLocale.values) {
+        if (locale.languageTag == regionalTag) {
           languageTag = locale.languageTag;
           break;
+        }
+        if (locale.languageTag == deviceLocale.languageCode) {
+          languageTag = locale.languageTag;
         }
       }
     }
