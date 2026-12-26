@@ -1884,9 +1884,7 @@ class SettingConfig {
     proxyAll = map["proxy_all"] ?? false;
     var chainProxy_ = map["chain_proxy"] ?? map["front_proxy"];
     if (chainProxy_ is String) {
-      if (chainProxy_.isNotEmpty) {
-        chainProxy.add(chainProxy_);
-      }
+      chainProxy = chainProxy_.isEmpty ? [] : [chainProxy_];
     } else {
       chainProxy = ConvertUtils.getListStringFromDynamic(
         chainProxy_,
