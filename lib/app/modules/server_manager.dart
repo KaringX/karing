@@ -617,16 +617,16 @@ class ServerManager {
               preferOutboundDns: item.preferOutboundDns,
               supportX25519MLKEM768: item.supportX25519MLKEM768,
             );
-          } catch (err, _) {
+          } catch (_) {
             Log.w(
-              "ServerManager.updateSubscription exception ${err.toString()}",
+              "ServerManager.updateSubscription exception",
             );
           } finally {
             _remoteReloading.remove(item.groupid);
           }
           if (result?.error != null) {
             Log.w(
-              "ServerManager.updateSubscription err ${item.urlOrPath} ${result!.error!.message}",
+              "ServerManager.updateSubscription err",
             );
           } else {
             _updatedConfigs.removeWhere(
@@ -2324,7 +2324,7 @@ class ServerManager {
     _remoteReloading.remove(groupid);
     if (result.error != null) {
       Log.w(
-        "ServerManager.reload err ${item.urlOrPath} ${result.error!.message}",
+        "ServerManager.reload err",
       );
     } else {
       if (item.enable) {
@@ -2409,7 +2409,7 @@ class ServerManager {
       _remoteReloading.remove(groupid);
       if (result.error != null) {
         Log.w(
-          "ServerManager.reloadAll err ${item.urlOrPath} ${result.error!.message}",
+          "ServerManager.reloadAll err",
         );
       } else {
         if (item.enable) {
