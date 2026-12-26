@@ -1542,14 +1542,31 @@ class ServerManager {
     if ((value['delay'] != null) && (value['delay'] != 0)) {
       config.latency = value['delay'].toString();
     } else {
-      config.latency = value['err'] ?? "";
+      final err = value['err'] ?? "";
+      config.latency = err;
       if (config.latency.contains("exceeded") ||
           config.latency.contains("timeout")) {
         config.latency = t.meta.connectTimeout;
+      } else {
+        config.latency = config.latency.replaceAll(
+          "https://checkip.amazonaws.com",
+          "",
+        );
+        final testUrl = SettingManager.getConfig().urlTest;
+        if (testUrl.isNotEmpty) {
+          config.latency = config.latency.replaceAll(testUrl, "");
+        }
+        config.latency = config.latency.trim();
+        // A URL-only or numeric-only remainder would be displayed as a
+        // numeric latency or as no result; keep it classified as a
+        // failure using the existing localized latency label.
+        if (err.isNotEmpty &&
+            (config.latency.isEmpty || int.tryParse(config.latency) != null)) {
+          config.latency = config.latency.isEmpty
+              ? t.meta.latencyTest
+              : "${t.meta.latencyTest}: ${config.latency}";
+        }
       }
-
-      config.latency.replaceAll("https://checkip.amazonaws.com", "").trim();
-      config.latency.replaceAll(SettingManager.getConfig().urlTest, "").trim();
     }
 
     if (config.raw != null) {
