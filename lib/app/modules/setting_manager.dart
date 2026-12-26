@@ -1900,7 +1900,10 @@ class SettingConfig {
     quitWhenSwitchSystemUser = map["quit_when_switch_systemUser"] ?? false;
     alwayOn = map["alway_on"] ?? false;
 
-    if (map["disconnect_after_sleep_seconds"] != null) {
+    if (map.containsKey("disconnect_after_sleep_seconds") &&
+        map["disconnect_after_sleep_seconds"] == null) {
+      disconnectAfterSleep = null;
+    } else if (map["disconnect_after_sleep_seconds"] != null) {
       disconnectAfterSleep = Duration(
         seconds: map["disconnect_after_sleep_seconds"],
       );
