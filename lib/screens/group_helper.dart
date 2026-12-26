@@ -3579,7 +3579,7 @@ class GroupHelper {
             text: resolver.length == 1 ? resolver[0] : "${resolver[0]}...",
             textWidthPercent: 0.5,
             onPush: () async {
-              onTapByType(
+              await onTapByType(
                 context,
                 DNSType.dnsTypeResolver,
                 tcontext.SettingsScreen.dnsTypeResolver,
@@ -3595,7 +3595,7 @@ class GroupHelper {
               text: outbound.length == 1 ? outbound[0] : "${outbound[0]}...",
               textWidthPercent: 0.5,
               onPush: () async {
-                onTapByType(
+                await onTapByType(
                   context,
                   DNSType.dnsTypeOutbound,
                   tcontext.SettingsScreen.dnsTypeOutbound,
@@ -3613,7 +3613,7 @@ class GroupHelper {
             onPush: !settingConfig.tun.hijackDns && !settingConfig.novice
                 ? null
                 : () async {
-                    onTapByType(
+                    await onTapByType(
                       context,
                       DNSType.dnsTypeDirect,
                       tcontext.SettingsScreen.dnsTypeDirect,
@@ -3630,7 +3630,7 @@ class GroupHelper {
             onPush: !settingConfig.tun.hijackDns && !settingConfig.novice
                 ? null
                 : () async {
-                    onTapByType(
+                    await onTapByType(
                       context,
                       DNSType.dnsTypeProxy,
                       tcontext.SettingsScreen.dnsTypeProxy,
