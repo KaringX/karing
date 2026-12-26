@@ -1469,6 +1469,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     final err = await ServerManager.backupToZip(context, filePath);
     if (err != null) {
       Log.w("autoBackup failed: ${err.toString()}");
+      return;
     }
 
     var files = FileUtils.recursionFile(dir, extensionFilter: {".zip"});
