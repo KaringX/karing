@@ -986,19 +986,41 @@ class ServerManager {
   }
 
   static Future<void> reorderDiversionGroup(List<String> groupid) async {
-    List<ServerDiversionGroupItem> items = [];
-    for (var gid in groupid) {
-      for (var item in _diversionGroupConfig.items) {
-        if (gid == item.groupid) {
-          items.add(item);
-          break;
+    final requested = groupid.toSet();
+    if (requested.length != groupid.length) {
+      return;
+    }
+
+    final current = _diversionGroupConfig.items;
+    final positions = <int>[];
+    final matched = <String, ServerDiversionGroupItem>{};
+    for (var i = 0; i < current.length; i++) {
+      final item = current[i];
+      if (requested.contains(item.groupid)) {
+        if (matched.containsKey(item.groupid)) {
+          return;
         }
+        matched[item.groupid] = item;
+        positions.add(i);
       }
     }
-    if (items.length == _diversionGroupConfig.items.length) {
-      _diversionGroupConfig.items = items;
-      await saveDiversionGroupConfig();
+
+    final ordered = <ServerDiversionGroupItem>[];
+    for (final gid in groupid) {
+      final item = matched[gid];
+      if (item != null) {
+        ordered.add(item);
+      }
     }
+    if (positions.isEmpty && current.isNotEmpty) {
+      return;
+    }
+    final result = List<ServerDiversionGroupItem>.of(current);
+    for (var i = 0; i < positions.length; i++) {
+      result[positions[i]] = ordered[i];
+    }
+    _diversionGroupConfig.items = result;
+    await saveDiversionGroupConfig();
   }
 
   static Future<bool> removeGroup(String groupid, bool save) async {
