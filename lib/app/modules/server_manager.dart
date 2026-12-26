@@ -1103,7 +1103,15 @@ class ServerManager {
         hasEnable = true;
       }
       for (var server in group.servers) {
-        server.tag = tagGen.gen(server.tag);
+        final oldTag = server.tag;
+        final newTag = tagGen.gen(oldTag);
+        for (final favorite in _use.fav) {
+          if (favorite.groupid == group.groupid && favorite.tag == oldTag) {
+            favorite.groupid = targetGroup.groupid;
+            favorite.tag = newTag;
+          }
+        }
+        server.tag = newTag;
         server.groupid = targetGroup.groupid;
         server.index = targetGroup.servers.length;
         targetGroup.servers.add(server);
@@ -1111,11 +1119,6 @@ class ServerManager {
     }
     for (var group in sourceGroups) {
       removeGroup(group.groupid, false);
-    }
-    for (int i = 0; i < _use.fav.length; ++i) {
-      if (sources.contains(_use.fav[i].groupid)) {
-        _use.fav[i].groupid = target;
-      }
     }
     await saveServerConfig();
     await saveUse();
