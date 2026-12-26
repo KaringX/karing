@@ -17,6 +17,14 @@ class NetConnectionFilter {
   Set<String> process = {};
   Set<String> chains = {};
   Set<String> rules = {};
+
+  NetConnectionFilter copy() => NetConnectionFilter()
+    ..networks = Set.of(networks)
+    ..hosts = Set.of(hosts)
+    ..ports = Set.of(ports)
+    ..process = Set.of(process)
+    ..chains = Set.of(chains)
+    ..rules = Set.of(rules);
 }
 
 class NetConnectionsFilterScreen extends LasyRenderingStatefulWidget {
@@ -48,7 +56,7 @@ class _NetConnectionsFilterScreenState
   @override
   void initState() {
     _options = widget.options;
-    _filter = widget.filter;
+    _filter = widget.filter.copy();
     _buildData();
     super.initState();
   }

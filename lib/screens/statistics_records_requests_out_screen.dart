@@ -789,7 +789,7 @@ class _StatistcsRecordsRequestsInScreenState
             NetConnectionsFilterScreen(options: _filterAll, filter: _filter),
       ),
     );
-    if (newFilter == null) {
+    if (!mounted || newFilter == null) {
       return;
     }
 
