@@ -125,7 +125,7 @@ class _DiversionGroupCustomEditScreenState
   }
 
   void _initTextController(DiversionRulesGroup group) {
-    _invert = group.invert;
+    _invert = List.of(group.invert);
     if (widget.options.inbound != null) {
       if (group.inbound.isNotEmpty) {
         _textControllerLinkInbound.text = group.inbound.join("\n");
@@ -1550,7 +1550,7 @@ class _DiversionGroupCustomEditScreenState
       }
 
       group.or = _logicOperation == LogicOperations.or;
-      group.invert = _invert;
+      group.invert = List.of(_invert);
       group.inbound = newGroup.inbound;
       group.ruleSetBuildIn = newGroup.ruleSetBuildIn;
       group.ruleSet = newGroup.ruleSet;
