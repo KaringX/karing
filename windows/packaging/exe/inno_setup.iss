@@ -81,10 +81,6 @@ Type: filesandordirs; Name: "{app}\data"
 Type: filesandordirs; Name: "{app}\.sentry-native"
 
 
-[InstallDelete]
-Type: filesandordirs; Name: "{app}\unins000.dat"
-Type: filesandordirs; Name: "{app}\unins000.exe"
-
 [Run]
 Filename: "{app}\\{{EXECUTABLE_NAME}}"; Description: "{cm:LaunchProgram,{{DISPLAY_NAME}}}"; Flags: nowait postinstall skipifsilent
 
