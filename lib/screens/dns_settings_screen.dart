@@ -35,6 +35,7 @@ class DnsSettingsScreen extends LasyRenderingStatefulWidget {
   final bool tunMode;
   final int maxServers;
   final void Function(String server, bool selected) onChanged;
+  final ValueChanged<String>? onSelectedCustomDnsDeleted;
 
   const DnsSettingsScreen({
     super.key,
@@ -44,6 +45,7 @@ class DnsSettingsScreen extends LasyRenderingStatefulWidget {
     required this.tunMode,
     required this.maxServers,
     required this.onChanged,
+    this.onSelectedCustomDnsDeleted,
   });
 
   static Map<String, String> getDirect() {
@@ -430,7 +432,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                     height: ThemeConfig.kListItemHeight,
                     child: InkWell(
                       onTap: () async {
-                        onTapDelete(addr, servers.contains(addr));
+                        onTapDelete(addr);
                       },
                       child: const Icon(
                         Icons.remove_circle_outlined,
@@ -583,18 +585,18 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
     );
   }
 
-  void onTapDelete(String url, bool dirty) async {
-    var settingConfig = SettingManager.getConfig();
-    settingConfig.dns.addOrRemoveResolverDns(url, false);
-    settingConfig.dns.addOrRemoveOutboundDns(url, false);
-    settingConfig.dns.addOrRemoveDirectDns(url, false);
-    settingConfig.dns.addOrRemoveProxyDns(url, false);
-
-    for (int i = 0; i < settingConfig.dns.list.length; ++i) {
-      if (settingConfig.dns.list[i][SettingConfigItemDNS.kDNSUrl] == url) {
-        settingConfig.dns.list.removeAt(i);
-        break;
-      }
+  void onTapDelete(String url) {
+    final dns = SettingManager.getConfig().dns;
+    final index = dns.list.indexWhere(
+      (entry) => entry[SettingConfigItemDNS.kDNSUrl] == url,
+    );
+    if (index < 0) {
+      return;
+    }
+    dns.list.removeAt(index);
+    final dirty = dns.removeDnsFromAllCategories(url);
+    if (servers.remove(url)) {
+      widget.onSelectedCustomDnsDeleted?.call(url);
     }
     _buildData();
     setState(() {});

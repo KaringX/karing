@@ -446,6 +446,11 @@ class DiversionRulesScreenState
                   disabled: {},
                   tunMode: tunMode,
                   maxServers: 1,
+                  onSelectedCustomDnsDeleted: (server) {
+                    if (dnsServer.remove(server)) {
+                      dirty = true;
+                    }
+                  },
                   onChanged: (server, selected) {
                     dirty = true;
                     if (selected) {

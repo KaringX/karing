@@ -1028,6 +1028,18 @@ class SettingConfigItemDNS {
     _proxy = dns;
   }
 
+  /// Removes all uses of a custom DNS address from the four categories.
+  /// Returns whether any category changed.
+  bool removeDnsFromAllCategories(String dns) {
+    var changed = false;
+    for (final addresses in [_resolver, _outbound, _direct, _proxy]) {
+      final before = addresses.length;
+      addresses.removeWhere((address) => address == dns);
+      changed = changed || addresses.length != before;
+    }
+    return changed;
+  }
+
   void addOrRemoveResolverDns(String dns, bool add) {
     if (add) {
       _resolver.add(dns);
