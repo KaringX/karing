@@ -1983,6 +1983,8 @@ class SettingConfig {
     final warp_ = warp;
     map["language_tag"] = languageTag;
     map["region_code"] = regionCode;
+    // Reset should not silently change the user's update channel.
+    map["auto_update_channel"] = autoUpdateChannel;
     fromJson(map);
     webdav = webdav_;
     warp = warp_;
