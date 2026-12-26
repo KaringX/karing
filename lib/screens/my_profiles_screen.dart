@@ -30,6 +30,7 @@ import 'package:karing/screens/group_helper.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
+import 'package:karing/screens/helpers/server_sort.dart';
 import 'package:karing/screens/list_remove_screen.dart';
 import 'package:karing/screens/listview_multi_parts_builder.dart';
 import 'package:karing/screens/my_profiles_edit_screen.dart';
@@ -42,6 +43,7 @@ import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:karing/screens/widgets/server_sort_picker.dart';
 import 'package:karing/screens/widgets/text_field.dart';
 import 'package:path/path.dart' as path;
 import 'package:provider/provider.dart';
@@ -233,6 +235,12 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
         }
       }*/
 
+      final nameOrder =
+          SettingManager.getConfig().uiScreen.sortServerMyProfilesName;
+      final nameSortActive = nameOrder == 1 || nameOrder == 2;
+      final sortByLatency =
+          SettingManager.getConfig().uiScreen.sortServerMyProfiles &&
+          !nameSortActive;
       List<ProxyConfig> servers = [];
       if (group.testLatency.isNotEmpty) {
         servers = group.servers;
@@ -253,7 +261,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
               }
             }
           }
-          if (SettingManager.getConfig().uiScreen.sortServerMyProfiles) {
+          if (sortByLatency) {
             if (server.latency.isEmpty) {
               serversLatencyEmpty.add(server);
             } else {
@@ -267,7 +275,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             servers.add(server);
           }
         }
-        if (SettingManager.getConfig().uiScreen.sortServerMyProfiles) {
+        if (sortByLatency) {
           serversLatency.sort((a, b) {
             return int.parse(a.latency) - int.parse(b.latency);
           });
@@ -278,6 +286,13 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
       }
       if (_searchText.isNotEmpty) {
         servers = ServerManager.searchIn(servers, _searchText, true);
+      }
+      if (nameSortActive) {
+        servers = sortServersByName(
+          servers,
+          (server) => server.tag,
+          descending: nameOrder == 2,
+        );
       }
 
       int count = 1;
@@ -1387,12 +1402,31 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           ),
         ),
         GroupItemOptions(
-          switchOptions: GroupItemSwitchOptions(
+          pushOptions: GroupItemPushOptions(
             name: tcontext.SettingsScreen.sortServer,
-            switchValue: settingConfig.uiScreen.sortServerMyProfiles,
-            onSwitch: (bool value) async {
-              settingConfig.uiScreen.sortServerMyProfiles = value;
-              setState(() {});
+            text: serverSortLabel(
+              context,
+              serverSortMode(
+                latency: settingConfig.uiScreen.sortServerMyProfiles,
+                nameOrder: settingConfig.uiScreen.sortServerMyProfilesName,
+              ),
+            ),
+            textWidthPercent: 0.5,
+            onPush: () async {
+              final selected = await chooseServerSortMode(
+                context,
+                serverSortMode(
+                  latency: settingConfig.uiScreen.sortServerMyProfiles,
+                  nameOrder: settingConfig.uiScreen.sortServerMyProfilesName,
+                ),
+              );
+              if (selected == null || !context.mounted) {
+                return;
+              }
+              final uiScreen = SettingManager.getConfig().uiScreen;
+              uiScreen.sortServerMyProfiles =
+                  selected == ServerSortMode.latency;
+              uiScreen.sortServerMyProfilesName = serverNameOrder(selected);
             },
           ),
         ),

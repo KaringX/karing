@@ -18,6 +18,7 @@ import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
+import 'package:karing/screens/helpers/server_sort.dart';
 import 'package:karing/screens/listview_multi_parts_builder.dart';
 import 'package:karing/screens/server_select_keywords_screen.dart';
 import 'package:karing/screens/theme_config.dart';
@@ -25,6 +26,7 @@ import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:karing/screens/widgets/server_sort_picker.dart';
 import 'package:karing/screens/widgets/text.dart';
 import 'package:karing/screens/widgets/text_field.dart';
 import 'package:material_ui/material_ui.dart';
@@ -493,20 +495,35 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
               };
               _listViewParts.add(item);
 
-              for (int i = 0; i < use.fav.length; ++i) {
+              final favoriteNameOrder = SettingManager.getConfig()
+                  .uiScreen
+                  .sortServerSelectServerName;
+              final nameSortFavorites =
+                  favoriteNameOrder == 1 || favoriteNameOrder == 2;
+              final List<ProxyConfig> favorites = nameSortFavorites
+                  ? sortServersByName(
+                      use.fav,
+                      (server) => server.tag,
+                      descending: favoriteNameOrder == 2,
+                    )
+                  : use.fav;
+              var visibleFavoriteCount = 0;
+              for (int i = 0; i < favorites.length; ++i) {
                 ServerConfigGroupItem? group = ServerManager.getByGroupId(
-                  use.fav[i].groupid,
+                  favorites[i].groupid,
                 );
                 if (group == null || !group.enable) {
                   continue;
                 }
-                ProxyConfig? server = group.getByTag(use.fav[i].tag);
+                ProxyConfig? server = group.getByTag(favorites[i].tag);
                 if (server == null) {
                   continue;
                 }
 
                 ListViewMultiPartsItem item = ListViewMultiPartsItem();
-                item.bindNO = i + 1;
+                item.bindNO = nameSortFavorites
+                    ? ++visibleFavoriteCount
+                    : i + 1;
                 item.data = server;
                 item.creator = (data, index, bindNO) {
                   return createServer(themes, data, bindNO!);
@@ -691,6 +708,12 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           detours.add(detour);
         }
       }*/
+      final nameOrder =
+          SettingManager.getConfig().uiScreen.sortServerSelectServerName;
+      final nameSortActive = nameOrder == 1 || nameOrder == 2;
+      final sortByLatency =
+          SettingManager.getConfig().uiScreen.sortServerSelectServer &&
+          !nameSortActive;
       List<ProxyConfig> servers = [];
       if (group.testLatency.isNotEmpty) {
         servers = group.servers;
@@ -714,7 +737,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
               }
             }
           }
-          if (SettingManager.getConfig().uiScreen.sortServerSelectServer) {
+          if (sortByLatency) {
             if (server.latency.isEmpty) {
               serversLatencyEmpty.add(server);
             } else {
@@ -728,7 +751,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
             servers.add(server);
           }
         }
-        if (SettingManager.getConfig().uiScreen.sortServerSelectServer) {
+        if (sortByLatency) {
           serversLatency.sort((a, b) {
             return int.parse(a.latency) - int.parse(b.latency);
           });
@@ -742,6 +765,13 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         _searchText,
         true,
       );
+      if (nameSortActive) {
+        searchServers = sortServersByName(
+          searchServers,
+          (server) => server.tag,
+          descending: nameOrder == 2,
+        );
+      }
 
       for (int i = 0; i < searchServers.length; ++i) {
         ListViewMultiPartsItem item = ListViewMultiPartsItem();
@@ -1733,12 +1763,31 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           ),
         ),
         GroupItemOptions(
-          switchOptions: GroupItemSwitchOptions(
+          pushOptions: GroupItemPushOptions(
             name: tcontext.SettingsScreen.sortServer,
-            switchValue: settingConfig.uiScreen.sortServerSelectServer,
-            onSwitch: (bool value) async {
-              settingConfig.uiScreen.sortServerSelectServer = value;
-              setState(() {});
+            text: serverSortLabel(
+              context,
+              serverSortMode(
+                latency: settingConfig.uiScreen.sortServerSelectServer,
+                nameOrder: settingConfig.uiScreen.sortServerSelectServerName,
+              ),
+            ),
+            textWidthPercent: 0.5,
+            onPush: () async {
+              final selected = await chooseServerSortMode(
+                context,
+                serverSortMode(
+                  latency: settingConfig.uiScreen.sortServerSelectServer,
+                  nameOrder: settingConfig.uiScreen.sortServerSelectServerName,
+                ),
+              );
+              if (selected == null || !context.mounted) {
+                return;
+              }
+              final uiScreen = SettingManager.getConfig().uiScreen;
+              uiScreen.sortServerSelectServer =
+                  selected == ServerSortMode.latency;
+              uiScreen.sortServerSelectServerName = serverNameOrder(selected);
             },
           ),
         ),
