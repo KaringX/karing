@@ -274,6 +274,9 @@ class SettingConfigItemUIScreen {
   bool hideInvalidServerDiversionRules = false;
   bool sortServerMyProfiles = false;
   bool sortServerSelectServer = false;
+  // 0: disabled, 1: A–Z, 2: Z–A. Latency uses the existing booleans.
+  int sortServerMyProfilesName = 0;
+  int sortServerSelectServerName = 0;
   bool sortServerDiversionRules = false;
   bool selectServerHideRecommand = false;
   bool selectServerHideRecent = false;
@@ -292,6 +295,8 @@ class SettingConfigItemUIScreen {
     'hide_invalid_server_diversion_rules': hideInvalidServerDiversionRules,
     'sort_server_my_profiles': sortServerMyProfiles,
     'sort_server_select_server': sortServerSelectServer,
+    'sort_server_my_profiles_name': sortServerMyProfilesName,
+    'sort_server_select_server_name': sortServerSelectServerName,
     'sort_server_diversion_rules': sortServerDiversionRules,
     'select_server_hide_recommand': selectServerHideRecommand,
     'select_server_hide_recent': selectServerHideRecent,
@@ -326,6 +331,18 @@ class SettingConfigItemUIScreen {
         false;
     sortServerMyProfiles = map["sort_server_my_profiles"] ?? false;
     sortServerSelectServer = map["sort_server_select_server"] ?? false;
+    final myProfilesNameOrder = map["sort_server_my_profiles_name"];
+    sortServerMyProfilesName =
+        myProfilesNameOrder is int &&
+            (myProfilesNameOrder == 1 || myProfilesNameOrder == 2)
+        ? myProfilesNameOrder
+        : 0;
+    final selectServerNameOrder = map["sort_server_select_server_name"];
+    sortServerSelectServerName =
+        selectServerNameOrder is int &&
+            (selectServerNameOrder == 1 || selectServerNameOrder == 2)
+        ? selectServerNameOrder
+        : 0;
     sortServerDiversionRules = map["sort_server_diversion_rules"] ?? false;
     selectServerHideRecommand = map["select_server_hide_recommand"] ?? false;
     selectServerHideRecent = map["select_server_hide_recent"] ?? false;
