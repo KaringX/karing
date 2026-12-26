@@ -1082,11 +1082,13 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
 
     bool isCmd = false;
     if (Platform.isAndroid) {
-      String? command = await MainChannel.call("getCommand", {});
+      final commandInfo = await MainChannel.call("getCommandInfo", {});
+      String? command = commandInfo?["command"];
+      bool background = commandInfo?["background"] == true;
       if (command == "connect") {
         isCmd = true;
         ReturnResultError? err = await start("launch");
-        if (err == null) {
+        if (err == null && background) {
           MoveToBackgroundUtils.moveToBackground(
             duration: const Duration(milliseconds: 300),
           );
@@ -1094,14 +1096,16 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
       } else if (command == "disconnect") {
         isCmd = true;
         await stop();
-        MoveToBackgroundUtils.moveToBackground(
-          duration: const Duration(milliseconds: 300),
-        );
+        if (background) {
+          MoveToBackgroundUtils.moveToBackground(
+            duration: const Duration(milliseconds: 300),
+          );
+        }
       } else if (command == "reconnect") {
         isCmd = true;
         await stop();
         ReturnResultError? err = await start("launch");
-        if (err == null) {
+        if (err == null && background) {
           MoveToBackgroundUtils.moveToBackground(
             duration: const Duration(milliseconds: 300),
           );

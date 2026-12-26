@@ -17,6 +17,28 @@ class MainActivity : FlutterActivity() {
                     result.success(resolveCommand())
                 }
         )
+        MainChannelManager.registerCallback(
+                "getCommandInfo",
+                { _: Map<String, *>, result: MethodChannel.Result ->
+                    result.success(resolveCommandInfo())
+                }
+        )
+    }
+
+    private fun resolveCommandInfo(): Map<String, Any>? {
+        // Read the command and its visibility from the same intent snapshot.
+        val launchIntent = intent ?: return null
+        val commandFromExtra = normalizeCommand(launchIntent.getStringExtra("command"))
+        if (commandFromExtra != null) {
+            // Keep the existing cold-start behavior for shortcut/extra commands.
+            return mapOf("command" to commandFromExtra, "background" to true)
+        }
+        val uri = launchIntent.data ?: return null
+        val command = normalizeCommand(uri.host) ?: return null
+        return mapOf(
+                "command" to command,
+                "background" to (uri.getQueryParameter("background") == "true"),
+        )
     }
 
     private fun resolveCommand(): String? {
