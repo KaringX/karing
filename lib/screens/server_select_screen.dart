@@ -801,6 +801,21 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     );
   }
 
+  List<ProxyConfig> _groupCheckboxServers(ServerConfigGroupItem item) {
+    if (_searchText.isEmpty) {
+      return item.servers;
+    }
+
+    var servers = item.servers;
+    if (item.testLatency.isEmpty &&
+        SettingManager.getConfig().uiScreen.hideInvalidServerSelectServer) {
+      servers = servers.where((server) {
+        return server.latency.isEmpty || int.tryParse(server.latency) != null;
+      }).toList();
+    }
+    return ServerManager.searchIn(servers, _searchText, true);
+  }
+
   Row createGroupTitle(
     ServerConfigGroupItem item,
     bool showTestLatency, {
@@ -814,11 +829,12 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         ServerManager.getTestOutboundServerLatencyTestingCount(item.groupid) +
         item.testLatency.length;
 
+    final checkboxServers = _groupCheckboxServers(item);
     bool groupChecked = false;
     if (widget.multiSelect != null) {
       groupChecked = widget.multiSelect!.selectedServers
           .toSet()
-          .intersection(item.servers.toSet())
+          .intersection(checkboxServers.toSet())
           .isNotEmpty;
     }
 
@@ -846,23 +862,18 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                             }
                           }
                         } else {
-                          for (var server in item.servers) {
-                            widget.multiSelect!.selectedServers.remove(server);
-                          }
-                          List<ProxyConfig> searchServers =
-                              ServerManager.searchIn(
-                                item.servers,
-                                _searchText,
-                                true,
-                              );
-                          for (var server in searchServers) {
-                            widget.multiSelect!.selectedServers.add(server);
+                          for (var server in checkboxServers) {
+                            if (!widget.multiSelect!.selectedServers.contains(
+                              server,
+                            )) {
+                              widget.multiSelect!.selectedServers.add(server);
+                            }
                           }
                         }
                       } else {
-                        for (var server in item.servers) {
-                          widget.multiSelect!.selectedServers.remove(server);
-                        }
+                        widget.multiSelect!.selectedServers.removeWhere(
+                          checkboxServers.contains,
+                        );
                       }
                       setState(() {});
                     },
