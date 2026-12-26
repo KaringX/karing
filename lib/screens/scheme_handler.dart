@@ -1,3 +1,4 @@
+import 'package:karing/app/utils/scheme_nested_url.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/runtime/return_result.dart';
@@ -116,7 +117,7 @@ class SchemeHandler {
 
     try {
       name = uri.queryParameters["name"];
-      url = uri.queryParameters["url"];
+      url = schemeNestedUrl(uri);
       if (uri.scheme == SystemSchemeUtils.getKaringScheme()) {
         ispId = uri.queryParameters["isp-id"];
         ispUser = uri.queryParameters["isp-user"];
@@ -161,11 +162,6 @@ class SchemeHandler {
     if (name.isNotEmpty) {
       try {
         name = Uri.decodeComponent(name);
-      } catch (err) {}
-    }
-    if (url != null) {
-      try {
-        url = Uri.decodeComponent(url);
       } catch (err) {}
     }
     if (ispId != null) {
@@ -230,12 +226,7 @@ class SchemeHandler {
     if (PlatformUtils.isPC()) {
       WindowUtils.showWindow();
     }
-    String? url = uri.queryParameters["url"];
-    if (url != null) {
-      try {
-        url = Uri.decodeComponent(url);
-      } catch (err) {}
-    }
+    String? url = schemeNestedUrl(uri);
     if (url == null || url.isEmpty) {
       return ReturnResultError("decode query param url failed");
     }
