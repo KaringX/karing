@@ -83,9 +83,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance,
     ::DispatchMessage(&msg);
   }
 
-  ::CoUninitialize();
-  // sentry_close();
   uninitializeWindow(window);
+  // sentry_close();
+  ::CoUninitialize();
 
   return EXIT_SUCCESS;
 }
