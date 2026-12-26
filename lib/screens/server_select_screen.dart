@@ -234,7 +234,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
     if (!widget.singleSelect!.showRecommend) {
       return;
     }
-    var servers = SplayTreeMap();
+    var servers = SplayTreeMap<int, List<ProxyConfig>>();
     for (var item in ServerManager.getConfig().items) {
       if (!item.enable) {
         continue;
@@ -242,21 +242,23 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
       for (var server in item.servers) {
         int? value = int.tryParse(server.latency);
         if (value != null) {
-          servers[value] = server;
+          servers.putIfAbsent(value, () => []).add(server);
         }
       }
     }
     var use = ServerManager.getUse();
-    for (var value in servers.values) {
-      if (_recommend.length >= 3) {
-        break;
+    for (var tiedServers in servers.values) {
+      for (var server in tiedServers) {
+        if (_recommend.length >= 3) {
+          return;
+        }
+        String disableKey = ServerUse.getDisableKey(server);
+        bool disabled = use.disable.contains(disableKey);
+        if (disabled) {
+          continue;
+        }
+        _recommend.add(server);
       }
-      String disableKey = ServerUse.getDisableKey(value);
-      bool disabled = use.disable.contains(disableKey);
-      if (disabled) {
-        continue;
-      }
-      _recommend.add(value);
     }
   }
 
