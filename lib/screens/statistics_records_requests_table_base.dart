@@ -7,6 +7,7 @@ import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/statistics_records_db_define.dart';
+import 'package:karing/screens/statistics_summary_range.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:sqlite_async/sqlite_async.dart';
 import 'package:tuple/tuple.dart';
@@ -72,6 +73,9 @@ abstract class StatisticsRecordsRequestsTableBaseStateBase<
       DurationUnit.daysForUnitMinite,
     );
 
+    // Summary totals cover the chosen period; chart bucketing caps do not
+    // apply to these aggregate tables.
+    queryFormat.persistLimit = summaryRangeLimit(queryBeginDate, queryEndDate);
     await buildDatas(queryFormat);
 
     if (!mounted) {
