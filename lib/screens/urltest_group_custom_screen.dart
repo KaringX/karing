@@ -8,6 +8,7 @@ import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/server_select_screen.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
+import 'package:karing/screens/urltest_tag_selection.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
 import 'package:tuple/tuple.dart';
@@ -297,7 +298,12 @@ class _UrlTestGroupCustomScreenState
       return;
     }
     List<ProxyConfig> selectedServers = [];
+    final enabledTags = <String>{};
+    final disabledTags = <String>{};
     for (var group in ServerManager.getConfig().items) {
+      (group.enable ? enabledTags : disabledTags).addAll(
+        group.servers.map((server) => server.tag),
+      );
       if (!group.enable) {
         continue;
       }
@@ -329,6 +335,12 @@ class _UrlTestGroupCustomScreenState
       for (var server in result) {
         newTags.add(server.tag);
       }
+      newTags = preserveDisabledProfileTags(
+        urltest.tags,
+        newTags,
+        enabledTags,
+        disabledTags,
+      );
       var uTags = urltest.tags.toSet().union(newTags.toSet());
       if (uTags.length != urltest.tags.length ||
           uTags.length != newTags.length) {
@@ -341,6 +353,12 @@ class _UrlTestGroupCustomScreenState
       for (var server in result.item2) {
         newTags.add(server.tag);
       }
+      newTags = preserveDisabledProfileTags(
+        urltest.tags,
+        newTags,
+        enabledTags,
+        disabledTags,
+      );
       var uTags = urltest.tags.toSet().union(newTags.toSet());
       if (uTags.length != urltest.tags.length ||
           uTags.length != newTags.length) {
