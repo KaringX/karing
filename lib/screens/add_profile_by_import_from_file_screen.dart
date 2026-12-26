@@ -41,6 +41,7 @@ class _AddProfileByImportFromFileScreenState
   String _filePath = "";
 
   final _textControllerRemark = TextEditingController();
+  bool _remarkManuallyEdited = false;
   bool _loading = false;
   bool _preferOutboundDns = true;
   bool _supportX25519MLKEM768 = true;
@@ -222,6 +223,9 @@ class _AddProfileByImportFromFileScreenState
                       padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
                       child: TextFieldEx(
                         controller: _textControllerRemark,
+                        onChanged: (value) {
+                          _remarkManuallyEdited = value.isNotEmpty;
+                        },
                         textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
                           labelText: tcontext.meta.remark,
@@ -264,6 +268,9 @@ class _AddProfileByImportFromFileScreenState
         windowsOptions: const WindowsOptions(lockParentWindow: true),
         linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
+      if (!mounted) {
+        return;
+      }
       if (fresult.isNotEmpty) {
         String ext = path
             .extension(fresult.first.name)
@@ -278,12 +285,16 @@ class _AddProfileByImportFromFileScreenState
         }
         _filePath = fresult.first.path!;
 
-        if (_textControllerRemark.text.isEmpty) {
-          _textControllerRemark.value = _textControllerRemark.value.copyWith(
+        if (!_remarkManuallyEdited) {
+          _textControllerRemark.value = TextEditingValue(
             text: fresult.first.name,
+            selection: TextSelection.collapsed(
+              offset: fresult.first.name.length,
+            ),
+            composing: TextRange.empty,
           );
-          setState(() {});
         }
+        setState(() {});
       }
     } catch (err, stacktrace) {
       if (!mounted) {
