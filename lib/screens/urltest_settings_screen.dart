@@ -208,7 +208,11 @@ class _UrlTestSettingsScreenState
   }
 
   void onTapDelete(String url) {
-    SettingManager.getConfig().urlTestList.remove(url);
+    final settingConfig = SettingManager.getConfig();
+    if (settingConfig.urlTestList.remove(url) && settingConfig.urlTest == url) {
+      settingConfig.urlTest = SettingConfig.kUrlTestList[0];
+      SettingManager.setDirty(true);
+    }
     SettingManager.save();
     _buildData();
     setState(() {});
