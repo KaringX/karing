@@ -173,11 +173,20 @@ class _VersionUpdateScreenState
       if (!mounted || route?.isCurrent == false) {
         return;
       }
-      if (Platform.isWindows) {
-        await launchUrl(Uri(path: installer, scheme: 'file'));
-        await ServicesBinding.instance.exitApplication(AppExitType.required);
-      } else if (Platform.isMacOS) {
-        await launchUrl(Uri(path: installer, scheme: 'file'));
+      if (Platform.isWindows || Platform.isMacOS) {
+        final launched = await launchUrl(Uri(path: installer, scheme: 'file'));
+        if (!launched) {
+          if (mounted && route?.isCurrent != false) {
+            final tcontext = Translations.of(context);
+            await DialogUtils.showAlertDialog(
+              context,
+              tcontext.meta.updateFailed(
+                p: '${tcontext.meta.open}: $installer',
+              ),
+            );
+          }
+          return;
+        }
         await ServicesBinding.instance.exitApplication(AppExitType.required);
       } else if (Platform.isAndroid) {
         await AppInstaller.installApk(installer);
