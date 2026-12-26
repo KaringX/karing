@@ -68,6 +68,8 @@ class _AddProfileByLinkOrContentScreenState
     with AfterLayoutMixin {
   final _textControllerLink = TextEditingController();
   final _textControllerRemark = TextEditingController();
+  String _remarkLookupInput = "";
+  int _remarkLookupGeneration = 0;
   bool _loading = false;
   bool _keepDiversionRules = false;
   bool _append = true;
@@ -116,6 +118,7 @@ class _AddProfileByLinkOrContentScreenState
     if (widget.supportX25519MLKEM768 != null) {
       _supportX25519MLKEM768 = widget.supportX25519MLKEM768 == true;
     }
+    _textControllerLink.addListener(_invalidateRemarkLookupOnLinkChange);
     String name = widget.name != null ? widget.name!.trim() : "";
     String urlOrContent = widget.urlOrContent.trim();
     _textControllerLink.text = urlOrContent;
@@ -156,6 +159,7 @@ class _AddProfileByLinkOrContentScreenState
   @override
   void dispose() {
     --AddProfileByLinkOrContentScreen.pushed;
+    _textControllerLink.removeListener(_invalidateRemarkLookupOnLinkChange);
     _textControllerLink.dispose();
     _textControllerRemark.dispose();
     super.dispose();
@@ -187,6 +191,15 @@ class _AddProfileByLinkOrContentScreenState
     }
   }
 
+  // Controller notifications also cover programmatic edits and A → B → A.
+  void _invalidateRemarkLookupOnLinkChange() {
+    final input = _textControllerLink.text.trim();
+    if (input != _remarkLookupInput) {
+      _remarkLookupInput = input;
+      _remarkLookupGeneration++;
+    }
+  }
+
   void updateRemarkByText() async {
     if (!mounted) {
       return;
@@ -194,6 +207,7 @@ class _AddProfileByLinkOrContentScreenState
     if (_textControllerRemark.text.trim().isNotEmpty) {
       return;
     }
+    final generation = _remarkLookupGeneration;
     ReturnResult<String> result = ProxyConfUtils.getUrlFromQRContent(
       _textControllerLink.text.trim(),
     );
@@ -239,7 +253,7 @@ class _AddProfileByLinkOrContentScreenState
       remarks = Uri.decodeComponent(remarks);
     } catch (err) {}
 
-    if (!mounted) {
+    if (!mounted || generation != _remarkLookupGeneration) {
       return;
     }
     if (_textControllerRemark.text.trim().isEmpty) {
