@@ -231,6 +231,9 @@ class MyProfilesMergeScreenState
               name: group.remark,
               onPush: () async {
                 _target = group;
+                _selectedSources.removeWhere(
+                  (source) => source.groupid == group.groupid,
+                );
                 _sources.clear();
                 for (var group in ServerManager.getConfig().items) {
                   if (group.isRemote()) {
