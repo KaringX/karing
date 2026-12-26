@@ -708,8 +708,11 @@ class ServerManager {
     ServerConfigGroupItem? custom = getOrCreateCustomGroup();
 
     for (var group in _use.diversionGroup) {
-      if (group.serverGroupId == ServerManager.getUrltestGroupId()) {
-        bool notEmpty = true;
+      if (group.serverGroupId == ServerManager.getUrltestGroupId() &&
+          group.serverName != kOutboundTagUrltest) {
+        // A missing Final target must not pass as an available group.
+        bool notEmpty =
+            group.diversionGroupId != ServerManager.getFinalGroupId();
         for (var ul in custom.urltests) {
           if (ul.remark == group.serverName) {
             notEmpty = ul.tags.isNotEmpty || ul.regexs.isNotEmpty;

@@ -355,6 +355,14 @@ class DiversionRulesScreenState
       group.name = tcontext.routeFinal;
       group.groupid = ServerManager.getFinalGroupId();
       var selected = getSelected(group);
+      bool invalid = false;
+      if (selected.item1.groupid == ServerManager.getUrltestGroupId() &&
+          selected.item1.tag != kOutboundTagUrltest) {
+        final custom = ServerManager.getOrCreateCustomGroup();
+        invalid = !custom.urltests.any(
+          (urltest) => urltest.remark == selected.item1.tag,
+        );
+      }
       options.add(
         GroupItemOptions(
           pushOptions: GroupItemPushOptions(
@@ -362,9 +370,15 @@ class DiversionRulesScreenState
             text: selected.item2.isNotEmpty
                 ? selected.item2
                 : selected.item1.tag,
+            textColor: invalid ? Colors.red : null,
             textWidthPercent: 0.4,
             onPush: () async {
-              onTapItem(group, selected.item1, selected.item3);
+              onTapItem(
+                group,
+                selected.item1,
+                selected.item3,
+                invalid: invalid,
+              );
             },
           ),
         ),
