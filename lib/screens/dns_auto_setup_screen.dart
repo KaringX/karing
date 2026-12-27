@@ -39,6 +39,11 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
   static const int _kMaxTasks = 5;
   final List _searchedData = [];
   Timer? _timer;
+  bool _routePopped = false;
+
+  void _handlePop(bool didPop, Object? result) {
+    if (didPop) _routePopped = true;
+  }
 
   @override
   void initState() {
@@ -62,6 +67,13 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return PopScope<Object?>(
+      onPopInvokedWithResult: _handlePop,
+      child: _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final tcontext = Translations.of(context);
 
     return Scaffold(
@@ -154,7 +166,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
     if (!ok) {
       return;
     }
-    if (!mounted) {
+    if (!mounted || _routePopped) {
       return;
     }
 
@@ -174,6 +186,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
         Map<String, String> contectDirectLatency,
         Map<String, String> contectCurrentLatency,
       ) async {
+        if (!mounted || _routePopped) return;
         List<Tuple2<String, String>> bydDirect = contectDirectLatency.entries
             .map((entry) => Tuple2(entry.key, entry.value))
             .toList();
@@ -190,6 +203,7 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
         byCurrent.sort(sort);
         if (bydDirect.isNotEmpty || byCurrent.isNotEmpty) {
           bool tun = await VPNService.getTunMode();
+          if (!mounted || _routePopped) return;
           var settingConfig = SettingManager.getConfig();
 
           settingConfig.dns.setOutboundDns(
