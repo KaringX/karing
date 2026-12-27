@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$fr implements Translations$FileConte
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Rechercher dans le contenu affiché';
+	@override String get previousMatch => 'Résultat précédent';
+	@override String get nextMatch => 'Résultat suivant';
+	@override String get noMatches => 'Aucun résultat';
+	@override String get caseSensitive => 'Recherche littérale sensible à la casse';
+	@override String matchNumber({required Object p}) => 'Résultat ${p}';
 	@override String get title => 'Visionneuse de contenu de fichier';
 	@override String get clearFileContent => 'Êtes-vous sûr de vouloir effacer le contenu du fichier ?';
 	@override String get clearFileContentTips => 'Êtes-vous sûr de vouloir effacer le contenu du fichier de profil ? L\'effacement du fichier de profil peut entraîner une perte de données ou des dysfonctionnements de l\'application, veuillez agir avec prudence';
@@ -1022,6 +1028,12 @@ extension on TranslationsFr {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'L\'URL ne peut pas être vide',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Type non supporté : ${p}',
 			'DnsSettingsScreen.dnsDesc' => 'La première colonne des données de délai est le délai de requête en connexion directe ;\nLa deuxième colonne : Activez [[Trafic Proxy] Résoudre le DNS via le serveur proxy] : les données de délai correspondent au délai de requête transféré via le serveur proxy actuel ; si désactivé : les données de délai correspondent au délai de requête en connexion directe',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Rechercher dans le contenu affiché',
+			'FileContentViewerScreen.previousMatch' => 'Résultat précédent',
+			'FileContentViewerScreen.nextMatch' => 'Résultat suivant',
+			'FileContentViewerScreen.noMatches' => 'Aucun résultat',
+			'FileContentViewerScreen.caseSensitive' => 'Recherche littérale sensible à la casse',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Résultat ${p}',
 			'FileContentViewerScreen.title' => 'Visionneuse de contenu de fichier',
 			'FileContentViewerScreen.clearFileContent' => 'Êtes-vous sûr de vouloir effacer le contenu du fichier ?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Êtes-vous sûr de vouloir effacer le contenu du fichier de profil ? L\'effacement du fichier de profil peut entraîner une perte de données ou des dysfonctionnements de l\'application, veuillez agir avec prudence',
@@ -1494,14 +1506,14 @@ extension on TranslationsFr {
 			'meta.myProfiles' => 'Mes profils',
 			'meta.profileEdit' => 'Modifier le profil',
 			'meta.profileEditUrlExist' => 'L\'URL existe déjà, veuillez utiliser une autre URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Recharger après la mise à jour du profil',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Démarrer les tests de latence après la mise à jour automatique du profil',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'Le VPN doit être connecté, et [Recharger après la mise à jour du profil] activé',
 			'meta.profileEditTestLatencyAutoRemove' => 'Supprimer automatiquement les serveurs échouant aux tests de latence',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Essayer jusqu\'à 3 fois',
 			'meta.profileImport' => 'Importer un fichier de profil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Ajouter un lien de profil',
 			'meta.profileExists' => 'Le profil existe déjà, veuillez ne pas l\'ajouter à plusieurs reprises',
 			'meta.profileUrlOrContent' => 'Lien/Contenu du profil',

@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$uk implements Translations$FileConte
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Пошук у відображеному вмісті';
+	@override String get previousMatch => 'Попередній збіг';
+	@override String get nextMatch => 'Наступний збіг';
+	@override String get noMatches => 'Збігів немає';
+	@override String get caseSensitive => 'Точний пошук з урахуванням регістру';
+	@override String matchNumber({required Object p}) => 'Збіг ${p}';
 	@override String get title => 'Переглядач вмісту файлів';
 	@override String get clearFileContent => 'Ви впевнені, що хочете очистити вміст файлу?';
 	@override String get clearFileContentTips => 'Ви впевнені, що хочете очистити вміст файлу профілю? Очищення файлу профілю може призвести до втрати даних або порушення функцій програми, будь ласка, дійте обережно';
@@ -1022,6 +1028,12 @@ extension on TranslationsUk {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL не може бути порожнім',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Непідтримуваний тип:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Перший стовпець даних про затримку — це затримка запиту прямого підключення;\nДругий стовпець: Увімкніть [[Проксі-трафік]Вирішувати DNS через проксі-сервер]: дані про затримку — це затримка запиту, пересланого через поточний проксі-сервер; якщо [[Проксі-трафік]Вирішувати DNS через проксі-сервер] вимкнено: дані про затримку — це затримка запиту прямого підключення',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Пошук у відображеному вмісті',
+			'FileContentViewerScreen.previousMatch' => 'Попередній збіг',
+			'FileContentViewerScreen.nextMatch' => 'Наступний збіг',
+			'FileContentViewerScreen.noMatches' => 'Збігів немає',
+			'FileContentViewerScreen.caseSensitive' => 'Точний пошук з урахуванням регістру',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Збіг ${p}',
 			'FileContentViewerScreen.title' => 'Переглядач вмісту файлів',
 			'FileContentViewerScreen.clearFileContent' => 'Ви впевнені, що хочете очистити вміст файлу?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Ви впевнені, що хочете очистити вміст файлу профілю? Очищення файлу профілю може призвести до втрати даних або порушення функцій програми, будь ласка, дійте обережно',
@@ -1494,14 +1506,14 @@ extension on TranslationsUk {
 			'meta.myProfiles' => 'Мої профілі',
 			'meta.profileEdit' => 'Редагування профілю',
 			'meta.profileEditUrlExist' => 'URL-адреса вже існує, будь ласка, використовуйте іншу URL-адресу',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Перезавантажити після оновлення профілю',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Запускати тести затримки після автоматичного оновлення профілю',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN має бути підключений, а [Перезавантажити після оновлення профілю] увімкнено',
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматично видаляти сервери, які не пройшли тести затримки',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Спробуйте до 3 разів',
 			'meta.profileImport' => 'Імпортувати файл профілю',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
 			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
 			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',

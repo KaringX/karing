@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$pt implements Translations$FileConte
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Pesquisar no conteúdo exibido';
+	@override String get previousMatch => 'Correspondência anterior';
+	@override String get nextMatch => 'Próxima correspondência';
+	@override String get noMatches => 'Nenhuma correspondência';
+	@override String get caseSensitive => 'Busca literal diferenciando maiúsculas de minúsculas';
+	@override String matchNumber({required Object p}) => 'Correspondência ${p}';
 	@override String get title => 'Visualizador de Conteúdo de Ficheiro';
 	@override String get clearFileContent => 'Tem a certeza de que deseja limpar o conteúdo do ficheiro?';
 	@override String get clearFileContentTips => 'Tem a certeza de que deseja limpar o conteúdo do ficheiro de Perfil? Limpar o ficheiro de Perfil pode causar perda de dados ou funções anormais da aplicação, por favor opere com cautela';
@@ -1022,6 +1028,12 @@ extension on TranslationsPt {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'O URL não pode estar vazio',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Tipo não suportado:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'A primeira coluna de dados de atraso é o atraso da consulta de ligação direta;\nA segunda coluna: Ative [[Tráfego Proxy]Resolver DNS através do servidor proxy]: os dados de atraso são o atraso da consulta encaminhado através do servidor proxy atual; se [[Tráfego Proxy]Resolver DNS através do servidor proxy] estiver desativado: Os dados de atraso são o atraso da consulta de ligação direta',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Pesquisar no conteúdo exibido',
+			'FileContentViewerScreen.previousMatch' => 'Correspondência anterior',
+			'FileContentViewerScreen.nextMatch' => 'Próxima correspondência',
+			'FileContentViewerScreen.noMatches' => 'Nenhuma correspondência',
+			'FileContentViewerScreen.caseSensitive' => 'Busca literal diferenciando maiúsculas de minúsculas',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Correspondência ${p}',
 			'FileContentViewerScreen.title' => 'Visualizador de Conteúdo de Ficheiro',
 			'FileContentViewerScreen.clearFileContent' => 'Tem a certeza de que deseja limpar o conteúdo do ficheiro?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Tem a certeza de que deseja limpar o conteúdo do ficheiro de Perfil? Limpar o ficheiro de Perfil pode causar perda de dados ou funções anormais da aplicação, por favor opere com cautela',
@@ -1494,14 +1506,14 @@ extension on TranslationsPt {
 			'meta.myProfiles' => 'Meus Perfis',
 			'meta.profileEdit' => 'Editar Perfil',
 			'meta.profileEditUrlExist' => 'O URL já existe, por favor use outro URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Recarregar após atualização do Perfil',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Iniciar testes de latência após atualização automática do Perfil',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'A VPN precisa de estar ligada e [Recarregar após atualização do Perfil] Ativado',
 			'meta.profileEditTestLatencyAutoRemove' => 'Remover automaticamente servidores que falhem nos testes de latência',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Tentar até 3 vezes',
 			'meta.profileImport' => 'Importar Ficheiro de Perfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Adicionar Link de Perfil',
 			'meta.profileExists' => 'O Perfil já existe, por favor não o adicione repetidamente',
 			'meta.profileUrlOrContent' => 'Link/Conteúdo do Perfil',

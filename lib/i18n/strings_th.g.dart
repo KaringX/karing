@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$th implements Translations$FileConte
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'ค้นหาในเนื้อหาที่แสดง';
+	@override String get previousMatch => 'รายการที่ตรงกันก่อนหน้า';
+	@override String get nextMatch => 'รายการที่ตรงกันถัดไป';
+	@override String get noMatches => 'ไม่พบรายการที่ตรงกัน';
+	@override String get caseSensitive => 'ค้นหาข้อความตรงตัวโดยแยกตัวพิมพ์เล็กและใหญ่';
+	@override String matchNumber({required Object p}) => 'ผลลัพธ์ ${p}';
 	@override String get title => 'โปรแกรมดูเนื้อหาไฟล์';
 	@override String get clearFileContent => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์?';
 	@override String get clearFileContentTips => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์โปรไฟล์? การล้างไฟล์โปรไฟล์อาจทำให้เสียข้อมูลหรือฟังก์ชันแอปพลิเคชันผิดปกติ โปรดดำเนินการด้วยความระมัดระวัง';
@@ -1022,6 +1028,12 @@ extension on TranslationsTh {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL ไม่สามารถว่างเปล่า',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'ประเภทที่ไม่รองรับ:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'คอลัมน์แรกของข้อมูลความล่าช้าคือความล่าช้าของการสอบถามการเชื่อมต่อโดยตรง\nคอลัมน์ที่สอง: เปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการสอบถามที่ส่งต่อผ่านเซิร์ฟเวอร์พร็อกซีปัจจุบัน หากปิด [[ทราฟฟิกพร็อกซี]แปลง DNS ผ่านเซิร์ฟเวอร์พร็อกซี]: ข้อมูลความล่าช้าคือความล่าช้าของการเชื่อมต่อโดยตรง',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'ค้นหาในเนื้อหาที่แสดง',
+			'FileContentViewerScreen.previousMatch' => 'รายการที่ตรงกันก่อนหน้า',
+			'FileContentViewerScreen.nextMatch' => 'รายการที่ตรงกันถัดไป',
+			'FileContentViewerScreen.noMatches' => 'ไม่พบรายการที่ตรงกัน',
+			'FileContentViewerScreen.caseSensitive' => 'ค้นหาข้อความตรงตัวโดยแยกตัวพิมพ์เล็กและใหญ่',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'ผลลัพธ์ ${p}',
 			'FileContentViewerScreen.title' => 'โปรแกรมดูเนื้อหาไฟล์',
 			'FileContentViewerScreen.clearFileContent' => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์?',
 			'FileContentViewerScreen.clearFileContentTips' => 'คุณแน่ใจไหมว่าต้องการล้างเนื้อหาของไฟล์โปรไฟล์? การล้างไฟล์โปรไฟล์อาจทำให้เสียข้อมูลหรือฟังก์ชันแอปพลิเคชันผิดปกติ โปรดดำเนินการด้วยความระมัดระวัง',
@@ -1494,14 +1506,14 @@ extension on TranslationsTh {
 			'meta.myProfiles' => 'โปรไฟล์ของฉัน',
 			'meta.profileEdit' => 'แก้ไขโปรไฟล์',
 			'meta.profileEditUrlExist' => 'URL มีอยู่แล้ว โปรดใช้ URL อื่น',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'โหลดใหม่หลังอัปเดตโปรไฟล์',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'เริ่มการทดสอบความล่าช้าหลังอัปเดตโปรไฟล์โดยอัตโนมัติ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN จำเป็นต้องเชื่อมต่อ และ [โหลดใหม่หลังอัปเดตโปรไฟล์] เปิดใช้งาน',
 			'meta.profileEditTestLatencyAutoRemove' => 'ลบเซิร์ฟเวอร์ที่ไม่ผ่านการทดสอบความล่าช้าโดยอัตโนมัติ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ลองสูงสุด 3 ครั้ง',
 			'meta.profileImport' => 'นำเข้าไฟล์โปรไฟล์',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
 			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
 			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',

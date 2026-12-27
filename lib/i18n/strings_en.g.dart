@@ -363,6 +363,24 @@ class Translations$FileContentViewerScreen$en {
 
 	// Translations
 
+	/// en: 'Search displayed content'
+	String get searchInDisplayedContent => 'Search displayed content';
+
+	/// en: 'Previous match'
+	String get previousMatch => 'Previous match';
+
+	/// en: 'Next match'
+	String get nextMatch => 'Next match';
+
+	/// en: 'No matches'
+	String get noMatches => 'No matches';
+
+	/// en: 'Case-sensitive, literal search'
+	String get caseSensitive => 'Case-sensitive, literal search';
+
+	/// en: 'Match $p'
+	String matchNumber({required Object p}) => 'Match ${p}';
+
 	/// en: 'File Content Viewer'
 	String get title => 'File Content Viewer';
 
@@ -2207,6 +2225,12 @@ extension on Translations {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL can not be empty',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Unsupported type:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server] is off: The delay data is the direct connection query delay',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Search displayed content',
+			'FileContentViewerScreen.previousMatch' => 'Previous match',
+			'FileContentViewerScreen.nextMatch' => 'Next match',
+			'FileContentViewerScreen.noMatches' => 'No matches',
+			'FileContentViewerScreen.caseSensitive' => 'Case-sensitive, literal search',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Match ${p}',
 			'FileContentViewerScreen.title' => 'File Content Viewer',
 			'FileContentViewerScreen.clearFileContent' => 'Are you sure to clear the content of the file?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Are you sure to clear the content of the Profile file? Clearing the Profile file may cause data loss or abnormal application functions, please operate with caution',
@@ -2679,14 +2703,14 @@ extension on Translations {
 			'meta.myProfiles' => 'My Profiles',
 			'meta.profileEdit' => 'Profile Edit',
 			'meta.profileEditUrlExist' => 'URL already exists, please use another URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Reload after Profile update',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Start latency tests after Profile Automatically update',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN needs to be connected, and [Reload after Profile update] Enabled',
 			'meta.profileEditTestLatencyAutoRemove' => 'Automatically remove servers that fail latency tests',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Try up to 3 times',
 			'meta.profileImport' => 'Import Profile File',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
 			'meta.profileUrlOrContent' => 'Profile Link/Content',

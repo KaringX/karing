@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$id implements Translations$FileConte
 	final TranslationsId _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Cari di konten yang ditampilkan';
+	@override String get previousMatch => 'Hasil sebelumnya';
+	@override String get nextMatch => 'Hasil berikutnya';
+	@override String get noMatches => 'Tidak ada hasil';
+	@override String get caseSensitive => 'Pencarian literal peka huruf besar/kecil';
+	@override String matchNumber({required Object p}) => 'Kecocokan ${p}';
 	@override String get title => 'Lihat isi file';
 	@override String get clearFileContent => 'Konfirmasi hapus isi file?';
 	@override String get clearFileContentTips => 'Konfirmasi hapus isi file konfigurasi? Menghapus isi file konfigurasi dapat menyebabkan kehilangan data atau fungsi aplikasi tidak normal, harap lakukan dengan hati-hati';
@@ -1022,6 +1028,12 @@ extension on TranslationsId {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL tidak boleh kosong',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Tipe tidak didukung:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy] DNS diurai melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Cari di konten yang ditampilkan',
+			'FileContentViewerScreen.previousMatch' => 'Hasil sebelumnya',
+			'FileContentViewerScreen.nextMatch' => 'Hasil berikutnya',
+			'FileContentViewerScreen.noMatches' => 'Tidak ada hasil',
+			'FileContentViewerScreen.caseSensitive' => 'Pencarian literal peka huruf besar/kecil',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Kecocokan ${p}',
 			'FileContentViewerScreen.title' => 'Lihat isi file',
 			'FileContentViewerScreen.clearFileContent' => 'Konfirmasi hapus isi file?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Konfirmasi hapus isi file konfigurasi? Menghapus isi file konfigurasi dapat menyebabkan kehilangan data atau fungsi aplikasi tidak normal, harap lakukan dengan hati-hati',
@@ -1494,14 +1506,14 @@ extension on TranslationsId {
 			'meta.myProfiles' => 'Konfigurasi saya',
 			'meta.profileEdit' => 'Edit konfigurasi',
 			'meta.profileEditUrlExist' => 'URL sudah ada, silakan gunakan URL lain',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Muat ulang setelah konfigurasi diperbarui',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Mulai tes latensi setelah pembaruan konfigurasi otomatis',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN harus dalam keadaan terhubung, dan [Muat ulang setelah konfigurasi diperbarui] harus diaktifkan',
 			'meta.profileEditTestLatencyAutoRemove' => 'Hapus otomatis server yang gagal tes latensi',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maksimal coba 3 kali',
 			'meta.profileImport' => 'Impor file konfigurasi',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
 			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
 			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',

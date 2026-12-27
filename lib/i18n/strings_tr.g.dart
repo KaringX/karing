@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$tr implements Translations$FileConte
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Görüntülenen içerikte ara';
+	@override String get previousMatch => 'Önceki eşleşme';
+	@override String get nextMatch => 'Sonraki eşleşme';
+	@override String get noMatches => 'Eşleşme yok';
+	@override String get caseSensitive => 'Büyük/küçük harfe duyarlı birebir arama';
+	@override String matchNumber({required Object p}) => 'Eşleşme ${p}';
 	@override String get title => 'Dosya İçeriği Görüntüleyici';
 	@override String get clearFileContent => 'Dosya içeriğini temizlemek istediğinizden emin misiniz?';
 	@override String get clearFileContentTips => 'Profil dosyası içeriğini temizlemek istediğinizden emin misiniz? Profil dosyasının temizlenmesi veri kaybına veya anormal uygulama işlevlerine neden olabilir, lütfen dikkatli olun';
@@ -1022,6 +1028,12 @@ extension on TranslationsTr {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL boş bırakılamaz',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Desteklenmeyen tür: ${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Gecikme verilerinin ilk sütunu doğrudan bağlantı sorgu gecikmesidir;\nİkinci sütun: [[Proxy Trafiği] DNS\'i proxy sunucusu üzerinden çöz] seçeneğini açın: gecikme verileri, mevcut proxy sunucusu üzerinden iletilen sorgu gecikmesidir; kapalıysa: gecikme verileri doğrudan bağlantı sorgu gecikmesidir',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Görüntülenen içerikte ara',
+			'FileContentViewerScreen.previousMatch' => 'Önceki eşleşme',
+			'FileContentViewerScreen.nextMatch' => 'Sonraki eşleşme',
+			'FileContentViewerScreen.noMatches' => 'Eşleşme yok',
+			'FileContentViewerScreen.caseSensitive' => 'Büyük/küçük harfe duyarlı birebir arama',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Eşleşme ${p}',
 			'FileContentViewerScreen.title' => 'Dosya İçeriği Görüntüleyici',
 			'FileContentViewerScreen.clearFileContent' => 'Dosya içeriğini temizlemek istediğinizden emin misiniz?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Profil dosyası içeriğini temizlemek istediğinizden emin misiniz? Profil dosyasının temizlenmesi veri kaybına veya anormal uygulama işlevlerine neden olabilir, lütfen dikkatli olun',
@@ -1494,14 +1506,14 @@ extension on TranslationsTr {
 			'meta.myProfiles' => 'Profillerim',
 			'meta.profileEdit' => 'Profili Düzenle',
 			'meta.profileEditUrlExist' => 'URL zaten mevcut, lütfen başka bir URL kullanın',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Profil güncellemesinden sonra yeniden yükle',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Profil otomatik güncellemesinden sonra gecikme testlerini başlat',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN bağlı olmalı ve [Profil güncellemesinden sonra yeniden yükle] Etkinleştirilmelidir',
 			'meta.profileEditTestLatencyAutoRemove' => 'Gecikme testlerinde başarısız olan sunucuları otomatik olarak kaldır',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'En fazla 3 kez dene',
 			'meta.profileImport' => 'Profil Dosyasını İçe Aktar',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
 			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
 			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',

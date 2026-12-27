@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$ko implements Translations$FileConte
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => '표시된 내용 검색';
+	@override String get previousMatch => '이전 일치 항목';
+	@override String get nextMatch => '다음 일치 항목';
+	@override String get noMatches => '일치 항목 없음';
+	@override String get caseSensitive => '대소문자를 구분하는 문자열 검색';
+	@override String matchNumber({required Object p}) => '일치 ${p}';
 	@override String get title => '파일 내용 뷰어';
 	@override String get clearFileContent => '파일 내용을 삭제하시겠습니까?';
 	@override String get clearFileContentTips => '프로필 파일 내용을 삭제하시겠습니까? 프로필 파일을 삭제하면 데이터 손실이나 앱의 비정상적인 작동이 발생할 수 있습니다. 주의해서 진행하십시오.';
@@ -1022,6 +1028,12 @@ extension on TranslationsKo {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL은 비워둘 수 없습니다',
 			'DnsSettingsScreen.error' => ({required Object p}) => '지원되지 않는 유형: ${p}',
 			'DnsSettingsScreen.dnsDesc' => '지연 시간 데이터의 첫 번째 열은 직접 연결 쿼리 지연 시간입니다.\n두 번째 열: [[프록시 트래픽] 프록시 서버를 통해 DNS 확인]을 켭니다. 지연 시간 데이터는 현재 프록시 서버를 통해 전달된 쿼리 지연 시간입니다. 꺼져 있는 경우: 지연 시간 데이터는 직접 연결 쿼리 지연 시간입니다',
+			'FileContentViewerScreen.searchInDisplayedContent' => '표시된 내용 검색',
+			'FileContentViewerScreen.previousMatch' => '이전 일치 항목',
+			'FileContentViewerScreen.nextMatch' => '다음 일치 항목',
+			'FileContentViewerScreen.noMatches' => '일치 항목 없음',
+			'FileContentViewerScreen.caseSensitive' => '대소문자를 구분하는 문자열 검색',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => '일치 ${p}',
 			'FileContentViewerScreen.title' => '파일 내용 뷰어',
 			'FileContentViewerScreen.clearFileContent' => '파일 내용을 삭제하시겠습니까?',
 			'FileContentViewerScreen.clearFileContentTips' => '프로필 파일 내용을 삭제하시겠습니까? 프로필 파일을 삭제하면 데이터 손실이나 앱의 비정상적인 작동이 발생할 수 있습니다. 주의해서 진행하십시오.',
@@ -1494,14 +1506,14 @@ extension on TranslationsKo {
 			'meta.myProfiles' => '내 프로필',
 			'meta.profileEdit' => '프로필 편집',
 			'meta.profileEditUrlExist' => 'URL이 이미 존재합니다. 다른 URL을 사용하십시오',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => '프로필 업데이트 후 다시 로드',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => '프로필 자동 업데이트 후 지연 시간 테스트 시작',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN이 연결되어 있어야 하며 [프로필 업데이트 후 다시 로드]가 켜져 있어야 합니다',
 			'meta.profileEditTestLatencyAutoRemove' => '지연 시간 테스트 실패 서버 자동 제거',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '최대 3회 시도',
 			'meta.profileImport' => '프로필 파일 가져오기',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
 			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
 			'meta.profileUrlOrContent' => '프로필 링크/내용',

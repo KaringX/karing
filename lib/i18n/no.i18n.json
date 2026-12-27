@@ -46,6 +46,12 @@
         "dnsDesc": "Den første kolonnen med forsinkelsesdata er forsinkelsen for direkte tilkoblingsforespørsel;\nDen andre kolonnen: Slå på [[Proxy-trafikk]Løs DNS via proxy-server]: forsinkelsesdata er forespørselsforsinkelsen videresendt via den gjeldende proxy-serveren; hvis [[Proxy-trafikk]Løs DNS via proxy-server] er av: Forsinkelsesdata er forsinkelsen for direkte tilkoblingsforespørsel"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Søk i vist innhold",
+        "previousMatch": "Forrige treff",
+        "nextMatch": "Neste treff",
+        "noMatches": "Ingen treff",
+        "caseSensitive": "Bokstavelig søk med store og små bokstaver",
+        "matchNumber": "Treff $p",
         "title": "Filinnholdsvisning",
         "clearFileContent": "Er du sikker på at du vil slette filinnholdet?",
         "clearFileContentTips": "Er du sikker på at du vil slette innholdet i profilfilen? Sletting av profilfilen kan føre til tap av data eller unormale appfunksjoner, vær forsiktig"

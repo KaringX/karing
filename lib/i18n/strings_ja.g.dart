@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$ja implements Translations$FileConte
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => '表示中の内容を検索';
+	@override String get previousMatch => '前の一致';
+	@override String get nextMatch => '次の一致';
+	@override String get noMatches => '一致なし';
+	@override String get caseSensitive => '大文字と小文字を区別する文字列検索';
+	@override String matchNumber({required Object p}) => '一致 ${p}';
 	@override String get title => 'ファイル内容ビューアー';
 	@override String get clearFileContent => 'ファイルの内容を消去してもよろしいですか？';
 	@override String get clearFileContentTips => 'プロファイルファイルの内容を消去してもよろしいですか？プロファイルファイルを消去すると、データが失われたり、アプリが正常に動作しなくなったりする可能性があります。慎重に行ってください。';
@@ -1022,6 +1028,12 @@ extension on TranslationsJa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL を空にすることはできません',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'サポートされていないタイプ: ${p}',
 			'DnsSettingsScreen.dnsDesc' => '遅延データの最初の列は直接接続のクエリ遅延です。\n2番目の列: [[プロキシトラフィック] プロキシサーバー経由で DNS を解決する] をオンにする: 遅延データは現在のプロキシサーバー経由で転送されたクエリ遅延です。オフの場合: 遅延データは直接接続のクエリ遅延です',
+			'FileContentViewerScreen.searchInDisplayedContent' => '表示中の内容を検索',
+			'FileContentViewerScreen.previousMatch' => '前の一致',
+			'FileContentViewerScreen.nextMatch' => '次の一致',
+			'FileContentViewerScreen.noMatches' => '一致なし',
+			'FileContentViewerScreen.caseSensitive' => '大文字と小文字を区別する文字列検索',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => '一致 ${p}',
 			'FileContentViewerScreen.title' => 'ファイル内容ビューアー',
 			'FileContentViewerScreen.clearFileContent' => 'ファイルの内容を消去してもよろしいですか？',
 			'FileContentViewerScreen.clearFileContentTips' => 'プロファイルファイルの内容を消去してもよろしいですか？プロファイルファイルを消去すると、データが失われたり、アプリが正常に動作しなくなったりする可能性があります。慎重に行ってください。',
@@ -1494,14 +1506,14 @@ extension on TranslationsJa {
 			'meta.myProfiles' => 'マイプロファイル',
 			'meta.profileEdit' => 'プロファイルを編集',
 			'meta.profileEditUrlExist' => 'URL が既に存在します。別の URL を使用してください',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'プロファイル更新後にリロードする',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'プロファイルの自動更新後にレイテンシテストを開始する',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN が接続されており、[プロファイル更新後にリロードする] がオンになっている必要があります',
 			'meta.profileEditTestLatencyAutoRemove' => 'レイテンシテストに失敗したサーバーを自動的に削除する',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最大3回試行します',
 			'meta.profileImport' => 'プロファイルファイルをインポート',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
 			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
 			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',

@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$bn implements Translations$FileConte
 	final TranslationsBn _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'প্রদর্শিত বিষয়বস্তুতে খুঁজুন';
+	@override String get previousMatch => 'আগের মিল';
+	@override String get nextMatch => 'পরের মিল';
+	@override String get noMatches => 'কোনো মিল নেই';
+	@override String get caseSensitive => 'অক্ষরের ছাঁদ-সংবেদনশীল হুবহু অনুসন্ধান';
+	@override String matchNumber({required Object p}) => 'মিল ${p}';
 	@override String get title => 'ফাইল কন্টেন্ট ভিউয়ার';
 	@override String get clearFileContent => 'আপনি কি নিশ্চিত যে আপনি ফাইলের বিষয়বস্তু মুছতে চান?';
 	@override String get clearFileContentTips => 'আপনি কি নিশ্চিত যে আপনি প্রোফাইল ফাইলের বিষয়বস্তু মুছতে চান? প্রোফাইল ফাইল মুছলে ডেটা হারানো বা অ্যাপের অস্বাভাবিক কাজ হতে পারে, অনুগ্রহ করে সাবধানে কাজ করুন';
@@ -1022,6 +1028,12 @@ extension on TranslationsBn {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL খালি রাখা যাবে না',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'অসমর্থিত প্রকার:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'বিলম্ব ডেটার প্রথম কলামটি সরাসরি সংযোগের কুয়েরি বিলম্ব;\nদ্বিতীয় কলাম: [[প্রক্সি ট্র্যাফিক]প্রক্সি সার্ভারের মাধ্যমে DNS রেজলভ করুন] চালু করুন: বিলম্ব ডেটা বর্তমান প্রক্সি সার্ভারের মাধ্যমে ফরোয়ার্ড করা কুয়েরি বিলম্ব; যদি [[প্রক্সি ট্র্যাফিক]প্রক্সি সার্ভারের মাধ্যমে DNS রেজলভ করুন] বন্ধ থাকে: বিলম্ব ডেটা সরাসরি সংযোগের কুয়েরি বিলম্ব',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'প্রদর্শিত বিষয়বস্তুতে খুঁজুন',
+			'FileContentViewerScreen.previousMatch' => 'আগের মিল',
+			'FileContentViewerScreen.nextMatch' => 'পরের মিল',
+			'FileContentViewerScreen.noMatches' => 'কোনো মিল নেই',
+			'FileContentViewerScreen.caseSensitive' => 'অক্ষরের ছাঁদ-সংবেদনশীল হুবহু অনুসন্ধান',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'মিল ${p}',
 			'FileContentViewerScreen.title' => 'ফাইল কন্টেন্ট ভিউয়ার',
 			'FileContentViewerScreen.clearFileContent' => 'আপনি কি নিশ্চিত যে আপনি ফাইলের বিষয়বস্তু মুছতে চান?',
 			'FileContentViewerScreen.clearFileContentTips' => 'আপনি কি নিশ্চিত যে আপনি প্রোফাইল ফাইলের বিষয়বস্তু মুছতে চান? প্রোফাইল ফাইল মুছলে ডেটা হারানো বা অ্যাপের অস্বাভাবিক কাজ হতে পারে, অনুগ্রহ করে সাবধানে কাজ করুন',
@@ -1494,14 +1506,14 @@ extension on TranslationsBn {
 			'meta.myProfiles' => 'আমার প্রোফাইল',
 			'meta.profileEdit' => 'প্রোফাইল সম্পাদনা করুন',
 			'meta.profileEditUrlExist' => 'URL ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে অন্য একটি URL ব্যবহার করুন',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'প্রোফাইল আপডেটের পরে পুনরায় লোড করুন',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'স্বয়ংক্রিয় প্রোফাইল আপডেটের পরে ল্যাটেন্সি পরীক্ষা শুরু করুন',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN সংযুক্ত থাকতে হবে এবং [প্রোফাইল আপডেটের পরে পুনরায় লোড করুন] সক্ষম থাকতে হবে',
 			'meta.profileEditTestLatencyAutoRemove' => 'ল্যাটেন্সি পরীক্ষায় ব্যর্থ হওয়া সার্ভারগুলি স্বয়ংক্রিয়ভাবে সরিয়ে দিন',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '৩ বার পর্যন্ত চেষ্টা করুন',
 			'meta.profileImport' => 'প্রোফাইল ফাইল আমদানি করুন',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
 			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
 			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',

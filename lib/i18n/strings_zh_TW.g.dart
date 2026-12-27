@@ -227,6 +227,12 @@ class Translations$FileContentViewerScreen$zh_TW implements Translations$FileCon
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => '搜尋顯示的內容';
+	@override String get previousMatch => '上一個符合項目';
+	@override String get nextMatch => '下一個符合項目';
+	@override String get noMatches => '沒有符合項目';
+	@override String get caseSensitive => '區分大小寫的原文搜尋';
+	@override String matchNumber({required Object p}) => '符合項目 ${p}';
 	@override String get title => '檔案內容查看';
 	@override String get clearFileContent => '確認清空檔案內容?';
 	@override String get clearFileContentTips => '確認清空設定檔內容? 清空設定檔可能會導致數據丟失或應用功能異常, 請謹慎操作';
@@ -1022,6 +1028,12 @@ extension on TranslationsZhTw {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL 不能為空',
 			'DnsSettingsScreen.error' => ({required Object p}) => '不支援的類型:${p}',
 			'DnsSettingsScreen.dnsDesc' => '第一列延遲數據為直連查詢延遲;\n第二列: 開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為通過當前代理伺服器轉發的查詢延遲; 未開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為直連查詢延遲',
+			'FileContentViewerScreen.searchInDisplayedContent' => '搜尋顯示的內容',
+			'FileContentViewerScreen.previousMatch' => '上一個符合項目',
+			'FileContentViewerScreen.nextMatch' => '下一個符合項目',
+			'FileContentViewerScreen.noMatches' => '沒有符合項目',
+			'FileContentViewerScreen.caseSensitive' => '區分大小寫的原文搜尋',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => '符合項目 ${p}',
 			'FileContentViewerScreen.title' => '檔案內容查看',
 			'FileContentViewerScreen.clearFileContent' => '確認清空檔案內容?',
 			'FileContentViewerScreen.clearFileContentTips' => '確認清空設定檔內容? 清空設定檔可能會導致數據丟失或應用功能異常, 請謹慎操作',
@@ -1494,14 +1506,14 @@ extension on TranslationsZhTw {
 			'meta.myProfiles' => '我的配置',
 			'meta.profileEdit' => '編輯配置',
 			'meta.profileEditUrlExist' => 'URL 已存在, 請使用其他 URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => '配置更新後重新載入',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => '配置自動更新後啟動延遲檢測',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN 需要處於已連線狀態, 並且開啟 [配置更新後重新載入]',
 			'meta.profileEditTestLatencyAutoRemove' => '自動移除延遲檢測失敗的伺服器',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最多嘗試 3 次',
 			'meta.profileImport' => '匯入設定檔',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => '新增配置連結',
 			'meta.profileExists' => '配置已存在, 請勿重複新增',
 			'meta.profileUrlOrContent' => '配置連結/內容',

@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$pa implements Translations$FileConte
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'ਦਿਖਾਈ ਸਮੱਗਰੀ ਵਿੱਚ ਖੋਜੋ';
+	@override String get previousMatch => 'ਪਿਛਲਾ ਮੇਲ';
+	@override String get nextMatch => 'ਅਗਲਾ ਮੇਲ';
+	@override String get noMatches => 'ਕੋਈ ਮੇਲ ਨਹੀਂ';
+	@override String get caseSensitive => 'ਵੱਡੇ-ਛੋਟੇ ਅੱਖਰਾਂ ਪ੍ਰਤੀ ਸੰਵੇਦਨਸ਼ੀਲ ਹੂਬਹੂ ਖੋਜ';
+	@override String matchNumber({required Object p}) => 'ਮਿਲਾਨ ${p}';
 	@override String get title => 'ਫਾਈਲ ਸਮੱਗਰੀ ਦਰਸ਼ਕ';
 	@override String get clearFileContent => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?';
 	@override String get clearFileContentTips => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਡੇਟਾ ਦਾ ਨੁਕਸਾਨ ਜਾਂ ਐਪਲੀਕੇਸ਼ਨ ਦੇ ਅਸਧਾਰਨ ਕੰਮ ਹੋ ਸਕਦੇ ਹਨ, ਕਿਰਪਾ ਕਰਕੇ ਸਾਵਧਾਨੀ ਨਾਲ ਕੰਮ ਕਰੋ';
@@ -1022,6 +1028,12 @@ extension on TranslationsPa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'ਅਸਮਰਥਿਤ ਕਿਸਮ:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'ਦੇਰੀ ਡੇਟਾ ਦਾ ਪਹਿਲਾ ਕਾਲਮ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੈ;\nਦੂਜਾ ਕਾਲਮ: ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ ਭੇਜੀ ਗਈ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ; ਜਦੋਂ [[ਪ੍ਰੌਕਸੀ ਟ੍ਰੈਫਿਕ]ਪ੍ਰੌਕਸੀ ਸਰਵਰ ਰਾਹੀਂ DNS ਹੱਲ ਕਰੋ] ਅਸਮਰੱਥ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਦੇਰੀ ਡੇਟਾ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਪੁੱਛਗਿੱਛ ਦੇਰੀ ਹੁੰਦੀ ਹੈ',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'ਦਿਖਾਈ ਸਮੱਗਰੀ ਵਿੱਚ ਖੋਜੋ',
+			'FileContentViewerScreen.previousMatch' => 'ਪਿਛਲਾ ਮੇਲ',
+			'FileContentViewerScreen.nextMatch' => 'ਅਗਲਾ ਮੇਲ',
+			'FileContentViewerScreen.noMatches' => 'ਕੋਈ ਮੇਲ ਨਹੀਂ',
+			'FileContentViewerScreen.caseSensitive' => 'ਵੱਡੇ-ਛੋਟੇ ਅੱਖਰਾਂ ਪ੍ਰਤੀ ਸੰਵੇਦਨਸ਼ੀਲ ਹੂਬਹੂ ਖੋਜ',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'ਮਿਲਾਨ ${p}',
 			'FileContentViewerScreen.title' => 'ਫਾਈਲ ਸਮੱਗਰੀ ਦਰਸ਼ਕ',
 			'FileContentViewerScreen.clearFileContent' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?',
 			'FileContentViewerScreen.clearFileContentTips' => 'ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ \'ਤੇ ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਡੇਟਾ ਦਾ ਨੁਕਸਾਨ ਜਾਂ ਐਪਲੀਕੇਸ਼ਨ ਦੇ ਅਸਧਾਰਨ ਕੰਮ ਹੋ ਸਕਦੇ ਹਨ, ਕਿਰਪਾ ਕਰਕੇ ਸਾਵਧਾਨੀ ਨਾਲ ਕੰਮ ਕਰੋ',
@@ -1494,14 +1506,14 @@ extension on TranslationsPa {
 			'meta.myProfiles' => 'ਮੇਰੀਆਂ ਪ੍ਰੋਫਾਈਲਾਂ',
 			'meta.profileEdit' => 'ਪ੍ਰੋਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ',
 			'meta.profileEditUrlExist' => 'URL ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ URL ਵਰਤੋ',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਦੇ ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਲੇਟੈਂਸੀ ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN ਕਨੈਕਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ [ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ] ਸਮਰੱਥ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
 			'meta.profileEditTestLatencyAutoRemove' => 'ਲੇਟੈਂਸੀ ਟੈਸਟ ਵਿੱਚ ਅਸਫਲ ਹੋਣ ਵਾਲੇ ਸਰਵਰਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਹਟਾਓ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ਵੱਧ ਤੋਂ ਵੱਧ 3 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
 			'meta.profileImport' => 'ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਆਯਾਤ ਕਰੋ',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ',
 			'meta.profileExists' => 'ਪ੍ਰੋਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਨਾ ਜੋੜੋ',
 			'meta.profileUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ',

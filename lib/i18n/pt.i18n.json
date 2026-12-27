@@ -46,6 +46,12 @@
         "dnsDesc": "A primeira coluna de dados de atraso é o atraso da consulta de ligação direta;\nA segunda coluna: Ative [[Tráfego Proxy]Resolver DNS através do servidor proxy]: os dados de atraso são o atraso da consulta encaminhado através do servidor proxy atual; se [[Tráfego Proxy]Resolver DNS através do servidor proxy] estiver desativado: Os dados de atraso são o atraso da consulta de ligação direta"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Pesquisar no conteúdo exibido",
+        "previousMatch": "Correspondência anterior",
+        "nextMatch": "Próxima correspondência",
+        "noMatches": "Nenhuma correspondência",
+        "caseSensitive": "Busca literal diferenciando maiúsculas de minúsculas",
+        "matchNumber": "Correspondência $p",
         "title": "Visualizador de Conteúdo de Ficheiro",
         "clearFileContent": "Tem a certeza de que deseja limpar o conteúdo do ficheiro?",
         "clearFileContentTips": "Tem a certeza de que deseja limpar o conteúdo do ficheiro de Perfil? Limpar o ficheiro de Perfil pode causar perda de dados ou funções anormais da aplicação, por favor opere com cautela"

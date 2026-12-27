@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$ar implements Translations$FileConte
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'البحث في المحتوى المعروض';
+	@override String get previousMatch => 'المطابقة السابقة';
+	@override String get nextMatch => 'المطابقة التالية';
+	@override String get noMatches => 'لا توجد نتائج';
+	@override String get caseSensitive => 'بحث حرفي حساس لحالة الأحرف';
+	@override String matchNumber({required Object p}) => 'التطابق ${p}';
 	@override String get title => 'عارض محتوى الملف';
 	@override String get clearFileContent => 'هل أنت متأكد من مسح محتوى الملف؟';
 	@override String get clearFileContentTips => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟ قد يتسبب مسح ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية، يرجى العمل بحذر';
@@ -1022,6 +1028,12 @@ extension on TranslationsAr {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'لا يمكن أن يكون عنوان URL فارغًا',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'نوع غير مدعوم:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'العمود الأول من بيانات التأخير هو تأخير استعلام الاتصال المباشر;\nالعمود الثاني: عند تشغيل [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل]: بيانات التأخير هي تأخير الاستعلام الذي تم إعادة توجيهه من خلال خادم الوكيل الحالي; إذا كان [[حركة مرور الوكيل]حل DNS من خلال خادم الوكيل] غير مفعّل: بيانات التأخير هي تأخير استعلام الاتصال المباشر',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'البحث في المحتوى المعروض',
+			'FileContentViewerScreen.previousMatch' => 'المطابقة السابقة',
+			'FileContentViewerScreen.nextMatch' => 'المطابقة التالية',
+			'FileContentViewerScreen.noMatches' => 'لا توجد نتائج',
+			'FileContentViewerScreen.caseSensitive' => 'بحث حرفي حساس لحالة الأحرف',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'التطابق ${p}',
 			'FileContentViewerScreen.title' => 'عارض محتوى الملف',
 			'FileContentViewerScreen.clearFileContent' => 'هل أنت متأكد من مسح محتوى الملف؟',
 			'FileContentViewerScreen.clearFileContentTips' => 'هل أنت متأكد من مسح محتوى ملف الملف الشخصي؟ قد يتسبب مسح ملف الملف الشخصي في فقدان البيانات أو وظائف التطبيق غير الطبيعية، يرجى العمل بحذر',
@@ -1494,14 +1506,14 @@ extension on TranslationsAr {
 			'meta.myProfiles' => 'ملفات التعريف الخاصة بي',
 			'meta.profileEdit' => 'تحرير الملف الشخصي',
 			'meta.profileEditUrlExist' => 'عنوان URL موجود بالفعل ، يرجى استخدام عنوان URL آخر',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'إعادة التحميل بعد تحديث الملف الشخصي',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'ابدأ اختبارات الكمون بعد التحديث تلقائيًا',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'يجب توصيل VPN ، وتمكين [إعادة التحميل بعد تحديث الملف الشخصي]',
 			'meta.profileEditTestLatencyAutoRemove' => 'إزالة الخوادم التي تفشل تلقائيا اختبارات الكمون',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'جرب ما يصل إلى 3 مرات',
 			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
 			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',

@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$fa implements Translations$FileConte
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'جستجو در محتوای نمایش‌داده‌شده';
+	@override String get previousMatch => 'نتیجه قبلی';
+	@override String get nextMatch => 'نتیجه بعدی';
+	@override String get noMatches => 'نتیجه‌ای یافت نشد';
+	@override String get caseSensitive => 'جستجوی دقیق حساس به بزرگی حروف';
+	@override String matchNumber({required Object p}) => 'نتیجه ${p}';
 	@override String get title => 'نمایش‌دهندهٔ محتوای فایل';
 	@override String get clearFileContent => 'آیا از پاکسازی محتوای فایل اطمینان دارید؟';
 	@override String get clearFileContentTips => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفاً با احتیاط عمل کنید.';
@@ -1022,6 +1028,12 @@ extension on TranslationsFa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL نمی‌تواند خالی باشد',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'نوع پشتیبانی نشده:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'ستون اول داده‌های تأخیر، تأخیر استعلام اتصال مستقیم است؛\nستون دوم: اگر [[ترافیک پروکسی] حل DNS از طریق سرور پروکسی] روشن باشد: داده‌های تأخیر، تأخیر استعلام ارسال‌شده از طریق سرور پروکسی فعلی است؛ اگر [[ترافیک پروکسی] حل DNS از طریق سرور پروکسی] خاموش باشد: داده‌های تأخیر، تأخیر استعلام اتصال مستقیم است',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'جستجو در محتوای نمایش‌داده‌شده',
+			'FileContentViewerScreen.previousMatch' => 'نتیجه قبلی',
+			'FileContentViewerScreen.nextMatch' => 'نتیجه بعدی',
+			'FileContentViewerScreen.noMatches' => 'نتیجه‌ای یافت نشد',
+			'FileContentViewerScreen.caseSensitive' => 'جستجوی دقیق حساس به بزرگی حروف',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'نتیجه ${p}',
 			'FileContentViewerScreen.title' => 'نمایش‌دهندهٔ محتوای فایل',
 			'FileContentViewerScreen.clearFileContent' => 'آیا از پاکسازی محتوای فایل اطمینان دارید؟',
 			'FileContentViewerScreen.clearFileContentTips' => 'آیا از پاکسازی محتوای فایل پروفایل اطمینان دارید؟ پاکسازی محتوای فایل پروفایل ممکن است باعث از دست رفتن داده یا عملیات غیرعادی نرم‌افزار شود؛ لطفاً با احتیاط عمل کنید.',
@@ -1494,14 +1506,14 @@ extension on TranslationsFa {
 			'meta.myProfiles' => 'پروفایل‌ها',
 			'meta.profileEdit' => 'ویرایش پروفایل',
 			'meta.profileEditUrlExist' => 'آدرس URL از‌قبل وجود دارد، لطفاً از URL دیگری استفاده کنید',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'بارگذاری مجدد پس از به‌روزرسانی پروفایل',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'شروع تست تاخیر پس از به‌روزرسانی خودکار پروفایل',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس از به‌روزرسانی پروفایل] فعال باشد',
 			'meta.profileEditTestLatencyAutoRemove' => 'خودکار سرورهای ناموفق در تست تاخیر را حذف کن',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'تا سه بار امتحان کنید',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفاً آن را به‌طور مکرر اضافه نکنید',
 			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',

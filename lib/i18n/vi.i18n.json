@@ -46,6 +46,12 @@
         "dnsDesc": "Cột đầu tiên là độ trễ truy vấn kết nối trực tiếp;\nCột thứ hai: Bật [[Lưu lượng Proxy] Giải quyết DNS qua máy chủ proxy]: dữ liệu độ trễ là độ trễ truy vấn được chuyển tiếp qua máy chủ proxy hiện tại; nếu tắt: dữ liệu độ trễ là độ trễ truy vấn kết nối trực tiếp"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Tìm trong nội dung hiển thị",
+        "previousMatch": "Kết quả trước",
+        "nextMatch": "Kết quả tiếp theo",
+        "noMatches": "Không có kết quả",
+        "caseSensitive": "Tìm nguyên văn, phân biệt chữ hoa và chữ thường",
+        "matchNumber": "Kết quả $p",
         "title": "Trình xem nội dung tệp",
         "clearFileContent": "Bạn có chắc chắn muốn xóa nội dung tệp không?",
         "clearFileContentTips": "Bạn có chắc chắn muốn xóa nội dung của tệp cấu hình không? Việc xóa tệp cấu hình có thể gây mất dữ liệu hoặc lỗi ứng dụng, vui lòng thực hiện thận trọng"

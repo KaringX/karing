@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$el implements Translations$FileConte
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Αναζήτηση στο εμφανιζόμενο περιεχόμενο';
+	@override String get previousMatch => 'Προηγούμενο αποτέλεσμα';
+	@override String get nextMatch => 'Επόμενο αποτέλεσμα';
+	@override String get noMatches => 'Δεν βρέθηκαν αποτελέσματα';
+	@override String get caseSensitive => 'Ακριβής αναζήτηση με διάκριση πεζών-κεφαλαίων';
+	@override String matchNumber({required Object p}) => 'Αποτέλεσμα ${p}';
 	@override String get title => 'Προβολή περιεχομένου αρχείου';
 	@override String get clearFileContent => 'Είστε βέβαιοι ότι θέλετε να εκκαθαρίσετε το περιεχόμενο του αρχείου;';
 	@override String get clearFileContentTips => 'Είστε βέβαιοι ότι θέλετε να εκκαθαρίσετε το περιεχόμενο του αρχείου Προφίλ; Η εκκαθάριση του αρχείου Προφίλ μπορεί να προκαλέσει απώλεια δεδομένων ή μη φυσιολογικές λειτουργίες της εφαρμογής, παρακαλούμε ενεργήστε με προσοχή';
@@ -1022,6 +1028,12 @@ extension on TranslationsEl {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'Το URL δεν μπορεί να είναι κενό',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Μη υποστηριζόμενος τύπος:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Η πρώτη στήλη δεδομένων καθυστέρησης είναι η καθυστέρηση ερωτήματος άμεσης σύνδεσης.\nΗ δεύτερη στήλη: Ενεργοποιήστε την επιλογή [[Κίνηση Proxy]Επίλυση DNS μέσω διακομιστή proxy]: τα δεδομένα καθυστέρησης είναι η καθυστέρηση ερωτήματος που προωθείται μέσω του τρέχοντος διακομιστή proxy. Εάν η επιλογή [[Κίνηση Proxy]Επίλυση DNS μέσω διακομιστή proxy] είναι απενεργοποιημένη: Τα δεδομένα καθυστέρησης είναι η καθυστέρηση ερωτήματος άμεσης σύνδεσης',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Αναζήτηση στο εμφανιζόμενο περιεχόμενο',
+			'FileContentViewerScreen.previousMatch' => 'Προηγούμενο αποτέλεσμα',
+			'FileContentViewerScreen.nextMatch' => 'Επόμενο αποτέλεσμα',
+			'FileContentViewerScreen.noMatches' => 'Δεν βρέθηκαν αποτελέσματα',
+			'FileContentViewerScreen.caseSensitive' => 'Ακριβής αναζήτηση με διάκριση πεζών-κεφαλαίων',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Αποτέλεσμα ${p}',
 			'FileContentViewerScreen.title' => 'Προβολή περιεχομένου αρχείου',
 			'FileContentViewerScreen.clearFileContent' => 'Είστε βέβαιοι ότι θέλετε να εκκαθαρίσετε το περιεχόμενο του αρχείου;',
 			'FileContentViewerScreen.clearFileContentTips' => 'Είστε βέβαιοι ότι θέλετε να εκκαθαρίσετε το περιεχόμενο του αρχείου Προφίλ; Η εκκαθάριση του αρχείου Προφίλ μπορεί να προκαλέσει απώλεια δεδομένων ή μη φυσιολογικές λειτουργίες της εφαρμογής, παρακαλούμε ενεργήστε με προσοχή',
@@ -1494,14 +1506,14 @@ extension on TranslationsEl {
 			'meta.myProfiles' => 'Τα προφίλ μου',
 			'meta.profileEdit' => 'Επεξεργασία προφίλ',
 			'meta.profileEditUrlExist' => 'Το URL υπάρχει ήδη, παρακαλούμε χρησιμοποιήστε άλλο URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Επαναφόρτωση μετά την ενημέρωση του προφίλ',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Έναρξη δοκιμών καθυστέρησης μετά από αυτόματη ενημέρωση προφίλ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'Το VPN πρέπει να είναι συνδεδεμένο και η [Επαναφόρτωση μετά την ενημέρωση του προφίλ] ενεργοποιημένη',
 			'meta.profileEditTestLatencyAutoRemove' => 'Αυτόματη κατάργηση διακομιστών που αποτυγχάνουν στις δοκιμές καθυστέρησης',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Έως 3 προσπάθειες',
 			'meta.profileImport' => 'Εισαγωγή αρχείου προφίλ',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
 			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
 			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',

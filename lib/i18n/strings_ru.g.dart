@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$ru implements Translations$FileConte
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Поиск в отображаемом содержимом';
+	@override String get previousMatch => 'Предыдущее совпадение';
+	@override String get nextMatch => 'Следующее совпадение';
+	@override String get noMatches => 'Совпадений нет';
+	@override String get caseSensitive => 'Точный поиск с учётом регистра';
+	@override String matchNumber({required Object p}) => 'Совпадение ${p}';
 	@override String get title => 'Просмотр содержимого файла';
 	@override String get clearFileContent => 'Вы уверены, что хотите очистить содержимое файла?';
 	@override String get clearFileContentTips => 'Вы точно хотите очистить файл профиля? Это может привести к потере данных или сбоям в работе приложения, делайте это осмотрительно.';
@@ -1022,6 +1028,12 @@ extension on TranslationsRu {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL не может быть пустым',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Неподдерживаемый тип:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Первый столбец данных — это задержка запроса при прямом соединении;\nВторой столбец, если включено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса, пересылаемого через текущий прокси-сервер; Если выключено [[Трафик прокси] Разрешать DNS через прокси-сервер]: показывает задержку запроса при прямом соединении.',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Поиск в отображаемом содержимом',
+			'FileContentViewerScreen.previousMatch' => 'Предыдущее совпадение',
+			'FileContentViewerScreen.nextMatch' => 'Следующее совпадение',
+			'FileContentViewerScreen.noMatches' => 'Совпадений нет',
+			'FileContentViewerScreen.caseSensitive' => 'Точный поиск с учётом регистра',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Совпадение ${p}',
 			'FileContentViewerScreen.title' => 'Просмотр содержимого файла',
 			'FileContentViewerScreen.clearFileContent' => 'Вы уверены, что хотите очистить содержимое файла?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Вы точно хотите очистить файл профиля? Это может привести к потере данных или сбоям в работе приложения, делайте это осмотрительно.',
@@ -1494,14 +1506,14 @@ extension on TranslationsRu {
 			'meta.myProfiles' => 'Профили',
 			'meta.profileEdit' => 'Редактирование профилей',
 			'meta.profileEditUrlExist' => 'Этот URL уже добавлен, укажите другой',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Перезагрузить после обновления профиля',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Начать тестирование задержек после обновления профиля',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN необходимо подключить, и включить [Перезагрузить после обновления профиля]',
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматически удалять серверы, не прошедшие тесты на задержку',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'До 3 попыток',
 			'meta.profileImport' => 'Импорт файла конфигурации',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',

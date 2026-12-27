@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$de implements Translations$FileConte
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Angezeigten Inhalt durchsuchen';
+	@override String get previousMatch => 'Vorheriger Treffer';
+	@override String get nextMatch => 'Nächster Treffer';
+	@override String get noMatches => 'Keine Treffer';
+	@override String get caseSensitive => 'Wörtliche Suche mit Groß-/Kleinschreibung';
+	@override String matchNumber({required Object p}) => 'Treffer ${p}';
 	@override String get title => 'Dateiinhaltsbetrachter';
 	@override String get clearFileContent => 'Sind Sie sicher, dass Sie den Inhalt der Datei löschen möchten?';
 	@override String get clearFileContentTips => 'Sind Sie sicher, dass Sie den Inhalt der Profil-Datei löschen möchten? Das Löschen der Profil-Datei kann zu Datenverlust oder abnormalen Anwendungsfunktionen führen, bitte gehen Sie mit Vorsicht vor';
@@ -1022,6 +1028,12 @@ extension on TranslationsDe {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL darf nicht leer sein',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Nicht unterstützter Typ:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Die erste Spalte der Verzögerungsdaten ist die Verzögerung der direkten Verbindungsabfrage;\nDie zweite Spalte: Schalten Sie [[Proxy-Verkehr]DNS über Proxy-Server auflösen] ein: Die Verzögerungsdaten sind die über den aktuellen Proxy-Server weitergeleitete Abfrageverzögerung; wenn [[Proxy-Verkehr]DNS über Proxy-Server auflösen] aus ist: Die Verzögerungsdaten sind die Verzögerung der direkten Verbindungsabfrage',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Angezeigten Inhalt durchsuchen',
+			'FileContentViewerScreen.previousMatch' => 'Vorheriger Treffer',
+			'FileContentViewerScreen.nextMatch' => 'Nächster Treffer',
+			'FileContentViewerScreen.noMatches' => 'Keine Treffer',
+			'FileContentViewerScreen.caseSensitive' => 'Wörtliche Suche mit Groß-/Kleinschreibung',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Treffer ${p}',
 			'FileContentViewerScreen.title' => 'Dateiinhaltsbetrachter',
 			'FileContentViewerScreen.clearFileContent' => 'Sind Sie sicher, dass Sie den Inhalt der Datei löschen möchten?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Sind Sie sicher, dass Sie den Inhalt der Profil-Datei löschen möchten? Das Löschen der Profil-Datei kann zu Datenverlust oder abnormalen Anwendungsfunktionen führen, bitte gehen Sie mit Vorsicht vor',
@@ -1494,14 +1506,14 @@ extension on TranslationsDe {
 			'meta.myProfiles' => 'Meine Profile',
 			'meta.profileEdit' => 'Profil bearbeiten',
 			'meta.profileEditUrlExist' => 'URL existiert bereits, bitte verwenden Sie eine andere URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Nach Profil-Update neu laden',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Latenztests nach automatischem Profil-Update starten',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN muss verbunden sein und [Nach Profil-Update neu laden] aktiviert sein',
 			'meta.profileEditTestLatencyAutoRemove' => 'Server, die Latenztests nicht bestehen, automatisch entfernen',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Bis zu 3 Versuche',
 			'meta.profileImport' => 'Profil-Datei importieren',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profil-Link hinzufügen',
 			'meta.profileExists' => 'Das Profil existiert bereits, bitte fügen Sie es nicht wiederholt hinzu',
 			'meta.profileUrlOrContent' => 'Profil-Link/Inhalt',

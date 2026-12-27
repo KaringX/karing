@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$hi implements Translations$FileConte
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'दिखाई गई सामग्री में खोजें';
+	@override String get previousMatch => 'पिछला मिलान';
+	@override String get nextMatch => 'अगला मिलान';
+	@override String get noMatches => 'कोई मिलान नहीं';
+	@override String get caseSensitive => 'अक्षर आकार के प्रति संवेदनशील सटीक खोज';
+	@override String matchNumber({required Object p}) => 'मिलान ${p}';
 	@override String get title => 'फ़ाइल सामग्री दर्शक';
 	@override String get clearFileContent => 'क्या आप वाकई फ़ाइल की सामग्री साफ़ करना चाहते हैं?';
 	@override String get clearFileContentTips => 'क्या आप वाकई प्रोफ़ाइल फ़ाइल की सामग्री साफ़ करना चाहते हैं? प्रोफ़ाइल फ़ाइल को साफ़ करने से डेटा हानि या असामान्य ऐप कार्य हो सकते हैं, कृपया सावधानी से काम करें';
@@ -1022,6 +1028,12 @@ extension on TranslationsHi {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL खाली नहीं हो सकता',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'असमर्थित प्रकार:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'विलंब डेटा का पहला कॉलम सीधा कनेक्शन क्वेरी विलंब है;\nदूसरा कॉलम: [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] चालू करें: विलंब डेटा वर्तमान प्रॉक्सी सर्वर के माध्यम से अग्रेषित क्वेरी विलंब है; यदि [[प्रॉक्सी ट्रैफ़िक]प्रॉक्सी सर्वर के माध्यम से DNS हल करें] बंद है: विलंब डेटा सीधा कनेक्शन क्वेरी विलंब है',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'दिखाई गई सामग्री में खोजें',
+			'FileContentViewerScreen.previousMatch' => 'पिछला मिलान',
+			'FileContentViewerScreen.nextMatch' => 'अगला मिलान',
+			'FileContentViewerScreen.noMatches' => 'कोई मिलान नहीं',
+			'FileContentViewerScreen.caseSensitive' => 'अक्षर आकार के प्रति संवेदनशील सटीक खोज',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'मिलान ${p}',
 			'FileContentViewerScreen.title' => 'फ़ाइल सामग्री दर्शक',
 			'FileContentViewerScreen.clearFileContent' => 'क्या आप वाकई फ़ाइल की सामग्री साफ़ करना चाहते हैं?',
 			'FileContentViewerScreen.clearFileContentTips' => 'क्या आप वाकई प्रोफ़ाइल फ़ाइल की सामग्री साफ़ करना चाहते हैं? प्रोफ़ाइल फ़ाइल को साफ़ करने से डेटा हानि या असामान्य ऐप कार्य हो सकते हैं, कृपया सावधानी से काम करें',
@@ -1494,14 +1506,14 @@ extension on TranslationsHi {
 			'meta.myProfiles' => 'मेरी प्रोफ़ाइल',
 			'meta.profileEdit' => 'प्रोफ़ाइल संपादित करें',
 			'meta.profileEditUrlExist' => 'URL पहले से मौजूद है, कृपया दूसरा URL उपयोग करें',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'प्रोफ़ाइल अपडेट के बाद पुनः लोड करें',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'स्वचालित प्रोफ़ाइल अपडेट के बाद विलंबता परीक्षण शुरू करें',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN कनेक्ट होना चाहिए और [प्रोफ़ाइल अपडेट के बाद पुनः लोड करें] सक्षम होना चाहिए',
 			'meta.profileEditTestLatencyAutoRemove' => 'विलंबता परीक्षण में विफल होने वाले सर्वरों को स्वचालित रूप से हटा दें',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 बार तक प्रयास करें',
 			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
 			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
 			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',

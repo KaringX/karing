@@ -46,6 +46,12 @@
         "dnsDesc": "Kolom pertama data latensi adalah latensi kueri langsung;\nKolom kedua: jika [[Lalu lintas proxy] DNS diurai melalui server proxy] diaktifkan, data latensi adalah latensi kueri yang diteruskan melalui server proxy saat ini; jika tidak diaktifkan, data latensi adalah latensi kueri langsung"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Cari di konten yang ditampilkan",
+        "previousMatch": "Hasil sebelumnya",
+        "nextMatch": "Hasil berikutnya",
+        "noMatches": "Tidak ada hasil",
+        "caseSensitive": "Pencarian literal peka huruf besar/kecil",
+        "matchNumber": "Kecocokan $p",
         "title": "Lihat isi file",
         "clearFileContent": "Konfirmasi hapus isi file?",
         "clearFileContentTips": "Konfirmasi hapus isi file konfigurasi? Menghapus isi file konfigurasi dapat menyebabkan kehilangan data atau fungsi aplikasi tidak normal, harap lakukan dengan hati-hati"

@@ -46,6 +46,12 @@
         "dnsDesc": "De eerste kolom met vertragingsgegevens is de vertraging van de directe verbindingsquery;\nDe tweede kolom: Schakel [[Proxy-verkeer]DNS oplossen via proxy-server] in: de vertragingsgegevens zijn de queryvertraging die via de huidige proxy-server wordt doorgestuurd; als [[Proxy-verkeer]DNS oplossen via proxy-server] uit staat: de vertragingsgegevens zijn de vertraging van de directe verbindingsquery"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Zoeken in weergegeven inhoud",
+        "previousMatch": "Vorige overeenkomst",
+        "nextMatch": "Volgende overeenkomst",
+        "noMatches": "Geen overeenkomsten",
+        "caseSensitive": "Letterlijk zoeken met hoofdletteronderscheid",
+        "matchNumber": "Resultaat $p",
         "title": "Bestandsinhoud bekijken",
         "clearFileContent": "Weet u zeker dat u de inhoud van het bestand wilt wissen?",
         "clearFileContentTips": "Weet u zeker dat u de inhoud van het profielbestand wilt wissen? Het wissen van het profielbestand kan leiden tot gegevensverlies of abnormale app-functies, ga voorzichtig te werk"

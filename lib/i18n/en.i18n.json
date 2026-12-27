@@ -46,6 +46,12 @@
         "dnsDesc": "The first column of delay data is the direct connection query delay;\nThe second column: Turn on [[Proxy Traffic]Resolve DNS through proxy server]: the delay data is the query delay forwarded through the current proxy server; if the [[Proxy Traffic]Resolve DNS through proxy server] is off: The delay data is the direct connection query delay"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Search displayed content",
+        "previousMatch": "Previous match",
+        "nextMatch": "Next match",
+        "noMatches": "No matches",
+        "caseSensitive": "Case-sensitive, literal search",
+        "matchNumber": "Match $p",
         "title": "File Content Viewer",
         "clearFileContent": "Are you sure to clear the content of the file?",
         "clearFileContentTips": "Are you sure to clear the content of the Profile file? Clearing the Profile file may cause data loss or abnormal application functions, please operate with caution"

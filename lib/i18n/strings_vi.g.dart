@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$vi implements Translations$FileConte
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Tìm trong nội dung hiển thị';
+	@override String get previousMatch => 'Kết quả trước';
+	@override String get nextMatch => 'Kết quả tiếp theo';
+	@override String get noMatches => 'Không có kết quả';
+	@override String get caseSensitive => 'Tìm nguyên văn, phân biệt chữ hoa và chữ thường';
+	@override String matchNumber({required Object p}) => 'Kết quả ${p}';
 	@override String get title => 'Trình xem nội dung tệp';
 	@override String get clearFileContent => 'Bạn có chắc chắn muốn xóa nội dung tệp không?';
 	@override String get clearFileContentTips => 'Bạn có chắc chắn muốn xóa nội dung của tệp cấu hình không? Việc xóa tệp cấu hình có thể gây mất dữ liệu hoặc lỗi ứng dụng, vui lòng thực hiện thận trọng';
@@ -1022,6 +1028,12 @@ extension on TranslationsVi {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL không được để trống',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Loại không hỗ trợ: ${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Cột đầu tiên là độ trễ truy vấn kết nối trực tiếp;\nCột thứ hai: Bật [[Lưu lượng Proxy] Giải quyết DNS qua máy chủ proxy]: dữ liệu độ trễ là độ trễ truy vấn được chuyển tiếp qua máy chủ proxy hiện tại; nếu tắt: dữ liệu độ trễ là độ trễ truy vấn kết nối trực tiếp',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Tìm trong nội dung hiển thị',
+			'FileContentViewerScreen.previousMatch' => 'Kết quả trước',
+			'FileContentViewerScreen.nextMatch' => 'Kết quả tiếp theo',
+			'FileContentViewerScreen.noMatches' => 'Không có kết quả',
+			'FileContentViewerScreen.caseSensitive' => 'Tìm nguyên văn, phân biệt chữ hoa và chữ thường',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Kết quả ${p}',
 			'FileContentViewerScreen.title' => 'Trình xem nội dung tệp',
 			'FileContentViewerScreen.clearFileContent' => 'Bạn có chắc chắn muốn xóa nội dung tệp không?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Bạn có chắc chắn muốn xóa nội dung của tệp cấu hình không? Việc xóa tệp cấu hình có thể gây mất dữ liệu hoặc lỗi ứng dụng, vui lòng thực hiện thận trọng',
@@ -1494,14 +1506,14 @@ extension on TranslationsVi {
 			'meta.myProfiles' => 'Cấu hình của tôi',
 			'meta.profileEdit' => 'Sửa cấu hình',
 			'meta.profileEditUrlExist' => 'URL đã tồn tại, vui lòng sử dụng URL khác',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Tải lại sau khi cập nhật cấu hình',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Bắt đầu kiểm tra độ trễ sau khi cấu hình tự động cập nhật',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN cần được kết nối, và bật [Tải lại sau khi cập nhật cấu hình]',
 			'meta.profileEditTestLatencyAutoRemove' => 'Tự động loại bỏ máy chủ kiểm tra độ trễ thất bại',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Thử tối đa 3 lần',
 			'meta.profileImport' => 'Nhập tệp cấu hình',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
 			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
 			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',

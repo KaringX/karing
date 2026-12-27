@@ -46,6 +46,12 @@
         "dnsDesc": "第一列延迟数据为直连查询延迟;\n第二列:开启[[代理流量]通过代理服务器解析DNS]:延迟数据为通过当前代理服务器转发的查询延迟;未开启[[代理流量]通过代理服务器解析DNS]:延迟数据为直连查询延迟"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "搜索显示的内容",
+        "previousMatch": "上一个匹配项",
+        "nextMatch": "下一个匹配项",
+        "noMatches": "没有匹配项",
+        "caseSensitive": "区分大小写的原文搜索",
+        "matchNumber": "匹配项 $p",
         "title": "文件内容查看",
         "clearFileContent": "确认清空文件内容?",
         "clearFileContentTips": "确认清空配置文件内容? 清空配置文件可能会导致数据丢失或应用功能异常, 请谨慎操作"

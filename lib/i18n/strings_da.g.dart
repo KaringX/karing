@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$da implements Translations$FileConte
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Søg i vist indhold';
+	@override String get previousMatch => 'Forrige match';
+	@override String get nextMatch => 'Næste match';
+	@override String get noMatches => 'Ingen resultater';
+	@override String get caseSensitive => 'Bogstavfølsom, bogstavelig søgning';
+	@override String matchNumber({required Object p}) => 'Match ${p}';
 	@override String get title => 'Filindholdsvisning';
 	@override String get clearFileContent => 'Er du sikker på, at du vil slette filindholdet?';
 	@override String get clearFileContentTips => 'Er du sikker på, at du vil slette indholdet af profilfilen? Sletning af profilfilen kan føre til tab af data eller unormale app-funktioner, vær forsigtig';
@@ -1022,6 +1028,12 @@ extension on TranslationsDa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL må ikke være tomt',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Ikke-understøttet type:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Den første kolonne med forsinkelsesdata er forsinkelsen for direkte forbindelsesforespørgsel;\nDen anden kolonne: Slå [[Proxy-trafik]Løs DNS via proxy-server] til: forsinkelsesdata er forespørgselsforsinkelsen videresendt via den aktuelle proxy-server; hvis [[Proxy-trafik]Løs DNS via proxy-server] er slået fra: Forsinkelsesdata er forsinkelsen for direkte forbindelsesforespørgsel',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Søg i vist indhold',
+			'FileContentViewerScreen.previousMatch' => 'Forrige match',
+			'FileContentViewerScreen.nextMatch' => 'Næste match',
+			'FileContentViewerScreen.noMatches' => 'Ingen resultater',
+			'FileContentViewerScreen.caseSensitive' => 'Bogstavfølsom, bogstavelig søgning',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Match ${p}',
 			'FileContentViewerScreen.title' => 'Filindholdsvisning',
 			'FileContentViewerScreen.clearFileContent' => 'Er du sikker på, at du vil slette filindholdet?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Er du sikker på, at du vil slette indholdet af profilfilen? Sletning af profilfilen kan føre til tab af data eller unormale app-funktioner, vær forsigtig',
@@ -1494,14 +1506,14 @@ extension on TranslationsDa {
 			'meta.myProfiles' => 'Mine profiler',
 			'meta.profileEdit' => 'Rediger profil',
 			'meta.profileEditUrlExist' => 'URL findes allerede, brug venligst en anden URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Genindlæs efter profilopdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Start latenstest efter automatisk profilopdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN skal være forbundet og [Genindlæs efter profilopdatering] aktiveret',
 			'meta.profileEditTestLatencyAutoRemove' => 'Fjern automatisk servere, der ikke består latenstest',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Op til 3 forsøg',
 			'meta.profileImport' => 'Importer profilfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Tilføj profillink',
 			'meta.profileExists' => 'Profilen findes allerede, tilføj den ikke gentagne gange',
 			'meta.profileUrlOrContent' => 'Profillink/indhold',

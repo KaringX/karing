@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$sv implements Translations$FileConte
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Sök i visat innehåll';
+	@override String get previousMatch => 'Föregående träff';
+	@override String get nextMatch => 'Nästa träff';
+	@override String get noMatches => 'Inga träffar';
+	@override String get caseSensitive => 'Bokstavlig sökning med skiftlägeskänslighet';
+	@override String matchNumber({required Object p}) => 'Träff ${p}';
 	@override String get title => 'Filinnehållsvisare';
 	@override String get clearFileContent => 'Är du säker på att du vill rensa filens innehåll?';
 	@override String get clearFileContentTips => 'Är du säker på att du vill rensa innehållet i profilfilen? Om du rensar profilfilen kan det leda till dataförlust eller onormala appfunktioner, var försiktig';
@@ -1022,6 +1028,12 @@ extension on TranslationsSv {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL får inte vara tomt',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Typ som inte stöds:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Den första kolumnen med fördröjningsdata är fördröjningen för direktanslutningsfrågan;\nDen andra kolumnen: Slå på [[Proxytrafik]Lös DNS via proxyserver]: fördröjningsdata är den frågefördröjning som vidarebefordras via den aktuella proxyservern; om [[Proxytrafik]Lös DNS via proxyserver] är avstängd: Fördröjningsdata är fördröjningen för direktanslutningsfrågan',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Sök i visat innehåll',
+			'FileContentViewerScreen.previousMatch' => 'Föregående träff',
+			'FileContentViewerScreen.nextMatch' => 'Nästa träff',
+			'FileContentViewerScreen.noMatches' => 'Inga träffar',
+			'FileContentViewerScreen.caseSensitive' => 'Bokstavlig sökning med skiftlägeskänslighet',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Träff ${p}',
 			'FileContentViewerScreen.title' => 'Filinnehållsvisare',
 			'FileContentViewerScreen.clearFileContent' => 'Är du säker på att du vill rensa filens innehåll?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Är du säker på att du vill rensa innehållet i profilfilen? Om du rensar profilfilen kan det leda till dataförlust eller onormala appfunktioner, var försiktig',
@@ -1494,14 +1506,14 @@ extension on TranslationsSv {
 			'meta.myProfiles' => 'Mina profiler',
 			'meta.profileEdit' => 'Redigera profil',
 			'meta.profileEditUrlExist' => 'URL:en finns redan, använd en annan URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Ladda om efter profiluppdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Starta latenstester efter automatisk profiluppdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN måste vara anslutet och [Ladda om efter profiluppdatering] aktiverat',
 			'meta.profileEditTestLatencyAutoRemove' => 'Ta automatiskt bort servrar som misslyckas med latenstester',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Upp till 3 försök',
 			'meta.profileImport' => 'Importera profilfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
 			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
 			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',

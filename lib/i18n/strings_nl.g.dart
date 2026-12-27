@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$nl implements Translations$FileConte
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Zoeken in weergegeven inhoud';
+	@override String get previousMatch => 'Vorige overeenkomst';
+	@override String get nextMatch => 'Volgende overeenkomst';
+	@override String get noMatches => 'Geen overeenkomsten';
+	@override String get caseSensitive => 'Letterlijk zoeken met hoofdletteronderscheid';
+	@override String matchNumber({required Object p}) => 'Resultaat ${p}';
 	@override String get title => 'Bestandsinhoud bekijken';
 	@override String get clearFileContent => 'Weet u zeker dat u de inhoud van het bestand wilt wissen?';
 	@override String get clearFileContentTips => 'Weet u zeker dat u de inhoud van het profielbestand wilt wissen? Het wissen van het profielbestand kan leiden tot gegevensverlies of abnormale app-functies, ga voorzichtig te werk';
@@ -1022,6 +1028,12 @@ extension on TranslationsNl {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL mag niet leeg zijn',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Niet-ondersteund type:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'De eerste kolom met vertragingsgegevens is de vertraging van de directe verbindingsquery;\nDe tweede kolom: Schakel [[Proxy-verkeer]DNS oplossen via proxy-server] in: de vertragingsgegevens zijn de queryvertraging die via de huidige proxy-server wordt doorgestuurd; als [[Proxy-verkeer]DNS oplossen via proxy-server] uit staat: de vertragingsgegevens zijn de vertraging van de directe verbindingsquery',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Zoeken in weergegeven inhoud',
+			'FileContentViewerScreen.previousMatch' => 'Vorige overeenkomst',
+			'FileContentViewerScreen.nextMatch' => 'Volgende overeenkomst',
+			'FileContentViewerScreen.noMatches' => 'Geen overeenkomsten',
+			'FileContentViewerScreen.caseSensitive' => 'Letterlijk zoeken met hoofdletteronderscheid',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Resultaat ${p}',
 			'FileContentViewerScreen.title' => 'Bestandsinhoud bekijken',
 			'FileContentViewerScreen.clearFileContent' => 'Weet u zeker dat u de inhoud van het bestand wilt wissen?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Weet u zeker dat u de inhoud van het profielbestand wilt wissen? Het wissen van het profielbestand kan leiden tot gegevensverlies of abnormale app-functies, ga voorzichtig te werk',
@@ -1494,14 +1506,14 @@ extension on TranslationsNl {
 			'meta.myProfiles' => 'Mijn profielen',
 			'meta.profileEdit' => 'Profiel bewerken',
 			'meta.profileEditUrlExist' => 'URL bestaat al, gebruik een andere URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Herladen na profielupdate',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Vertragingscontroles starten na automatische profielupdate',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN moet verbonden zijn en [Herladen na profielupdate] ingeschakeld',
 			'meta.profileEditTestLatencyAutoRemove' => 'Servers die de vertragingstest niet halen automatisch verwijderen',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maximaal 3 pogingen',
 			'meta.profileImport' => 'Profielbestand importeren',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
 			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
 			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',

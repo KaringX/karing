@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$ur implements Translations$FileConte
 	final TranslationsUr _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'دکھائے گئے مواد میں تلاش کریں';
+	@override String get previousMatch => 'پچھلا نتیجہ';
+	@override String get nextMatch => 'اگلا نتیجہ';
+	@override String get noMatches => 'کوئی نتیجہ نہیں';
+	@override String get caseSensitive => 'بڑے اور چھوٹے حروف میں فرق کے ساتھ عین تلاش';
+	@override String matchNumber({required Object p}) => 'مماثلت ${p}';
 	@override String get title => 'فائل کے مواد کا ناظر';
 	@override String get clearFileContent => 'کیا آپ واقعی فائل کے مواد کو صاف کرنا چاہتے ہیں؟';
 	@override String get clearFileContentTips => 'کیا آپ واقعی پروفائل فائل کے مواد کو صاف کرنا چاہتے ہیں؟ پروفائل فائل کو صاف کرنے سے ڈیٹا کا نقصان یا ایپ کے غیر معمولی افعال ہو سکتے ہیں، براہ کرم احتیاط سے کام کریں';
@@ -1022,6 +1028,12 @@ extension on TranslationsUr {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'یو آر ایل خالی نہیں ہو سکتا',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'غیر تعاون یافتہ قسم:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'تاخیر کے ڈیٹا کا پہلا کالم براہ راست کنکشن کے استفسار کی تاخیر ہے؛\nدوسرا کالم: [[پراکسی ٹریفک]پراکسی سرور کے ذریعے DNS حل کریں] کو آن کریں: تاخیر کا ڈیٹا موجودہ پراکسی سرور کے ذریعے بھیجے گئے استفسار کی تاخیر ہے؛ اگر [[پراکسی ٹریفک]پراکسی سرور کے ذریعے DNS حل کریں] آف ہے تو: تاخیر کا ڈیٹا براہ راست کنکشن کے استفسار کی تاخیر ہے',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'دکھائے گئے مواد میں تلاش کریں',
+			'FileContentViewerScreen.previousMatch' => 'پچھلا نتیجہ',
+			'FileContentViewerScreen.nextMatch' => 'اگلا نتیجہ',
+			'FileContentViewerScreen.noMatches' => 'کوئی نتیجہ نہیں',
+			'FileContentViewerScreen.caseSensitive' => 'بڑے اور چھوٹے حروف میں فرق کے ساتھ عین تلاش',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'مماثلت ${p}',
 			'FileContentViewerScreen.title' => 'فائل کے مواد کا ناظر',
 			'FileContentViewerScreen.clearFileContent' => 'کیا آپ واقعی فائل کے مواد کو صاف کرنا چاہتے ہیں؟',
 			'FileContentViewerScreen.clearFileContentTips' => 'کیا آپ واقعی پروفائل فائل کے مواد کو صاف کرنا چاہتے ہیں؟ پروفائل فائل کو صاف کرنے سے ڈیٹا کا نقصان یا ایپ کے غیر معمولی افعال ہو سکتے ہیں، براہ کرم احتیاط سے کام کریں',
@@ -1494,14 +1506,14 @@ extension on TranslationsUr {
 			'meta.myProfiles' => 'میری پروفائلز',
 			'meta.profileEdit' => 'پروفائل میں ترمیم کریں',
 			'meta.profileEditUrlExist' => 'یو آر ایل پہلے سے موجود ہے، براہ کرم کوئی اور یو آر ایل استعمال کریں',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'پروفائل اپ ڈیٹ کے بعد دوبارہ لوڈ کریں',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'خودکار پروفائل اپ ڈیٹ کے بعد تاخیر کے ٹیسٹ شروع کریں',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN منسلک ہونا چاہیے اور [پروفائل اپ ڈیٹ کے بعد دوبارہ لوڈ کریں] فعال ہونا چاہیے',
 			'meta.profileEditTestLatencyAutoRemove' => 'تاخیر کے ٹیسٹ میں ناکام ہونے والے سرورز کو خود بخود ہٹا دیں',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 بار تک کوشش کریں',
 			'meta.profileImport' => 'پروفائل فائل درآمد کریں',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'پروفائل لنک شامل کریں',
 			'meta.profileExists' => 'پروفائل پہلے سے موجود ہے، براہ کرم اسے بار بار شامل نہ کریں',
 			'meta.profileUrlOrContent' => 'پروفائل لنک/مواد',

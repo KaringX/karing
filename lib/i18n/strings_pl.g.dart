@@ -227,6 +227,12 @@ class _Translations$FileContentViewerScreen$pl implements Translations$FileConte
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Szukaj w wyświetlanej treści';
+	@override String get previousMatch => 'Poprzednie dopasowanie';
+	@override String get nextMatch => 'Następne dopasowanie';
+	@override String get noMatches => 'Brak dopasowań';
+	@override String get caseSensitive => 'Wyszukiwanie dosłowne z uwzględnieniem wielkości liter';
+	@override String matchNumber({required Object p}) => 'Wynik ${p}';
 	@override String get title => 'Przeglądarka zawartości plików';
 	@override String get clearFileContent => 'Czy na pewno chcesz wyczyścić zawartość pliku?';
 	@override String get clearFileContentTips => 'Czy na pewno chcesz wyczyścić zawartość pliku profilu? Wyczyszczenie pliku profilu może spowodować utratę danych lub nieprawidłowe działanie aplikacji, prosimy o ostrożność';
@@ -1022,6 +1028,12 @@ extension on TranslationsPl {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'Adres URL nie może być pusty',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Nieobsługiwany typ:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Szukaj w wyświetlanej treści',
+			'FileContentViewerScreen.previousMatch' => 'Poprzednie dopasowanie',
+			'FileContentViewerScreen.nextMatch' => 'Następne dopasowanie',
+			'FileContentViewerScreen.noMatches' => 'Brak dopasowań',
+			'FileContentViewerScreen.caseSensitive' => 'Wyszukiwanie dosłowne z uwzględnieniem wielkości liter',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Wynik ${p}',
 			'FileContentViewerScreen.title' => 'Przeglądarka zawartości plików',
 			'FileContentViewerScreen.clearFileContent' => 'Czy na pewno chcesz wyczyścić zawartość pliku?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Czy na pewno chcesz wyczyścić zawartość pliku profilu? Wyczyszczenie pliku profilu może spowodować utratę danych lub nieprawidłowe działanie aplikacji, prosimy o ostrożność',
@@ -1494,14 +1506,14 @@ extension on TranslationsPl {
 			'meta.myProfiles' => 'Moje profile',
 			'meta.profileEdit' => 'Edycja profilu',
 			'meta.profileEditUrlExist' => 'Adres URL już istnieje, użyj innego adresu',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Przeładuj po aktualizacji profilu',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Uruchom testy opóźnienia po automatycznej aktualizacji profilu',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN musi być połączony, a opcja [Przeładuj po aktualizacji profilu] musi być włączona',
 			'meta.profileEditTestLatencyAutoRemove' => 'Automatycznie usuwaj serwery, które nie przejdą testów opóźnienia',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Próbuj do 3 razy',
 			'meta.profileImport' => 'Importuj plik profilu',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Dodaj link do profilu',
 			'meta.profileExists' => 'Profil już istnieje, nie dodawaj go wielokrotnie',
 			'meta.profileUrlOrContent' => 'Link/Zawartość profilu',
