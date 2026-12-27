@@ -26,6 +26,7 @@ import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
 import 'package:karing/screens/hash_string_screen.dart';
+import 'package:karing/screens/linux_open_directory.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/webview_helper.dart';
 import 'package:karing/screens/widgets/framework.dart';
@@ -44,6 +45,8 @@ class AboutScreen extends LasyRenderingStatefulWidget {
 }
 
 class _AboutScreenState extends LasyRenderingState<AboutScreen> {
+  static final _linuxOpenDirectory = LinuxOpenDirectory();
+
   @override
   void initState() {
     super.initState();
@@ -338,7 +341,26 @@ class _AboutScreenState extends LasyRenderingState<AboutScreen> {
             pushOptions: GroupItemPushOptions(
               name: tcontext.meta.openDir,
               onPush: () async {
-                await FileUtils.openDirectory(await PathUtils.profileDir());
+                if (Platform.isLinux) {
+                  try {
+                    await _linuxOpenDirectory.open(
+                      () async => await PathUtils.profileDir(),
+                    );
+                  } catch (err) {
+                    Log.w("Open file directory failed: $err");
+                    if (context.mounted) {
+                      await DialogUtils.showAlertDialog(
+                        context,
+                        tcontext.meta.appNotifyWithReason(
+                          p: tcontext.meta.openDir,
+                          p1: err.toString(),
+                        ),
+                      );
+                    }
+                  }
+                } else {
+                  await FileUtils.openDirectory(await PathUtils.profileDir());
+                }
               },
             ),
           ),
