@@ -26,6 +26,7 @@ import 'package:karing/app/modules/remote_config_manager.dart';
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/modules/setting_manager.dart';
 import 'package:karing/app/modules/zashboard.dart';
+import 'package:karing/app/runtime/launcher_vpn_start.dart';
 import 'package:karing/app/runtime/return_result.dart';
 import 'package:karing/app/utils/accessibility_utils.dart';
 import 'package:karing/app/utils/app_lifecycle_state_notify.dart';
@@ -240,6 +241,8 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   bool _edit = false;
   QuickActions? _quickActions;
   bool _quickActionWorking = false;
+  final _androidLauncherVpnStart = LauncherVpnStart();
+  int _launcherForegroundRevision = 0;
   @override
   void initState() {
     super.initState();
@@ -916,7 +919,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     });
   }
 
-  void initQuickAction() async {
+  Future<void> initQuickAction() async {
     if (!Platform.isIOS && !Platform.isAndroid) {
       return;
     }
@@ -925,36 +928,40 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     try {
       _quickActions ??= QuickActions();
       await _quickActions!.initialize((String shortcutType) async {
-        if (_quickActionWorking) {
+        if (Platform.isAndroid) {
+          if (shortcutType == connect) {
+            await _runAndroidLauncherAction(
+              LauncherVpnAction.connect,
+              "quickAction",
+            );
+          } else if (shortcutType == disconnect) {
+            await _runAndroidLauncherAction(
+              LauncherVpnAction.disconnect,
+              "quickAction",
+            );
+          }
           return;
         }
+        if (_quickActionWorking) return;
         _quickActionWorking = true;
-        var state = await VPNService.getState();
-        if (shortcutType == connect) {
-          if (state != FlutterVpnServiceState.invalid &&
-              state != FlutterVpnServiceState.disconnected) {
+        try {
+          if (shortcutType == connect) {
+            final err = await _startIfDisconnected("quickAction");
+            if (err == null) {
+              MoveToBackgroundUtils.moveToBackground(
+                duration: const Duration(milliseconds: 300),
+              );
+            }
+          } else if (shortcutType == disconnect) {
+            final state = await VPNService.getState();
+            if (state == FlutterVpnServiceState.connected) await stop();
             MoveToBackgroundUtils.moveToBackground(
               duration: const Duration(milliseconds: 300),
             );
-            _quickActionWorking = false;
-            return;
           }
-
-          ReturnResultError? err = await start("quickAction");
-          if (err == null) {
-            MoveToBackgroundUtils.moveToBackground(
-              duration: const Duration(milliseconds: 300),
-            );
-          }
-        } else if (shortcutType == disconnect) {
-          if (state == FlutterVpnServiceState.connected) {
-            await stop();
-          }
-          MoveToBackgroundUtils.moveToBackground(
-            duration: const Duration(milliseconds: 300),
-          );
+        } finally {
+          _quickActionWorking = false;
         }
-        _quickActionWorking = false;
       });
 
       await _quickActions!.setShortcutItems(<ShortcutItem>[
@@ -1054,7 +1061,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     VpnActionHandler.vpnConnect = _vpnConnect;
     VpnActionHandler.vpnDisconnect = _vpnDisconnect;
     VpnActionHandler.vpnReconnect = _vpnReconnect;
-    initQuickAction();
+    final quickActionInitialization = initQuickAction();
     _onInitAllFinished = true;
 
     setState(() {});
@@ -1082,49 +1089,145 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
 
     bool isCmd = false;
     if (Platform.isAndroid) {
-      String? command = await MainChannel.call("getCommand", {});
-      if (command == "connect") {
+      final command = await MainChannel.call("getCommand", {});
+      final action = switch (command) {
+        "connect" => LauncherVpnAction.connect,
+        "disconnect" => LauncherVpnAction.disconnect,
+        "reconnect" => LauncherVpnAction.reconnect,
+        _ => null,
+      };
+      if (action != null) {
         isCmd = true;
-        ReturnResultError? err = await start("launch");
-        if (err == null) {
-          MoveToBackgroundUtils.moveToBackground(
-            duration: const Duration(milliseconds: 300),
-          );
-        }
-      } else if (command == "disconnect") {
-        isCmd = true;
-        await stop();
-        MoveToBackgroundUtils.moveToBackground(
-          duration: const Duration(milliseconds: 300),
-        );
-      } else if (command == "reconnect") {
-        isCmd = true;
-        await stop();
-        ReturnResultError? err = await start("launch");
-        if (err == null) {
-          MoveToBackgroundUtils.moveToBackground(
-            duration: const Duration(milliseconds: 300),
-          );
-        }
+        await _runAndroidLauncherAction(action, "launch");
       }
+      // The Android plugin delivers the initial shortcut before initialize()
+      // returns. A cold OFF must take precedence over launch auto-connect.
+      await quickActionInitialization;
     }
+    if (!mounted) return;
     if (_initUrl.isNotEmpty && !isCmd) {
       final result = await SchemeHandler.handle(context, _initUrl);
       isCmd = result.item2;
       _initUrl = "";
     }
     if (SettingManager.getConfig().autoConnectAfterLaunch && !isCmd) {
-      var state = await VPNService.getState();
-      if (state == FlutterVpnServiceState.invalid ||
-          state == FlutterVpnServiceState.disconnected) {
-        await start("launch");
+      if (Platform.isAndroid) {
+        await _androidLauncherVpnStart.autoConnect(
+          (guard) => _androidLauncherTransition(guard).connectAutomatically(
+            () async => await start("launch", launcherGuard: guard) == null,
+          ),
+        );
+      } else {
+        await _startIfDisconnected("launch");
       }
     }
 
-    setState(() {});
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _runAndroidLauncherAction(
+    LauncherVpnAction action,
+    String from, {
+    bool background = true,
+  }) async {
+    final foreground = _launcherForegroundRevision;
+    try {
+      final success = await _androidLauncherVpnStart.explicit(
+        action,
+        (guard) async {
+          if (!mounted) return false;
+          switch (action) {
+            case LauncherVpnAction.connect:
+              return _connectFromAndroidLauncher(from, guard!);
+            case LauncherVpnAction.disconnect:
+              return _disconnectFromAndroidLauncher();
+            case LauncherVpnAction.reconnect:
+              if (!await _disconnectFromAndroidLauncher()) return false;
+              final reconnectGuard = guard!;
+              if (!reconnectGuard.isCurrent) return false;
+              return _connectFromAndroidLauncher(from, reconnectGuard);
+          }
+        },
+        onSuccess: (isCurrent) async {
+          if (!background) return;
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+          if (!mounted || !isCurrent()) return;
+          final transition = _androidLauncherTransition();
+          final isOff = action == LauncherVpnAction.disconnect;
+          final state = isOff
+              ? await transition.readOffState()
+              : await transition.readState();
+          final expected = isOff ? LauncherVpnState.down : LauncherVpnState.up;
+          if (state == expected &&
+              mounted &&
+              isCurrent() &&
+              foreground == _launcherForegroundRevision &&
+              !AppLifecycleStateNofity.isPaused()) {
+            MoveToBackgroundUtils.moveToBackground(duration: Duration.zero);
+          }
+        },
+      );
+      if (!success && mounted) {
+        Log.w("Android launcher VPN action did not complete ($from, $action)");
+      }
+    } catch (err) {
+      Log.w("Android launcher VPN action failed ($from): $err");
+    }
+  }
+
+  LauncherVpnTransition _androidLauncherTransition([
+    LauncherStartGuard? guard,
+  ]) => LauncherVpnTransition(
+    readState: () async {
+      final state = await VPNService.getState();
+      if (state == FlutterVpnServiceState.connected) return LauncherVpnState.up;
+      if (state == FlutterVpnServiceState.invalid)
+        return LauncherVpnState.unknown;
+      if (state == FlutterVpnServiceState.disconnected) {
+        return LauncherVpnState.down;
+      }
+      if (state == FlutterVpnServiceState.disconnecting) {
+        return LauncherVpnState.stopping;
+      }
+      return LauncherVpnState.starting;
+    },
+    wait: () => Future<void>.delayed(const Duration(milliseconds: 250)),
+    isActive: () => mounted && (guard?.isCurrent ?? true),
+    startGuard: guard,
+    onConfirmedStart: () {
+      final tcontext = Translations.of(context);
+      AccessibilityUtils.announce(context, tcontext.meta.connected);
+    },
+  );
+
+  Future<bool> _connectFromAndroidLauncher(
+    String from,
+    LauncherStartGuard guard,
+  ) =>
+      _androidLauncherTransition(guard)
+          .connect(() async => await start(from, launcherGuard: guard) == null);
+
+  Future<bool> _disconnectFromAndroidLauncher() =>
+      _androidLauncherTransition().disconnect(stop);
+
+  Future<ReturnResultError?> _startIfDisconnected(String from) async {
+    final state = await VPNService.getState();
+    if (state == FlutterVpnServiceState.invalid ||
+        state == FlutterVpnServiceState.disconnected) {
+      return await start(from);
+    }
+    return null;
   }
 
   Future<void> _vpnConnect(String from, bool background) async {
+    if (Platform.isAndroid) {
+      await _runAndroidLauncherAction(
+        LauncherVpnAction.connect,
+        from,
+        background: background,
+      );
+      return;
+    }
     Future.delayed(const Duration(seconds: 0), () async {
       ReturnResultError? error = await start(from);
       if (error == null) {
@@ -1138,6 +1241,14 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   }
 
   Future<void> _vpnDisconnect(String from, bool background) async {
+    if (Platform.isAndroid) {
+      await _runAndroidLauncherAction(
+        LauncherVpnAction.disconnect,
+        from,
+        background: background,
+      );
+      return;
+    }
     Future.delayed(const Duration(seconds: 0), () async {
       await stop();
       if (background) {
@@ -1149,6 +1260,14 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   }
 
   Future<void> _vpnReconnect(String from, bool background) async {
+    if (Platform.isAndroid) {
+      await _runAndroidLauncherAction(
+        LauncherVpnAction.reconnect,
+        from,
+        background: background,
+      );
+      return;
+    }
     Future.delayed(const Duration(seconds: 0), () async {
       await stop();
       ReturnResultError? error = await start(from);
@@ -1448,6 +1567,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   }
 
   Future<void> _onStatePaused() async {
+    _launcherForegroundRevision++;
     _stopStateCheckTimer();
 
     _disconnectToCurrent();
@@ -2172,22 +2292,37 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
   Future<ReturnResultError?> start(
     String from, {
     bool disableShowAlertDialog = false,
+    LauncherStartGuard? launcherGuard,
   }) async {
+    bool isCurrent() =>
+        launcherGuard == null || (mounted && launcherGuard.isCurrent);
+    ReturnResultError superseded() =>
+        ReturnResultError("launcher start superseded");
+    if (!isCurrent()) return superseded();
     if (!SettingManager.getConfig().novice) {
       if (SettingManager.getConfig().chainProxy.isNotEmpty) {
         final tcontext = Translations.of(context);
-        await DialogUtils.showAlertDialog(
+        final warning = DialogUtils.showAlertDialog(
           context,
           tcontext.meta.urlTestCustomGroupChainProxyDeprecated,
           showCopy: true,
           showFAQ: true,
           withVersion: true,
+          dismissWhen: launcherGuard?.cancelled,
+          isCurrent: launcherGuard == null ? null : isCurrent,
         );
+        if (launcherGuard == null) {
+          await warning;
+        } else {
+          await Future.any([warning, launcherGuard.cancelled]);
+          if (!isCurrent()) return superseded();
+        }
       }
     }
     _currentServerForUrltest.clear();
     VPNService.setCurrentServerForUrltest(_currentServerForUrltest);
     await ProxyCluster.stop();
+    if (!isCurrent()) return superseded();
 
     if (!_agreementApproved) {
       return ReturnResultError("agreement");
@@ -2245,7 +2380,10 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
       }
     }
 
-    var state = await VPNService.getState();
+    final state = launcherGuard == null
+        ? await VPNService.getState()
+        : await launcherGuard.awaitRead(VPNService.getState);
+    if (!isCurrent()) return superseded();
     if (state == FlutterVpnServiceState.connecting ||
         state == FlutterVpnServiceState.connected ||
         state == FlutterVpnServiceState.disconnecting ||
@@ -2292,12 +2430,18 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
       }
     }
     var result = await setServer();
+    if (!isCurrent()) return superseded();
     bool tunMode = await VPNService.getTunMode();
+    if (!isCurrent()) return superseded();
     if (result.item1 != null) {
       setState(() {});
 
       if (!disableShowAlertDialog) {
-        CommonDialog.handleStartError(context, result.item1!);
+        CommonDialog.handleStartError(
+          context,
+          result.item1!,
+          isCurrent: launcherGuard == null ? null : isCurrent,
+        );
       }
       return result.item1;
     }
@@ -2307,10 +2451,15 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     ServerManager.setUpdateDirty(false);
     final tcontext = Translations.of(context);
     AccessibilityUtils.announce(context, tcontext.meta.connecting);
+    if (!isCurrent()) return superseded();
     var err = await VPNService.start(
       VPNService.getTimeoutByOutboundCount(result.item2!, tunMode),
     );
 
+    if (!isCurrent()) {
+      if (err != null) Log.w("Superseded launcher VPN start returned an error");
+      return err ?? superseded();
+    }
     setState(() {});
     if (err != null) {
       if (err.message == "willCompleteAfterReboot") {
@@ -2329,12 +2478,22 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         err.message = t.meta.FullDiskAccessPermissionRequired;
       }
       if (!disableShowAlertDialog) {
-        CommonDialog.handleStartError(context, err);
+        CommonDialog.handleStartError(
+          context,
+          err,
+          isCurrent: launcherGuard == null ? null : isCurrent,
+        );
       }
-      AccessibilityUtils.announce(context, err.message);
+      // Launcher dialogs announce only after verifying the request is still
+      // current, including after the asynchronous Android version lookup.
+      if (launcherGuard == null || disableShowAlertDialog) {
+        AccessibilityUtils.announce(context, err.message);
+      }
       return err;
     }
-    AccessibilityUtils.announce(context, tcontext.meta.connected);
+    if (launcherGuard == null) {
+      AccessibilityUtils.announce(context, tcontext.meta.connected);
+    }
     if (PlatformUtils.isPC()) {
       var settingConfig = SettingManager.getConfig();
       if (settingConfig.proxy.enableCluster) {

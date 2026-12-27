@@ -19,12 +19,20 @@ import 'package:karing/screens/webview_helper.dart';
 class CommonDialog {
   static void handleStartError(
     BuildContext context,
-    ReturnResultError err,
-  ) async {
+    ReturnResultError err, {
+    bool Function()? isCurrent,
+  }) async {
+    bool canPresent() => context.mounted && (isCurrent?.call() ?? true);
+    if (!canPresent()) return;
     final tcontext = Translations.of(context);
     List<String> disableTags = [];
     if (err.stacktrace != null) {
-      DialogUtils.showExceptionDialog(context, err.message, err.stacktrace!);
+      DialogUtils.showExceptionDialog(
+        context,
+        err.message,
+        err.stacktrace!,
+        isCurrent: isCurrent,
+      );
       return;
     }
     String errMessage = err.message;
@@ -86,7 +94,7 @@ class CommonDialog {
           break;
         }
       }
-      if (!context.mounted) {
+      if (!canPresent()) {
         return;
       }
       if (disableServers.isNotEmpty) {
@@ -100,7 +108,7 @@ class CommonDialog {
           context,
           "$errMessage\n\n$msg?",
         );
-        if (yes == true) {
+        if (yes == true && (isCurrent?.call() ?? true)) {
           for (var server in disableServers) {
             String disableKey = ServerUse.getDisableKey(server);
             ServerManager.getUse().disable.add(disableKey);
@@ -111,7 +119,7 @@ class CommonDialog {
         return;
       }
     }
-    if (!context.mounted) {
+    if (!canPresent()) {
       return;
     }
     loadFAQByError(context, errMessage, false);
@@ -121,6 +129,7 @@ class CommonDialog {
       showCopy: true,
       showFAQ: true,
       withVersion: true,
+      isCurrent: isCurrent,
     );
   }
 
