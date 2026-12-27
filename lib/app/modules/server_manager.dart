@@ -628,7 +628,7 @@ class ServerManager {
             Log.w(
               "ServerManager.updateSubscription err ${item.urlOrPath} ${result!.error!.message}",
             );
-          } else {
+          } else if (result != null) {
             _updatedConfigs.removeWhere(
               (element) => element.groupid == item.groupid,
             );
