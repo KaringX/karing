@@ -1,0 +1,4 @@
+Noto Color Emoji font: Copyright 2022 Google Inc.
+Source revision: e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e
+License: SIL Open Font License 1.1, see LICENSE-NotoColorEmoji.txt.
+Unicode data: Copyright Unicode, Inc., see LICENSE-Unicode-Data.txt.
