@@ -227,6 +227,9 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
           }
 
           SettingManager.setDirty(true);
+          if (!mounted) {
+            return;
+          }
           final tcontext = Translations.of(context);
           DialogUtils.showAlertDialog(context, tcontext.meta.done);
         }
