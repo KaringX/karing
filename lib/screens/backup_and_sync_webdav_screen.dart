@@ -600,13 +600,18 @@ class _BackupAndSyncWebdavScreenState
               DialogUtils.showAlertDialog(
                 context,
                 tcontext.BackupAndSyncWebdavScreen.webdavRequired,
+                showCopy: true,
               );
               return false;
             }
             Uri? uri = Uri.tryParse(_urlController.text);
             if (uri == null ||
                 (uri.scheme != "http" && uri.scheme != "https")) {
-              DialogUtils.showAlertDialog(context, tcontext.meta.urlInvalid);
+              DialogUtils.showAlertDialog(
+                context,
+                tcontext.meta.urlInvalid,
+                showCopy: true,
+              );
               return false;
             }
 

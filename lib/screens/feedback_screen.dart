@@ -128,6 +128,7 @@ class _SentryFeedbackScreenState extends LasyRenderingState<FeedbackScreen> {
       DialogUtils.showAlertDialog(
         context,
         tcontext.meta.feedbackContentCannotEmpty,
+        showCopy: true,
       );
       return;
     }

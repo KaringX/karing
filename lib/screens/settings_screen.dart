@@ -906,6 +906,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                       await DialogUtils.showAlertDialog(
                         context,
                         tcontext.SettingsScreen.needRunAsAdmin,
+                        showCopy: true,
                       );
                       return;
                     }
@@ -1823,6 +1824,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -1859,6 +1861,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -1896,6 +1899,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -1939,6 +1943,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -1978,6 +1983,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -2016,6 +2022,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -2054,6 +2061,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                     await DialogUtils.showAlertDialog(
                       context,
                       tcontext.SettingsScreen.modifyPortOccupied,
+                      showCopy: true,
                     );
                     return;
                   }
@@ -2092,6 +2100,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.modifyPortOccupied,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -3000,7 +3009,11 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
         if (uri == null ||
             uri.host.isEmpty ||
             (!uri.isScheme('HTTP') && !uri.isScheme('HTTPS'))) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.urlInvalid);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.urlInvalid,
+            showCopy: true,
+          );
           return false;
         }
         return true;
@@ -3030,7 +3043,11 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
         }
         Uri? uri = Uri.tryParse(text);
         if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.urlInvalid);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.urlInvalid,
+            showCopy: true,
+          );
           return false;
         }
         return true;
@@ -3059,6 +3076,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
           DialogUtils.showAlertDialog(
             context,
             tcontext.SettingsScreen.numInvalid,
+            showCopy: true,
           );
           return false;
         }
@@ -3067,6 +3085,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
           DialogUtils.showAlertDialog(
             context,
             tcontext.SettingsScreen.numInvalid,
+            showCopy: true,
           );
           return false;
         }

@@ -254,18 +254,30 @@ class _UrlTestGroupCustomScreenState
       (text) {
         text = text.trim();
         if (text.isEmpty) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkCannotEmpty);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkCannotEmpty,
+            showCopy: true,
+          );
           return false;
         }
 
         if (text.length > kRemarkMaxLength) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkTooLong,
+            showCopy: true,
+          );
           return false;
         }
         ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
         for (var i in item.urltests) {
           if (i.remark == text) {
-            DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.meta.remarkExist,
+              showCopy: true,
+            );
             return false;
           }
         }
@@ -448,18 +460,30 @@ class _UrlTestGroupCustomScreenState
       (text) {
         text = text.trim();
         if (text.isEmpty) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkCannotEmpty);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkCannotEmpty,
+            showCopy: true,
+          );
           return false;
         }
 
         if (text.length > kRemarkMaxLength) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkTooLong,
+            showCopy: true,
+          );
           return false;
         }
         ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
         for (var i in item.urltests) {
           if (i.remark == text) {
-            DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.meta.remarkExist,
+              showCopy: true,
+            );
             return false;
           }
         }

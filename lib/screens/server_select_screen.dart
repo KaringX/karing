@@ -1219,6 +1219,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                     await DialogUtils.showAlertDialog(
                       context,
                       tcontext.ServerSelectScreen.selectDisabled,
+                      showCopy: true,
                     );
                     return;
                   }

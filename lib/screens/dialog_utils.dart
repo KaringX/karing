@@ -22,6 +22,58 @@ class DialogUtilsResult<T> {
 
 class DialogUtils {
   static Future<void> Function(BuildContext context, String text)? faqCallback;
+
+  static void showCopyableSnackBar(BuildContext context, String text) {
+    if (!context.mounted) {
+      return;
+    }
+    final tcontext = Translations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final theme = Theme.of(context);
+    final snackTheme = SnackBarTheme.of(context);
+    final actionColor = snackTheme.actionTextColor ??
+        (theme.useMaterial3
+            ? theme.colorScheme.inversePrimary
+            : theme.colorScheme.secondary);
+    final closeColor = snackTheme.closeIconColor ??
+        (theme.useMaterial3
+            ? theme.colorScheme.onInverseSurface
+            : theme.colorScheme.onSurface);
+
+    messenger.showSnackBar(
+      SnackBar(
+        persist: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(text),
+            Wrap(
+              alignment: WrapAlignment.end,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: actionColor),
+                  onPressed: () async {
+                    try {
+                      await Clipboard.setData(ClipboardData(text: text));
+                    } catch (_) {}
+                  },
+                  child: Text(tcontext.meta.copy),
+                ),
+                IconButton(
+                  tooltip: tcontext.meta.close,
+                  onPressed: messenger.hideCurrentSnackBar,
+                  color: closeColor,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   static Future<void> showExceptionDialog(
     BuildContext context,
     Object exception,
@@ -113,8 +165,10 @@ class DialogUtils {
               ),
             ),
             const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: width,
+              runSpacing: 8,
               children: [
                 ElevatedButton(
                   child: Text(tcontext.meta.ok),
@@ -126,7 +180,6 @@ class DialogUtils {
                   },
                 ),
                 if (showCopy) ...[
-                  SizedBox(width: width),
                   ElevatedButton(
                     child: Text(tcontext.meta.copy),
                     onPressed: () async {
@@ -189,8 +242,10 @@ class DialogUtils {
               ),
             ),
             const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 60,
+              runSpacing: 8,
               children: [
                 ElevatedButton(
                   child: Text(tcontext.meta.cancel),
@@ -201,7 +256,6 @@ class DialogUtils {
                     Navigator.pop(context, false);
                   },
                 ),
-                const SizedBox(width: 60),
                 ElevatedButton(
                   child: Text(tcontext.meta.ok),
                   onPressed: () {

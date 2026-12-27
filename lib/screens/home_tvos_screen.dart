@@ -425,9 +425,14 @@ class _HomeTVOSScreenState extends LasyRenderingState<HomeTVOSScreen>
         DialogUtils.showAlertDialog(
           context,
           tcontext.appleTV404(p: widget.version),
+          showCopy: true,
         );
       } else {
-        DialogUtils.showAlertDialog(context, result.error!.message);
+        DialogUtils.showAlertDialog(
+          context,
+          result.error!.message,
+          showCopy: true,
+        );
       }
 
       return;

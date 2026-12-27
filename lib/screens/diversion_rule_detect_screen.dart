@@ -1,6 +1,7 @@
 // ignore_for_file: unused_catch_stack
 
 import 'dart:convert';
+
 import 'package:intl/intl.dart';
 import 'package:karing/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +19,13 @@ import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/text_field.dart';
 import 'package:tuple/tuple.dart';
 
+class _DetectValue {
+  const _DetectValue(this.text, {this.canCopyDiagnostic = false});
+
+  final String text;
+  final bool canCopyDiagnostic;
+}
+
 class DiversionRuleDetectScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {
     return const RouteSettings(name: "DiversionRuleDetectScreen");
@@ -33,13 +41,14 @@ class DiversionRuleDetectScreen extends LasyRenderingStatefulWidget {
 class _DiversionRuleDetectScreenState
     extends LasyRenderingState<DiversionRuleDetectScreen> {
   final _textControllerHost = TextEditingController();
+  final _resultScrollController = ScrollController();
 
   bool _checking = false;
   String _domain = "";
   final ValueNotifier<String> _encoded = ValueNotifier<String>("");
-  final ValueNotifier<String> _rule = ValueNotifier<String>("");
+  final ValueNotifier<_DetectValue> _rule = ValueNotifier(_DetectValue(""));
   final ValueNotifier<String> _chain = ValueNotifier<String>("");
-  final ValueNotifier<String> _ruleset = ValueNotifier<String>("");
+  final ValueNotifier<_DetectValue> _ruleset = ValueNotifier(_DetectValue(""));
 
   @override
   void initState() {
@@ -50,6 +59,7 @@ class _DiversionRuleDetectScreenState
 
   @override
   void dispose() {
+    _resultScrollController.dispose();
     super.dispose();
     if (_domain.isNotEmpty &&
         _domain != SettingManager.getConfig().ui.diversionRuleDetectDomain) {
@@ -188,132 +198,182 @@ class _DiversionRuleDetectScreenState
                               ),
                             ),
                       const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkWell(
-                            onTap: () async {
-                              try {
-                                await Clipboard.setData(
-                                  ClipboardData(text: _encoded.value),
-                                );
-                              } catch (e) {}
-                            },
-                            child: Text("Domain"),
-                          ),
-                          ValueListenableBuilder<String>(
-                            builder: _encoded.value != _domain
-                                ? _buildWithValueBlue
-                                : _buildWithValue,
-                            valueListenable: _encoded,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(t.DiversionRuleDetectScreen.rule),
-                          ValueListenableBuilder<String>(
-                            builder: _buildWithValue,
-                            valueListenable: _rule,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(t.DiversionRuleDetectScreen.outbound),
-                          ValueListenableBuilder<String>(
-                            builder: _buildWithValue,
-                            valueListenable: _chain,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text("Rule Set:"),
-                          ValueListenableBuilder<String>(
-                            builder: _buildWithValue,
-                            valueListenable: _ruleset,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
                       Expanded(
                         child: SingleChildScrollView(
-                          child: FutureBuilder(
-                            future: ClashApi.getRemoteRulesetsStates(
-                              SettingManager.getConfig().proxy.controlPort,
-                            ),
-                            builder:
-                                (
-                                  BuildContext context,
-                                  AsyncSnapshot<
-                                    ReturnResult<
-                                      Tuple2<
-                                        Map<String, DateTime>,
-                                        Map<String, String>
+                          controller: _resultScrollController,
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: InkWell(
+                                      onTap: () async {
+                                        try {
+                                          await Clipboard.setData(
+                                            ClipboardData(text: _encoded.value),
+                                          );
+                                        } catch (e) {}
+                                      },
+                                      child: Text("Domain"),
+                                    ),
+                                  ),
+                                  Flexible(
+                                    flex: 2,
+                                    child: ValueListenableBuilder<String>(
+                                      builder: _encoded.value != _domain
+                                          ? _buildWithValueBlue
+                                          : _buildWithValue,
+                                      valueListenable: _encoded,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      t.DiversionRuleDetectScreen.rule,
+                                    ),
+                                  ),
+                                  Flexible(
+                                    flex: 2,
+                                    child: ValueListenableBuilder<_DetectValue>(
+                                      builder: _buildWithDetectValue,
+                                      valueListenable: _rule,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      t.DiversionRuleDetectScreen.outbound,
+                                    ),
+                                  ),
+                                  Flexible(
+                                    flex: 2,
+                                    child: ValueListenableBuilder<String>(
+                                      builder: _buildWithValue,
+                                      valueListenable: _chain,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Flexible(child: Text("Rule Set:")),
+                                  Flexible(
+                                    flex: 2,
+                                    child: ValueListenableBuilder<_DetectValue>(
+                                      builder: _buildWithDetectValue,
+                                      valueListenable: _ruleset,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                              FutureBuilder(
+                                future: ClashApi.getRemoteRulesetsStates(
+                                  SettingManager.getConfig().proxy.controlPort,
+                                ),
+                                builder:
+                                    (
+                                      BuildContext context,
+                                      AsyncSnapshot<
+                                        ReturnResult<
+                                          Tuple2<
+                                            Map<String, DateTime>,
+                                            Map<String, String>
+                                          >
+                                        >
                                       >
-                                    >
-                                  >
-                                  snapshot,
-                                ) {
-                                  if (!snapshot.hasData ||
-                                      snapshot.data == null ||
-                                      snapshot.data!.data == null) {
-                                    return SizedBox.shrink();
-                                  }
-                                  List<Widget> widgets = [];
-                                  final data = snapshot.data!.data!;
-                                  final exist = data.item1;
-                                  var fetchErr = data.item2;
+                                      snapshot,
+                                    ) {
+                                      if (!snapshot.hasData ||
+                                          snapshot.data == null ||
+                                          snapshot.data!.data == null) {
+                                        return SizedBox.shrink();
+                                      }
+                                      List<Widget> widgets = [];
+                                      final data = snapshot.data!.data!;
+                                      final exist = data.item1;
+                                      var fetchErr = data.item2;
 
-                                  exist.forEach((key, value) {
-                                    var settings = SettingManager.getConfig();
-                                    var updateTime = DateFormat(
-                                      "yyyy-MM-dd HH:mm:ss",
-                                      settings.languageTag,
-                                    ).format(value);
-                                    widgets.add(
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Flexible(flex: 1, child: Text(key)),
-                                          Flexible(
-                                            flex: 1,
-                                            child: Text(updateTime),
+                                      exist.forEach((key, value) {
+                                        var settings =
+                                            SettingManager.getConfig();
+                                        var updateTime = DateFormat(
+                                          "yyyy-MM-dd HH:mm:ss",
+                                          settings.languageTag,
+                                        ).format(value);
+                                        widgets.add(
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                flex: 1,
+                                                child: Text(key),
+                                              ),
+                                              Flexible(
+                                                flex: 1,
+                                                child: Text(updateTime),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
-                                    );
-                                    widgets.add(const SizedBox(height: 10));
-                                    widgets.add(
-                                      const Divider(height: 1, thickness: 0.3),
-                                    );
-                                  });
-                                  fetchErr.forEach((key, value) {
-                                    widgets.add(
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Flexible(flex: 1, child: Text(key)),
-                                          Flexible(flex: 1, child: Text(value)),
-                                        ],
-                                      ),
-                                    );
-                                    widgets.add(const SizedBox(height: 10));
-                                    widgets.add(
-                                      const Divider(height: 1, thickness: 0.3),
-                                    );
-                                  });
-                                  return Column(children: [...widgets]);
-                                },
+                                        );
+                                        widgets.add(const SizedBox(height: 10));
+                                        widgets.add(
+                                          const Divider(
+                                            height: 1,
+                                            thickness: 0.3,
+                                          ),
+                                        );
+                                      });
+                                      fetchErr.forEach((key, value) {
+                                        widgets.add(
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                flex: 1,
+                                                child: Text(key),
+                                              ),
+                                              Flexible(
+                                                flex: 1,
+                                                child: _buildCopyableDiagnostic(
+                                                  value,
+                                                  plainText: true,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                        widgets.add(const SizedBox(height: 10));
+                                        widgets.add(
+                                          const Divider(
+                                            height: 1,
+                                            thickness: 0.3,
+                                          ),
+                                        );
+                                      });
+                                      return Column(children: [...widgets]);
+                                    },
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -332,17 +392,21 @@ class _DiversionRuleDetectScreenState
     if (!mounted) {
       return;
     }
+    if (_resultScrollController.hasClients) {
+      _resultScrollController.jumpTo(0);
+    }
 
     final tcontext = Translations.of(context);
     _encoded.value = "";
-    _rule.value = "";
+    _rule.value = const _DetectValue("");
     _chain.value = "";
-    _ruleset.value = "";
+    _ruleset.value = const _DetectValue("");
     var domain = _textControllerHost.text.toString().trim();
     if (!NetworkUtils.isDomain(domain, false)) {
       DialogUtils.showAlertDialog(
         context,
         tcontext.NetCheckScreen.invalidDomain,
+        showCopy: true,
       );
       return;
     }
@@ -395,18 +459,21 @@ class _DiversionRuleDetectScreenState
             }
             rulechain = getChain(chain);
           }
-          _rule.value = rule;
+          _rule.value = _DetectValue(rule);
           _chain.value = rulechain;
         } else {
-          _rule.value = err;
+          _rule.value = _DetectValue(err, canCopyDiagnostic: true);
           _chain.value = "";
         }
       } catch (err, stacktrace) {
-        _rule.value = err.toString();
+        _rule.value = _DetectValue(err.toString(), canCopyDiagnostic: true);
         _chain.value = "";
       }
     } else {
-      _rule.value = outboundResult.error!.message;
+      _rule.value = _DetectValue(
+        outboundResult.error!.message,
+        canCopyDiagnostic: true,
+      );
       _chain.value = "";
     }
 
@@ -420,22 +487,70 @@ class _DiversionRuleDetectScreenState
     if (result.error == null) {
       final tcontext = Translations.of(context);
 
+      final statuses = StringBuffer();
       result.data!.forEach((key, value) {
         if (value == 0) {
-          _ruleset.value +=
-              "$key: ${tcontext.NetCheckScreen.remoteRulesetsDownloadNotOk}\n";
+          statuses.write(
+            "$key: ${tcontext.NetCheckScreen.remoteRulesetsDownloadNotOk}\n",
+          );
         }
       });
-      if (_ruleset.value.isEmpty) {
-        _ruleset.value += tcontext.NetCheckScreen.remoteRulesetsDownloadOk;
-      }
+      _ruleset.value = statuses.isEmpty
+          ? _DetectValue(tcontext.NetCheckScreen.remoteRulesetsDownloadOk)
+          : _DetectValue(statuses.toString(), canCopyDiagnostic: true);
     } else {
-      _ruleset.value += result.error!.message;
+      _ruleset.value = _DetectValue(
+        result.error!.message,
+        canCopyDiagnostic: true,
+      );
     }
 
     _checking = false;
 
     setState(() {});
+  }
+
+  Widget _buildWithDetectValue(
+    BuildContext context,
+    _DetectValue value,
+    Widget? child,
+  ) {
+    if (!value.canCopyDiagnostic) {
+      return _buildWithValue(context, value.text, child);
+    }
+    return SizedBox(width: 200, child: _buildCopyableDiagnostic(value.text));
+  }
+
+  Widget _buildCopyableDiagnostic(String message, {bool plainText = false}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (plainText)
+          Text(message)
+        else
+          EmojiText(
+            message,
+            style: TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
+          ),
+        TextButton(
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: const Size(48, 48),
+            alignment: Alignment.centerLeft,
+          ),
+          onPressed: () async {
+            try {
+              await Clipboard.setData(ClipboardData(text: message));
+            } catch (e) {}
+          },
+          child: Text(
+            Translations.of(context).meta.copy,
+            semanticsLabel: '${Translations.of(context).meta.copy}: $message',
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildWithValue(BuildContext context, String value, Widget? child) {

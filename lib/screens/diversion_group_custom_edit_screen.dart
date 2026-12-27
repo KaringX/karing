@@ -1301,6 +1301,7 @@ class _DiversionGroupCustomEditScreenState
               tcontext.DiversionGroupCustomEditScreen.invalidRuleSetBuildIn(
                 p: ruleSet,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1313,6 +1314,7 @@ class _DiversionGroupCustomEditScreenState
                   tcontext.DiversionGroupCustomEditScreen.invalidRuleSetBuildIn(
                     p: ruleSet,
                   ),
+                  showCopy: true,
                 );
                 return;
               }
@@ -1324,6 +1326,7 @@ class _DiversionGroupCustomEditScreenState
                   tcontext.DiversionGroupCustomEditScreen.invalidRuleSetBuildIn(
                     p: ruleSet,
                   ),
+                  showCopy: true,
                 );
                 return;
               }
@@ -1335,6 +1338,7 @@ class _DiversionGroupCustomEditScreenState
                   tcontext.DiversionGroupCustomEditScreen.invalidRuleSetBuildIn(
                     p: ruleSet,
                   ),
+                  showCopy: true,
                 );
                 return;
               }
@@ -1345,6 +1349,7 @@ class _DiversionGroupCustomEditScreenState
                 tcontext.DiversionGroupCustomEditScreen.invalidRuleSetBuildIn(
                   p: ruleSet,
                 ),
+                showCopy: true,
               );
               return;
           }
@@ -1360,6 +1365,7 @@ class _DiversionGroupCustomEditScreenState
               tcontext.DiversionGroupCustomEditScreen.invalidRuleSet(
                 p: ruleSet,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1370,6 +1376,7 @@ class _DiversionGroupCustomEditScreenState
               tcontext.DiversionGroupCustomEditScreen.invalidRuleSet(
                 p: ruleSet,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1382,6 +1389,7 @@ class _DiversionGroupCustomEditScreenState
               tcontext.DiversionGroupCustomEditScreen.invalidRuleSet(
                 p: ruleSet,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1400,6 +1408,7 @@ class _DiversionGroupCustomEditScreenState
               tcontext.DiversionGroupCustomEditScreen.invalidPackageId(
                 p: newGroup.packageName[i],
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1461,6 +1470,7 @@ class _DiversionGroupCustomEditScreenState
                 p0: tcontext.meta.domain,
                 p: domain,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1495,6 +1505,7 @@ class _DiversionGroupCustomEditScreenState
             DialogUtils.showAlertDialog(
               context,
               tcontext.DiversionGroupCustomEditScreen.invalidIpCidr(p: ipCidr),
+              showCopy: true,
             );
             return;
           }
@@ -1526,6 +1537,7 @@ class _DiversionGroupCustomEditScreenState
                 p0: tcontext.meta.port,
                 p: port,
               ),
+              showCopy: true,
             );
             return;
           }
@@ -1540,6 +1552,7 @@ class _DiversionGroupCustomEditScreenState
               p0: tcontext.meta.portRange,
               p: _textControllerLinkPortRange.text,
             ),
+            showCopy: true,
           );
           return;
         }
