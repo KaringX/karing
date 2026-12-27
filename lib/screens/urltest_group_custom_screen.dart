@@ -5,6 +5,7 @@ import 'package:karing/app/modules/setting_manager.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
+import 'package:karing/screens/preproxy_dependencies.dart';
 import 'package:karing/screens/server_select_screen.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
@@ -364,22 +365,14 @@ class _UrlTestGroupCustomScreenState
     var widgets = [];
     List<Tuple2<String, String>> groupData = [Tuple2("", "")];
 
-    Set<String> dependsOnCurrent = {};
+    final excludedNames = preProxyExcludedNames(
+      current,
+      _groupData,
+      nameOf: (group) => group.item1,
+      preProxyOf: (group) => group.item2,
+    );
     for (var groupItem in _groupData) {
-      if (groupItem.item2 == current) {
-        dependsOnCurrent.add(groupItem.item1);
-      }
-    }
-    for (var groupItem in _groupData) {
-      if (dependsOnCurrent.contains(groupItem.item2)) {
-        dependsOnCurrent.add(groupItem.item1);
-      }
-    }
-    for (var groupItem in _groupData) {
-      if (groupItem.item1 == current) {
-        continue;
-      }
-      if (dependsOnCurrent.contains(groupItem.item1)) {
+      if (excludedNames.contains(groupItem.item1)) {
         continue;
       }
       groupData.add(groupItem);
