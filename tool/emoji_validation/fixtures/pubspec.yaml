@@ -1,0 +1,17 @@
+name: karing
+publish_to: none
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.14.0
+  hotkey_manager:
+    path: stubs/hotkey_manager
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  assets:
+    - fonts/DejaVuSans.ttf
+    - assets/fonts/NotoColorEmoji.ttf

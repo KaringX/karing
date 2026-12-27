@@ -208,6 +208,9 @@ flutter:
     - assets/datas/preset/
 
   fonts:
+    - family: KaringColorEmoji
+      fonts:
+        - asset: assets/fonts/NotoColorEmoji.ttf
     - family: Emoji # from hiddify
       fonts:
         - asset: assets/fonts/Emoji.ttf
