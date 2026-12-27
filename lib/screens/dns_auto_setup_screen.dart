@@ -192,27 +192,17 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
           bool tun = await VPNService.getTunMode();
           var settingConfig = SettingManager.getConfig();
 
-          settingConfig.dns.setOutboundDns(
-            getNonResolverDNS(bydDirect, true, tun),
+          bool assigned = applyDnsAutoSetupResults(
+            settingConfig.dns,
+            settingConfig.novice,
+            bydDirect,
+            byCurrent,
+            tun,
           );
-          settingConfig.dns.setDirectDns(
-            getNonResolverDNS(bydDirect, true, tun),
-          );
-          settingConfig.dns.setResolverDns(getResolverDNS(bydDirect, tun));
-          bool enableProxyResolveByProxy =
-              settingConfig.dns.proxyResolveMode ==
-              SettingConfigItemDNSProxyResolveMode.proxy;
-          if (!settingConfig.novice && enableProxyResolveByProxy) {
-            settingConfig.dns.setProxyDns(
-              getNonResolverDNS(byCurrent, false, tun),
-            );
-          } else {
-            settingConfig.dns.setProxyDns(
-              getNonResolverDNS(bydDirect, false, tun),
-            );
-          }
 
-          SettingManager.setDirty(true);
+          if (assigned) {
+            SettingManager.setDirty(true);
+          }
           if (!mounted) {
             return;
           }
@@ -233,7 +223,6 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
     int ub = int.parse(b.item2);
     return ua - ub;
   }
-
   Widget _loadListView(bool tun) {
     final themes = Provider.of<Themes>(context, listen: false);
     return Scrollbar(
@@ -468,4 +457,71 @@ class _DnsAutoSetupScreenState extends LasyRenderingState<DnsAutoSetupScreen> {
       ),
     );
   }
+}
+
+/// Applies measured DNS latency results to the configuration.
+///
+/// A category is replaced only when at least one eligible result is
+/// available for it; otherwise the category keeps its current selection.
+/// This avoids replacing unrelated categories with empty lists when only
+/// one measurement path produced usable results. (#2382)
+///
+/// Returns true when at least one category was replaced.
+bool applyDnsAutoSetupResults(
+  SettingConfigItemDNS dns,
+  bool novice,
+  List<Tuple2<String, String>> bydDirect,
+  List<Tuple2<String, String>> byCurrent,
+  bool tun,
+) {
+  List<String> outboundDns = _DnsAutoSetupScreenState.getNonResolverDNS(
+    bydDirect,
+    true,
+    tun,
+  );
+  List<String> directDns = _DnsAutoSetupScreenState.getNonResolverDNS(
+    bydDirect,
+    true,
+    tun,
+  );
+  List<String> resolverDns = _DnsAutoSetupScreenState.getResolverDNS(
+    bydDirect,
+    tun,
+  );
+
+  bool enableProxyResolveByProxy =
+      dns.proxyResolveMode == SettingConfigItemDNSProxyResolveMode.proxy;
+  List<String> proxyDns;
+  if (!novice && enableProxyResolveByProxy) {
+    proxyDns = _DnsAutoSetupScreenState.getNonResolverDNS(
+      byCurrent,
+      false,
+      tun,
+    );
+  } else {
+    proxyDns = _DnsAutoSetupScreenState.getNonResolverDNS(
+      bydDirect,
+      false,
+      tun,
+    );
+  }
+
+  bool assigned = false;
+  if (outboundDns.isNotEmpty) {
+    dns.setOutboundDns(outboundDns);
+    assigned = true;
+  }
+  if (directDns.isNotEmpty) {
+    dns.setDirectDns(directDns);
+    assigned = true;
+  }
+  if (resolverDns.isNotEmpty) {
+    dns.setResolverDns(resolverDns);
+    assigned = true;
+  }
+  if (proxyDns.isNotEmpty) {
+    dns.setProxyDns(proxyDns);
+    assigned = true;
+  }
+  return assigned;
 }
