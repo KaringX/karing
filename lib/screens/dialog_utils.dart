@@ -510,64 +510,44 @@ class DialogUtils {
       return null;
     }
     final tcontext = Translations.of(context);
-    final textController = TextEditingController();
-    String days = "d(${tcontext.meta.days})";
-    String hours = "h(${tcontext.meta.hours})";
-    String minutes = "m(${tcontext.meta.minutes})";
-    String seconds = "s(${tcontext.meta.seconds})";
-    String milliseconds = "ms(${tcontext.meta.milliseconds})";
-    List<String> data = [];
+    final units = <String, int?>{
+      if (showDays) "d(${tcontext.meta.days})": Duration.microsecondsPerDay,
+      if (showHours) "h(${tcontext.meta.hours})": Duration.microsecondsPerHour,
+      if (showMinutes)
+        "m(${tcontext.meta.minutes})": Duration.microsecondsPerMinute,
+      if (showSeconds)
+        "s(${tcontext.meta.seconds})": Duration.microsecondsPerSecond,
+      if (showMilliSeconds)
+        "ms(${tcontext.meta.milliseconds})":
+            Duration.microsecondsPerMillisecond,
+      if (showDisable) tcontext.meta.disable: null,
+    };
+    if (units.isEmpty) {
+      return null;
+    }
 
-    if (showDays) {
-      data.add(days);
-    }
-    if (showHours) {
-      data.add(hours);
-    }
-    if (showMinutes) {
-      data.add(minutes);
-    }
-    if (showSeconds) {
-      data.add(seconds);
-    }
-    if (showMilliSeconds) {
-      data.add(milliseconds);
-    }
-    if (showDisable) {
-      data.add(tcontext.meta.disable);
-    }
-    String selected = data.first;
-    if (duration != null) {
-      if (duration.inDays > 0) {
-        selected = days;
-        textController.value = textController.value.copyWith(
-          text: duration.inDays.toString(),
-        );
-      } else if (duration.inHours > 0) {
-        selected = hours;
-        textController.value = textController.value.copyWith(
-          text: duration.inHours.toString(),
-        );
-      } else if (duration.inMinutes > 0) {
-        selected = minutes;
-        textController.value = textController.value.copyWith(
-          text: duration.inMinutes.toString(),
-        );
-      } else if (duration.inSeconds > 0) {
-        selected = seconds;
-        textController.value = textController.value.copyWith(
-          text: duration.inSeconds.toString(),
-        );
-      } else if (duration.inMilliseconds > 0) {
-        selected = milliseconds;
-        textController.value = textController.value.copyWith(
-          text: duration.inMilliseconds.toString(),
-        );
-      }
+    String? selected;
+    String? initialText;
+    final microseconds = duration?.inMicroseconds;
+    if (microseconds == null) {
+      selected = showDisable ? tcontext.meta.disable : units.keys.first;
     } else {
-      selected = tcontext.meta.disable;
-      textController.value = textController.value.copyWith(text: "");
+      // Use the largest offered unit that fits without rounding. For a value
+      // the integer editor cannot represent, show the exact original separately.
+      for (final unit in units.entries) {
+        final scale = unit.value;
+        if (scale == null) {
+          continue;
+        }
+        selected = unit.key;
+        if (microseconds >= 0 && microseconds % scale == 0) {
+          initialText = (microseconds ~/ scale).toString();
+          break;
+        }
+      }
     }
+    final textController = TextEditingController(text: initialText);
+    var edited = false;
 
     return showDialog(
       context: context,
@@ -582,12 +562,15 @@ class DialogUtils {
           children: [
             Column(
               children: [
+                if (microseconds != null && initialText == null)
+                  Text('$microseconds µs'),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
                       width: 100,
                       child: TextField(
+                        enabled: !showDisable || units.length > 1,
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
@@ -595,15 +578,19 @@ class DialogUtils {
                         textInputAction: TextInputAction.done,
                         controller: textController,
                         textAlign: TextAlign.end,
+                        onChanged: (_) => edited = true,
                       ),
                     ),
                     const SizedBox(width: 10),
                     DropdownButtonEx(
                       menuWidth: 200,
                       value: selected,
-                      items: _buildDropButtonList(data),
+                      items: _buildDropButtonList(units.keys.toList()),
                       onChanged: (String? sel) {
-                        selected = sel ?? data.first;
+                        if (sel != null && sel != selected) {
+                          selected = sel;
+                          edited = true;
+                        }
                       },
                     ),
                   ],
@@ -628,25 +615,29 @@ class DialogUtils {
                         if (!context.mounted) {
                           return;
                         }
-                        int? value = int.tryParse(textController.text);
+                        if (!edited && duration != null) {
+                          Navigator.pop(context, DialogUtilsResult(duration));
+                          return;
+                        }
+                        final scale = units[selected];
+                        if (scale == null) {
+                          Navigator.pop(
+                            context,
+                            DialogUtilsResult<Duration>(null),
+                          );
+                          return;
+                        }
+                        final value = int.tryParse(textController.text);
                         if (value == null) {
                           Navigator.pop(context, null);
                           return;
                         }
-                        Duration? duration;
-                        if (selected == days) {
-                          duration = Duration(days: value);
-                        } else if (selected == hours) {
-                          duration = Duration(hours: value);
-                        } else if (selected == minutes) {
-                          duration = Duration(minutes: value);
-                        } else if (selected == seconds) {
-                          duration = Duration(seconds: value);
-                        } else if (selected == milliseconds) {
-                          duration = Duration(milliseconds: value);
-                        } else if (selected == tcontext.meta.disable) {}
-
-                        Navigator.pop(context, DialogUtilsResult(duration));
+                        final result = Duration(microseconds: value * scale);
+                        if (result.inMicroseconds ~/ scale != value) {
+                          Navigator.pop(context, null);
+                          return;
+                        }
+                        Navigator.pop(context, DialogUtilsResult(result));
                       },
                     ),
                   ],
