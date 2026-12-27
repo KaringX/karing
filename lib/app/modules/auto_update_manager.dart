@@ -97,6 +97,34 @@ class AutoUpdateCheckVersion {
 class AutoUpdateManager {
   static final List<void Function()> onEventCheck = [];
   static Timer? _timerChecker;
+  // Only the returned-error retry is managed by this lifecycle generation.
+  static Timer? _errorRetryTimer;
+  static int _retryGeneration = 0;
+  static bool _retryLifecycleActive = false;
+
+  static void _cancelErrorRetry() {
+    _errorRetryTimer?.cancel();
+    _errorRetryTimer = null;
+  }
+
+  static void _scheduleErrorRetry(int generation) {
+    if (!_retryLifecycleActive || generation != _retryGeneration) {
+      return;
+    }
+    _cancelErrorRetry();
+    late final Timer timer;
+    timer = Timer(const Duration(minutes: 10), () {
+      if (!_retryLifecycleActive ||
+          generation != _retryGeneration ||
+          !identical(_errorRetryTimer, timer)) {
+        return;
+      }
+      _errorRetryTimer = null;
+      _check();
+    });
+    _errorRetryTimer = timer;
+  }
+
   static bool _checking = false;
   static final FileSaver _fileSaver = FileSaver();
   static bool _downloading = false;
@@ -116,6 +144,9 @@ class AutoUpdateManager {
   }
 
   static Future<void> init() async {
+    _retryGeneration++;
+    _retryLifecycleActive = true;
+    _cancelErrorRetry();
     _fileSaver.setSavePath(await PathUtils.autoUpdateFilePath());
     await load();
     String version = AppUtils.getBuildinVersion();
@@ -164,6 +195,9 @@ class AutoUpdateManager {
   }
 
   static Future<void> uninit() async {
+    _retryLifecycleActive = false;
+    _retryGeneration++;
+    _cancelErrorRetry();
     _timerChecker?.cancel();
     _timerChecker = null;
   }
@@ -357,6 +391,7 @@ class AutoUpdateManager {
   }
 
   static Future<void> _check() async {
+    final retryGeneration = _retryGeneration;
     if (_checking) {
       return;
     }
@@ -368,6 +403,11 @@ class AutoUpdateManager {
       if (VPNService.currentIsDirect()) {
         return;
       }
+    }
+    // Another check can have started during proxy preflight. An obsolete
+    // preflight must not start a request or alter the new retry timer either.
+    if (retryGeneration != _retryGeneration || _checking) {
+      return;
     }
     var last = DateTime.tryParse(_versionCheck.latestCheck);
     DateTime now = DateTime.now();
@@ -381,6 +421,9 @@ class AutoUpdateManager {
     var autoUpdateChannel = SettingManager.getConfig().autoUpdateChannel;
     if (!updateChannels().contains(autoUpdateChannel)) {
       autoUpdateChannel = "stable";
+    }
+    if (_retryLifecycleActive && retryGeneration == _retryGeneration) {
+      _cancelErrorRetry();
     }
     _versionCheck.latestCheck = now.toString();
     _checking = true;
@@ -398,6 +441,7 @@ class AutoUpdateManager {
         _checking = false;
         _duration = const Duration(minutes: 10);
         save();
+        _scheduleErrorRetry(retryGeneration);
         return;
       }
       _duration = const Duration(hours: 3);
