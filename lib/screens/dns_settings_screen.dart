@@ -517,6 +517,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.DnsSettingsScreen.ispCanNotEmpty,
+                        showCopy: true,
                       );
                       return;
                     }
@@ -524,6 +525,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.DnsSettingsScreen.urlCanNotEmpty,
+                        showCopy: true,
                       );
                       return;
                     }
@@ -531,6 +533,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.meta.urlInvalid,
+                        showCopy: true,
                       );
                       return;
                     }
@@ -539,6 +542,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.meta.urlInvalid,
+                        showCopy: true,
                       );
                       return;
                     }
@@ -546,6 +550,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.DnsSettingsScreen.error(p: urlText),
+                        showCopy: true,
                       );
                       return;
                     }
@@ -553,6 +558,7 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.meta.urlInvalid,
+                        showCopy: true,
                       );
                       return;
                     }

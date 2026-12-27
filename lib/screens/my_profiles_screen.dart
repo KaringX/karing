@@ -1739,6 +1739,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
               DialogUtils.showAlertDialog(
                 context,
                 "$ret ${tcontext.meta.required}",
+                showCopy: true,
               );
               return false;
             }
@@ -1746,6 +1747,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
               DialogUtils.showAlertDialog(
                 context,
                 "tag ${tcontext.meta.required}",
+                showCopy: true,
               );
               return false;
             }

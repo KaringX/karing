@@ -232,13 +232,13 @@ class _MyProfilesEditScreenState
     }
     String? err = checkRemark(item.remark, remarkText);
     if (err != null) {
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return;
     }
 
     err = checkUrl(item.urlOrPath, urlText);
     if (err != null) {
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return;
     }
     bool dirty = item.remark != remarkText;

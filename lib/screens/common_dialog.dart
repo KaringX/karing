@@ -99,6 +99,7 @@ class CommonDialog {
         bool? yes = await DialogUtils.showConfirmDialog(
           context,
           "$errMessage\n\n$msg?",
+          showCopy: true,
         );
         if (yes == true) {
           for (var server in disableServers) {

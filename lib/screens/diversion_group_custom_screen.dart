@@ -311,6 +311,7 @@ class _DiversionGroupCustomScreenState
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.fileTypeInvalid(p: ext),
+            showCopy: true,
           );
           return;
         }
@@ -429,19 +430,31 @@ class _DiversionGroupCustomScreenState
       (text) {
         text = text.trim();
         if (text.isEmpty) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkCannotEmpty);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkCannotEmpty,
+            showCopy: true,
+          );
           return false;
         }
 
         if (text.length > kRemarkMaxLength) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkTooLong,
+            showCopy: true,
+          );
           return false;
         }
         ServerDiversionGroupItem diversionItem =
             ServerManager.getDiversionCustomGroup();
         for (var group in diversionItem.groups) {
           if (group.name == text) {
-            DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.meta.remarkExist,
+              showCopy: true,
+            );
             return false;
           }
         }
@@ -527,19 +540,31 @@ class _DiversionGroupCustomScreenState
       (text) {
         text = text.trim();
         if (text.isEmpty) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkCannotEmpty);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkCannotEmpty,
+            showCopy: true,
+          );
           return false;
         }
 
         if (text.length > kRemarkMaxLength) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.remarkTooLong,
+            showCopy: true,
+          );
           return false;
         }
         ServerDiversionGroupItem diversionItem =
             ServerManager.getDiversionCustomGroup();
         for (var group in diversionItem.groups) {
           if (group.name == text) {
-            DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
+            DialogUtils.showAlertDialog(
+              context,
+              tcontext.meta.remarkExist,
+              showCopy: true,
+            );
             return false;
           }
         }

@@ -63,19 +63,35 @@ class _AddProfileByImportFromFileScreenState
 
     String text = _textControllerRemark.text.trim();
     if (text.isEmpty) {
-      DialogUtils.showAlertDialog(context, tcontext.meta.remarkCannotEmpty);
+      DialogUtils.showAlertDialog(
+        context,
+        tcontext.meta.remarkCannotEmpty,
+        showCopy: true,
+      );
       return;
     }
     if (text.length > kRemarkMaxLength) {
-      DialogUtils.showAlertDialog(context, tcontext.meta.remarkTooLong);
+      DialogUtils.showAlertDialog(
+        context,
+        tcontext.meta.remarkTooLong,
+        showCopy: true,
+      );
       return;
     }
     if (ServerManager.hasGroupByRemark(text)) {
-      DialogUtils.showAlertDialog(context, tcontext.meta.remarkExist);
+      DialogUtils.showAlertDialog(
+        context,
+        tcontext.meta.remarkExist,
+        showCopy: true,
+      );
       return;
     }
     if (ServerManager.hasGroupByUrlOrPath(_filePath)) {
-      DialogUtils.showAlertDialog(context, tcontext.meta.profileExists);
+      DialogUtils.showAlertDialog(
+        context,
+        tcontext.meta.profileExists,
+        showCopy: true,
+      );
       return;
     }
     _loading = true;
@@ -273,6 +289,7 @@ class _AddProfileByImportFromFileScreenState
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.fileTypeInvalid(p: ext),
+            showCopy: true,
           );
           return;
         }

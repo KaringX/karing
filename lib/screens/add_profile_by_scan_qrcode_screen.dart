@@ -162,6 +162,7 @@ class _AddProfileByScanQrcodeScanScreenState
                         DialogUtils.showAlertDialog(
                           context,
                           "controller is not initialized",
+                          showCopy: true,
                         );
                         return;
                       }
@@ -184,6 +185,7 @@ class _AddProfileByScanQrcodeScanScreenState
                   DialogUtils.showAlertDialog(
                     context,
                     tcontext.meta.qrcodeScanResultEmpty,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -232,6 +234,7 @@ class _AddProfileByScanQrcodeScanScreenState
             DialogUtils.showAlertDialog(
               context,
               tcontext.meta.qrcodeScanResultEmpty,
+              showCopy: true,
             );
             return;
           }
@@ -384,13 +387,9 @@ class _AddProfileByScanQrcodeScanScreenState
       }
       _showSnackBarShowed = true;
       final tcontext = Translations.of(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          showCloseIcon: true,
-          content: Text(
-            tcontext.permission.requestNeed(p: tcontext.permission.camera),
-          ),
-        ),
+      DialogUtils.showCopyableSnackBar(
+        context,
+        tcontext.permission.requestNeed(p: tcontext.permission.camera),
       );
     }
   }
@@ -440,6 +439,7 @@ class _AddProfileByScanQrcodeScanScreenState
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.qrcodeScanResultFailed,
+            showCopy: true,
           );
         } else {
           _qrContent = qrcode;
@@ -477,6 +477,7 @@ class _AddProfileByScanQrcodeScanScreenState
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.fileTypeInvalid(p: ext),
+            showCopy: true,
           );
           return;
         }
@@ -492,6 +493,7 @@ class _AddProfileByScanQrcodeScanScreenState
             DialogUtils.showAlertDialog(
               context,
               tcontext.meta.qrcodeScanResultFailed,
+              showCopy: true,
             );
           } else {
             _qrContent = qrcode;
@@ -519,6 +521,7 @@ class _AddProfileByScanQrcodeScanScreenState
         DialogUtils.showAlertDialog(
           context,
           tcontext.permission.requestNeed(p: tcontext.permission.screen),
+          showCopy: true,
         );
         ScreenCapturer.instance.requestAccess(onlyOpenPrefPane: true);
         return;
@@ -544,6 +547,7 @@ class _AddProfileByScanQrcodeScanScreenState
             DialogUtils.showAlertDialog(
               context,
               tcontext.meta.qrcodeScanResultFailed,
+              showCopy: true,
             );
           } else {
             _qrContent = qrcode;

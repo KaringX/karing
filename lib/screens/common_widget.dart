@@ -58,7 +58,7 @@ class CommonWidget {
           onTap: () async {
             final tcontext = Translations.of(context);
             if (onTapLatencyReload == null) {
-              DialogUtils.showAlertDialog(context, latency);
+              DialogUtils.showAlertDialog(context, latency, showCopy: true);
             } else {
               bool? ok = await DialogUtils.showConfirmDialog(
                 context,

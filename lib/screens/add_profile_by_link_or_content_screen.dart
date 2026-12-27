@@ -287,7 +287,11 @@ class _AddProfileByLinkOrContentScreenState
     String url = _textControllerLink.text.trim();
     ReturnResultError? error = validAddSubscription(context, remark, url);
     if (error != null) {
-      DialogUtils.showAlertDialog(context, error.message);
+      DialogUtils.showAlertDialog(
+        context,
+        error.message,
+        showCopy: true,
+      );
       return;
     }
     _loading = true;

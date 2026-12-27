@@ -190,7 +190,11 @@ class _UrlTestSettingsScreenState
         text = text.trim();
         Uri? uri = Uri.tryParse(text);
         if (uri == null || (uri.scheme != "https" && uri.scheme != "http")) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.urlInvalid);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.urlInvalid,
+            showCopy: true,
+          );
           return false;
         }
 

@@ -1057,6 +1057,7 @@ class _NetCheckScreenState extends LasyRenderingState<NetCheckScreen> {
       DialogUtils.showAlertDialog(
         context,
         tcontext.NetCheckScreen.invalidDomain,
+        showCopy: true,
       );
       return;
     }

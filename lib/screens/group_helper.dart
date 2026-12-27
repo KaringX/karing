@@ -324,6 +324,7 @@ class GroupHelper {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.needRunAsAdmin,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -1230,7 +1231,11 @@ class GroupHelper {
       if (!context.mounted) {
         return;
       }
-      DialogUtils.showAlertDialog(context, result.error!.message);
+      DialogUtils.showAlertDialog(
+        context,
+        result.error!.message,
+        showCopy: true,
+      );
       return;
     }
     if (!context.mounted) {
@@ -1458,6 +1463,7 @@ class GroupHelper {
                     DialogUtils.showAlertDialog(
                       context,
                       tcontext.meta.remarkCannotEmpty,
+                      showCopy: true,
                     );
                     return false;
                   }
@@ -1465,6 +1471,7 @@ class GroupHelper {
                     DialogUtils.showAlertDialog(
                       context,
                       tcontext.meta.remarkTooLong,
+                      showCopy: true,
                     );
                     return false;
                   }
@@ -1472,6 +1479,7 @@ class GroupHelper {
                     DialogUtils.showAlertDialog(
                       context,
                       tcontext.meta.remarkExist,
+                      showCopy: true,
                     );
                     return false;
                   }
@@ -1672,6 +1680,7 @@ class GroupHelper {
                       DialogUtils.showAlertDialog(
                         context,
                         tcontext.SettingsScreen.dnsTestDomainInvalid,
+                        showCopy: true,
                       );
                       return false;
                     }
@@ -2697,6 +2706,7 @@ class GroupHelper {
                   await DialogUtils.showAlertDialog(
                     context,
                     tcontext.SettingsScreen.needRunAsAdmin,
+                    showCopy: true,
                   );
                   return;
                 }
@@ -3004,7 +3014,7 @@ class GroupHelper {
         DialogUtils.showAlertDialog(
           context,
           tcontext.sendOrReceiveNotMatch(p: tcontext.meta.receive),
-          showCopy: false,
+          showCopy: true,
           showFAQ: true,
           withVersion: true,
         );
@@ -3156,7 +3166,11 @@ class GroupHelper {
     final tcontext = Translations.of(context);
     Uri? uri = Uri.tryParse(qrcode);
     if (uri == null || uri.host != AppSchemeActions.appleTVHost()) {
-      DialogUtils.showAlertDialog(context, tcontext.appleTVUrlInvalid);
+      DialogUtils.showAlertDialog(
+        context,
+        tcontext.appleTVUrlInvalid,
+        showCopy: true,
+      );
       return ReturnResultError(tcontext.appleTVUrlInvalid);
     }
     String ips = uri.queryParameters['ips'] ?? '';
@@ -3181,35 +3195,35 @@ class GroupHelper {
       message +=
           "\nApple TV Karing core version: $coreVersion\nMy Karing core version: ${SettingConfig.kCoreVersion}";
 
-      DialogUtils.showAlertDialog(context, message);
+      DialogUtils.showAlertDialog(context, message, showCopy: true);
       return ReturnResultError(message);
     }
     if (ips.isEmpty) {
       String err =
           "${tcontext.meta.urlInvalid}: params [ips] is empty, Please make sure that your Apple TV is connected to the Internet.";
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return ReturnResultError(err);
     }
     if (port.isEmpty) {
       String err = "${tcontext.meta.urlInvalid}: params [port] is empty";
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return ReturnResultError(err);
     }
     int? targetPort = int.tryParse(port);
     if (targetPort == null || targetPort <= 0 || targetPort > 65535) {
       String err =
           "${tcontext.meta.urlInvalid}: params [port] is not a valid number";
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return ReturnResultError(err);
     }
     if (cport.isEmpty) {
       String err = "${tcontext.meta.urlInvalid}: params [cport] is empty";
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return ReturnResultError(err);
     }
     if (version.isEmpty) {
       String err = "${tcontext.meta.urlInvalid}: params [version] is empty";
-      DialogUtils.showAlertDialog(context, err);
+      DialogUtils.showAlertDialog(context, err, showCopy: true);
       return ReturnResultError(err);
     }
     if (secret.isEmpty) {
@@ -3352,6 +3366,7 @@ class GroupHelper {
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.fileTypeInvalid(p: ext),
+            showCopy: true,
           );
           return;
         }
@@ -3387,7 +3402,11 @@ class GroupHelper {
 
         Uri? uri = Uri.tryParse(text);
         if (uri == null || (!uri.isScheme("HTTP") && !uri.isScheme("HTTPS"))) {
-          DialogUtils.showAlertDialog(context, tcontext.meta.urlInvalid);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.meta.urlInvalid,
+            showCopy: true,
+          );
           return false;
         }
 

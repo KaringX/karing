@@ -184,13 +184,9 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
       }
       _showSnackBarShowed = true;
       final tcontext = Translations.of(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          showCloseIcon: true,
-          content: Text(
-            tcontext.permission.requestNeed(p: tcontext.permission.camera),
-          ),
-        ),
+      DialogUtils.showCopyableSnackBar(
+        context,
+        tcontext.permission.requestNeed(p: tcontext.permission.camera),
       );
     }
   }

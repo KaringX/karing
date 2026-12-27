@@ -1885,6 +1885,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
           DialogUtils.showAlertDialog(
             context,
             tcontext.meta.fileTypeInvalid(p: ext),
+            showCopy: true,
           );
           return;
         }
@@ -2239,7 +2240,11 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
       if (connectivityResult.contains(ConnectivityResult.none)) {
         final tcontext = Translations.of(context);
         if (!disableShowAlertDialog) {
-          DialogUtils.showAlertDialog(context, tcontext.noNetworkConnect);
+          DialogUtils.showAlertDialog(
+            context,
+            tcontext.noNetworkConnect,
+            showCopy: true,
+          );
         }
         return ReturnResultError(tcontext.noNetworkConnect);
       }
@@ -2282,7 +2287,11 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         );
         if (result != null) {
           if (!disableShowAlertDialog) {
-            await DialogUtils.showAlertDialog(context, result.message);
+            await DialogUtils.showAlertDialog(
+              context,
+              result.message,
+              showCopy: true,
+            );
             return VPNService.convertErr(result);
           } else {
             setState(() {});
@@ -2867,10 +2876,13 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
             Log.w(
               "fast_cached_network_image background image: $backgroundImageUrl error:${error.toString()}",
             );
-            _showNotifyWarningContent(
-              "${tcontext.SettingsScreen.backgroundImage}: ${error.toString()}",
-              ignorePaused: true,
-            );
+            if (mounted) {
+              _showNotifyWarningContent(
+                "${tcontext.SettingsScreen.backgroundImage}: ${error.toString()}",
+                ignorePaused: true,
+                showCopy: true,
+              );
+            }
             unawaited(
               FastCachedImageConfig.deleteCachedImage(
                 imageUrl: backgroundImageUrl,
@@ -3009,17 +3021,50 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
     );
   }
 
-  void _showNotifyWarningContent(String content, {bool ignorePaused = false}) {
+  void _showNotifyWarningContent(
+    String content, {
+    bool ignorePaused = false,
+    bool showCopy = false,
+  }) {
     if (AppLifecycleStateNofity.isPaused() && !ignorePaused) {
       return;
     }
 
     final tcontext = Translations.of(context);
+    final compactCopy = showCopy &&
+        (MediaQuery.sizeOf(context).width < 360 ||
+            MediaQuery.textScalerOf(context).scale(1) > 1.3);
     InAppNotifications.show(
       title: tcontext.meta.tips,
       duration: const Duration(seconds: 3),
+      persistent: showCopy,
       leading: const Icon(Icons.warning, color: Colors.yellow, size: 50),
       description: content,
+      ending: showCopy
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextButton(
+                  onPressed: () async {
+                    try {
+                      await Clipboard.setData(ClipboardData(text: content));
+                    } catch (_) {}
+                  },
+                  child: compactCopy
+                      ? Tooltip(
+                          message: tcontext.meta.copy,
+                          child: const Icon(Icons.copy),
+                        )
+                      : Text(tcontext.meta.copy),
+                ),
+                IconButton(
+                  tooltip: tcontext.meta.close,
+                  onPressed: InAppNotifications.dismiss,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            )
+          : null,
       onTap: () {
         InAppNotifications.dismiss();
       },

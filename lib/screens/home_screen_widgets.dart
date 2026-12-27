@@ -1013,6 +1013,7 @@ class TunCard extends FutureSwitchCard {
                  await DialogUtils.showAlertDialog(
                    context,
                    tcontext.SettingsScreen.needRunAsAdmin,
+                   showCopy: true,
                  );
                  return;
                }
@@ -1033,6 +1034,7 @@ class TunCard extends FutureSwitchCard {
                    await DialogUtils.showAlertDialog(
                      context,
                      "authorizeService: ${result.message}",
+                     showCopy: true,
                    );
                    return;
                  }
