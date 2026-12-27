@@ -11,7 +11,7 @@ icon: assets/images/app_icon_256.png
 dependencies:
 #  - libc6 (>= 2.38)
   - libgtk-3-0
-#  - libcurl4t64 
+  - libcurl4t64 | libcurl4
 #  - libglib2.0-dev
 #  - libjpeg-turbo8
   - libkeybinder-3.0-0
