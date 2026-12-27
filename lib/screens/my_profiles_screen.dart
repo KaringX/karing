@@ -35,6 +35,7 @@ import 'package:karing/screens/listview_multi_parts_builder.dart';
 import 'package:karing/screens/my_profiles_edit_screen.dart';
 import 'package:karing/screens/my_profiles_merge_screen.dart';
 import 'package:karing/screens/my_profiles_reorder_screen.dart';
+import 'package:karing/screens/outbound_required_field.dart';
 import 'package:karing/screens/qrcode_screen.dart';
 import 'package:karing/screens/server_select_keywords_screen.dart';
 import 'package:karing/screens/theme_config.dart';
@@ -1609,7 +1610,14 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             if (!mounted) {
               return false;
             }
-            String? ret;
+            final ret = getOutboundRequiredField(sbOptions);
+            if (ret != null) {
+              DialogUtils.showAlertDialog(
+                context,
+                "$ret ${tcontext.meta.required}",
+              );
+              return false;
+            }
             ProxyConfig server = ProxyConfig();
             server.groupid = item.groupid;
             server.index = item.servers.length;
@@ -1617,130 +1625,100 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             server.type = sbOptions.type;
             switch (sbOptions.type) {
               case "shadowsocks":
-                ret = sbOptions.shadowsocks!.getRequired();
                 sbOptions.server = sbOptions.shadowsocks!.server ?? "";
                 sbOptions.server_port = sbOptions.shadowsocks!.server_port ?? 0;
                 break;
               case "shadowsocksr":
-                ret = sbOptions.shadowsocksr!.getRequired();
                 sbOptions.server = sbOptions.shadowsocksr!.server ?? "";
                 sbOptions.server_port =
                     sbOptions.shadowsocksr!.server_port ?? 0;
                 break;
               case "shadowtls":
-                ret = sbOptions.shadowtls!.getRequired();
                 sbOptions.server = sbOptions.shadowtls!.server ?? "";
                 sbOptions.server_port = sbOptions.shadowtls!.server_port ?? 0;
                 break;
               case "vmess":
-                ret = sbOptions.vmess!.getRequired();
                 sbOptions.server = sbOptions.vmess!.server ?? "";
                 sbOptions.server_port = sbOptions.vmess!.server_port ?? 0;
                 break;
               case "vless":
-                ret = sbOptions.vless!.getRequired();
                 sbOptions.server = sbOptions.vless!.server ?? "";
                 sbOptions.server_port = sbOptions.vless!.server_port ?? 0;
                 break;
               case "trojan":
-                ret = sbOptions.trojan!.getRequired();
                 sbOptions.server = sbOptions.trojan!.server ?? "";
                 sbOptions.server_port = sbOptions.trojan!.server_port ?? 0;
                 break;
               case "socks":
-                ret = sbOptions.socks!.getRequired();
                 sbOptions.server = sbOptions.socks!.server ?? "";
                 sbOptions.server_port = sbOptions.socks!.server_port ?? 0;
                 break;
               case "http":
-                ret = sbOptions.http!.getRequired();
                 sbOptions.server = sbOptions.http!.server ?? "";
                 sbOptions.server_port = sbOptions.http!.server_port ?? 0;
                 break;
               case "hysteria":
-                ret = sbOptions.hysteria!.getRequired();
                 sbOptions.server = sbOptions.hysteria!.server ?? "";
                 sbOptions.server_port = sbOptions.hysteria!.server_port ?? 0;
                 break;
               case "hysteria2":
-                ret = sbOptions.hysteria2!.getRequired();
                 sbOptions.server = sbOptions.hysteria2!.server ?? "";
                 sbOptions.server_port = sbOptions.hysteria2!.server_port ?? 0;
                 break;
               case "wireguard":
-                ret = sbOptions.wg!.getRequired();
                 sbOptions.server = sbOptions.wg!.server ?? "";
                 sbOptions.server_port = sbOptions.wg!.server_port ?? 0;
                 break;
               case "tuic":
-                ret = sbOptions.tuic!.getRequired();
                 sbOptions.server = sbOptions.tuic!.server ?? "";
                 sbOptions.server_port = sbOptions.tuic!.server_port ?? 0;
                 break;
               case "tor":
-                ret = sbOptions.tor!.getRequired();
                 sbOptions.server = sbOptions.tor!.server ?? "";
                 sbOptions.server_port = sbOptions.tor!.server_port ?? 0;
                 break;
               case "ssh":
-                ret = sbOptions.ssh!.getRequired();
                 sbOptions.server = sbOptions.ssh!.server ?? "";
                 sbOptions.server_port = sbOptions.ssh!.server_port ?? 0;
                 break;
               case "anytls":
-                ret = sbOptions.anytls!.getRequired();
                 sbOptions.server = sbOptions.anytls!.server ?? "";
                 sbOptions.server_port = sbOptions.anytls!.server_port ?? 0;
                 break;
 
               case "naive":
-                ret = sbOptions.naive!.getRequired();
                 sbOptions.server = sbOptions.naive!.server ?? "";
                 sbOptions.server_port = sbOptions.naive!.server_port ?? 0;
                 break;
               case "snell":
-                ret = sbOptions.snell!.getRequired();
                 sbOptions.server = sbOptions.snell!.server ?? "";
                 sbOptions.server_port = sbOptions.snell!.server_port ?? 0;
                 break;
               case "tailscale":
-                ret = sbOptions.tailscale!.getRequired();
                 sbOptions.server = sbOptions.tailscale!.server ?? "";
                 sbOptions.server_port = sbOptions.tailscale!.server_port ?? 0;
                 break;
               case "openvpn-client":
-                ret = sbOptions.openvpn!.getRequired();
                 sbOptions.server = sbOptions.openvpn!.server ?? "";
                 sbOptions.server_port = sbOptions.openvpn!.server_port ?? 0;
                 break;
               //openconnect
               case "mieru":
-                ret = sbOptions.mieru!.getRequired();
                 sbOptions.server = sbOptions.mieru!.server ?? "";
                 sbOptions.server_port = sbOptions.mieru!.server_port ?? 0;
                 break;
               case "sudoku":
-                ret = sbOptions.sudoku!.getRequired();
                 sbOptions.server = sbOptions.sudoku!.server ?? "";
                 sbOptions.server_port = sbOptions.sudoku!.server_port ?? 0;
                 break;
               case "trusttunnel":
-                ret = sbOptions.trusttunnel!.getRequired();
                 sbOptions.server = sbOptions.trusttunnel!.server ?? "";
                 sbOptions.server_port = sbOptions.trusttunnel!.server_port ?? 0;
                 break;
               case "masque":
-                ret = sbOptions.masque!.getRequired();
                 sbOptions.server = sbOptions.masque!.server ?? "";
                 sbOptions.server_port = sbOptions.masque!.server_port ?? 0;
                 break;
-            }
-            if (ret != null) {
-              DialogUtils.showAlertDialog(
-                context,
-                "$ret ${tcontext.meta.required}",
-              );
-              return false;
             }
             if (sbOptions.tag.isEmpty) {
               DialogUtils.showAlertDialog(
@@ -2025,6 +2003,16 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
           title: tcontext.meta.edit,
           getOptions: getOptions,
           onDone: (BuildContext context, SetStateCallback? setstate) async {
+            if (mounted) {
+              final ret = getOutboundRequiredField(sbOptions);
+              if (ret != null) {
+                DialogUtils.showAlertDialog(
+                  context,
+                  "$ret ${tcontext.meta.required}",
+                );
+                return false;
+              }
+            }
             if (!mounted) {
               return false;
             }
