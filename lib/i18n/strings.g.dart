@@ -2,11 +2,6 @@
 ///
 /// Source: lib/i18n
 /// To regenerate, run: `dart run slang`
-///
-/// Locales: 28
-/// Strings: 17472 (624 per locale)
-///
-/// Built on 2026-12-27 at 17:55 UTC
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
