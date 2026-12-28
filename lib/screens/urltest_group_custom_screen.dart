@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/modules/setting_manager.dart';
@@ -10,7 +10,10 @@ import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
+
+import 'file_view_screen.dart';
 
 class UrlTestGroupCustomScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {
@@ -145,6 +148,9 @@ class _UrlTestGroupCustomScreenState
             onTap: () {
               onTapItem(current);
             },
+            onLongPress: () {
+              onTapViewConfiguredFields(current);
+            },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: padding),
               width: double.infinity,
@@ -172,6 +178,20 @@ class _UrlTestGroupCustomScreenState
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        InkWell(
+                          onTap: () {
+                            onTapViewConfiguredFields(current);
+                          },
+                          child: Tooltip(
+                            message: '${tcontext.meta.view} JSON',
+                            child: const SizedBox(
+                              width: 26,
+                              height: ThemeConfig.kListItemHeight2,
+                              child: Icon(Icons.code_outlined, size: 26),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 20),
                         if (!SettingManager.getConfig().novice) ...[
                           InkWell(
                             onTap: () async {
@@ -484,6 +504,36 @@ class _UrlTestGroupCustomScreenState
           break;
         }
       }
+    }
+  }
+
+  void onTapViewConfiguredFields(String current) {
+    final item = ServerManager.getOrCreateCustomGroup();
+    for (final group in item.urltests) {
+      if (group.remark != current) {
+        continue;
+      }
+      final content = const JsonEncoder.withIndent('  ').convert({
+        'view': 'selected_in_memory_fields',
+        'configured_fields': {
+          'remark': group.remark,
+          'preProxy': group.preProxy,
+          'tags': List<String>.of(group.tags),
+          'regexs': List<String>.of(group.regexs),
+        },
+      });
+      final tcontext = Translations.of(context);
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          settings: FileViewScreen.routeSettings(),
+          builder: (context) => FileViewScreen(
+            title: '${tcontext.meta.setting} JSON: $current',
+            content: content,
+          ),
+        ),
+      );
+      return;
     }
   }
 
