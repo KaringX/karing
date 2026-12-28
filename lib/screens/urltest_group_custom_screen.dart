@@ -1,19 +1,19 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:karing/app/modules/server_manager.dart';
 import 'package:karing/app/modules/setting_manager.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
-import 'package:karing/screens/file_view_screen.dart';
 import 'package:karing/screens/server_select_screen.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/sheet.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
+
+import 'file_view_screen.dart';
 
 class UrlTestGroupCustomScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {
