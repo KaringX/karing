@@ -9,6 +9,7 @@ import 'package:karing/app/utils/app_utils.dart';
 import 'package:karing/app/utils/log.dart';
 import 'package:karing/app/utils/sentry_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
+import 'package:karing/screens/dismissible_warning_route.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/widgets/dropdown.dart';
 import 'package:tuple/tuple.dart';
@@ -27,7 +28,9 @@ class DialogUtils {
     Object exception,
     StackTrace stackTrace, {
     String text = "",
+    bool Function()? isCurrent,
   }) async {
+    if (isCurrent?.call() == false) return;
     SentryUtils.captureException(
       'showExceptionDialog',
       [text],
@@ -43,6 +46,7 @@ class DialogUtils {
       showCopy: true,
       showFAQ: true,
       withVersion: true,
+      isCurrent: isCurrent,
     );
   }
 
@@ -53,8 +57,10 @@ class DialogUtils {
     bool showFAQ = false,
     bool withVersion = false,
     String? title,
+    Future<void>? dismissWhen,
+    bool Function()? isCurrent,
   }) async {
-    if (!context.mounted) {
+    if (!context.mounted || isCurrent?.call() == false) {
       return;
     }
     if (text.contains("Null check operator")) {
@@ -85,17 +91,16 @@ class DialogUtils {
         //android 8.1 flutter_inappwebview_android exception:AbstractMethodError: abstract method "void android.webkit.WebSettings.setSafeBrowsingEnabled(boolean)"
         showFAQ = false;
       }
-      if (!context.mounted) {
-        return;
-      }
     }
 
+    // Android version lookup above can outlive the launcher command.
+    if (!context.mounted || isCurrent?.call() == false) return;
     AccessibilityUtils.announce(context, text);
     final tcontext = Translations.of(context);
-    return showDialog<void>(
+    return _showAlertDialogRoute(
       context: context,
-      barrierDismissible: false,
       routeSettings: const RouteSettings(name: "showAlertDialog"),
+      dismissWhen: dismissWhen,
       builder: (context) {
         return SimpleDialog(
           title: Text(
@@ -153,6 +158,28 @@ class DialogUtils {
           ],
         );
       },
+    );
+  }
+
+  static Future<void> _showAlertDialogRoute({
+    required BuildContext context,
+    required RouteSettings routeSettings,
+    required WidgetBuilder builder,
+    Future<void>? dismissWhen,
+  }) {
+    if (dismissWhen != null) {
+      return showCancellableWarningRoute(
+        context,
+        routeSettings,
+        builder,
+        dismissWhen,
+      );
+    }
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      routeSettings: routeSettings,
+      builder: builder,
     );
   }
 
