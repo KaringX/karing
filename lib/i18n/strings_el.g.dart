@@ -854,6 +854,8 @@ class _Translations$meta$el implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'Ο σύνδεσμος προφίλ δεν μπορεί να είναι κενός';
 	@override String profileAddFailedFormatException({required Object p}) => 'Η μορφή είναι εσφαλμένη, παρακαλούμε διορθώστε την και προσθέστε ξανά:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Αυτοί οι κόμβοι χρησιμοποιούνται από ομάδες με διαφορετικές ρυθμίσεις front proxy, επομένως ο κόμβος δεν μπορεί να ακολουθήσει τις ρυθμίσεις κάθε ομάδας:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Για να χρησιμοποιήσετε διαφορετικούς front proxy, αντιγράψτε τον κόμβο και προσθέστε κάθε αντίγραφο σε μία μόνο ομάδα.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Η προσθήκη απέτυχε: ${p}, παρακαλούμε δοκιμάστε να τροποποιήσετε το [UserAgent] και δοκιμάστε ξανά, ή χρησιμοποιήστε το ενσωματωμένο πρόγραμμα περιήγησης της συσκευής για να ανοίξετε το σύνδεσμο διαμόρφωσης και να εισαγάγετε το αρχείο διαμόρφωσης που κατέβηκε από το πρόγραμμα περιήγησης σε αυτήν την εφαρμογή';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Η προσθήκη απέτυχε: ${p}, παρακαλούμε ενεργοποιήστε το proxy ή τροποποιήστε τον τρέχοντα κόμβο proxy και δοκιμάστε ξανά';
 	@override String get profileAddParseFailed => 'Αποτυχία ανάλυσης προφίλ';
@@ -1508,6 +1510,8 @@ extension on TranslationsEl {
 			'meta.profileUrlOrContentHit' => 'Σύνδεσμος/Περιεχόμενο προφίλ [Απαιτείται] (Υποστηρίζει συνδέσμους προφίλ Clash, V2ray (υποστήριξη παρτίδας), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ο σύνδεσμος προφίλ δεν μπορεί να είναι κενός',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Η μορφή είναι εσφαλμένη, παρακαλούμε διορθώστε την και προσθέστε ξανά:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Αυτοί οι κόμβοι χρησιμοποιούνται από ομάδες με διαφορετικές ρυθμίσεις front proxy, επομένως ο κόμβος δεν μπορεί να ακολουθήσει τις ρυθμίσεις κάθε ομάδας:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Για να χρησιμοποιήσετε διαφορετικούς front proxy, αντιγράψτε τον κόμβο και προσθέστε κάθε αντίγραφο σε μία μόνο ομάδα.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Η προσθήκη απέτυχε: ${p}, παρακαλούμε δοκιμάστε να τροποποιήσετε το [UserAgent] και δοκιμάστε ξανά, ή χρησιμοποιήστε το ενσωματωμένο πρόγραμμα περιήγησης της συσκευής για να ανοίξετε το σύνδεσμο διαμόρφωσης και να εισαγάγετε το αρχείο διαμόρφωσης που κατέβηκε από το πρόγραμμα περιήγησης σε αυτήν την εφαρμογή',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Η προσθήκη απέτυχε: ${p}, παρακαλούμε ενεργοποιήστε το proxy ή τροποποιήστε τον τρέχοντα κόμβο proxy και δοκιμάστε ξανά',
 			'meta.profileAddParseFailed' => 'Αποτυχία ανάλυσης προφίλ',

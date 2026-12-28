@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)",
         "profileUrlOrContentCannotEmpty": "Profile Link can not be empty",
         "profileAddFailedFormatException": "The format is wrong, please correct it and add it again:$p",
+        "urlTestCustomGroupSharedNodeConflict": "These nodes are used by groups with different front proxy settings, so the node cannot follow every group's setting:",
+        "urlTestCustomGroupSharedNodeHint": "To use different front proxies, copy the node and add each copy to only one group.",
         "profileAddFailedThenDownloadAndImport": "Add failed: $p, please try to modify the [UserAgent] and try again, or use the device's built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application",
         "profileAddFailedHandshakeException": "Add failed: $p, please turn on the proxy or modify the current proxy node and try again",
         "profileAddParseFailed": "Parsing Profile failed",

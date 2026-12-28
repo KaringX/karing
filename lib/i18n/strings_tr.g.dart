@@ -854,6 +854,8 @@ class _Translations$meta$tr implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)';
 	@override String get profileUrlOrContentCannotEmpty => 'Profil Bağlantısı boş olamaz';
 	@override String profileAddFailedFormatException({required Object p}) => 'Format yanlış, lütfen düzeltin ve tekrar ekleyin: ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Bu düğümler, farklı ön proxy ayarlarına sahip gruplar tarafından kullanılır, bu nedenle düğüm her grubun ayarına uyamaz:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Farklı ön proxy\'leri kullanmak için düğümü kopyalayın ve her kopyayı yalnızca bir gruba ekleyin.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Ekleme başarısız oldu: ${p}, lütfen [UserAgent]\'ı değiştirmeyi deneyin ve tekrar deneyin veya yapılandırma bağlantısını açmak ve tarayıcı tarafından indirilen yapılandırma dosyasını bu uygulamaya aktarmak için cihazın yerleşik tarayıcısını kullanın';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Ekleme başarısız oldu: ${p}, lütfen proxy\'yi açın veya mevcut proxy düğümünü değiştirin ve tekrar deneyin';
 	@override String get profileAddParseFailed => 'Profil Ayrıştırma başarısız oldu';
@@ -1508,6 +1510,8 @@ extension on TranslationsTr {
 			'meta.profileUrlOrContentHit' => 'Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profil Bağlantısı boş olamaz',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format yanlış, lütfen düzeltin ve tekrar ekleyin: ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Bu düğümler, farklı ön proxy ayarlarına sahip gruplar tarafından kullanılır, bu nedenle düğüm her grubun ayarına uyamaz:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Farklı ön proxy\'leri kullanmak için düğümü kopyalayın ve her kopyayı yalnızca bir gruba ekleyin.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Ekleme başarısız oldu: ${p}, lütfen [UserAgent]\'ı değiştirmeyi deneyin ve tekrar deneyin veya yapılandırma bağlantısını açmak ve tarayıcı tarafından indirilen yapılandırma dosyasını bu uygulamaya aktarmak için cihazın yerleşik tarayıcısını kullanın',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Ekleme başarısız oldu: ${p}, lütfen proxy\'yi açın veya mevcut proxy düğümünü değiştirin ve tekrar deneyin',
 			'meta.profileAddParseFailed' => 'Profil Ayrıştırma başarısız oldu',

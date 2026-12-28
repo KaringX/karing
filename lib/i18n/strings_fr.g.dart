@@ -854,6 +854,8 @@ class _Translations$meta$fr implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Lien/Contenu du profil [Requis] (Supporte Clash, V2ray (supporté par lot), Stash, Karing, Sing-box, Shadowsocks, Liens de sous-profil)';
 	@override String get profileUrlOrContentCannotEmpty => 'Le lien du profil ne peut pas être vide';
 	@override String profileAddFailedFormatException({required Object p}) => 'Le format est incorrect, veuillez le corriger et l\'ajouter à nouveau : ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Ces nœuds sont utilisés par des groupes ayant des paramètres de proxy frontal différents, de sorte que le nœud ne peut pas suivre les paramètres de chaque groupe :';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Pour utiliser différents proxys frontaux, copiez le nœud et ajoutez chaque copie à un seul groupe.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Échec de l\'ajout : ${p}, veuillez essayer de modifier l\' [UserAgent] et réessayez, ou utilisez le navigateur intégré de l\'appareil pour ouvrir le lien de configuration et importer le fichier de configuration téléchargé par le navigateur dans cette application';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Échec de l\'ajout : ${p}, veuillez activer le proxy ou modifier le nœud proxy actuel et réessayez';
 	@override String get profileAddParseFailed => 'Échec de l\'analyse du profil';
@@ -1508,6 +1510,8 @@ extension on TranslationsFr {
 			'meta.profileUrlOrContentHit' => 'Lien/Contenu du profil [Requis] (Supporte Clash, V2ray (supporté par lot), Stash, Karing, Sing-box, Shadowsocks, Liens de sous-profil)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Le lien du profil ne peut pas être vide',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Le format est incorrect, veuillez le corriger et l\'ajouter à nouveau : ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Ces nœuds sont utilisés par des groupes ayant des paramètres de proxy frontal différents, de sorte que le nœud ne peut pas suivre les paramètres de chaque groupe :',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Pour utiliser différents proxys frontaux, copiez le nœud et ajoutez chaque copie à un seul groupe.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Échec de l\'ajout : ${p}, veuillez essayer de modifier l\' [UserAgent] et réessayez, ou utilisez le navigateur intégré de l\'appareil pour ouvrir le lien de configuration et importer le fichier de configuration téléchargé par le navigateur dans cette application',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Échec de l\'ajout : ${p}, veuillez activer le proxy ou modifier le nœud proxy actuel et réessayez',
 			'meta.profileAddParseFailed' => 'Échec de l\'analyse du profil',

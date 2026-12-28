@@ -1954,6 +1954,12 @@ class Translations$meta$en {
 	/// en: 'The format is wrong, please correct it and add it again:$p'
 	String profileAddFailedFormatException({required Object p}) => 'The format is wrong, please correct it and add it again:${p}';
 
+	/// en: 'These nodes are used by groups with different front proxy settings, so the node cannot follow every group's setting:'
+	String get urlTestCustomGroupSharedNodeConflict => 'These nodes are used by groups with different front proxy settings, so the node cannot follow every group\'s setting:';
+
+	/// en: 'To use different front proxies, copy the node and add each copy to only one group.'
+	String get urlTestCustomGroupSharedNodeHint => 'To use different front proxies, copy the node and add each copy to only one group.';
+
 	/// en: 'Add failed: $p, please try to modify the [UserAgent] and try again, or use the device's built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application'
 	String profileAddFailedThenDownloadAndImport({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application';
 
@@ -2693,6 +2699,8 @@ extension on Translations {
 			'meta.profileUrlOrContentHit' => 'Profile Link/Content [Required] (Support Clash,V2ray(batch supported),Stash,Karing,Sing-box,Shadowsocks,Sub Profile links)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'The format is wrong, please correct it and add it again:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'These nodes are used by groups with different front proxy settings, so the node cannot follow every group\'s setting:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'To use different front proxies, copy the node and add each copy to only one group.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Add failed: ${p}, please turn on the proxy or modify the current proxy node and try again',
 			'meta.profileAddParseFailed' => 'Parsing Profile failed',

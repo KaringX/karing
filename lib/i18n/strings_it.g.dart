@@ -854,6 +854,8 @@ class _Translations$meta$it implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Link/Contenuto Profilo [Richiesto] (Supporta link Profilo Clash, V2ray (supportato in batch), Stash, Karing, Sing-box, Shadowsocks, Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'Il link del Profilo non può essere vuoto';
 	@override String profileAddFailedFormatException({required Object p}) => 'Il formato è errato, correggilo e aggiungilo di nuovo:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Questi nodi sono utilizzati da gruppi con impostazioni diverse del proxy frontale, quindi il nodo non può seguire le impostazioni di ogni gruppo:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Per utilizzare proxy frontali diversi, copia il nodo e aggiungi ogni copia a un solo gruppo.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Aggiunta fallita: ${p}, prova a modificare lo [UserAgent] e riprova, oppure usa il browser integrato del dispositivo per aprire il link di configurazione e importare il file di configurazione scaricato dal browser in questa applicazione';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Aggiunta fallita: ${p}, attiva il proxy o modifica l\'attuale nodo proxy e riprova';
 	@override String get profileAddParseFailed => 'Analisi del Profilo fallita';
@@ -1508,6 +1510,8 @@ extension on TranslationsIt {
 			'meta.profileUrlOrContentHit' => 'Link/Contenuto Profilo [Richiesto] (Supporta link Profilo Clash, V2ray (supportato in batch), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Il link del Profilo non può essere vuoto',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Il formato è errato, correggilo e aggiungilo di nuovo:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Questi nodi sono utilizzati da gruppi con impostazioni diverse del proxy frontale, quindi il nodo non può seguire le impostazioni di ogni gruppo:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Per utilizzare proxy frontali diversi, copia il nodo e aggiungi ogni copia a un solo gruppo.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Aggiunta fallita: ${p}, prova a modificare lo [UserAgent] e riprova, oppure usa il browser integrato del dispositivo per aprire il link di configurazione e importare il file di configurazione scaricato dal browser in questa applicazione',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Aggiunta fallita: ${p}, attiva il proxy o modifica l\'attuale nodo proxy e riprova',
 			'meta.profileAddParseFailed' => 'Analisi del Profilo fallita',

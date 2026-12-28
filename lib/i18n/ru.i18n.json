@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(несколько ссылок сразу), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).",
         "profileUrlOrContentCannotEmpty": "Ссылка на подписку не может быть пустой",
         "profileAddFailedFormatException": "Неправильный формат, исправьте его и добавьте еще раз:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Эти узлы используются группами с разными настройками фронтального прокси, поэтому узел не может следовать настройкам каждой группы:",
+        "urlTestCustomGroupSharedNodeHint": "Чтобы использовать разные фронтальные прокси, скопируйте узел и добавьте каждую копию только в одну группу.",
         "profileAddFailedThenDownloadAndImport": "Не удалось добавить: $p. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.",
         "profileAddFailedHandshakeException": "Не удалось добавить: $p, Включите прокси или смените текущий прокси-узел и попробуйте снова.",
         "profileAddParseFailed": "Не удалось разобрать профиль",

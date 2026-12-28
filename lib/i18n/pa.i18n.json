@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)",
         "profileUrlOrContentCannotEmpty": "ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ",
         "profileAddFailedFormatException": "ਫਾਰਮੈਟ ਗਲਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਜੋੜੋ:$p",
+        "urlTestCustomGroupSharedNodeConflict": "ਇਹ ਨੋਡ ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀ ਸੈਟਿੰਗਾਂ ਵਾਲੇ ਸਮੂਹਾਂ ਦੁਆਰਾ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਨੋਡ ਹਰ ਸਮੂਹ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਦੀ ਪਾਲਣਾ ਨਹੀਂ ਕਰ ਸਕਦਾ:",
+        "urlTestCustomGroupSharedNodeHint": "ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ, ਨੋਡ ਦੀ ਨਕਲ ਬਣਾਓ ਅਤੇ ਹਰੇਕ ਨਕਲ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਸਮੂਹ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।",
         "profileAddFailedThenDownloadAndImport": "ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: $p, ਕਿਰਪਾ ਕਰਕੇ [UserAgent] ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕੌਂਫਿਗਰੇਸ਼ਨ ਲਿੰਕ ਖੋਲ੍ਹਣ ਲਈ ਡਿਵਾਈਸ ਦੇ ਬਿਲਟ-ਇਨ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਡਾਊਨਲੋਡ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਨੂੰ ਇਸ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਯਾਤ ਕਰੋ",
         "profileAddFailedHandshakeException": "ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: $p, ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰੌਕਸੀ ਚਾਲੂ ਕਰੋ ਜਾਂ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
         "profileAddParseFailed": "ਪ੍ਰੋਫਾਈਲ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ",

@@ -854,6 +854,8 @@ class _Translations$meta$pa implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)';
 	@override String get profileUrlOrContentCannotEmpty => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ';
 	@override String profileAddFailedFormatException({required Object p}) => 'ਫਾਰਮੈਟ ਗਲਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਜੋੜੋ:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'ਇਹ ਨੋਡ ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀ ਸੈਟਿੰਗਾਂ ਵਾਲੇ ਸਮੂਹਾਂ ਦੁਆਰਾ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਨੋਡ ਹਰ ਸਮੂਹ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਦੀ ਪਾਲਣਾ ਨਹੀਂ ਕਰ ਸਕਦਾ:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ, ਨੋਡ ਦੀ ਨਕਲ ਬਣਾਓ ਅਤੇ ਹਰੇਕ ਨਕਲ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਸਮੂਹ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ [UserAgent] ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕੌਂਫਿਗਰੇਸ਼ਨ ਲਿੰਕ ਖੋਲ੍ਹਣ ਲਈ ਡਿਵਾਈਸ ਦੇ ਬਿਲਟ-ਇਨ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਡਾਊਨਲੋਡ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਨੂੰ ਇਸ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਯਾਤ ਕਰੋ';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰੌਕਸੀ ਚਾਲੂ ਕਰੋ ਜਾਂ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
 	@override String get profileAddParseFailed => 'ਪ੍ਰੋਫਾਈਲ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ';
@@ -1508,6 +1510,8 @@ extension on TranslationsPa {
 			'meta.profileUrlOrContentHit' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ [ਲੋੜੀਂਦਾ] (Clash, V2ray (ਬੈਚ ਸਮਰਥਿਤ), Stash, Karing, Sing-box, Shadowsocks, Sub ਪ੍ਰੋਫਾਈਲ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)',
 			'meta.profileUrlOrContentCannotEmpty' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'ਫਾਰਮੈਟ ਗਲਤ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਜੋੜੋ:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'ਇਹ ਨੋਡ ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀ ਸੈਟਿੰਗਾਂ ਵਾਲੇ ਸਮੂਹਾਂ ਦੁਆਰਾ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਨੋਡ ਹਰ ਸਮੂਹ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਦੀ ਪਾਲਣਾ ਨਹੀਂ ਕਰ ਸਕਦਾ:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'ਵੱਖ-ਵੱਖ ਫਰੰਟ ਪ੍ਰੌਕਸੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ, ਨੋਡ ਦੀ ਨਕਲ ਬਣਾਓ ਅਤੇ ਹਰੇਕ ਨਕਲ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਸਮੂਹ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ [UserAgent] ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕੌਂਫਿਗਰੇਸ਼ਨ ਲਿੰਕ ਖੋਲ੍ਹਣ ਲਈ ਡਿਵਾਈਸ ਦੇ ਬਿਲਟ-ਇਨ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਡਾਊਨਲੋਡ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਨੂੰ ਇਸ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਯਾਤ ਕਰੋ',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ: ${p}, ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰੌਕਸੀ ਚਾਲੂ ਕਰੋ ਜਾਂ ਮੌਜੂਦਾ ਪ੍ਰੌਕਸੀ ਨੋਡ ਬਦਲ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
 			'meta.profileAddParseFailed' => 'ਪ੍ਰੋਫਾਈਲ ਪਾਰਸ ਕਰਨ ਵਿੱਚ ਅਸਫਲ',

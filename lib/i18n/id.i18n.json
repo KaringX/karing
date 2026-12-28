@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)",
         "profileUrlOrContentCannotEmpty": "Tautan konfigurasi tidak boleh kosong",
         "profileAddFailedFormatException": "Format salah, silakan koreksi lalu tambahkan lagi:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Node-node ini digunakan oleh grup dengan pengaturan proxy depan yang berbeda, sehingga node tersebut tidak dapat mengikuti pengaturan setiap grup:",
+        "urlTestCustomGroupSharedNodeHint": "Untuk menggunakan proxy depan yang berbeda, salin node tersebut dan tambahkan setiap salinannya hanya ke satu grup.",
         "profileAddFailedThenDownloadAndImport": "Penambahan gagal:$p, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini",
         "profileAddFailedHandshakeException": "Penambahan gagal:$p, silakan aktifkan proxy atau ganti node proxy saat ini lalu coba lagi",
         "profileAddParseFailed": "Gagal mengurai konfigurasi",

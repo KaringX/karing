@@ -854,6 +854,8 @@ class _Translations$meta$vi implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'Liên kết cấu hình không được để trống';
 	@override String profileAddFailedFormatException({required Object p}) => 'Định dạng sai, vui lòng sửa lại và thêm lại: ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Các nút này được sử dụng bởi các nhóm có cài đặt proxy phía trước khác nhau, vì vậy nút không thể tuân theo cài đặt của mọi nhóm:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Để sử dụng các proxy phía trước khác nhau, hãy sao chép nút và chỉ thêm mỗi bản sao vào một nhóm.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Thêm thất bại: ${p}, vui lòng thử sửa đổi [UserAgent] và thử lại, hoặc sử dụng trình duyệt tích hợp của thiết bị để mở liên kết cấu hình và nhập tệp cấu hình đã tải xuống vào ứng dụng này';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Thêm thất bại: ${p}, vui lòng bật proxy hoặc sửa đổi nút proxy hiện tại và thử lại';
 	@override String get profileAddParseFailed => 'Phân tích cấu hình thất bại';
@@ -1508,6 +1510,8 @@ extension on TranslationsVi {
 			'meta.profileUrlOrContentHit' => 'Liên kết/Nội dung cấu hình [Bắt buộc] (Hỗ trợ Clash, V2ray (hỗ trợ hàng loạt), Stash, Karing, Sing-box, Shadowsocks, liên kết Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Liên kết cấu hình không được để trống',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Định dạng sai, vui lòng sửa lại và thêm lại: ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Các nút này được sử dụng bởi các nhóm có cài đặt proxy phía trước khác nhau, vì vậy nút không thể tuân theo cài đặt của mọi nhóm:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Để sử dụng các proxy phía trước khác nhau, hãy sao chép nút và chỉ thêm mỗi bản sao vào một nhóm.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Thêm thất bại: ${p}, vui lòng thử sửa đổi [UserAgent] và thử lại, hoặc sử dụng trình duyệt tích hợp của thiết bị để mở liên kết cấu hình và nhập tệp cấu hình đã tải xuống vào ứng dụng này',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Thêm thất bại: ${p}, vui lòng bật proxy hoặc sửa đổi nút proxy hiện tại và thử lại',
 			'meta.profileAddParseFailed' => 'Phân tích cấu hình thất bại',

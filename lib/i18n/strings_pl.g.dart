@@ -854,6 +854,8 @@ class _Translations$meta$pl implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'Link do profilu nie może być pusty';
 	@override String profileAddFailedFormatException({required Object p}) => 'Format jest błędny, popraw go i spróbuj dodać ponownie:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Te węzły są używane przez grupy z różnymi ustawieniami serwerów proxy frontowych, dlatego węzeł nie może stosować się do ustawień każdej grupy:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Aby używać różnych serwerów proxy frontowych, skopiuj węzeł i dodaj każdą kopię tylko do jednej grupy.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Dodawanie nie powiodło się: ${p}, spróbuj zmienić [UserAgent] i spróbuj ponownie, lub użyj wbudowanej przeglądarki urządzenia, aby otworzyć link konfiguracyjny i zaimportuj plik konfiguracyjny pobrany przez przeglądarkę do tej aplikacji';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Dodawanie nie powiodło się: ${p}, włącz proxy lub zmień bieżący węzeł proxy i spróbuj ponownie';
 	@override String get profileAddParseFailed => 'Parsowanie profilu nie powiodło się';
@@ -1508,6 +1510,8 @@ extension on TranslationsPl {
 			'meta.profileUrlOrContentHit' => 'Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Link do profilu nie może być pusty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format jest błędny, popraw go i spróbuj dodać ponownie:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Te węzły są używane przez grupy z różnymi ustawieniami serwerów proxy frontowych, dlatego węzeł nie może stosować się do ustawień każdej grupy:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Aby używać różnych serwerów proxy frontowych, skopiuj węzeł i dodaj każdą kopię tylko do jednej grupy.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Dodawanie nie powiodło się: ${p}, spróbuj zmienić [UserAgent] i spróbuj ponownie, lub użyj wbudowanej przeglądarki urządzenia, aby otworzyć link konfiguracyjny i zaimportuj plik konfiguracyjny pobrany przez przeglądarkę do tej aplikacji',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Dodawanie nie powiodło się: ${p}, włącz proxy lub zmień bieżący węzeł proxy i spróbuj ponownie',
 			'meta.profileAddParseFailed' => 'Parsowanie profilu nie powiodło się',

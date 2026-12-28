@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Link/Zawartość profilu [Wymagane] (Obsługuje linki do profili Clash, V2ray (obsługiwane seryjnie), Stash, Karing, Sing-box, Shadowsocks, Sub)",
         "profileUrlOrContentCannotEmpty": "Link do profilu nie może być pusty",
         "profileAddFailedFormatException": "Format jest błędny, popraw go i spróbuj dodać ponownie:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Te węzły są używane przez grupy z różnymi ustawieniami serwerów proxy frontowych, dlatego węzeł nie może stosować się do ustawień każdej grupy:",
+        "urlTestCustomGroupSharedNodeHint": "Aby używać różnych serwerów proxy frontowych, skopiuj węzeł i dodaj każdą kopię tylko do jednej grupy.",
         "profileAddFailedThenDownloadAndImport": "Dodawanie nie powiodło się: $p, spróbuj zmienić [UserAgent] i spróbuj ponownie, lub użyj wbudowanej przeglądarki urządzenia, aby otworzyć link konfiguracyjny i zaimportuj plik konfiguracyjny pobrany przez przeglądarkę do tej aplikacji",
         "profileAddFailedHandshakeException": "Dodawanie nie powiodło się: $p, włącz proxy lub zmień bieżący węzeł proxy i spróbuj ponownie",
         "profileAddParseFailed": "Parsowanie profilu nie powiodło się",

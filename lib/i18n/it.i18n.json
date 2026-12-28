@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Link/Contenuto Profilo [Richiesto] (Supporta link Profilo Clash, V2ray (supportato in batch), Stash, Karing, Sing-box, Shadowsocks, Sub)",
         "profileUrlOrContentCannotEmpty": "Il link del Profilo non può essere vuoto",
         "profileAddFailedFormatException": "Il formato è errato, correggilo e aggiungilo di nuovo:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Questi nodi sono utilizzati da gruppi con impostazioni diverse del proxy frontale, quindi il nodo non può seguire le impostazioni di ogni gruppo:",
+        "urlTestCustomGroupSharedNodeHint": "Per utilizzare proxy frontali diversi, copia il nodo e aggiungi ogni copia a un solo gruppo.",
         "profileAddFailedThenDownloadAndImport": "Aggiunta fallita: $p, prova a modificare lo [UserAgent] e riprova, oppure usa il browser integrato del dispositivo per aprire il link di configurazione e importare il file di configurazione scaricato dal browser in questa applicazione",
         "profileAddFailedHandshakeException": "Aggiunta fallita: $p, attiva il proxy o modifica l'attuale nodo proxy e riprova",
         "profileAddParseFailed": "Analisi del Profilo fallita",

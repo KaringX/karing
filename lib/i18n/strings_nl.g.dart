@@ -854,6 +854,8 @@ class _Translations$meta$nl implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)';
 	@override String get profileUrlOrContentCannotEmpty => 'Profiellink mag niet leeg zijn';
 	@override String profileAddFailedFormatException({required Object p}) => 'Het formaat is onjuist, corrigeer het en voeg het opnieuw toe:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Deze knooppunten worden gebruikt door groepen met verschillende frontproxy-instellingen, dus het knooppunt kan niet de instellingen van elke groep volgen:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Om verschillende frontproxy\'s te gebruiken, kopieer je het knooppunt en voeg je elke kopie toe aan slechts één groep.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Toevoegen mislukt: ${p}, probeer de [UserAgent] te wijzigen en probeer het opnieuw, of gebruik de ingebouwde browser van het apparaat om de configuratielink te openen en importeer het door de browser gedownloade configuratiebestand in deze app';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Toevoegen mislukt: ${p}, schakel de proxy in of wijzig de huidige proxynode en probeer het opnieuw';
 	@override String get profileAddParseFailed => 'Analyseren van profiel mislukt';
@@ -1508,6 +1510,8 @@ extension on TranslationsNl {
 			'meta.profileUrlOrContentHit' => 'Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profiellink mag niet leeg zijn',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Het formaat is onjuist, corrigeer het en voeg het opnieuw toe:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Deze knooppunten worden gebruikt door groepen met verschillende frontproxy-instellingen, dus het knooppunt kan niet de instellingen van elke groep volgen:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Om verschillende frontproxy\'s te gebruiken, kopieer je het knooppunt en voeg je elke kopie toe aan slechts één groep.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Toevoegen mislukt: ${p}, probeer de [UserAgent] te wijzigen en probeer het opnieuw, of gebruik de ingebouwde browser van het apparaat om de configuratielink te openen en importeer het door de browser gedownloade configuratiebestand in deze app',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Toevoegen mislukt: ${p}, schakel de proxy in of wijzig de huidige proxynode en probeer het opnieuw',
 			'meta.profileAddParseFailed' => 'Analyseren van profiel mislukt',

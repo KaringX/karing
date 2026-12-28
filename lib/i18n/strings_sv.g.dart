@@ -854,6 +854,8 @@ class _Translations$meta$sv implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)';
 	@override String get profileUrlOrContentCannotEmpty => 'Profillänk får inte vara tom';
 	@override String profileAddFailedFormatException({required Object p}) => 'Formatet är felaktigt, korrigera det och försök lägga till igen:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Dessa noder används av grupper med olika inställningar för frontproxyservrar, så noden kan inte följa varje grupps inställningar:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'För att använda olika frontproxyservrar kopierar du noden och lägger till varje kopia i endast en grupp.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Misslyckades med att lägga till: ${p}, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Misslyckades med att lägga till: ${p}, slå på proxyn eller ändra den aktuella proxynoden och försök igen';
 	@override String get profileAddParseFailed => 'Misslyckades med att analysera profil';
@@ -1508,6 +1510,8 @@ extension on TranslationsSv {
 			'meta.profileUrlOrContentHit' => 'Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profillänk får inte vara tom',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Formatet är felaktigt, korrigera det och försök lägga till igen:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Dessa noder används av grupper med olika inställningar för frontproxyservrar, så noden kan inte följa varje grupps inställningar:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'För att använda olika frontproxyservrar kopierar du noden och lägger till varje kopia i endast en grupp.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Misslyckades med att lägga till: ${p}, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Misslyckades med att lägga till: ${p}, slå på proxyn eller ändra den aktuella proxynoden och försök igen',
 			'meta.profileAddParseFailed' => 'Misslyckades med att analysera profil',

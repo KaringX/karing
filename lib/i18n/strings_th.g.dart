@@ -854,6 +854,8 @@ class _Translations$meta$th implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)';
 	@override String get profileUrlOrContentCannotEmpty => 'ลิงก์โปรไฟล์ไม่สามารถว่างเปล่า';
 	@override String profileAddFailedFormatException({required Object p}) => 'รูปแบบไม่ถูกต้อง โปรดแก้ไขและเพิ่มอีกครั้ง:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'โหนดเหล่านี้ถูกใช้โดยกลุ่มที่มีการตั้งค่าพร็อกซีด้านหน้าแตกต่างกัน โหนดจึงไม่สามารถใช้การตั้งค่าของทุกกลุ่มได้:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'หากต้องการใช้พร็อกซีด้านหน้าที่แตกต่างกัน ให้คัดลอกโหนดและเพิ่มแต่ละสำเนาลงในกลุ่มเดียวเท่านั้น';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'เพิ่มล้มเหลว: ${p} โปรดลองแก้ไข [UserAgent] และลองใหม่ หรือใช้เบราว์เซอร์ในตัวของอุปกรณ์เพื่อเปิดลิงก์การกำหนดค่า และนำเข้าไฟล์การกำหนดค่าที่ดาวน์โหลดโดยเบราว์เซอร์เข้าสู่แอปพลิเคชันนี้';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'เพิ่มล้มเหลว: ${p} โปรดเปิดพร็อกซีหรือแก้ไขโหนดพร็อกซีปัจจุบันและลองใหม่';
 	@override String get profileAddParseFailed => 'การแยกวิเคราะห์โปรไฟล์ล้มเหลว';
@@ -1508,6 +1510,8 @@ extension on TranslationsTh {
 			'meta.profileUrlOrContentHit' => 'ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)',
 			'meta.profileUrlOrContentCannotEmpty' => 'ลิงก์โปรไฟล์ไม่สามารถว่างเปล่า',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'รูปแบบไม่ถูกต้อง โปรดแก้ไขและเพิ่มอีกครั้ง:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'โหนดเหล่านี้ถูกใช้โดยกลุ่มที่มีการตั้งค่าพร็อกซีด้านหน้าแตกต่างกัน โหนดจึงไม่สามารถใช้การตั้งค่าของทุกกลุ่มได้:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'หากต้องการใช้พร็อกซีด้านหน้าที่แตกต่างกัน ให้คัดลอกโหนดและเพิ่มแต่ละสำเนาลงในกลุ่มเดียวเท่านั้น',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'เพิ่มล้มเหลว: ${p} โปรดลองแก้ไข [UserAgent] และลองใหม่ หรือใช้เบราว์เซอร์ในตัวของอุปกรณ์เพื่อเปิดลิงก์การกำหนดค่า และนำเข้าไฟล์การกำหนดค่าที่ดาวน์โหลดโดยเบราว์เซอร์เข้าสู่แอปพลิเคชันนี้',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'เพิ่มล้มเหลว: ${p} โปรดเปิดพร็อกซีหรือแก้ไขโหนดพร็อกซีปัจจุบันและลองใหม่',
 			'meta.profileAddParseFailed' => 'การแยกวิเคราะห์โปรไฟล์ล้มเหลว',

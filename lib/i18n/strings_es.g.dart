@@ -854,6 +854,8 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Enlace/Contenido del perfil [Requerido] (Soporta Clash, V2ray (soporte por lotes), Stash, Karing, Sing-box, Shadowsocks, enlaces de subperfil)';
 	@override String get profileUrlOrContentCannotEmpty => 'El enlace del perfil no puede estar vacío';
 	@override String profileAddFailedFormatException({required Object p}) => 'El formato es incorrecto, corríjalo y agréguelo de nuevo: ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Estos nodos los utilizan grupos con diferentes configuraciones de proxy frontal, por lo que el nodo no puede seguir la configuración de todos los grupos:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Para utilizar diferentes proxies frontales, copie el nodo y añada cada copia a un solo grupo.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Error al agregar: ${p}, intente modificar el [UserAgent] e intente de nuevo, o use el navegador integrado del dispositivo para abrir el enlace de configuración e importar el archivo de configuración descargado por el navegador en esta aplicación';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Error al agregar: ${p}, active el proxy o modifique el nodo proxy actual e intente de nuevo';
 	@override String get profileAddParseFailed => 'Error al analizar el perfil';
@@ -1508,6 +1510,8 @@ extension on TranslationsEs {
 			'meta.profileUrlOrContentHit' => 'Enlace/Contenido del perfil [Requerido] (Soporta Clash, V2ray (soporte por lotes), Stash, Karing, Sing-box, Shadowsocks, enlaces de subperfil)',
 			'meta.profileUrlOrContentCannotEmpty' => 'El enlace del perfil no puede estar vacío',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'El formato es incorrecto, corríjalo y agréguelo de nuevo: ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Estos nodos los utilizan grupos con diferentes configuraciones de proxy frontal, por lo que el nodo no puede seguir la configuración de todos los grupos:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Para utilizar diferentes proxies frontales, copie el nodo y añada cada copia a un solo grupo.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Error al agregar: ${p}, intente modificar el [UserAgent] e intente de nuevo, o use el navegador integrado del dispositivo para abrir el enlace de configuración e importar el archivo de configuración descargado por el navegador en esta aplicación',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Error al agregar: ${p}, active el proxy o modifique el nodo proxy actual e intente de nuevo',
 			'meta.profileAddParseFailed' => 'Error al analizar el perfil',

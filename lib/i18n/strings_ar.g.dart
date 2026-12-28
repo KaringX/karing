@@ -854,6 +854,8 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'رابط/محتوى الملف الشخصي [مطلوب] (يدعم روابط Clash، V2ray (يدعم الدُفعات)، Stash، Karing، Sing-box، Shadowsocks، وملفات Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا';
 	@override String profileAddFailedFormatException({required Object p}) => 'التنسيق خاطئ ، يرجى تصحيحه وإضافته مرة أخرى:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'تُستخدم هذه العُقد بواسطة مجموعات ذات إعدادات وكيل أمامي مختلفة، ولذلك لا يمكن للعُقدة اتباع إعدادات كل مجموعة:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'لاستخدام وكلاء أماميين مختلفين، انسخ العقدة وأضف كل نسخة إلى مجموعة واحدة فقط.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'فشلت إضافة: ${p}، يرجى محاولة تعديل [UserAgent] والمحاولة مرة أخرى، أو استخدم المتصفح الخاص بالجهاز لفتح رابط التكوين واستيراد ملف التكوين الذي تم تنزيله بواسطة المتصفح إلى هذا التطبيق';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'فشلت إضافة: ${p}، يرجى فتح الوكيل أو تعديل عقدة الوكيل الحالية والمحاولة مرة أخرى';
 	@override String get profileAddParseFailed => 'فشل تحليل الملف الشخصي';
@@ -1508,6 +1510,8 @@ extension on TranslationsAr {
 			'meta.profileUrlOrContentHit' => 'رابط/محتوى الملف الشخصي [مطلوب] (يدعم روابط Clash، V2ray (يدعم الدُفعات)، Stash، Karing، Sing-box، Shadowsocks، وملفات Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'التنسيق خاطئ ، يرجى تصحيحه وإضافته مرة أخرى:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'تُستخدم هذه العُقد بواسطة مجموعات ذات إعدادات وكيل أمامي مختلفة، ولذلك لا يمكن للعُقدة اتباع إعدادات كل مجموعة:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'لاستخدام وكلاء أماميين مختلفين، انسخ العقدة وأضف كل نسخة إلى مجموعة واحدة فقط.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'فشلت إضافة: ${p}، يرجى محاولة تعديل [UserAgent] والمحاولة مرة أخرى، أو استخدم المتصفح الخاص بالجهاز لفتح رابط التكوين واستيراد ملف التكوين الذي تم تنزيله بواسطة المتصفح إلى هذا التطبيق',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'فشلت إضافة: ${p}، يرجى فتح الوكيل أو تعديل عقدة الوكيل الحالية والمحاولة مرة أخرى',
 			'meta.profileAddParseFailed' => 'فشل تحليل الملف الشخصي',
