@@ -1623,6 +1623,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
             server.index = item.servers.length;
             server.tag = sbOptions.tag;
             server.type = sbOptions.type;
+
             switch (sbOptions.type) {
               case "shadowsocks":
                 sbOptions.server = sbOptions.shadowsocks!.server ?? "";
@@ -2002,7 +2003,7 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
         builder: (context) => GroupScreen(
           title: tcontext.meta.edit,
           getOptions: getOptions,
-          onDone: (BuildContext context, SetStateCallback? setstate) async {
+          beforeDone: (BuildContext context) {
             if (mounted) {
               final ret = getOutboundRequiredField(sbOptions);
               if (ret != null) {
@@ -2013,6 +2014,9 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                 return false;
               }
             }
+            return true;
+          },
+          onDone: (BuildContext context, SetStateCallback? setstate) async {
             if (!mounted) {
               return false;
             }

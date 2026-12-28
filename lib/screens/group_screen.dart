@@ -25,6 +25,7 @@ class GroupScreen extends LasyRenderingStatefulWidget {
   final bool hasReturn;
   final Future<bool> Function(BuildContext context, SetStateCallback? setstate)?
   onDone;
+  final bool Function(BuildContext context)? beforeDone;
   final String? tipsIfNoOnDone;
   final IconData? onDoneIcon;
   final Future<void> Function(BuildContext context)? onFirstLayout;
@@ -34,6 +35,7 @@ class GroupScreen extends LasyRenderingStatefulWidget {
     required this.getOptions,
     this.hasReturn = true,
     this.onDone,
+    this.beforeDone,
     this.tipsIfNoOnDone,
     this.onDoneIcon,
     this.onFirstLayout,
@@ -103,6 +105,10 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
                     widget.onDone != null
                         ? InkWell(
                             onTap: () async {
+                              if (widget.beforeDone != null &&
+                                  !widget.beforeDone!(context)) {
+                                return;
+                              }
                               if (await widget.onDone!(context, () {
                                 setState(() {});
                               })) {
