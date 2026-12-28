@@ -18,6 +18,7 @@ import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/net_connections_filter_screen.dart';
+import 'package:karing/screens/request_records_query.dart';
 import 'package:karing/screens/statistics_records_db_define.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
@@ -155,73 +156,21 @@ class _StatistcsRecordsRequestsInScreenState
       return [];
     }
 
-    String filter = "";
-    if (_filter.networks.isNotEmpty) {
-      for (var item in _filter.networks) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " network = '$item' ";
-      }
-    }
-    if (_filter.hosts.isNotEmpty) {
-      for (var item in _filter.hosts) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " host = '$item' OR destination_ip  = '$item' ";
-      }
-    }
-    if (_filter.ports.isNotEmpty) {
-      for (var item in _filter.ports) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " destination_port  = '$item'";
-      }
-    }
-    if (_filter.process.isNotEmpty) {
-      for (var item in _filter.process) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " process = '$item' OR package  = '$item' ";
-      }
-    }
-    if (_filter.chains.isNotEmpty) {
-      for (var item in _filter.chains) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " chain1 = '$item' ";
-      }
-    }
-    if (_filter.rules.isNotEmpty) {
-      for (var item in _filter.rules) {
-        if (filter.isNotEmpty) {
-          filter += " OR ";
-        }
-        filter += " rule0 = '$item' ";
-      }
-    }
-    if (filter.isNotEmpty) {
-      filter = " AND ($filter) ";
-    }
-    int offset = (pageKey - 1) * kMaxLimit;
-    final sql =
-        '''
-        SELECT 
-          * 
-        FROM records 
-        WHERE 
-          core_start='${widget.dateCoreStart}' 
-          AND ((method != '' AND method != 'track:idle') OR end is not null) 
-          AND persist >= '${_queryBeginDate.toLocal()}' 
-          AND persist <= '${_queryEndDate.toLocal()}' 
-          $filter 
-        ORDER BY persist ASC LIMIT $kMaxLimit OFFSET $offset;''';
+    final query = buildRequestRecordsQuery(
+      coreStart: widget.dateCoreStart,
+      begin: _queryBeginDate.toLocal().toString(),
+      end: _queryEndDate.toLocal().toString(),
+      limit: kMaxLimit,
+      offset: (pageKey - 1) * kMaxLimit,
+      networks: _filter.networks,
+      hosts: _filter.hosts,
+      ports: _filter.ports,
+      processes: _filter.process,
+      chains: _filter.chains,
+      rules: _filter.rules,
+    );
     try {
-      var results = await widget.db.getAll(sql);
+      var results = await widget.db.getAll(query.sql, query.parameters);
       List<StatistcsRecordsRequestIn> records =
           List<StatistcsRecordsRequestIn>.generate(
             results.length,
