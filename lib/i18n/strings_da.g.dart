@@ -11,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsDa with BaseTranslations<AppLocale, Translations> implements Translations {
+class TranslationsDa extends Translations with BaseTranslations<AppLocale, Translations> {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsDa({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -21,7 +21,8 @@ class TranslationsDa with BaseTranslations<AppLocale, Translations> implements T
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ) {
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
 		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -30,7 +31,7 @@ class TranslationsDa with BaseTranslations<AppLocale, Translations> implements T
 	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => _meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsDa _root = this; // ignore: unused_field
 
@@ -133,8 +134,8 @@ class TranslationsDa with BaseTranslations<AppLocale, Translations> implements T
 }
 
 // Path: AboutScreen
-class _Translations$AboutScreen$da implements Translations$AboutScreen$en {
-	_Translations$AboutScreen$da._(this._root);
+class _Translations$AboutScreen$da extends Translations$AboutScreen$en {
+	_Translations$AboutScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -157,8 +158,8 @@ class _Translations$AboutScreen$da implements Translations$AboutScreen$en {
 }
 
 // Path: BackupAndSyncWebdavScreen
-class _Translations$BackupAndSyncWebdavScreen$da implements Translations$BackupAndSyncWebdavScreen$en {
-	_Translations$BackupAndSyncWebdavScreen$da._(this._root);
+class _Translations$BackupAndSyncWebdavScreen$da extends Translations$BackupAndSyncWebdavScreen$en {
+	_Translations$BackupAndSyncWebdavScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -170,8 +171,8 @@ class _Translations$BackupAndSyncWebdavScreen$da implements Translations$BackupA
 }
 
 // Path: DiversionGroupCustomEditScreen
-class _Translations$DiversionGroupCustomEditScreen$da implements Translations$DiversionGroupCustomEditScreen$en {
-	_Translations$DiversionGroupCustomEditScreen$da._(this._root);
+class _Translations$DiversionGroupCustomEditScreen$da extends Translations$DiversionGroupCustomEditScreen$en {
+	_Translations$DiversionGroupCustomEditScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -186,8 +187,8 @@ class _Translations$DiversionGroupCustomEditScreen$da implements Translations$Di
 }
 
 // Path: DiversionRuleDetectScreen
-class _Translations$DiversionRuleDetectScreen$da implements Translations$DiversionRuleDetectScreen$en {
-	_Translations$DiversionRuleDetectScreen$da._(this._root);
+class _Translations$DiversionRuleDetectScreen$da extends Translations$DiversionRuleDetectScreen$en {
+	_Translations$DiversionRuleDetectScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -198,8 +199,8 @@ class _Translations$DiversionRuleDetectScreen$da implements Translations$Diversi
 }
 
 // Path: DiversionRulesScreen
-class _Translations$DiversionRulesScreen$da implements Translations$DiversionRulesScreen$en {
-	_Translations$DiversionRulesScreen$da._(this._root);
+class _Translations$DiversionRulesScreen$da extends Translations$DiversionRulesScreen$en {
+	_Translations$DiversionRulesScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -208,8 +209,8 @@ class _Translations$DiversionRulesScreen$da implements Translations$DiversionRul
 }
 
 // Path: DnsSettingsScreen
-class _Translations$DnsSettingsScreen$da implements Translations$DnsSettingsScreen$en {
-	_Translations$DnsSettingsScreen$da._(this._root);
+class _Translations$DnsSettingsScreen$da extends Translations$DnsSettingsScreen$en {
+	_Translations$DnsSettingsScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -221,20 +222,26 @@ class _Translations$DnsSettingsScreen$da implements Translations$DnsSettingsScre
 }
 
 // Path: FileContentViewerScreen
-class _Translations$FileContentViewerScreen$da implements Translations$FileContentViewerScreen$en {
-	_Translations$FileContentViewerScreen$da._(this._root);
+class _Translations$FileContentViewerScreen$da extends Translations$FileContentViewerScreen$en {
+	_Translations$FileContentViewerScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
+	@override String get searchInDisplayedContent => 'Søg i vist indhold';
+	@override String get previousMatch => 'Forrige match';
+	@override String get nextMatch => 'Næste match';
+	@override String get noMatches => 'Ingen resultater';
+	@override String get caseSensitive => 'Bogstavfølsom, bogstavelig søgning';
+	@override String matchNumber({required Object p}) => 'Match ${p}';
 	@override String get title => 'Filindholdsvisning';
 	@override String get clearFileContent => 'Er du sikker på, at du vil slette filindholdet?';
 	@override String get clearFileContentTips => 'Er du sikker på, at du vil slette indholdet af profilfilen? Sletning af profilfilen kan føre til tab af data eller unormale app-funktioner, vær forsigtig';
 }
 
 // Path: HomeScreen
-class _Translations$HomeScreen$da implements Translations$HomeScreen$en {
-	_Translations$HomeScreen$da._(this._root);
+class _Translations$HomeScreen$da extends Translations$HomeScreen$en {
+	_Translations$HomeScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -249,8 +256,8 @@ class _Translations$HomeScreen$da implements Translations$HomeScreen$en {
 }
 
 // Path: LaunchFailedScreen
-class _Translations$LaunchFailedScreen$da implements Translations$LaunchFailedScreen$en {
-	_Translations$LaunchFailedScreen$da._(this._root);
+class _Translations$LaunchFailedScreen$da extends Translations$LaunchFailedScreen$en {
+	_Translations$LaunchFailedScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -263,8 +270,8 @@ class _Translations$LaunchFailedScreen$da implements Translations$LaunchFailedSc
 }
 
 // Path: MyProfilesMergeScreen
-class _Translations$MyProfilesMergeScreen$da implements Translations$MyProfilesMergeScreen$en {
-	_Translations$MyProfilesMergeScreen$da._(this._root);
+class _Translations$MyProfilesMergeScreen$da extends Translations$MyProfilesMergeScreen$en {
+	_Translations$MyProfilesMergeScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -276,8 +283,8 @@ class _Translations$MyProfilesMergeScreen$da implements Translations$MyProfilesM
 }
 
 // Path: NetCheckScreen
-class _Translations$NetCheckScreen$da implements Translations$NetCheckScreen$en {
-	_Translations$NetCheckScreen$da._(this._root);
+class _Translations$NetCheckScreen$da extends Translations$NetCheckScreen$en {
+	_Translations$NetCheckScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -307,8 +314,8 @@ class _Translations$NetCheckScreen$da implements Translations$NetCheckScreen$en 
 }
 
 // Path: NetConnectionsFilterScreen
-class _Translations$NetConnectionsFilterScreen$da implements Translations$NetConnectionsFilterScreen$en {
-	_Translations$NetConnectionsFilterScreen$da._(this._root);
+class _Translations$NetConnectionsFilterScreen$da extends Translations$NetConnectionsFilterScreen$en {
+	_Translations$NetConnectionsFilterScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -320,8 +327,8 @@ class _Translations$NetConnectionsFilterScreen$da implements Translations$NetCon
 }
 
 // Path: NetConnectionsScreen
-class _Translations$NetConnectionsScreen$da implements Translations$NetConnectionsScreen$en {
-	_Translations$NetConnectionsScreen$da._(this._root);
+class _Translations$NetConnectionsScreen$da extends Translations$NetConnectionsScreen$en {
+	_Translations$NetConnectionsScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -332,8 +339,8 @@ class _Translations$NetConnectionsScreen$da implements Translations$NetConnectio
 }
 
 // Path: PerAppAndroidScreen
-class _Translations$PerAppAndroidScreen$da implements Translations$PerAppAndroidScreen$en {
-	_Translations$PerAppAndroidScreen$da._(this._root);
+class _Translations$PerAppAndroidScreen$da extends Translations$PerAppAndroidScreen$en {
+	_Translations$PerAppAndroidScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -344,8 +351,8 @@ class _Translations$PerAppAndroidScreen$da implements Translations$PerAppAndroid
 }
 
 // Path: RegionSettingsScreen
-class _Translations$RegionSettingsScreen$da implements Translations$RegionSettingsScreen$en {
-	_Translations$RegionSettingsScreen$da._(this._root);
+class _Translations$RegionSettingsScreen$da extends Translations$RegionSettingsScreen$en {
+	_Translations$RegionSettingsScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -355,8 +362,8 @@ class _Translations$RegionSettingsScreen$da implements Translations$RegionSettin
 }
 
 // Path: ServerSelectScreen
-class _Translations$ServerSelectScreen$da implements Translations$ServerSelectScreen$en {
-	_Translations$ServerSelectScreen$da._(this._root);
+class _Translations$ServerSelectScreen$da extends Translations$ServerSelectScreen$en {
+	_Translations$ServerSelectScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -372,8 +379,8 @@ class _Translations$ServerSelectScreen$da implements Translations$ServerSelectSc
 }
 
 // Path: SettingsScreen
-class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en {
-	_Translations$SettingsScreen$da._(this._root);
+class _Translations$SettingsScreen$da extends Translations$SettingsScreen$en {
+	_Translations$SettingsScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -532,8 +539,8 @@ class _Translations$SettingsScreen$da implements Translations$SettingsScreen$en 
 }
 
 // Path: UserAgreementScreen
-class _Translations$UserAgreementScreen$da implements Translations$UserAgreementScreen$en {
-	_Translations$UserAgreementScreen$da._(this._root);
+class _Translations$UserAgreementScreen$da extends Translations$UserAgreementScreen$en {
+	_Translations$UserAgreementScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -543,8 +550,8 @@ class _Translations$UserAgreementScreen$da implements Translations$UserAgreement
 }
 
 // Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$da implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$da._(this._root);
+class _Translations$VersionUpdateScreen$da extends Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -555,8 +562,8 @@ class _Translations$VersionUpdateScreen$da implements Translations$VersionUpdate
 }
 
 // Path: loginScreen
-class _Translations$loginScreen$da implements Translations$loginScreen$en {
-	_Translations$loginScreen$da._(this._root);
+class _Translations$loginScreen$da extends Translations$loginScreen$en {
+	_Translations$loginScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -572,8 +579,8 @@ class _Translations$loginScreen$da implements Translations$loginScreen$en {
 }
 
 // Path: CommonWidget
-class _Translations$CommonWidget$da implements Translations$CommonWidget$en {
-	_Translations$CommonWidget$da._(this._root);
+class _Translations$CommonWidget$da extends Translations$CommonWidget$en {
+	_Translations$CommonWidget$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -583,8 +590,8 @@ class _Translations$CommonWidget$da implements Translations$CommonWidget$en {
 }
 
 // Path: main
-class _Translations$main$da implements Translations$main$en {
-	_Translations$main$da._(this._root);
+class _Translations$main$da extends Translations$main$en {
+	_Translations$main$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -593,8 +600,8 @@ class _Translations$main$da implements Translations$main$en {
 }
 
 // Path: meta
-class _Translations$meta$da implements Translations$meta$en {
-	_Translations$meta$da._(this._root);
+class _Translations$meta$da extends Translations$meta$en {
+	_Translations$meta$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -862,8 +869,8 @@ class _Translations$meta$da implements Translations$meta$en {
 }
 
 // Path: isp
-class _Translations$isp$da implements Translations$isp$en {
-	_Translations$isp$da._(this._root);
+class _Translations$isp$da extends Translations$isp$en {
+	_Translations$isp$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -877,8 +884,8 @@ class _Translations$isp$da implements Translations$isp$en {
 }
 
 // Path: permission
-class _Translations$permission$da implements Translations$permission$en {
-	_Translations$permission$da._(this._root);
+class _Translations$permission$da extends Translations$permission$en {
+	_Translations$permission$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -891,8 +898,8 @@ class _Translations$permission$da implements Translations$permission$en {
 }
 
 // Path: tls
-class _Translations$tls$da implements Translations$tls$en {
-	_Translations$tls$da._(this._root);
+class _Translations$tls$da extends Translations$tls$en {
+	_Translations$tls$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -909,8 +916,8 @@ class _Translations$tls$da implements Translations$tls$en {
 }
 
 // Path: outboundRuleMode
-class _Translations$outboundRuleMode$da implements Translations$outboundRuleMode$en {
-	_Translations$outboundRuleMode$da._(this._root);
+class _Translations$outboundRuleMode$da extends Translations$outboundRuleMode$en {
+	_Translations$outboundRuleMode$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -922,8 +929,8 @@ class _Translations$outboundRuleMode$da implements Translations$outboundRuleMode
 }
 
 // Path: dnsProxyResolveMode
-class _Translations$dnsProxyResolveMode$da implements Translations$dnsProxyResolveMode$en {
-	_Translations$dnsProxyResolveMode$da._(this._root);
+class _Translations$dnsProxyResolveMode$da extends Translations$dnsProxyResolveMode$en {
+	_Translations$dnsProxyResolveMode$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -934,8 +941,8 @@ class _Translations$dnsProxyResolveMode$da implements Translations$dnsProxyResol
 }
 
 // Path: proxyStrategy
-class _Translations$proxyStrategy$da implements Translations$proxyStrategy$en {
-	_Translations$proxyStrategy$da._(this._root);
+class _Translations$proxyStrategy$da extends Translations$proxyStrategy$en {
+	_Translations$proxyStrategy$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -947,8 +954,8 @@ class _Translations$proxyStrategy$da implements Translations$proxyStrategy$en {
 }
 
 // Path: reloadReason
-class _Translations$reloadReason$da implements Translations$reloadReason$en {
-	_Translations$reloadReason$da._(this._root);
+class _Translations$reloadReason$da extends Translations$reloadReason$en {
+	_Translations$reloadReason$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -958,8 +965,8 @@ class _Translations$reloadReason$da implements Translations$reloadReason$en {
 }
 
 // Path: theme
-class _Translations$theme$da implements Translations$theme$en {
-	_Translations$theme$da._(this._root);
+class _Translations$theme$da extends Translations$theme$en {
+	_Translations$theme$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -970,8 +977,8 @@ class _Translations$theme$da implements Translations$theme$en {
 }
 
 // Path: main.tray
-class _Translations$main$tray$da implements Translations$main$tray$en {
-	_Translations$main$tray$da._(this._root);
+class _Translations$main$tray$da extends Translations$main$tray$en {
+	_Translations$main$tray$da._(TranslationsDa root) : this._root = root, super.internal(root);
 
 	final TranslationsDa _root; // ignore: unused_field
 
@@ -1022,6 +1029,12 @@ extension on TranslationsDa {
 			'DnsSettingsScreen.urlCanNotEmpty' => 'URL må ikke være tomt',
 			'DnsSettingsScreen.error' => ({required Object p}) => 'Ikke-understøttet type:${p}',
 			'DnsSettingsScreen.dnsDesc' => 'Den første kolonne med forsinkelsesdata er forsinkelsen for direkte forbindelsesforespørgsel;\nDen anden kolonne: Slå [[Proxy-trafik]Løs DNS via proxy-server] til: forsinkelsesdata er forespørgselsforsinkelsen videresendt via den aktuelle proxy-server; hvis [[Proxy-trafik]Løs DNS via proxy-server] er slået fra: Forsinkelsesdata er forsinkelsen for direkte forbindelsesforespørgsel',
+			'FileContentViewerScreen.searchInDisplayedContent' => 'Søg i vist indhold',
+			'FileContentViewerScreen.previousMatch' => 'Forrige match',
+			'FileContentViewerScreen.nextMatch' => 'Næste match',
+			'FileContentViewerScreen.noMatches' => 'Ingen resultater',
+			'FileContentViewerScreen.caseSensitive' => 'Bogstavfølsom, bogstavelig søgning',
+			'FileContentViewerScreen.matchNumber' => ({required Object p}) => 'Match ${p}',
 			'FileContentViewerScreen.title' => 'Filindholdsvisning',
 			'FileContentViewerScreen.clearFileContent' => 'Er du sikker på, at du vil slette filindholdet?',
 			'FileContentViewerScreen.clearFileContentTips' => 'Er du sikker på, at du vil slette indholdet af profilfilen? Sletning af profilfilen kan føre til tab af data eller unormale app-funktioner, vær forsigtig',
@@ -1494,14 +1507,14 @@ extension on TranslationsDa {
 			'meta.myProfiles' => 'Mine profiler',
 			'meta.profileEdit' => 'Rediger profil',
 			'meta.profileEditUrlExist' => 'URL findes allerede, brug venligst en anden URL',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditReloadAfterProfileUpdate' => 'Genindlæs efter profilopdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Start latenstest efter automatisk profilopdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN skal være forbundet og [Genindlæs efter profilopdatering] aktiveret',
 			'meta.profileEditTestLatencyAutoRemove' => 'Fjern automatisk servere, der ikke består latenstest',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Op til 3 forsøg',
 			'meta.profileImport' => 'Importer profilfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Tilføj profillink',
 			'meta.profileExists' => 'Profilen findes allerede, tilføj den ikke gentagne gange',
 			'meta.profileUrlOrContent' => 'Profillink/indhold',

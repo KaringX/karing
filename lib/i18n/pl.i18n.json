@@ -46,6 +46,12 @@
         "dnsDesc": "Pierwsza kolumna danych o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim;\nDruga kolumna: Włącz [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy]: dane o opóźnieniu to opóźnienie zapytania przekazywane przez bieżący serwer proxy; jeśli [[Ruch proxy]Rozwiązywanie DNS przez serwer proxy] jest wyłączone: Dane o opóźnieniu to opóźnienie zapytania przy połączeniu bezpośrednim"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Szukaj w wyświetlanej treści",
+        "previousMatch": "Poprzednie dopasowanie",
+        "nextMatch": "Następne dopasowanie",
+        "noMatches": "Brak dopasowań",
+        "caseSensitive": "Wyszukiwanie dosłowne z uwzględnieniem wielkości liter",
+        "matchNumber": "Wynik $p",
         "title": "Przeglądarka zawartości plików",
         "clearFileContent": "Czy na pewno chcesz wyczyścić zawartość pliku?",
         "clearFileContentTips": "Czy na pewno chcesz wyczyścić zawartość pliku profilu? Wyczyszczenie pliku profilu może spowodować utratę danych lub nieprawidłowe działanie aplikacji, prosimy o ostrożność"

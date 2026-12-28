@@ -46,6 +46,12 @@
         "dnsDesc": "Den första kolumnen med fördröjningsdata är fördröjningen för direktanslutningsfrågan;\nDen andra kolumnen: Slå på [[Proxytrafik]Lös DNS via proxyserver]: fördröjningsdata är den frågefördröjning som vidarebefordras via den aktuella proxyservern; om [[Proxytrafik]Lös DNS via proxyserver] är avstängd: Fördröjningsdata är fördröjningen för direktanslutningsfrågan"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Sök i visat innehåll",
+        "previousMatch": "Föregående träff",
+        "nextMatch": "Nästa träff",
+        "noMatches": "Inga träffar",
+        "caseSensitive": "Bokstavlig sökning med skiftlägeskänslighet",
+        "matchNumber": "Träff $p",
         "title": "Filinnehållsvisare",
         "clearFileContent": "Är du säker på att du vill rensa filens innehåll?",
         "clearFileContentTips": "Är du säker på att du vill rensa innehållet i profilfilen? Om du rensar profilfilen kan det leda till dataförlust eller onormala appfunktioner, var försiktig"

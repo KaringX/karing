@@ -46,6 +46,12 @@
         "dnsDesc": "La prima colonna dei dati di ritardo è il ritardo della query di connessione diretta;\nLa seconda colonna: attiva [[Traffico Proxy]Risolvi DNS tramite server proxy]: i dati di ritardo sono il ritardo della query inoltrata tramite l'attuale server proxy; se [[Traffico Proxy]Risolvi DNS tramite server proxy] è disattivato: i dati di ritardo sono il ritardo della query di connessione diretta"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Cerca nel contenuto visualizzato",
+        "previousMatch": "Corrispondenza precedente",
+        "nextMatch": "Corrispondenza successiva",
+        "noMatches": "Nessuna corrispondenza",
+        "caseSensitive": "Ricerca letterale con distinzione maiuscole/minuscole",
+        "matchNumber": "Corrispondenza $p",
         "title": "Visualizzatore Contenuto File",
         "clearFileContent": "Sei sicuro di voler cancellare il contenuto del file?",
         "clearFileContentTips": "Sei sicuro di voler cancellare il contenuto del file di Profilo? La cancellazione del file di Profilo può causare la perdita di dati o funzioni anomale dell'applicazione, procedere con cautela"

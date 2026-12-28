@@ -46,6 +46,12 @@
         "dnsDesc": "La primera columna de los datos de retraso es el retraso de la consulta de conexión directa;\nLa segunda columna: Active [[Tráfico Proxy] Resolver DNS a través del servidor proxy]: los datos de retraso son el retraso de la consulta reenviada a través del servidor proxy actual; si está desactivado: los datos de retraso son el retraso de la consulta de conexión directa."
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Buscar en el contenido mostrado",
+        "previousMatch": "Coincidencia anterior",
+        "nextMatch": "Coincidencia siguiente",
+        "noMatches": "Sin coincidencias",
+        "caseSensitive": "Búsqueda literal con distinción de mayúsculas",
+        "matchNumber": "Coincidencia $p",
         "title": "Visor de contenido de archivos",
         "clearFileContent": "¿Está seguro de que desea borrar el contenido del archivo?",
         "clearFileContentTips": "¿Está seguro de que desea borrar el contenido del archivo de perfil? Borrar el archivo de perfil puede causar pérdida de datos o funciones anormales de la aplicación, proceda con precaución."

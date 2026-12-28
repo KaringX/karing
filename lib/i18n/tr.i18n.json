@@ -46,6 +46,12 @@
         "dnsDesc": "Gecikme verilerinin ilk sütunu doğrudan bağlantı sorgu gecikmesidir;\nİkinci sütun: [[Proxy Trafiği] DNS'i proxy sunucusu üzerinden çöz] seçeneğini açın: gecikme verileri, mevcut proxy sunucusu üzerinden iletilen sorgu gecikmesidir; kapalıysa: gecikme verileri doğrudan bağlantı sorgu gecikmesidir"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Görüntülenen içerikte ara",
+        "previousMatch": "Önceki eşleşme",
+        "nextMatch": "Sonraki eşleşme",
+        "noMatches": "Eşleşme yok",
+        "caseSensitive": "Büyük/küçük harfe duyarlı birebir arama",
+        "matchNumber": "Eşleşme $p",
         "title": "Dosya İçeriği Görüntüleyici",
         "clearFileContent": "Dosya içeriğini temizlemek istediğinizden emin misiniz?",
         "clearFileContentTips": "Profil dosyası içeriğini temizlemek istediğinizden emin misiniz? Profil dosyasının temizlenmesi veri kaybına veya anormal uygulama işlevlerine neden olabilir, lütfen dikkatli olun"

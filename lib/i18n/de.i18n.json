@@ -46,6 +46,12 @@
         "dnsDesc": "Die erste Spalte der Verzögerungsdaten ist die Verzögerung der direkten Verbindungsabfrage;\nDie zweite Spalte: Schalten Sie [[Proxy-Verkehr]DNS über Proxy-Server auflösen] ein: Die Verzögerungsdaten sind die über den aktuellen Proxy-Server weitergeleitete Abfrageverzögerung; wenn [[Proxy-Verkehr]DNS über Proxy-Server auflösen] aus ist: Die Verzögerungsdaten sind die Verzögerung der direkten Verbindungsabfrage"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Angezeigten Inhalt durchsuchen",
+        "previousMatch": "Vorheriger Treffer",
+        "nextMatch": "Nächster Treffer",
+        "noMatches": "Keine Treffer",
+        "caseSensitive": "Wörtliche Suche mit Groß-/Kleinschreibung",
+        "matchNumber": "Treffer $p",
         "title": "Dateiinhaltsbetrachter",
         "clearFileContent": "Sind Sie sicher, dass Sie den Inhalt der Datei löschen möchten?",
         "clearFileContentTips": "Sind Sie sicher, dass Sie den Inhalt der Profil-Datei löschen möchten? Das Löschen der Profil-Datei kann zu Datenverlust oder abnormalen Anwendungsfunktionen führen, bitte gehen Sie mit Vorsicht vor"

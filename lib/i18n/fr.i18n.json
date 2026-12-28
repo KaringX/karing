@@ -46,6 +46,12 @@
         "dnsDesc": "La première colonne des données de délai est le délai de requête en connexion directe ;\nLa deuxième colonne : Activez [[Trafic Proxy] Résoudre le DNS via le serveur proxy] : les données de délai correspondent au délai de requête transféré via le serveur proxy actuel ; si désactivé : les données de délai correspondent au délai de requête en connexion directe"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "Rechercher dans le contenu affiché",
+        "previousMatch": "Résultat précédent",
+        "nextMatch": "Résultat suivant",
+        "noMatches": "Aucun résultat",
+        "caseSensitive": "Recherche littérale sensible à la casse",
+        "matchNumber": "Résultat $p",
         "title": "Visionneuse de contenu de fichier",
         "clearFileContent": "Êtes-vous sûr de vouloir effacer le contenu du fichier ?",
         "clearFileContentTips": "Êtes-vous sûr de vouloir effacer le contenu du fichier de profil ? L'effacement du fichier de profil peut entraîner une perte de données ou des dysfonctionnements de l'application, veuillez agir avec prudence"

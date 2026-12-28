@@ -46,6 +46,12 @@
         "dnsDesc": "第一列延遲數據為直連查詢延遲;\n第二列: 開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為通過當前代理伺服器轉發的查詢延遲; 未開啟 [[代理流量] 通過代理伺服器解析 DNS]: 延遲數據為直連查詢延遲"
     },
     "FileContentViewerScreen": {
+        "searchInDisplayedContent": "搜尋顯示的內容",
+        "previousMatch": "上一個符合項目",
+        "nextMatch": "下一個符合項目",
+        "noMatches": "沒有符合項目",
+        "caseSensitive": "區分大小寫的原文搜尋",
+        "matchNumber": "符合項目 $p",
         "title": "檔案內容查看",
         "clearFileContent": "確認清空檔案內容?",
         "clearFileContentTips": "確認清空設定檔內容? 清空設定檔可能會導致數據丟失或應用功能異常, 請謹慎操作"
