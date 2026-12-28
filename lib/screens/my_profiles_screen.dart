@@ -960,12 +960,9 @@ class MyProfilesScreenState extends LasyRenderingState<MyProfilesScreen> {
                             if (mounted) {
                               setState(() {});
 
-                              DialogUtils.showAlertDialog(
+                              CommonWidget.showLatencyErrorDialog(
                                 context,
                                 err.message,
-                                showCopy: true,
-                                showFAQ: true,
-                                withVersion: true,
                               );
                             }
                           }

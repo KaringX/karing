@@ -5,6 +5,7 @@ import 'package:karing/app/runtime/return_result.dart';
 import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
+import 'package:karing/screens/latency_error_hint.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
@@ -22,9 +23,8 @@ class CommonWidget {
     String latency, {
     void Function()? onTapLatencyReload,
   }) {
-    final themeColor = Provider.of<Themes>(
-      context,
-    ).getThemeInvertColor(context);
+    final themeColor = Provider.of<Themes>(context)
+        .getThemeInvertColor(context);
     const double defaultHeight = 30;
     if (loading) {
       return SizedBox(
@@ -51,12 +51,14 @@ class CommonWidget {
 
     int? la = int.tryParse(latency);
     if (la == null) {
+      final String rawLatency = latency;
       return SizedBox(
         width: kLatencyWidget,
         height: height ?? defaultHeight,
         child: InkWell(
           onTap: () async {
             final tcontext = Translations.of(context);
+            final String latency = latencyErrorWithHint(rawLatency, tcontext);
             if (onTapLatencyReload == null) {
               DialogUtils.showAlertDialog(context, latency);
             } else {
@@ -114,6 +116,14 @@ class CommonWidget {
         ),
       ),
     );
+  }
+
+  static Future<void> showLatencyErrorDialog(
+    BuildContext context,
+    String error,
+  ) {
+    final hint = latencyErrorWithHint(error, Translations.of(context));
+    return DialogUtils.showAlertDialog(context, hint, showCopy: true);
   }
 
   static Row createGroupTraffic(
