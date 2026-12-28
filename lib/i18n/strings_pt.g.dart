@@ -11,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsPt with BaseTranslations<AppLocale, Translations> implements Translations {
+class TranslationsPt extends Translations with BaseTranslations<AppLocale, Translations> {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsPt({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -21,7 +21,8 @@ class TranslationsPt with BaseTranslations<AppLocale, Translations> implements T
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ) {
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
 		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -30,7 +31,7 @@ class TranslationsPt with BaseTranslations<AppLocale, Translations> implements T
 	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => _meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsPt _root = this; // ignore: unused_field
 
@@ -133,8 +134,8 @@ class TranslationsPt with BaseTranslations<AppLocale, Translations> implements T
 }
 
 // Path: AboutScreen
-class _Translations$AboutScreen$pt implements Translations$AboutScreen$en {
-	_Translations$AboutScreen$pt._(this._root);
+class _Translations$AboutScreen$pt extends Translations$AboutScreen$en {
+	_Translations$AboutScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -157,8 +158,8 @@ class _Translations$AboutScreen$pt implements Translations$AboutScreen$en {
 }
 
 // Path: BackupAndSyncWebdavScreen
-class _Translations$BackupAndSyncWebdavScreen$pt implements Translations$BackupAndSyncWebdavScreen$en {
-	_Translations$BackupAndSyncWebdavScreen$pt._(this._root);
+class _Translations$BackupAndSyncWebdavScreen$pt extends Translations$BackupAndSyncWebdavScreen$en {
+	_Translations$BackupAndSyncWebdavScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -170,8 +171,8 @@ class _Translations$BackupAndSyncWebdavScreen$pt implements Translations$BackupA
 }
 
 // Path: DiversionGroupCustomEditScreen
-class _Translations$DiversionGroupCustomEditScreen$pt implements Translations$DiversionGroupCustomEditScreen$en {
-	_Translations$DiversionGroupCustomEditScreen$pt._(this._root);
+class _Translations$DiversionGroupCustomEditScreen$pt extends Translations$DiversionGroupCustomEditScreen$en {
+	_Translations$DiversionGroupCustomEditScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -186,8 +187,8 @@ class _Translations$DiversionGroupCustomEditScreen$pt implements Translations$Di
 }
 
 // Path: DiversionRuleDetectScreen
-class _Translations$DiversionRuleDetectScreen$pt implements Translations$DiversionRuleDetectScreen$en {
-	_Translations$DiversionRuleDetectScreen$pt._(this._root);
+class _Translations$DiversionRuleDetectScreen$pt extends Translations$DiversionRuleDetectScreen$en {
+	_Translations$DiversionRuleDetectScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -198,8 +199,8 @@ class _Translations$DiversionRuleDetectScreen$pt implements Translations$Diversi
 }
 
 // Path: DiversionRulesScreen
-class _Translations$DiversionRulesScreen$pt implements Translations$DiversionRulesScreen$en {
-	_Translations$DiversionRulesScreen$pt._(this._root);
+class _Translations$DiversionRulesScreen$pt extends Translations$DiversionRulesScreen$en {
+	_Translations$DiversionRulesScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -208,8 +209,8 @@ class _Translations$DiversionRulesScreen$pt implements Translations$DiversionRul
 }
 
 // Path: DnsSettingsScreen
-class _Translations$DnsSettingsScreen$pt implements Translations$DnsSettingsScreen$en {
-	_Translations$DnsSettingsScreen$pt._(this._root);
+class _Translations$DnsSettingsScreen$pt extends Translations$DnsSettingsScreen$en {
+	_Translations$DnsSettingsScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -221,8 +222,8 @@ class _Translations$DnsSettingsScreen$pt implements Translations$DnsSettingsScre
 }
 
 // Path: FileContentViewerScreen
-class _Translations$FileContentViewerScreen$pt implements Translations$FileContentViewerScreen$en {
-	_Translations$FileContentViewerScreen$pt._(this._root);
+class _Translations$FileContentViewerScreen$pt extends Translations$FileContentViewerScreen$en {
+	_Translations$FileContentViewerScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -233,8 +234,8 @@ class _Translations$FileContentViewerScreen$pt implements Translations$FileConte
 }
 
 // Path: HomeScreen
-class _Translations$HomeScreen$pt implements Translations$HomeScreen$en {
-	_Translations$HomeScreen$pt._(this._root);
+class _Translations$HomeScreen$pt extends Translations$HomeScreen$en {
+	_Translations$HomeScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -249,8 +250,8 @@ class _Translations$HomeScreen$pt implements Translations$HomeScreen$en {
 }
 
 // Path: LaunchFailedScreen
-class _Translations$LaunchFailedScreen$pt implements Translations$LaunchFailedScreen$en {
-	_Translations$LaunchFailedScreen$pt._(this._root);
+class _Translations$LaunchFailedScreen$pt extends Translations$LaunchFailedScreen$en {
+	_Translations$LaunchFailedScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -263,8 +264,8 @@ class _Translations$LaunchFailedScreen$pt implements Translations$LaunchFailedSc
 }
 
 // Path: MyProfilesMergeScreen
-class _Translations$MyProfilesMergeScreen$pt implements Translations$MyProfilesMergeScreen$en {
-	_Translations$MyProfilesMergeScreen$pt._(this._root);
+class _Translations$MyProfilesMergeScreen$pt extends Translations$MyProfilesMergeScreen$en {
+	_Translations$MyProfilesMergeScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -276,8 +277,8 @@ class _Translations$MyProfilesMergeScreen$pt implements Translations$MyProfilesM
 }
 
 // Path: NetCheckScreen
-class _Translations$NetCheckScreen$pt implements Translations$NetCheckScreen$en {
-	_Translations$NetCheckScreen$pt._(this._root);
+class _Translations$NetCheckScreen$pt extends Translations$NetCheckScreen$en {
+	_Translations$NetCheckScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -307,8 +308,8 @@ class _Translations$NetCheckScreen$pt implements Translations$NetCheckScreen$en 
 }
 
 // Path: NetConnectionsFilterScreen
-class _Translations$NetConnectionsFilterScreen$pt implements Translations$NetConnectionsFilterScreen$en {
-	_Translations$NetConnectionsFilterScreen$pt._(this._root);
+class _Translations$NetConnectionsFilterScreen$pt extends Translations$NetConnectionsFilterScreen$en {
+	_Translations$NetConnectionsFilterScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -320,8 +321,8 @@ class _Translations$NetConnectionsFilterScreen$pt implements Translations$NetCon
 }
 
 // Path: NetConnectionsScreen
-class _Translations$NetConnectionsScreen$pt implements Translations$NetConnectionsScreen$en {
-	_Translations$NetConnectionsScreen$pt._(this._root);
+class _Translations$NetConnectionsScreen$pt extends Translations$NetConnectionsScreen$en {
+	_Translations$NetConnectionsScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -332,8 +333,8 @@ class _Translations$NetConnectionsScreen$pt implements Translations$NetConnectio
 }
 
 // Path: PerAppAndroidScreen
-class _Translations$PerAppAndroidScreen$pt implements Translations$PerAppAndroidScreen$en {
-	_Translations$PerAppAndroidScreen$pt._(this._root);
+class _Translations$PerAppAndroidScreen$pt extends Translations$PerAppAndroidScreen$en {
+	_Translations$PerAppAndroidScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -344,8 +345,8 @@ class _Translations$PerAppAndroidScreen$pt implements Translations$PerAppAndroid
 }
 
 // Path: RegionSettingsScreen
-class _Translations$RegionSettingsScreen$pt implements Translations$RegionSettingsScreen$en {
-	_Translations$RegionSettingsScreen$pt._(this._root);
+class _Translations$RegionSettingsScreen$pt extends Translations$RegionSettingsScreen$en {
+	_Translations$RegionSettingsScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -355,8 +356,8 @@ class _Translations$RegionSettingsScreen$pt implements Translations$RegionSettin
 }
 
 // Path: ServerSelectScreen
-class _Translations$ServerSelectScreen$pt implements Translations$ServerSelectScreen$en {
-	_Translations$ServerSelectScreen$pt._(this._root);
+class _Translations$ServerSelectScreen$pt extends Translations$ServerSelectScreen$en {
+	_Translations$ServerSelectScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -372,8 +373,8 @@ class _Translations$ServerSelectScreen$pt implements Translations$ServerSelectSc
 }
 
 // Path: SettingsScreen
-class _Translations$SettingsScreen$pt implements Translations$SettingsScreen$en {
-	_Translations$SettingsScreen$pt._(this._root);
+class _Translations$SettingsScreen$pt extends Translations$SettingsScreen$en {
+	_Translations$SettingsScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -532,8 +533,8 @@ class _Translations$SettingsScreen$pt implements Translations$SettingsScreen$en 
 }
 
 // Path: UserAgreementScreen
-class _Translations$UserAgreementScreen$pt implements Translations$UserAgreementScreen$en {
-	_Translations$UserAgreementScreen$pt._(this._root);
+class _Translations$UserAgreementScreen$pt extends Translations$UserAgreementScreen$en {
+	_Translations$UserAgreementScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -543,8 +544,8 @@ class _Translations$UserAgreementScreen$pt implements Translations$UserAgreement
 }
 
 // Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$pt implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$pt._(this._root);
+class _Translations$VersionUpdateScreen$pt extends Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -555,8 +556,8 @@ class _Translations$VersionUpdateScreen$pt implements Translations$VersionUpdate
 }
 
 // Path: loginScreen
-class _Translations$loginScreen$pt implements Translations$loginScreen$en {
-	_Translations$loginScreen$pt._(this._root);
+class _Translations$loginScreen$pt extends Translations$loginScreen$en {
+	_Translations$loginScreen$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -572,8 +573,8 @@ class _Translations$loginScreen$pt implements Translations$loginScreen$en {
 }
 
 // Path: CommonWidget
-class _Translations$CommonWidget$pt implements Translations$CommonWidget$en {
-	_Translations$CommonWidget$pt._(this._root);
+class _Translations$CommonWidget$pt extends Translations$CommonWidget$en {
+	_Translations$CommonWidget$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -583,8 +584,8 @@ class _Translations$CommonWidget$pt implements Translations$CommonWidget$en {
 }
 
 // Path: main
-class _Translations$main$pt implements Translations$main$en {
-	_Translations$main$pt._(this._root);
+class _Translations$main$pt extends Translations$main$en {
+	_Translations$main$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -593,8 +594,8 @@ class _Translations$main$pt implements Translations$main$en {
 }
 
 // Path: meta
-class _Translations$meta$pt implements Translations$meta$en {
-	_Translations$meta$pt._(this._root);
+class _Translations$meta$pt extends Translations$meta$en {
+	_Translations$meta$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -855,6 +856,17 @@ class _Translations$meta$pt implements Translations$meta$en {
 	@override String get profileUrlOrContentCannotEmpty => 'O link do Perfil não pode estar vazio';
 	@override String profileAddFailedFormatException({required Object p}) => 'O formato está errado, por favor corrija-o e adicione-o novamente:${p}';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Falha ao adicionar: ${p}, por favor tente modificar o [UserAgent] e tente novamente, ou use o navegador integrado do dispositivo para abrir o link de configuração e importar o ficheiro de configuração descarregado pelo navegador para esta aplicação';
+	@override String get subscriptionHintUnknown => 'Não foi possível processar a assinatura.';
+	@override String get subscriptionHintAccess => 'O acesso foi negado ou é necessária autenticação. Verifique o link e a sua conta junto do seu fornecedor.';
+	@override String get subscriptionHintNotFound => 'O endereço não foi encontrado ou já não está disponível. Verifique o link junto do seu fornecedor.';
+	@override String get subscriptionHintRateLimited => 'Foram enviados demasiados pedidos. Aguarde antes de tentar novamente.';
+	@override String get subscriptionHintServer => 'O servidor que respondeu comunicou um erro. Tente novamente mais tarde ou contacte o seu fornecedor.';
+	@override String get subscriptionHintNetwork => 'A ligação falhou. Verifique a sua rede e tente novamente.';
+	@override String get subscriptionHintContent => 'Não foi possível ler o conteúdo da subscrição. Verifique o link e o conteúdo junto do seu fornecedor.';
+	@override String get subscriptionDetailsHidden => 'O erro original está oculto porque pode conter informações sensíveis.';
+	@override String get subscriptionShowOriginal => 'Mostrar erro original';
+	@override String get subscriptionRevealWarning => 'O erro original pode conter informações sensíveis. Mostrar agora?';
+	@override String get subscriptionCopyOriginal => 'Copiar erro original';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Falha ao adicionar: ${p}, por favor ligue o proxy ou modifique o nó proxy atual e tente novamente';
 	@override String get profileAddParseFailed => 'Falha ao analisar o Perfil';
 	@override String get profileAddNoServerAvaliable => 'Nenhum servidor disponível, certifique-se de que o Link do Perfil ou o Ficheiro do Perfil é válido; se o seu Perfil vier do GitHub, por favor obtenha o link do botão [Raw] na página';
@@ -862,8 +874,8 @@ class _Translations$meta$pt implements Translations$meta$en {
 }
 
 // Path: isp
-class _Translations$isp$pt implements Translations$isp$en {
-	_Translations$isp$pt._(this._root);
+class _Translations$isp$pt extends Translations$isp$en {
+	_Translations$isp$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -877,8 +889,8 @@ class _Translations$isp$pt implements Translations$isp$en {
 }
 
 // Path: permission
-class _Translations$permission$pt implements Translations$permission$en {
-	_Translations$permission$pt._(this._root);
+class _Translations$permission$pt extends Translations$permission$en {
+	_Translations$permission$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -891,8 +903,8 @@ class _Translations$permission$pt implements Translations$permission$en {
 }
 
 // Path: tls
-class _Translations$tls$pt implements Translations$tls$en {
-	_Translations$tls$pt._(this._root);
+class _Translations$tls$pt extends Translations$tls$en {
+	_Translations$tls$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -909,8 +921,8 @@ class _Translations$tls$pt implements Translations$tls$en {
 }
 
 // Path: outboundRuleMode
-class _Translations$outboundRuleMode$pt implements Translations$outboundRuleMode$en {
-	_Translations$outboundRuleMode$pt._(this._root);
+class _Translations$outboundRuleMode$pt extends Translations$outboundRuleMode$en {
+	_Translations$outboundRuleMode$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -922,8 +934,8 @@ class _Translations$outboundRuleMode$pt implements Translations$outboundRuleMode
 }
 
 // Path: dnsProxyResolveMode
-class _Translations$dnsProxyResolveMode$pt implements Translations$dnsProxyResolveMode$en {
-	_Translations$dnsProxyResolveMode$pt._(this._root);
+class _Translations$dnsProxyResolveMode$pt extends Translations$dnsProxyResolveMode$en {
+	_Translations$dnsProxyResolveMode$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -934,8 +946,8 @@ class _Translations$dnsProxyResolveMode$pt implements Translations$dnsProxyResol
 }
 
 // Path: proxyStrategy
-class _Translations$proxyStrategy$pt implements Translations$proxyStrategy$en {
-	_Translations$proxyStrategy$pt._(this._root);
+class _Translations$proxyStrategy$pt extends Translations$proxyStrategy$en {
+	_Translations$proxyStrategy$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -947,8 +959,8 @@ class _Translations$proxyStrategy$pt implements Translations$proxyStrategy$en {
 }
 
 // Path: reloadReason
-class _Translations$reloadReason$pt implements Translations$reloadReason$en {
-	_Translations$reloadReason$pt._(this._root);
+class _Translations$reloadReason$pt extends Translations$reloadReason$en {
+	_Translations$reloadReason$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -958,8 +970,8 @@ class _Translations$reloadReason$pt implements Translations$reloadReason$en {
 }
 
 // Path: theme
-class _Translations$theme$pt implements Translations$theme$en {
-	_Translations$theme$pt._(this._root);
+class _Translations$theme$pt extends Translations$theme$en {
+	_Translations$theme$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -970,8 +982,8 @@ class _Translations$theme$pt implements Translations$theme$en {
 }
 
 // Path: main.tray
-class _Translations$main$tray$pt implements Translations$main$tray$en {
-	_Translations$main$tray$pt._(this._root);
+class _Translations$main$tray$pt extends Translations$main$tray$en {
+	_Translations$main$tray$pt._(TranslationsPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPt _root; // ignore: unused_field
 
@@ -1509,6 +1521,17 @@ extension on TranslationsPt {
 			'meta.profileUrlOrContentCannotEmpty' => 'O link do Perfil não pode estar vazio',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'O formato está errado, por favor corrija-o e adicione-o novamente:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Falha ao adicionar: ${p}, por favor tente modificar o [UserAgent] e tente novamente, ou use o navegador integrado do dispositivo para abrir o link de configuração e importar o ficheiro de configuração descarregado pelo navegador para esta aplicação',
+			'meta.subscriptionHintUnknown' => 'Não foi possível processar a assinatura.',
+			'meta.subscriptionHintAccess' => 'O acesso foi negado ou é necessária autenticação. Verifique o link e a sua conta junto do seu fornecedor.',
+			'meta.subscriptionHintNotFound' => 'O endereço não foi encontrado ou já não está disponível. Verifique o link junto do seu fornecedor.',
+			'meta.subscriptionHintRateLimited' => 'Foram enviados demasiados pedidos. Aguarde antes de tentar novamente.',
+			'meta.subscriptionHintServer' => 'O servidor que respondeu comunicou um erro. Tente novamente mais tarde ou contacte o seu fornecedor.',
+			'meta.subscriptionHintNetwork' => 'A ligação falhou. Verifique a sua rede e tente novamente.',
+			'meta.subscriptionHintContent' => 'Não foi possível ler o conteúdo da subscrição. Verifique o link e o conteúdo junto do seu fornecedor.',
+			'meta.subscriptionDetailsHidden' => 'O erro original está oculto porque pode conter informações sensíveis.',
+			'meta.subscriptionShowOriginal' => 'Mostrar erro original',
+			'meta.subscriptionRevealWarning' => 'O erro original pode conter informações sensíveis. Mostrar agora?',
+			'meta.subscriptionCopyOriginal' => 'Copiar erro original',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Falha ao adicionar: ${p}, por favor ligue o proxy ou modifique o nó proxy atual e tente novamente',
 			'meta.profileAddParseFailed' => 'Falha ao analisar o Perfil',
 			'meta.profileAddNoServerAvaliable' => 'Nenhum servidor disponível, certifique-se de que o Link do Perfil ou o Ficheiro do Perfil é válido; se o seu Perfil vier do GitHub, por favor obtenha o link do botão [Raw] na página',

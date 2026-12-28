@@ -41,29 +41,29 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	late final Translations$AboutScreen$en AboutScreen = Translations$AboutScreen$en._(_root);
-	late final Translations$BackupAndSyncWebdavScreen$en BackupAndSyncWebdavScreen = Translations$BackupAndSyncWebdavScreen$en._(_root);
-	late final Translations$DiversionGroupCustomEditScreen$en DiversionGroupCustomEditScreen = Translations$DiversionGroupCustomEditScreen$en._(_root);
-	late final Translations$DiversionRuleDetectScreen$en DiversionRuleDetectScreen = Translations$DiversionRuleDetectScreen$en._(_root);
-	late final Translations$DiversionRulesScreen$en DiversionRulesScreen = Translations$DiversionRulesScreen$en._(_root);
-	late final Translations$DnsSettingsScreen$en DnsSettingsScreen = Translations$DnsSettingsScreen$en._(_root);
-	late final Translations$FileContentViewerScreen$en FileContentViewerScreen = Translations$FileContentViewerScreen$en._(_root);
-	late final Translations$HomeScreen$en HomeScreen = Translations$HomeScreen$en._(_root);
-	late final Translations$LaunchFailedScreen$en LaunchFailedScreen = Translations$LaunchFailedScreen$en._(_root);
-	late final Translations$MyProfilesMergeScreen$en MyProfilesMergeScreen = Translations$MyProfilesMergeScreen$en._(_root);
-	late final Translations$NetCheckScreen$en NetCheckScreen = Translations$NetCheckScreen$en._(_root);
-	late final Translations$NetConnectionsFilterScreen$en NetConnectionsFilterScreen = Translations$NetConnectionsFilterScreen$en._(_root);
-	late final Translations$NetConnectionsScreen$en NetConnectionsScreen = Translations$NetConnectionsScreen$en._(_root);
-	late final Translations$PerAppAndroidScreen$en PerAppAndroidScreen = Translations$PerAppAndroidScreen$en._(_root);
-	late final Translations$RegionSettingsScreen$en RegionSettingsScreen = Translations$RegionSettingsScreen$en._(_root);
-	late final Translations$ServerSelectScreen$en ServerSelectScreen = Translations$ServerSelectScreen$en._(_root);
-	late final Translations$SettingsScreen$en SettingsScreen = Translations$SettingsScreen$en._(_root);
-	late final Translations$UserAgreementScreen$en UserAgreementScreen = Translations$UserAgreementScreen$en._(_root);
-	late final Translations$VersionUpdateScreen$en VersionUpdateScreen = Translations$VersionUpdateScreen$en._(_root);
-	late final Translations$loginScreen$en loginScreen = Translations$loginScreen$en._(_root);
-	late final Translations$CommonWidget$en CommonWidget = Translations$CommonWidget$en._(_root);
-	late final Translations$main$en main = Translations$main$en._(_root);
-	late final Translations$meta$en meta = Translations$meta$en._(_root);
+	late final Translations$AboutScreen$en AboutScreen = Translations$AboutScreen$en.internal(_root);
+	late final Translations$BackupAndSyncWebdavScreen$en BackupAndSyncWebdavScreen = Translations$BackupAndSyncWebdavScreen$en.internal(_root);
+	late final Translations$DiversionGroupCustomEditScreen$en DiversionGroupCustomEditScreen = Translations$DiversionGroupCustomEditScreen$en.internal(_root);
+	late final Translations$DiversionRuleDetectScreen$en DiversionRuleDetectScreen = Translations$DiversionRuleDetectScreen$en.internal(_root);
+	late final Translations$DiversionRulesScreen$en DiversionRulesScreen = Translations$DiversionRulesScreen$en.internal(_root);
+	late final Translations$DnsSettingsScreen$en DnsSettingsScreen = Translations$DnsSettingsScreen$en.internal(_root);
+	late final Translations$FileContentViewerScreen$en FileContentViewerScreen = Translations$FileContentViewerScreen$en.internal(_root);
+	late final Translations$HomeScreen$en HomeScreen = Translations$HomeScreen$en.internal(_root);
+	late final Translations$LaunchFailedScreen$en LaunchFailedScreen = Translations$LaunchFailedScreen$en.internal(_root);
+	late final Translations$MyProfilesMergeScreen$en MyProfilesMergeScreen = Translations$MyProfilesMergeScreen$en.internal(_root);
+	late final Translations$NetCheckScreen$en NetCheckScreen = Translations$NetCheckScreen$en.internal(_root);
+	late final Translations$NetConnectionsFilterScreen$en NetConnectionsFilterScreen = Translations$NetConnectionsFilterScreen$en.internal(_root);
+	late final Translations$NetConnectionsScreen$en NetConnectionsScreen = Translations$NetConnectionsScreen$en.internal(_root);
+	late final Translations$PerAppAndroidScreen$en PerAppAndroidScreen = Translations$PerAppAndroidScreen$en.internal(_root);
+	late final Translations$RegionSettingsScreen$en RegionSettingsScreen = Translations$RegionSettingsScreen$en.internal(_root);
+	late final Translations$ServerSelectScreen$en ServerSelectScreen = Translations$ServerSelectScreen$en.internal(_root);
+	late final Translations$SettingsScreen$en SettingsScreen = Translations$SettingsScreen$en.internal(_root);
+	late final Translations$UserAgreementScreen$en UserAgreementScreen = Translations$UserAgreementScreen$en.internal(_root);
+	late final Translations$VersionUpdateScreen$en VersionUpdateScreen = Translations$VersionUpdateScreen$en.internal(_root);
+	late final Translations$loginScreen$en loginScreen = Translations$loginScreen$en.internal(_root);
+	late final Translations$CommonWidget$en CommonWidget = Translations$CommonWidget$en.internal(_root);
+	late final Translations$main$en main = Translations$main$en.internal(_root);
+	late final Translations$meta$en meta = Translations$meta$en.internal(_root);
 
 	/// en: 'Keep [VPN provider] Diversion Rules'
 	String get diversionRulesKeep => 'Keep [${_root.meta.isp}] ${_root.meta.diversionRules}';
@@ -86,14 +86,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: '[VPN provider] provides traffic diversion rules; [V2Ray] type subscriptions do not support traffic diversion rules'
 	String get ispDiversionTips => '[${_root.meta.isp}] provides traffic diversion rules; [V2Ray] type subscriptions do not support traffic diversion rules';
 
-	late final Translations$isp$en isp = Translations$isp$en._(_root);
-	late final Translations$permission$en permission = Translations$permission$en._(_root);
-	late final Translations$tls$en tls = Translations$tls$en._(_root);
-	late final Translations$outboundRuleMode$en outboundRuleMode = Translations$outboundRuleMode$en._(_root);
-	late final Translations$dnsProxyResolveMode$en dnsProxyResolveMode = Translations$dnsProxyResolveMode$en._(_root);
-	late final Translations$proxyStrategy$en proxyStrategy = Translations$proxyStrategy$en._(_root);
-	late final Translations$reloadReason$en reloadReason = Translations$reloadReason$en._(_root);
-	late final Translations$theme$en theme = Translations$theme$en._(_root);
+	late final Translations$isp$en isp = Translations$isp$en.internal(_root);
+	late final Translations$permission$en permission = Translations$permission$en.internal(_root);
+	late final Translations$tls$en tls = Translations$tls$en.internal(_root);
+	late final Translations$outboundRuleMode$en outboundRuleMode = Translations$outboundRuleMode$en.internal(_root);
+	late final Translations$dnsProxyResolveMode$en dnsProxyResolveMode = Translations$dnsProxyResolveMode$en.internal(_root);
+	late final Translations$proxyStrategy$en proxyStrategy = Translations$proxyStrategy$en.internal(_root);
+	late final Translations$reloadReason$en reloadReason = Translations$reloadReason$en.internal(_root);
+	late final Translations$theme$en theme = Translations$theme$en.internal(_root);
 
 	/// en: 'Download Channel'
 	String get downloadProxyStrategy => 'Download Channel';
@@ -201,7 +201,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 // Path: AboutScreen
 class Translations$AboutScreen$en {
-	Translations$AboutScreen$en._(this._root);
+	Translations$AboutScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -255,7 +255,7 @@ class Translations$AboutScreen$en {
 
 // Path: BackupAndSyncWebdavScreen
 class Translations$BackupAndSyncWebdavScreen$en {
-	Translations$BackupAndSyncWebdavScreen$en._(this._root);
+	Translations$BackupAndSyncWebdavScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -276,7 +276,7 @@ class Translations$BackupAndSyncWebdavScreen$en {
 
 // Path: DiversionGroupCustomEditScreen
 class Translations$DiversionGroupCustomEditScreen$en {
-	Translations$DiversionGroupCustomEditScreen$en._(this._root);
+	Translations$DiversionGroupCustomEditScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -306,7 +306,7 @@ class Translations$DiversionGroupCustomEditScreen$en {
 
 // Path: DiversionRuleDetectScreen
 class Translations$DiversionRuleDetectScreen$en {
-	Translations$DiversionRuleDetectScreen$en._(this._root);
+	Translations$DiversionRuleDetectScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -324,7 +324,7 @@ class Translations$DiversionRuleDetectScreen$en {
 
 // Path: DiversionRulesScreen
 class Translations$DiversionRulesScreen$en {
-	Translations$DiversionRulesScreen$en._(this._root);
+	Translations$DiversionRulesScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -336,7 +336,7 @@ class Translations$DiversionRulesScreen$en {
 
 // Path: DnsSettingsScreen
 class Translations$DnsSettingsScreen$en {
-	Translations$DnsSettingsScreen$en._(this._root);
+	Translations$DnsSettingsScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -357,7 +357,7 @@ class Translations$DnsSettingsScreen$en {
 
 // Path: FileContentViewerScreen
 class Translations$FileContentViewerScreen$en {
-	Translations$FileContentViewerScreen$en._(this._root);
+	Translations$FileContentViewerScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -375,7 +375,7 @@ class Translations$FileContentViewerScreen$en {
 
 // Path: HomeScreen
 class Translations$HomeScreen$en {
-	Translations$HomeScreen$en._(this._root);
+	Translations$HomeScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -405,7 +405,7 @@ class Translations$HomeScreen$en {
 
 // Path: LaunchFailedScreen
 class Translations$LaunchFailedScreen$en {
-	Translations$LaunchFailedScreen$en._(this._root);
+	Translations$LaunchFailedScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -429,7 +429,7 @@ class Translations$LaunchFailedScreen$en {
 
 // Path: MyProfilesMergeScreen
 class Translations$MyProfilesMergeScreen$en {
-	Translations$MyProfilesMergeScreen$en._(this._root);
+	Translations$MyProfilesMergeScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -450,7 +450,7 @@ class Translations$MyProfilesMergeScreen$en {
 
 // Path: NetCheckScreen
 class Translations$NetCheckScreen$en {
-	Translations$NetCheckScreen$en._(this._root);
+	Translations$NetCheckScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -525,7 +525,7 @@ class Translations$NetCheckScreen$en {
 
 // Path: NetConnectionsFilterScreen
 class Translations$NetConnectionsFilterScreen$en {
-	Translations$NetConnectionsFilterScreen$en._(this._root);
+	Translations$NetConnectionsFilterScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -546,7 +546,7 @@ class Translations$NetConnectionsFilterScreen$en {
 
 // Path: NetConnectionsScreen
 class Translations$NetConnectionsScreen$en {
-	Translations$NetConnectionsScreen$en._(this._root);
+	Translations$NetConnectionsScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -564,7 +564,7 @@ class Translations$NetConnectionsScreen$en {
 
 // Path: PerAppAndroidScreen
 class Translations$PerAppAndroidScreen$en {
-	Translations$PerAppAndroidScreen$en._(this._root);
+	Translations$PerAppAndroidScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -582,7 +582,7 @@ class Translations$PerAppAndroidScreen$en {
 
 // Path: RegionSettingsScreen
 class Translations$RegionSettingsScreen$en {
-	Translations$RegionSettingsScreen$en._(this._root);
+	Translations$RegionSettingsScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -597,7 +597,7 @@ class Translations$RegionSettingsScreen$en {
 
 // Path: ServerSelectScreen
 class Translations$ServerSelectScreen$en {
-	Translations$ServerSelectScreen$en._(this._root);
+	Translations$ServerSelectScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -630,7 +630,7 @@ class Translations$ServerSelectScreen$en {
 
 // Path: SettingsScreen
 class Translations$SettingsScreen$en {
-	Translations$SettingsScreen$en._(this._root);
+	Translations$SettingsScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1092,7 +1092,7 @@ class Translations$SettingsScreen$en {
 
 // Path: UserAgreementScreen
 class Translations$UserAgreementScreen$en {
-	Translations$UserAgreementScreen$en._(this._root);
+	Translations$UserAgreementScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1107,7 +1107,7 @@ class Translations$UserAgreementScreen$en {
 
 // Path: VersionUpdateScreen
 class Translations$VersionUpdateScreen$en {
-	Translations$VersionUpdateScreen$en._(this._root);
+	Translations$VersionUpdateScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1125,7 +1125,7 @@ class Translations$VersionUpdateScreen$en {
 
 // Path: loginScreen
 class Translations$loginScreen$en {
-	Translations$loginScreen$en._(this._root);
+	Translations$loginScreen$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1158,7 +1158,7 @@ class Translations$loginScreen$en {
 
 // Path: CommonWidget
 class Translations$CommonWidget$en {
-	Translations$CommonWidget$en._(this._root);
+	Translations$CommonWidget$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1173,17 +1173,17 @@ class Translations$CommonWidget$en {
 
 // Path: main
 class Translations$main$en {
-	Translations$main$en._(this._root);
+	Translations$main$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final Translations$main$tray$en tray = Translations$main$tray$en._(_root);
+	late final Translations$main$tray$en tray = Translations$main$tray$en.internal(_root);
 }
 
 // Path: meta
 class Translations$meta$en {
-	Translations$meta$en._(this._root);
+	Translations$meta$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1957,6 +1957,39 @@ class Translations$meta$en {
 	/// en: 'Add failed: $p, please try to modify the [UserAgent] and try again, or use the device's built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application'
 	String profileAddFailedThenDownloadAndImport({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application';
 
+	/// en: 'The subscription could not be processed.'
+	String get subscriptionHintUnknown => 'The subscription could not be processed.';
+
+	/// en: 'Access was denied or authentication is required. Check the link and your account with your provider.'
+	String get subscriptionHintAccess => 'Access was denied or authentication is required. Check the link and your account with your provider.';
+
+	/// en: 'The address was not found or is no longer available. Check the link with your provider.'
+	String get subscriptionHintNotFound => 'The address was not found or is no longer available. Check the link with your provider.';
+
+	/// en: 'Too many requests were sent. Wait before retrying.'
+	String get subscriptionHintRateLimited => 'Too many requests were sent. Wait before retrying.';
+
+	/// en: 'The responding server reported an error. Retry later or contact your provider.'
+	String get subscriptionHintServer => 'The responding server reported an error. Retry later or contact your provider.';
+
+	/// en: 'The connection failed. Check your network and try again.'
+	String get subscriptionHintNetwork => 'The connection failed. Check your network and try again.';
+
+	/// en: 'The subscription content could not be read. Check the link and content with your provider.'
+	String get subscriptionHintContent => 'The subscription content could not be read. Check the link and content with your provider.';
+
+	/// en: 'The original error is hidden because it may contain sensitive information.'
+	String get subscriptionDetailsHidden => 'The original error is hidden because it may contain sensitive information.';
+
+	/// en: 'Show original error'
+	String get subscriptionShowOriginal => 'Show original error';
+
+	/// en: 'The original error may contain sensitive information. Show it now?'
+	String get subscriptionRevealWarning => 'The original error may contain sensitive information. Show it now?';
+
+	/// en: 'Copy original error'
+	String get subscriptionCopyOriginal => 'Copy original error';
+
 	/// en: 'Add failed: $p, please turn on the proxy or modify the current proxy node and try again'
 	String profileAddFailedHandshakeException({required Object p}) => 'Add failed: ${p}, please turn on the proxy or modify the current proxy node and try again';
 
@@ -1972,7 +2005,7 @@ class Translations$meta$en {
 
 // Path: isp
 class Translations$isp$en {
-	Translations$isp$en._(this._root);
+	Translations$isp$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1999,7 +2032,7 @@ class Translations$isp$en {
 
 // Path: permission
 class Translations$permission$en {
-	Translations$permission$en._(this._root);
+	Translations$permission$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2023,7 +2056,7 @@ class Translations$permission$en {
 
 // Path: tls
 class Translations$tls$en {
-	Translations$tls$en._(this._root);
+	Translations$tls$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2059,7 +2092,7 @@ class Translations$tls$en {
 
 // Path: outboundRuleMode
 class Translations$outboundRuleMode$en {
-	Translations$outboundRuleMode$en._(this._root);
+	Translations$outboundRuleMode$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2080,7 +2113,7 @@ class Translations$outboundRuleMode$en {
 
 // Path: dnsProxyResolveMode
 class Translations$dnsProxyResolveMode$en {
-	Translations$dnsProxyResolveMode$en._(this._root);
+	Translations$dnsProxyResolveMode$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2098,7 +2131,7 @@ class Translations$dnsProxyResolveMode$en {
 
 // Path: proxyStrategy
 class Translations$proxyStrategy$en {
-	Translations$proxyStrategy$en._(this._root);
+	Translations$proxyStrategy$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2119,7 +2152,7 @@ class Translations$proxyStrategy$en {
 
 // Path: reloadReason
 class Translations$reloadReason$en {
-	Translations$reloadReason$en._(this._root);
+	Translations$reloadReason$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2134,7 +2167,7 @@ class Translations$reloadReason$en {
 
 // Path: theme
 class Translations$theme$en {
-	Translations$theme$en._(this._root);
+	Translations$theme$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2152,7 +2185,7 @@ class Translations$theme$en {
 
 // Path: main.tray
 class Translations$main$tray$en {
-	Translations$main$tray$en._(this._root);
+	Translations$main$tray$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2694,6 +2727,17 @@ extension on Translations {
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'The format is wrong, please correct it and add it again:${p}',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Add failed: ${p}, please try to modify the [UserAgent] and try again, or use the device\'s built-in browser to open the configuration link and import the configuration file downloaded by the browser into this application',
+			'meta.subscriptionHintUnknown' => 'The subscription could not be processed.',
+			'meta.subscriptionHintAccess' => 'Access was denied or authentication is required. Check the link and your account with your provider.',
+			'meta.subscriptionHintNotFound' => 'The address was not found or is no longer available. Check the link with your provider.',
+			'meta.subscriptionHintRateLimited' => 'Too many requests were sent. Wait before retrying.',
+			'meta.subscriptionHintServer' => 'The responding server reported an error. Retry later or contact your provider.',
+			'meta.subscriptionHintNetwork' => 'The connection failed. Check your network and try again.',
+			'meta.subscriptionHintContent' => 'The subscription content could not be read. Check the link and content with your provider.',
+			'meta.subscriptionDetailsHidden' => 'The original error is hidden because it may contain sensitive information.',
+			'meta.subscriptionShowOriginal' => 'Show original error',
+			'meta.subscriptionRevealWarning' => 'The original error may contain sensitive information. Show it now?',
+			'meta.subscriptionCopyOriginal' => 'Copy original error',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Add failed: ${p}, please turn on the proxy or modify the current proxy node and try again',
 			'meta.profileAddParseFailed' => 'Parsing Profile failed',
 			'meta.profileAddNoServerAvaliable' => 'No server available, Make sure the Profile Link or Profile File is valid; if your Profile comes from GitHub, please obtain the link from the [Raw] button on the page',

@@ -13,6 +13,7 @@ import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
+import 'package:karing/screens/subscription_error_dialog.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/text_field.dart';
@@ -110,13 +111,7 @@ class _AddProfileByImportFromFileScreenState
         Navigator.pop(context);
       });
     } else {
-      DialogUtils.showAlertDialog(
-        context,
-        tcontext.meta.addFailed(p: error.message),
-        showCopy: true,
-        showFAQ: true,
-        withVersion: true,
-      ).then((value) {});
+      showSubscriptionErrorDialog(context, error.message, isLocalFile: true);
     }
   }
 

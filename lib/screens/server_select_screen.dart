@@ -20,6 +20,7 @@ import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
 import 'package:karing/screens/listview_multi_parts_builder.dart';
 import 'package:karing/screens/server_select_keywords_screen.dart';
+import 'package:karing/screens/subscription_error_dialog.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
@@ -910,13 +911,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                         return;
                       }
                       if (value != null) {
-                        DialogUtils.showAlertDialog(
-                          context,
-                          tcontext.meta.updateFailed(p: value.message),
-                          showCopy: true,
-                          showFAQ: true,
-                          withVersion: true,
-                        );
+                        showSubscriptionErrorDialog(context, value.message);
                       }
                       if (!mounted) {
                         return;
@@ -1072,13 +1067,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                         }
                         setState(() {});
                         if (value != null) {
-                          DialogUtils.showAlertDialog(
-                            context,
-                            tcontext.meta.updateFailed(p: value.message),
-                            showCopy: true,
-                            showFAQ: true,
-                            withVersion: true,
-                          );
+                          showSubscriptionErrorDialog(context, value.message);
                         }
                       });
                     } else {

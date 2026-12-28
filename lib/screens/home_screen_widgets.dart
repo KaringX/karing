@@ -19,6 +19,7 @@ import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/common_widget.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/group_helper.dart';
+import 'package:karing/screens/subscription_error_dialog.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/themes.dart';
@@ -979,7 +980,13 @@ class _ProfileSubTrafficInfoState extends State<ProfileSubTrafficInfoCard> {
         title: Text("${t.meta.update} ${t.meta.profile}"),
         onTap: () async {
           Navigator.pop(context);
-          ServerManager.reload(group.groupid);
+          final pendingReload = ServerManager.reload(group.groupid);
+          setState(() {});
+          final error = await pendingReload;
+          if (!mounted) return;
+          if (error != null) {
+            showSubscriptionErrorDialog(context, error.message);
+          }
           setState(() {});
         },
       ),
