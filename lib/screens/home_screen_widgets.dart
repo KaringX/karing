@@ -1968,12 +1968,9 @@ class _ServerSelectCardState extends State<ServerSelectCard> {
                                     if (err != null) {
                                       _testingTag = "";
                                       setState(() {});
-                                      DialogUtils.showAlertDialog(
+                                      CommonWidget.showLatencyErrorDialog(
                                         context,
                                         err.message,
-                                        showCopy: true,
-                                        showFAQ: true,
-                                        withVersion: true,
                                       );
                                     }
                                   });

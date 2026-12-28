@@ -11,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsNo with BaseTranslations<AppLocale, Translations> implements Translations {
+class TranslationsNo extends Translations with BaseTranslations<AppLocale, Translations> {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsNo({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -21,7 +21,8 @@ class TranslationsNo with BaseTranslations<AppLocale, Translations> implements T
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ) {
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
 		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -30,7 +31,7 @@ class TranslationsNo with BaseTranslations<AppLocale, Translations> implements T
 	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => _meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsNo _root = this; // ignore: unused_field
 
@@ -133,8 +134,8 @@ class TranslationsNo with BaseTranslations<AppLocale, Translations> implements T
 }
 
 // Path: AboutScreen
-class _Translations$AboutScreen$no implements Translations$AboutScreen$en {
-	_Translations$AboutScreen$no._(this._root);
+class _Translations$AboutScreen$no extends Translations$AboutScreen$en {
+	_Translations$AboutScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -157,8 +158,8 @@ class _Translations$AboutScreen$no implements Translations$AboutScreen$en {
 }
 
 // Path: BackupAndSyncWebdavScreen
-class _Translations$BackupAndSyncWebdavScreen$no implements Translations$BackupAndSyncWebdavScreen$en {
-	_Translations$BackupAndSyncWebdavScreen$no._(this._root);
+class _Translations$BackupAndSyncWebdavScreen$no extends Translations$BackupAndSyncWebdavScreen$en {
+	_Translations$BackupAndSyncWebdavScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -170,8 +171,8 @@ class _Translations$BackupAndSyncWebdavScreen$no implements Translations$BackupA
 }
 
 // Path: DiversionGroupCustomEditScreen
-class _Translations$DiversionGroupCustomEditScreen$no implements Translations$DiversionGroupCustomEditScreen$en {
-	_Translations$DiversionGroupCustomEditScreen$no._(this._root);
+class _Translations$DiversionGroupCustomEditScreen$no extends Translations$DiversionGroupCustomEditScreen$en {
+	_Translations$DiversionGroupCustomEditScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -186,8 +187,8 @@ class _Translations$DiversionGroupCustomEditScreen$no implements Translations$Di
 }
 
 // Path: DiversionRuleDetectScreen
-class _Translations$DiversionRuleDetectScreen$no implements Translations$DiversionRuleDetectScreen$en {
-	_Translations$DiversionRuleDetectScreen$no._(this._root);
+class _Translations$DiversionRuleDetectScreen$no extends Translations$DiversionRuleDetectScreen$en {
+	_Translations$DiversionRuleDetectScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -198,8 +199,8 @@ class _Translations$DiversionRuleDetectScreen$no implements Translations$Diversi
 }
 
 // Path: DiversionRulesScreen
-class _Translations$DiversionRulesScreen$no implements Translations$DiversionRulesScreen$en {
-	_Translations$DiversionRulesScreen$no._(this._root);
+class _Translations$DiversionRulesScreen$no extends Translations$DiversionRulesScreen$en {
+	_Translations$DiversionRulesScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -208,8 +209,8 @@ class _Translations$DiversionRulesScreen$no implements Translations$DiversionRul
 }
 
 // Path: DnsSettingsScreen
-class _Translations$DnsSettingsScreen$no implements Translations$DnsSettingsScreen$en {
-	_Translations$DnsSettingsScreen$no._(this._root);
+class _Translations$DnsSettingsScreen$no extends Translations$DnsSettingsScreen$en {
+	_Translations$DnsSettingsScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -221,8 +222,8 @@ class _Translations$DnsSettingsScreen$no implements Translations$DnsSettingsScre
 }
 
 // Path: FileContentViewerScreen
-class _Translations$FileContentViewerScreen$no implements Translations$FileContentViewerScreen$en {
-	_Translations$FileContentViewerScreen$no._(this._root);
+class _Translations$FileContentViewerScreen$no extends Translations$FileContentViewerScreen$en {
+	_Translations$FileContentViewerScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -233,8 +234,8 @@ class _Translations$FileContentViewerScreen$no implements Translations$FileConte
 }
 
 // Path: HomeScreen
-class _Translations$HomeScreen$no implements Translations$HomeScreen$en {
-	_Translations$HomeScreen$no._(this._root);
+class _Translations$HomeScreen$no extends Translations$HomeScreen$en {
+	_Translations$HomeScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -249,8 +250,8 @@ class _Translations$HomeScreen$no implements Translations$HomeScreen$en {
 }
 
 // Path: LaunchFailedScreen
-class _Translations$LaunchFailedScreen$no implements Translations$LaunchFailedScreen$en {
-	_Translations$LaunchFailedScreen$no._(this._root);
+class _Translations$LaunchFailedScreen$no extends Translations$LaunchFailedScreen$en {
+	_Translations$LaunchFailedScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -263,8 +264,8 @@ class _Translations$LaunchFailedScreen$no implements Translations$LaunchFailedSc
 }
 
 // Path: MyProfilesMergeScreen
-class _Translations$MyProfilesMergeScreen$no implements Translations$MyProfilesMergeScreen$en {
-	_Translations$MyProfilesMergeScreen$no._(this._root);
+class _Translations$MyProfilesMergeScreen$no extends Translations$MyProfilesMergeScreen$en {
+	_Translations$MyProfilesMergeScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -276,8 +277,8 @@ class _Translations$MyProfilesMergeScreen$no implements Translations$MyProfilesM
 }
 
 // Path: NetCheckScreen
-class _Translations$NetCheckScreen$no implements Translations$NetCheckScreen$en {
-	_Translations$NetCheckScreen$no._(this._root);
+class _Translations$NetCheckScreen$no extends Translations$NetCheckScreen$en {
+	_Translations$NetCheckScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -307,8 +308,8 @@ class _Translations$NetCheckScreen$no implements Translations$NetCheckScreen$en 
 }
 
 // Path: NetConnectionsFilterScreen
-class _Translations$NetConnectionsFilterScreen$no implements Translations$NetConnectionsFilterScreen$en {
-	_Translations$NetConnectionsFilterScreen$no._(this._root);
+class _Translations$NetConnectionsFilterScreen$no extends Translations$NetConnectionsFilterScreen$en {
+	_Translations$NetConnectionsFilterScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -320,8 +321,8 @@ class _Translations$NetConnectionsFilterScreen$no implements Translations$NetCon
 }
 
 // Path: NetConnectionsScreen
-class _Translations$NetConnectionsScreen$no implements Translations$NetConnectionsScreen$en {
-	_Translations$NetConnectionsScreen$no._(this._root);
+class _Translations$NetConnectionsScreen$no extends Translations$NetConnectionsScreen$en {
+	_Translations$NetConnectionsScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -332,8 +333,8 @@ class _Translations$NetConnectionsScreen$no implements Translations$NetConnectio
 }
 
 // Path: PerAppAndroidScreen
-class _Translations$PerAppAndroidScreen$no implements Translations$PerAppAndroidScreen$en {
-	_Translations$PerAppAndroidScreen$no._(this._root);
+class _Translations$PerAppAndroidScreen$no extends Translations$PerAppAndroidScreen$en {
+	_Translations$PerAppAndroidScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -344,8 +345,8 @@ class _Translations$PerAppAndroidScreen$no implements Translations$PerAppAndroid
 }
 
 // Path: RegionSettingsScreen
-class _Translations$RegionSettingsScreen$no implements Translations$RegionSettingsScreen$en {
-	_Translations$RegionSettingsScreen$no._(this._root);
+class _Translations$RegionSettingsScreen$no extends Translations$RegionSettingsScreen$en {
+	_Translations$RegionSettingsScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -355,8 +356,8 @@ class _Translations$RegionSettingsScreen$no implements Translations$RegionSettin
 }
 
 // Path: ServerSelectScreen
-class _Translations$ServerSelectScreen$no implements Translations$ServerSelectScreen$en {
-	_Translations$ServerSelectScreen$no._(this._root);
+class _Translations$ServerSelectScreen$no extends Translations$ServerSelectScreen$en {
+	_Translations$ServerSelectScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -372,8 +373,8 @@ class _Translations$ServerSelectScreen$no implements Translations$ServerSelectSc
 }
 
 // Path: SettingsScreen
-class _Translations$SettingsScreen$no implements Translations$SettingsScreen$en {
-	_Translations$SettingsScreen$no._(this._root);
+class _Translations$SettingsScreen$no extends Translations$SettingsScreen$en {
+	_Translations$SettingsScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -532,8 +533,8 @@ class _Translations$SettingsScreen$no implements Translations$SettingsScreen$en 
 }
 
 // Path: UserAgreementScreen
-class _Translations$UserAgreementScreen$no implements Translations$UserAgreementScreen$en {
-	_Translations$UserAgreementScreen$no._(this._root);
+class _Translations$UserAgreementScreen$no extends Translations$UserAgreementScreen$en {
+	_Translations$UserAgreementScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -543,8 +544,8 @@ class _Translations$UserAgreementScreen$no implements Translations$UserAgreement
 }
 
 // Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$no implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$no._(this._root);
+class _Translations$VersionUpdateScreen$no extends Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -555,8 +556,8 @@ class _Translations$VersionUpdateScreen$no implements Translations$VersionUpdate
 }
 
 // Path: loginScreen
-class _Translations$loginScreen$no implements Translations$loginScreen$en {
-	_Translations$loginScreen$no._(this._root);
+class _Translations$loginScreen$no extends Translations$loginScreen$en {
+	_Translations$loginScreen$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -572,8 +573,8 @@ class _Translations$loginScreen$no implements Translations$loginScreen$en {
 }
 
 // Path: CommonWidget
-class _Translations$CommonWidget$no implements Translations$CommonWidget$en {
-	_Translations$CommonWidget$no._(this._root);
+class _Translations$CommonWidget$no extends Translations$CommonWidget$en {
+	_Translations$CommonWidget$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -583,8 +584,8 @@ class _Translations$CommonWidget$no implements Translations$CommonWidget$en {
 }
 
 // Path: main
-class _Translations$main$no implements Translations$main$en {
-	_Translations$main$no._(this._root);
+class _Translations$main$no extends Translations$main$en {
+	_Translations$main$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -593,8 +594,8 @@ class _Translations$main$no implements Translations$main$en {
 }
 
 // Path: meta
-class _Translations$meta$no implements Translations$meta$en {
-	_Translations$meta$no._(this._root);
+class _Translations$meta$no extends Translations$meta$en {
+	_Translations$meta$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -859,11 +860,28 @@ class _Translations$meta$no implements Translations$meta$en {
 	@override String get profileAddParseFailed => 'Mislyktes i å analysere profil';
 	@override String get profileAddNoServerAvaliable => 'Ingen server tilgjengelig, sørg for at profilkoblingen eller profilfilen er gyldig; hvis profilen din kommer fra GitHub, vennligst hent koblingen via [Raw]-knappen på siden';
 	@override String get profileAddWrapSuccess => 'Profil generert vellykket, vennligst gå til [${_root.meta.myProfiles}] for å se';
+	@override String get latencyErrorHintConnectionRefused => 'Tilkoblingen ble avvist. Kontroller den aktuelle adressen og porten, og prøv deretter på nytt eller kontakt VPN-leverandøren din.';
+	@override String get latencyErrorHintConnectionReset => 'Tilkoblingen ble avbrutt. Prøv på nytt. Hvis det fortsetter, må du kontrollere tilkoblingen og kontakte VPN-leverandøren din.';
+	@override String get latencyErrorHintConnectionClosed => 'Tilkoblingen ble avsluttet før testen var ferdig. Prøv på nytt eller kontakt VPN-leverandøren din hvis problemet vedvarer.';
+	@override String get latencyErrorHintNetworkUnreachable => 'Nettverket kunne ikke nå destinasjonen. Kontroller tilkoblingen og prøv på nytt.';
+	@override String get latencyErrorHintTimeout => 'Testen tok for lang tid. Kontroller tilkoblingen og prøv på nytt.';
+	@override String get latencyErrorHintDnsLookupFailed => 'Et navn kunne ikke løses. Kontroller internett- og DNS-innstillingene dine, og prøv på nytt.';
+	@override String get latencyErrorHintDnsNoResponse => 'DNS-serveren svarte ikke i tide. Kontroller DNS-serveren og tilkoblingen din, og prøv på nytt.';
+	@override String get latencyErrorHintDnsServerError => 'DNS-serveren kunne ikke fullføre oppslaget. Kontroller DNS-innstillingene dine eller prøv igjen senere.';
+	@override String get latencyErrorHintTlsHandshake => 'Det kunne ikke opprettes en sikker tilkobling. Kontroller de relevante tilkoblingsinnstillingene eller kontakt VPN-leverandøren din.';
+	@override String get latencyErrorHintCertExpired => 'Sertifikatet er utenfor gyldighetsperioden. Kontroller enhetens dato og klokkeslett. Hvis de er korrekte, kan du kontakte VPN-leverandøren din.';
+	@override String get latencyErrorHintCertNameMismatch => 'Sertifikatet samsvarer ikke med den forespurte adressen. Sjekk de relevante serverinnstillingene med VPN-leverandøren din.';
+	@override String get latencyErrorHintCertUntrusted => 'Sertifikatet kunne ikke verifiseres. Kontakt VPN-leverandøren din.';
+	@override String get latencyErrorHintHttpStatus => 'En HTTP-tjeneste returnerte en feil. Prøv på nytt, eller prøv en annen test-URL i innstillingene.';
+	@override String get latencyErrorHintInvalidHttpResponse => 'Svaret var ikke gyldig HTTP. Prøv på nytt eller kontroller test-URL-en og tilkoblingen.';
+	@override String get latencyErrorHintTooManyRedirects => 'Test-URL-en ble omdirigert for mange ganger. Kontroller eller endre test-URL-en.';
+	@override String get latencyErrorHintCancelled => 'Testen ble avbrutt. Prøv på nytt om nødvendig.';
+	@override String get latencyErrorHintUnknown => 'Testen mislyktes. Kontroller tilkoblingen og innstillingene, og prøv på nytt.';
 }
 
 // Path: isp
-class _Translations$isp$no implements Translations$isp$en {
-	_Translations$isp$no._(this._root);
+class _Translations$isp$no extends Translations$isp$en {
+	_Translations$isp$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -877,8 +895,8 @@ class _Translations$isp$no implements Translations$isp$en {
 }
 
 // Path: permission
-class _Translations$permission$no implements Translations$permission$en {
-	_Translations$permission$no._(this._root);
+class _Translations$permission$no extends Translations$permission$en {
+	_Translations$permission$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -891,8 +909,8 @@ class _Translations$permission$no implements Translations$permission$en {
 }
 
 // Path: tls
-class _Translations$tls$no implements Translations$tls$en {
-	_Translations$tls$no._(this._root);
+class _Translations$tls$no extends Translations$tls$en {
+	_Translations$tls$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -909,8 +927,8 @@ class _Translations$tls$no implements Translations$tls$en {
 }
 
 // Path: outboundRuleMode
-class _Translations$outboundRuleMode$no implements Translations$outboundRuleMode$en {
-	_Translations$outboundRuleMode$no._(this._root);
+class _Translations$outboundRuleMode$no extends Translations$outboundRuleMode$en {
+	_Translations$outboundRuleMode$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -922,8 +940,8 @@ class _Translations$outboundRuleMode$no implements Translations$outboundRuleMode
 }
 
 // Path: dnsProxyResolveMode
-class _Translations$dnsProxyResolveMode$no implements Translations$dnsProxyResolveMode$en {
-	_Translations$dnsProxyResolveMode$no._(this._root);
+class _Translations$dnsProxyResolveMode$no extends Translations$dnsProxyResolveMode$en {
+	_Translations$dnsProxyResolveMode$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -934,8 +952,8 @@ class _Translations$dnsProxyResolveMode$no implements Translations$dnsProxyResol
 }
 
 // Path: proxyStrategy
-class _Translations$proxyStrategy$no implements Translations$proxyStrategy$en {
-	_Translations$proxyStrategy$no._(this._root);
+class _Translations$proxyStrategy$no extends Translations$proxyStrategy$en {
+	_Translations$proxyStrategy$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -947,8 +965,8 @@ class _Translations$proxyStrategy$no implements Translations$proxyStrategy$en {
 }
 
 // Path: reloadReason
-class _Translations$reloadReason$no implements Translations$reloadReason$en {
-	_Translations$reloadReason$no._(this._root);
+class _Translations$reloadReason$no extends Translations$reloadReason$en {
+	_Translations$reloadReason$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -958,8 +976,8 @@ class _Translations$reloadReason$no implements Translations$reloadReason$en {
 }
 
 // Path: theme
-class _Translations$theme$no implements Translations$theme$en {
-	_Translations$theme$no._(this._root);
+class _Translations$theme$no extends Translations$theme$en {
+	_Translations$theme$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -970,8 +988,8 @@ class _Translations$theme$no implements Translations$theme$en {
 }
 
 // Path: main.tray
-class _Translations$main$tray$no implements Translations$main$tray$en {
-	_Translations$main$tray$no._(this._root);
+class _Translations$main$tray$no extends Translations$main$tray$en {
+	_Translations$main$tray$no._(TranslationsNo root) : this._root = root, super.internal(root);
 
 	final TranslationsNo _root; // ignore: unused_field
 
@@ -1513,6 +1531,23 @@ extension on TranslationsNo {
 			'meta.profileAddParseFailed' => 'Mislyktes i å analysere profil',
 			'meta.profileAddNoServerAvaliable' => 'Ingen server tilgjengelig, sørg for at profilkoblingen eller profilfilen er gyldig; hvis profilen din kommer fra GitHub, vennligst hent koblingen via [Raw]-knappen på siden',
 			'meta.profileAddWrapSuccess' => 'Profil generert vellykket, vennligst gå til [${_root.meta.myProfiles}] for å se',
+			'meta.latencyErrorHintConnectionRefused' => 'Tilkoblingen ble avvist. Kontroller den aktuelle adressen og porten, og prøv deretter på nytt eller kontakt VPN-leverandøren din.',
+			'meta.latencyErrorHintConnectionReset' => 'Tilkoblingen ble avbrutt. Prøv på nytt. Hvis det fortsetter, må du kontrollere tilkoblingen og kontakte VPN-leverandøren din.',
+			'meta.latencyErrorHintConnectionClosed' => 'Tilkoblingen ble avsluttet før testen var ferdig. Prøv på nytt eller kontakt VPN-leverandøren din hvis problemet vedvarer.',
+			'meta.latencyErrorHintNetworkUnreachable' => 'Nettverket kunne ikke nå destinasjonen. Kontroller tilkoblingen og prøv på nytt.',
+			'meta.latencyErrorHintTimeout' => 'Testen tok for lang tid. Kontroller tilkoblingen og prøv på nytt.',
+			'meta.latencyErrorHintDnsLookupFailed' => 'Et navn kunne ikke løses. Kontroller internett- og DNS-innstillingene dine, og prøv på nytt.',
+			'meta.latencyErrorHintDnsNoResponse' => 'DNS-serveren svarte ikke i tide. Kontroller DNS-serveren og tilkoblingen din, og prøv på nytt.',
+			'meta.latencyErrorHintDnsServerError' => 'DNS-serveren kunne ikke fullføre oppslaget. Kontroller DNS-innstillingene dine eller prøv igjen senere.',
+			'meta.latencyErrorHintTlsHandshake' => 'Det kunne ikke opprettes en sikker tilkobling. Kontroller de relevante tilkoblingsinnstillingene eller kontakt VPN-leverandøren din.',
+			'meta.latencyErrorHintCertExpired' => 'Sertifikatet er utenfor gyldighetsperioden. Kontroller enhetens dato og klokkeslett. Hvis de er korrekte, kan du kontakte VPN-leverandøren din.',
+			'meta.latencyErrorHintCertNameMismatch' => 'Sertifikatet samsvarer ikke med den forespurte adressen. Sjekk de relevante serverinnstillingene med VPN-leverandøren din.',
+			'meta.latencyErrorHintCertUntrusted' => 'Sertifikatet kunne ikke verifiseres. Kontakt VPN-leverandøren din.',
+			'meta.latencyErrorHintHttpStatus' => 'En HTTP-tjeneste returnerte en feil. Prøv på nytt, eller prøv en annen test-URL i innstillingene.',
+			'meta.latencyErrorHintInvalidHttpResponse' => 'Svaret var ikke gyldig HTTP. Prøv på nytt eller kontroller test-URL-en og tilkoblingen.',
+			'meta.latencyErrorHintTooManyRedirects' => 'Test-URL-en ble omdirigert for mange ganger. Kontroller eller endre test-URL-en.',
+			'meta.latencyErrorHintCancelled' => 'Testen ble avbrutt. Prøv på nytt om nødvendig.',
+			'meta.latencyErrorHintUnknown' => 'Testen mislyktes. Kontroller tilkoblingen og innstillingene, og prøv på nytt.',
 			'diversionRulesKeep' => 'Behold [${_root.meta.diversionRules}] fra [${_root.meta.isp}]',
 			'diversionCustomGroupPreset' => 'Forhåndsinnstilt [${_root.meta.diversionCustomGroup}]',
 			'diversionCustomGroupPresetTips' => 'Merk: Aktiverte elementer vil bli lagt til i/overskrive [${_root.meta.diversionCustomGroup}] og [${_root.meta.diversionRules}]',
