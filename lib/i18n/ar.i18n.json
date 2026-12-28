@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "رابط/محتوى الملف الشخصي [مطلوب] (يدعم روابط Clash، V2ray (يدعم الدُفعات)، Stash، Karing، Sing-box، Shadowsocks، وملفات Sub)",
         "profileUrlOrContentCannotEmpty": "لا يمكن أن يكون رابط الملف الشخصي فارغًا",
         "profileAddFailedFormatException": "التنسيق خاطئ ، يرجى تصحيحه وإضافته مرة أخرى:$p",
+        "urlTestCustomGroupSharedNodeConflict": "تُستخدم هذه العُقد بواسطة مجموعات ذات إعدادات وكيل أمامي مختلفة، ولذلك لا يمكن للعُقدة اتباع إعدادات كل مجموعة:",
+        "urlTestCustomGroupSharedNodeHint": "لاستخدام وكلاء أماميين مختلفين، انسخ العقدة وأضف كل نسخة إلى مجموعة واحدة فقط.",
         "profileAddFailedThenDownloadAndImport": "فشلت إضافة: $p، يرجى محاولة تعديل [UserAgent] والمحاولة مرة أخرى، أو استخدم المتصفح الخاص بالجهاز لفتح رابط التكوين واستيراد ملف التكوين الذي تم تنزيله بواسطة المتصفح إلى هذا التطبيق",
         "profileAddFailedHandshakeException": "فشلت إضافة: $p، يرجى فتح الوكيل أو تعديل عقدة الوكيل الحالية والمحاولة مرة أخرى",
         "profileAddParseFailed": "فشل تحليل الملف الشخصي",

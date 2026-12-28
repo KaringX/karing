@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)",
         "profileUrlOrContentCannotEmpty": "配置链接不能为空",
         "profileAddFailedFormatException": "格式错误,请订正后重新添加:$p",
+        "urlTestCustomGroupSharedNodeConflict": "以下节点被设置了不同前置代理的分组共用, 节点无法同时按每个分组的设置转发:",
+        "urlTestCustomGroupSharedNodeHint": "如需使用不同的前置代理, 请复制节点, 并将每个副本仅加入一个分组。",
         "profileAddFailedThenDownloadAndImport": "添加失败:$p, 请尝试修改[UserAgent]后重试,或者用设备自带的浏览器打开配置链接,并将浏览器下载的配置文件导入到本应用",
         "profileAddFailedHandshakeException": "添加失败:$p, 请打开代理或者修改当前代理节点后重试",
         "profileAddParseFailed": "解析配置失败",

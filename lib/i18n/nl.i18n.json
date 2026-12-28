@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profiellink/Inhoud [Vereist] (Ondersteunt Clash, V2ray (batch ondersteund), Stash, Karing, Sing-box, Shadowsocks, Sub profiellinks)",
         "profileUrlOrContentCannotEmpty": "Profiellink mag niet leeg zijn",
         "profileAddFailedFormatException": "Het formaat is onjuist, corrigeer het en voeg het opnieuw toe:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Deze knooppunten worden gebruikt door groepen met verschillende frontproxy-instellingen, dus het knooppunt kan niet de instellingen van elke groep volgen:",
+        "urlTestCustomGroupSharedNodeHint": "Om verschillende frontproxy's te gebruiken, kopieer je het knooppunt en voeg je elke kopie toe aan slechts één groep.",
         "profileAddFailedThenDownloadAndImport": "Toevoegen mislukt: $p, probeer de [UserAgent] te wijzigen en probeer het opnieuw, of gebruik de ingebouwde browser van het apparaat om de configuratielink te openen en importeer het door de browser gedownloade configuratiebestand in deze app",
         "profileAddFailedHandshakeException": "Toevoegen mislukt: $p, schakel de proxy in of wijzig de huidige proxynode en probeer het opnieuw",
         "profileAddParseFailed": "Analyseren van profiel mislukt",

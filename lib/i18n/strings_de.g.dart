@@ -854,6 +854,8 @@ class _Translations$meta$de implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Profil-Link/Inhalt [Erforderlich] (Unterstützt Clash, V2ray (Batch-Unterstützung), Stash, Karing, Sing-box, Shadowsocks, Sub-Profil-Links)';
 	@override String get profileUrlOrContentCannotEmpty => 'Profil-Link darf nicht leer sein';
 	@override String profileAddFailedFormatException({required Object p}) => 'Das Format ist falsch, bitte korrigieren Sie es und fügen Sie es erneut hinzu:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Diese Knoten werden von Gruppen mit unterschiedlichen Front-Proxy-Einstellungen verwendet, sodass der Knoten nicht den Einstellungen jeder Gruppe entsprechen kann:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Um verschiedene Frontproxys zu verwenden, kopieren Sie den Knoten und fügen Sie jede Kopie nur einer Gruppe hinzu.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Hinzufügen fehlgeschlagen: ${p}, bitte versuchen Sie, den [UserAgent] zu ändern und es erneut zu versuchen, oder verwenden Sie den integrierten Browser des Geräts, um den Konfigurationslink zu öffnen und die vom Browser heruntergeladene Konfigurationsdatei in diese Anwendung zu importieren';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Hinzufügen fehlgeschlagen: ${p}, bitte schalten Sie den Proxy ein oder ändern Sie den aktuellen Proxy-Knoten und versuchen Sie es erneut';
 	@override String get profileAddParseFailed => 'Parsen des Profils fehlgeschlagen';
@@ -1508,6 +1510,8 @@ extension on TranslationsDe {
 			'meta.profileUrlOrContentHit' => 'Profil-Link/Inhalt [Erforderlich] (Unterstützt Clash, V2ray (Batch-Unterstützung), Stash, Karing, Sing-box, Shadowsocks, Sub-Profil-Links)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profil-Link darf nicht leer sein',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Das Format ist falsch, bitte korrigieren Sie es und fügen Sie es erneut hinzu:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Diese Knoten werden von Gruppen mit unterschiedlichen Front-Proxy-Einstellungen verwendet, sodass der Knoten nicht den Einstellungen jeder Gruppe entsprechen kann:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Um verschiedene Frontproxys zu verwenden, kopieren Sie den Knoten und fügen Sie jede Kopie nur einer Gruppe hinzu.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Hinzufügen fehlgeschlagen: ${p}, bitte versuchen Sie, den [UserAgent] zu ändern und es erneut zu versuchen, oder verwenden Sie den integrierten Browser des Geräts, um den Konfigurationslink zu öffnen und die vom Browser heruntergeladene Konfigurationsdatei in diese Anwendung zu importieren',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Hinzufügen fehlgeschlagen: ${p}, bitte schalten Sie den Proxy ein oder ändern Sie den aktuellen Proxy-Knoten und versuchen Sie es erneut',
 			'meta.profileAddParseFailed' => 'Parsen des Profils fehlgeschlagen',

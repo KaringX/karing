@@ -854,6 +854,8 @@ class _Translations$meta$bn implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)';
 	@override String get profileUrlOrContentCannotEmpty => 'প্রোফাইল লিঙ্ক খালি রাখা যাবে না';
 	@override String profileAddFailedFormatException({required Object p}) => 'ফরম্যাট ভুল, অনুগ্রহ করে এটি ঠিক করুন এবং আবার যুক্ত করুন:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'এই নোডগুলি বিভিন্ন ফ্রন্ট প্রক্সি সেটিংস সহ গ্রুপগুলি দ্বারা ব্যবহার করা হয়, তাই নোডটি প্রতিটি গ্রুপের সেটিংস অনুসরণ করতে পারে না:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'বিভিন্ন ফ্রন্ট প্রক্সি ব্যবহার করতে, নোডটি কপি করুন এবং প্রতিটি কপি শুধুমাত্র একটি গ্রুপে যোগ করুন।';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'যুক্ত করতে ব্যর্থ: ${p}, অনুগ্রহ করে [UserAgent] পরিবর্তন করার চেষ্টা করুন এবং আবার চেষ্টা করুন, অথবা কনফিগারেশন লিঙ্কটি খোলার জন্য ডিভাইসের বিল্ট-ইন ব্রাউজার ব্যবহার করুন এবং ব্রাউজার দ্বারা ডাউনলোড করা কনফিগারেশন ফাইলটি এই অ্যাপ্লিকেশনে আমদানি করুন';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'যুক্ত করতে ব্যর্থ: ${p}, অনুগ্রহ করে প্রক্সি চালু করুন বা বর্তমান প্রক্সি নোড পরিবর্তন করুন এবং আবার চেষ্টা করুন';
 	@override String get profileAddParseFailed => 'প্রোফাইল পার্স করতে ব্যর্থ';
@@ -1508,6 +1510,8 @@ extension on TranslationsBn {
 			'meta.profileUrlOrContentHit' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু [প্রয়োজন] (Clash, V2ray (ব্যাচ সমর্থিত), Stash, Karing, Sing-box, Shadowsocks, Sub প্রোফাইল লিঙ্ক সমর্থন করে)',
 			'meta.profileUrlOrContentCannotEmpty' => 'প্রোফাইল লিঙ্ক খালি রাখা যাবে না',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'ফরম্যাট ভুল, অনুগ্রহ করে এটি ঠিক করুন এবং আবার যুক্ত করুন:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'এই নোডগুলি বিভিন্ন ফ্রন্ট প্রক্সি সেটিংস সহ গ্রুপগুলি দ্বারা ব্যবহার করা হয়, তাই নোডটি প্রতিটি গ্রুপের সেটিংস অনুসরণ করতে পারে না:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'বিভিন্ন ফ্রন্ট প্রক্সি ব্যবহার করতে, নোডটি কপি করুন এবং প্রতিটি কপি শুধুমাত্র একটি গ্রুপে যোগ করুন।',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'যুক্ত করতে ব্যর্থ: ${p}, অনুগ্রহ করে [UserAgent] পরিবর্তন করার চেষ্টা করুন এবং আবার চেষ্টা করুন, অথবা কনফিগারেশন লিঙ্কটি খোলার জন্য ডিভাইসের বিল্ট-ইন ব্রাউজার ব্যবহার করুন এবং ব্রাউজার দ্বারা ডাউনলোড করা কনফিগারেশন ফাইলটি এই অ্যাপ্লিকেশনে আমদানি করুন',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'যুক্ত করতে ব্যর্থ: ${p}, অনুগ্রহ করে প্রক্সি চালু করুন বা বর্তমান প্রক্সি নোড পরিবর্তন করুন এবং আবার চেষ্টা করুন',
 			'meta.profileAddParseFailed' => 'প্রোফাইল পার্স করতে ব্যর্থ',

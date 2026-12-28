@@ -854,6 +854,8 @@ class _Translations$meta$id implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)';
 	@override String get profileUrlOrContentCannotEmpty => 'Tautan konfigurasi tidak boleh kosong';
 	@override String profileAddFailedFormatException({required Object p}) => 'Format salah, silakan koreksi lalu tambahkan lagi:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Node-node ini digunakan oleh grup dengan pengaturan proxy depan yang berbeda, sehingga node tersebut tidak dapat mengikuti pengaturan setiap grup:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Untuk menggunakan proxy depan yang berbeda, salin node tersebut dan tambahkan setiap salinannya hanya ke satu grup.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Penambahan gagal:${p}, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Penambahan gagal:${p}, silakan aktifkan proxy atau ganti node proxy saat ini lalu coba lagi';
 	@override String get profileAddParseFailed => 'Gagal mengurai konfigurasi';
@@ -1508,6 +1510,8 @@ extension on TranslationsId {
 			'meta.profileUrlOrContentHit' => 'Tautan/isi konfigurasi [wajib] (mendukung tautan konfigurasi Clash, V2ray (mendukung batch), Stash, Karing, Sing-box, Shadowsocks, Sub, Github)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Tautan konfigurasi tidak boleh kosong',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Format salah, silakan koreksi lalu tambahkan lagi:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Node-node ini digunakan oleh grup dengan pengaturan proxy depan yang berbeda, sehingga node tersebut tidak dapat mengikuti pengaturan setiap grup:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Untuk menggunakan proxy depan yang berbeda, salin node tersebut dan tambahkan setiap salinannya hanya ke satu grup.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Penambahan gagal:${p}, coba ubah [UserAgent] lalu ulangi, atau buka tautan konfigurasi dengan browser bawaan perangkat, lalu impor file konfigurasi yang diunduh browser ke aplikasi ini',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Penambahan gagal:${p}, silakan aktifkan proxy atau ganti node proxy saat ini lalu coba lagi',
 			'meta.profileAddParseFailed' => 'Gagal mengurai konfigurasi',

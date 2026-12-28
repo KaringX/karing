@@ -854,6 +854,8 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)';
 	@override String get profileUrlOrContentCannotEmpty => '프로필 링크는 비워둘 수 없습니다';
 	@override String profileAddFailedFormatException({required Object p}) => '형식이 잘못되었습니다. 수정 후 다시 추가하십시오: ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => '이러한 노드는 서로 다른 프런트 프록시 설정을 사용하는 그룹에서 사용되므로, 노드가 모든 그룹의 설정을 따를 수는 없습니다:';
+	@override String get urlTestCustomGroupSharedNodeHint => '서로 다른 프런트 프록시를 사용하려면 노드를 복사한 다음, 각 복사본을 하나의 그룹에만 추가하세요.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => '추가 실패: ${p}. [UserAgent]를 수정하고 다시 시도하거나, 장치 내장 브라우저를 사용하여 구성 링크를 열고 브라우저에서 다운로드한 구성 파일을 이 앱으로 가져오십시오';
 	@override String profileAddFailedHandshakeException({required Object p}) => '추가 실패: ${p}. 프록시를 켜거나 현재 프록시 노드를 수정하고 다시 시도하십시오';
 	@override String get profileAddParseFailed => '프로필 분석 실패';
@@ -1508,6 +1510,8 @@ extension on TranslationsKo {
 			'meta.profileUrlOrContentHit' => '프로필 링크/내용 [필수] (Clash, V2ray(일괄 지원), Stash, Karing, Sing-box, Shadowsocks, Sub 프로필 링크 지원)',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '형식이 잘못되었습니다. 수정 후 다시 추가하십시오: ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => '이러한 노드는 서로 다른 프런트 프록시 설정을 사용하는 그룹에서 사용되므로, 노드가 모든 그룹의 설정을 따를 수는 없습니다:',
+			'meta.urlTestCustomGroupSharedNodeHint' => '서로 다른 프런트 프록시를 사용하려면 노드를 복사한 다음, 각 복사본을 하나의 그룹에만 추가하세요.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '추가 실패: ${p}. [UserAgent]를 수정하고 다시 시도하거나, 장치 내장 브라우저를 사용하여 구성 링크를 열고 브라우저에서 다운로드한 구성 파일을 이 앱으로 가져오십시오',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => '추가 실패: ${p}. 프록시를 켜거나 현재 프록시 노드를 수정하고 다시 시도하십시오',
 			'meta.profileAddParseFailed' => '프로필 분석 실패',

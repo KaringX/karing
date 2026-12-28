@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "ลิงก์/เนื้อหาโปรไฟล์ [จำเป็น] (รองรับ Clash,V2ray(สนับสนุนแบบชุด),Stash,Karing,Sing-box,Shadowsocks,ลิงก์โปรไฟล์ย่อย)",
         "profileUrlOrContentCannotEmpty": "ลิงก์โปรไฟล์ไม่สามารถว่างเปล่า",
         "profileAddFailedFormatException": "รูปแบบไม่ถูกต้อง โปรดแก้ไขและเพิ่มอีกครั้ง:$p",
+        "urlTestCustomGroupSharedNodeConflict": "โหนดเหล่านี้ถูกใช้โดยกลุ่มที่มีการตั้งค่าพร็อกซีด้านหน้าแตกต่างกัน โหนดจึงไม่สามารถใช้การตั้งค่าของทุกกลุ่มได้:",
+        "urlTestCustomGroupSharedNodeHint": "หากต้องการใช้พร็อกซีด้านหน้าที่แตกต่างกัน ให้คัดลอกโหนดและเพิ่มแต่ละสำเนาลงในกลุ่มเดียวเท่านั้น",
         "profileAddFailedThenDownloadAndImport": "เพิ่มล้มเหลว: $p โปรดลองแก้ไข [UserAgent] และลองใหม่ หรือใช้เบราว์เซอร์ในตัวของอุปกรณ์เพื่อเปิดลิงก์การกำหนดค่า และนำเข้าไฟล์การกำหนดค่าที่ดาวน์โหลดโดยเบราว์เซอร์เข้าสู่แอปพลิเคชันนี้",
         "profileAddFailedHandshakeException": "เพิ่มล้มเหลว: $p โปรดเปิดพร็อกซีหรือแก้ไขโหนดพร็อกซีปัจจุบันและลองใหม่",
         "profileAddParseFailed": "การแยกวิเคราะห์โปรไฟล์ล้มเหลว",

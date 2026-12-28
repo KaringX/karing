@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)",
         "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد",
         "profileAddFailedFormatException": "فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:$p",
+        "urlTestCustomGroupSharedNodeConflict": "این گره‌ها توسط گروه‌هایی با تنظیمات پروکسی جلویی متفاوت استفاده می‌شوند، بنابراین گره نمی‌تواند از تنظیمات هر گروه پیروی کند:",
+        "urlTestCustomGroupSharedNodeHint": "برای استفاده از پروکسی‌های جلویی مختلف، گره را کپی کنید و هر کپی را فقط به یک گروه اضافه کنید.",
         "profileAddFailedThenDownloadAndImport": "افزودن نشد: $p، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.",
         "profileAddFailedHandshakeException": "افزودن ناموفق بود: $p، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید",
         "profileAddParseFailed": "تجزیه پروفایل انجام نشد",

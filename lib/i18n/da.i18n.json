@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profillink/indhold [Påkrævet] (Understøtter Clash, V2ray (batch understøttet), Stash, Karing, Sing-box, Shadowsocks, Sub-profillinks)",
         "profileUrlOrContentCannotEmpty": "Profillink må ikke være tomt",
         "profileAddFailedFormatException": "Formatet er forkert, ret det venligst og tilføj igen:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Disse noder bruges af grupper med forskellige indstillinger for frontproxyer, så noden kan ikke følge hver enkelt gruppes indstilling:",
+        "urlTestCustomGroupSharedNodeHint": "For at bruge forskellige frontproxyer skal du kopiere noden og føje hver kopi til kun én gruppe.",
         "profileAddFailedThenDownloadAndImport": "Kunne ikke tilføje: $p, prøv venligst at ændre [UserAgent] og prøv igen, eller brug enhedens indbyggede browser til at åbne konfigurationslinket og importere den konfigurationsfil, der er downloadet af browseren, til denne app",
         "profileAddFailedHandshakeException": "Kunne ikke tilføje: $p, slå venligst proxy til eller skift den aktuelle proxynode og prøv igen",
         "profileAddParseFailed": "Kunne ikke analysere profil",

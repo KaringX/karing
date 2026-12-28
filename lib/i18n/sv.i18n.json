@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profillänk/Innehåll [Krävs] (Stöder Clash, V2ray (batch-stöd), Stash, Karing, Sing-box, Shadowsocks, Sub-profillänkar)",
         "profileUrlOrContentCannotEmpty": "Profillänk får inte vara tom",
         "profileAddFailedFormatException": "Formatet är felaktigt, korrigera det och försök lägga till igen:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Dessa noder används av grupper med olika inställningar för frontproxyservrar, så noden kan inte följa varje grupps inställningar:",
+        "urlTestCustomGroupSharedNodeHint": "För att använda olika frontproxyservrar kopierar du noden och lägger till varje kopia i endast en grupp.",
         "profileAddFailedThenDownloadAndImport": "Misslyckades med att lägga till: $p, försök att ändra [UserAgent] och försök igen, eller använd enhetens inbyggda webbläsare för att öppna konfigurationslänken och importera konfigurationsfilen som laddats ner av webbläsaren till den här appen",
         "profileAddFailedHandshakeException": "Misslyckades med att lägga till: $p, slå på proxyn eller ändra den aktuella proxynoden och försök igen",
         "profileAddParseFailed": "Misslyckades med att analysera profil",

@@ -854,6 +854,8 @@ class _Translations$meta$hi implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)';
 	@override String get profileUrlOrContentCannotEmpty => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता';
 	@override String profileAddFailedFormatException({required Object p}) => 'प्रारूप गलत है, कृपया इसे ठीक करें और फिर से जोड़ें:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'इन नोड्स का उपयोग अलग-अलग फ्रंट प्रॉक्सी सेटिंग्स वाले समूहों द्वारा किया जाता है, इसलिए नोड हर समूह की सेटिंग का पालन नहीं कर सकता:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'अलग-अलग फ्रंट प्रॉक्सी का उपयोग करने के लिए, नोड की कॉपी बनाएं और प्रत्येक कॉपी को केवल एक समूह में जोड़ें।';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया [UserAgent] को संशोधित करने का प्रयास करें और फिर से प्रयास करें, या कॉन्फ़िगरेशन लिंक खोलने के लिए डिवाइस के अंतर्निहित ब्राउज़र का उपयोग करें और ब्राउज़र द्वारा डाउनलोड की गई कॉन्फ़िगरेशन फ़ाइल को इस एप्लिकेशन में आयात करें';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया प्रॉक्सी चालू करें या वर्तमान प्रॉक्सी नोड को संशोधित करें और फिर से प्रयास करें';
 	@override String get profileAddParseFailed => 'प्रोफ़ाइल को पार्स करने में विफल';
@@ -1508,6 +1510,8 @@ extension on TranslationsHi {
 			'meta.profileUrlOrContentHit' => 'प्रोफ़ाइल लिंक/सामग्री [आवश्यक] (Clash, V2ray (बैच समर्थित), Stash, Karing, Sing-box, Shadowsocks, Sub प्रोफ़ाइल लिंक का समर्थन करता है)',
 			'meta.profileUrlOrContentCannotEmpty' => 'प्रोफ़ाइल लिंक खाली नहीं हो सकता',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'प्रारूप गलत है, कृपया इसे ठीक करें और फिर से जोड़ें:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'इन नोड्स का उपयोग अलग-अलग फ्रंट प्रॉक्सी सेटिंग्स वाले समूहों द्वारा किया जाता है, इसलिए नोड हर समूह की सेटिंग का पालन नहीं कर सकता:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'अलग-अलग फ्रंट प्रॉक्सी का उपयोग करने के लिए, नोड की कॉपी बनाएं और प्रत्येक कॉपी को केवल एक समूह में जोड़ें।',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया [UserAgent] को संशोधित करने का प्रयास करें और फिर से प्रयास करें, या कॉन्फ़िगरेशन लिंक खोलने के लिए डिवाइस के अंतर्निहित ब्राउज़र का उपयोग करें और ब्राउज़र द्वारा डाउनलोड की गई कॉन्फ़िगरेशन फ़ाइल को इस एप्लिकेशन में आयात करें',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'जोड़ने में विफल: ${p}, कृपया प्रॉक्सी चालू करें या वर्तमान प्रॉक्सी नोड को संशोधित करें और फिर से प्रयास करें',
 			'meta.profileAddParseFailed' => 'प्रोफ़ाइल को पार्स करने में विफल',

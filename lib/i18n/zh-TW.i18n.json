@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "配置連結/內容 [必填] (支援 Clash, V2ray(支援批量), Stash, Karing, Sing-box, Shadowsocks, Sub, Github 配置連結)",
         "profileUrlOrContentCannotEmpty": "配置連結不能為空",
         "profileAddFailedFormatException": "格式錯誤, 請訂正後重新新增: $p",
+        "urlTestCustomGroupSharedNodeConflict": "以下節點被設定了不同前置代理的群組共用, 節點無法同時按照每個群組的設定轉發:",
+        "urlTestCustomGroupSharedNodeHint": "如需使用不同的前置代理, 請複製節點, 並將每個副本僅加入一個群組。",
         "profileAddFailedThenDownloadAndImport": "新增失敗: $p, 請嘗試修改 [UserAgent] 後重試, 或者用設備自帶的瀏覽器開啟配置連結, 並將瀏覽器下載的設定檔匯入到本應用程式",
         "profileAddFailedHandshakeException": "新增失敗: $p, 請開啟代理或者修改當前代理節點後重試",
         "profileAddParseFailed": "解析配置失敗",

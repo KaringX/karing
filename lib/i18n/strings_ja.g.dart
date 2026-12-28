@@ -854,6 +854,8 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)';
 	@override String get profileUrlOrContentCannotEmpty => 'プロファイルリンクを空にすることはできません';
 	@override String profileAddFailedFormatException({required Object p}) => '形式が正しくありません。修正して再度追加してください: ${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'これらのノードは、異なるフロントプロキシ設定を使用するグループによって共有されているため、ノードはすべてのグループの設定に従うことはできません：';
+	@override String get urlTestCustomGroupSharedNodeHint => '異なるフロントプロキシを使用するには、ノードをコピーし、それぞれのコピーを1つのグループにのみ追加してください。';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => '追加に失敗しました: ${p}。[UserAgent] を変更して再試行するか、デバイス内蔵のブラウザを使用して設定リンクを開き、ブラウザでダウンロードした設定ファイルをこのアプリにインポートしてください';
 	@override String profileAddFailedHandshakeException({required Object p}) => '追加に失敗しました: ${p}。プロキシをオンにするか、現在のプロキシノードを変更して再試行してください';
 	@override String get profileAddParseFailed => 'プロファイルの解析に失敗しました';
@@ -1508,6 +1510,8 @@ extension on TranslationsJa {
 			'meta.profileUrlOrContentHit' => 'プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)',
 			'meta.profileUrlOrContentCannotEmpty' => 'プロファイルリンクを空にすることはできません',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '形式が正しくありません。修正して再度追加してください: ${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'これらのノードは、異なるフロントプロキシ設定を使用するグループによって共有されているため、ノードはすべてのグループの設定に従うことはできません：',
+			'meta.urlTestCustomGroupSharedNodeHint' => '異なるフロントプロキシを使用するには、ノードをコピーし、それぞれのコピーを1つのグループにのみ追加してください。',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '追加に失敗しました: ${p}。[UserAgent] を変更して再試行するか、デバイス内蔵のブラウザを使用して設定リンクを開き、ブラウザでダウンロードした設定ファイルをこのアプリにインポートしてください',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => '追加に失敗しました: ${p}。プロキシをオンにするか、現在のプロキシノードを変更して再試行してください',
 			'meta.profileAddParseFailed' => 'プロファイルの解析に失敗しました',

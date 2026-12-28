@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "プロファイルリンク/内容 [必須] (Clash、V2ray (一括対応)、Stash、Karing、Sing-box、Shadowsocks、サブプロファイルリンクに対応)",
         "profileUrlOrContentCannotEmpty": "プロファイルリンクを空にすることはできません",
         "profileAddFailedFormatException": "形式が正しくありません。修正して再度追加してください: $p",
+        "urlTestCustomGroupSharedNodeConflict": "これらのノードは、異なるフロントプロキシ設定を使用するグループによって共有されているため、ノードはすべてのグループの設定に従うことはできません：",
+        "urlTestCustomGroupSharedNodeHint": "異なるフロントプロキシを使用するには、ノードをコピーし、それぞれのコピーを1つのグループにのみ追加してください。",
         "profileAddFailedThenDownloadAndImport": "追加に失敗しました: $p。[UserAgent] を変更して再試行するか、デバイス内蔵のブラウザを使用して設定リンクを開き、ブラウザでダウンロードした設定ファイルをこのアプリにインポートしてください",
         "profileAddFailedHandshakeException": "追加に失敗しました: $p。プロキシをオンにするか、現在のプロキシノードを変更して再試行してください",
         "profileAddParseFailed": "プロファイルの解析に失敗しました",

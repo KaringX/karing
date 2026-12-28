@@ -854,6 +854,8 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'لینک پروفایل نمی‌تواند خالی باشد';
 	@override String profileAddFailedFormatException({required Object p}) => 'فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'این گره‌ها توسط گروه‌هایی با تنظیمات پروکسی جلویی متفاوت استفاده می‌شوند، بنابراین گره نمی‌تواند از تنظیمات هر گروه پیروی کند:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'برای استفاده از پروکسی‌های جلویی مختلف، گره را کپی کنید و هر کپی را فقط به یک گروه اضافه کنید.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'افزودن نشد: ${p}، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید';
 	@override String get profileAddParseFailed => 'تجزیه پروفایل انجام نشد';
@@ -1508,6 +1510,8 @@ extension on TranslationsFa {
 			'meta.profileUrlOrContentHit' => 'لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'این گره‌ها توسط گروه‌هایی با تنظیمات پروکسی جلویی متفاوت استفاده می‌شوند، بنابراین گره نمی‌تواند از تنظیمات هر گروه پیروی کند:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'برای استفاده از پروکسی‌های جلویی مختلف، گره را کپی کنید و هر کپی را فقط به یک گروه اضافه کنید.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'افزودن نشد: ${p}، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'افزودن ناموفق بود: ${p}، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید',
 			'meta.profileAddParseFailed' => 'تجزیه پروفایل انجام نشد',

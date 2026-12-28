@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profil Bağlantısı/İçeriği [Gerekli] (Clash, V2ray (toplu destekli), Stash, Karing, Sing-box, Shadowsocks, Sub Profil bağlantılarını destekler)",
         "profileUrlOrContentCannotEmpty": "Profil Bağlantısı boş olamaz",
         "profileAddFailedFormatException": "Format yanlış, lütfen düzeltin ve tekrar ekleyin: $p",
+        "urlTestCustomGroupSharedNodeConflict": "Bu düğümler, farklı ön proxy ayarlarına sahip gruplar tarafından kullanılır, bu nedenle düğüm her grubun ayarına uyamaz:",
+        "urlTestCustomGroupSharedNodeHint": "Farklı ön proxy'leri kullanmak için düğümü kopyalayın ve her kopyayı yalnızca bir gruba ekleyin.",
         "profileAddFailedThenDownloadAndImport": "Ekleme başarısız oldu: $p, lütfen [UserAgent]'ı değiştirmeyi deneyin ve tekrar deneyin veya yapılandırma bağlantısını açmak ve tarayıcı tarafından indirilen yapılandırma dosyasını bu uygulamaya aktarmak için cihazın yerleşik tarayıcısını kullanın",
         "profileAddFailedHandshakeException": "Ekleme başarısız oldu: $p, lütfen proxy'yi açın veya mevcut proxy düğümünü değiştirin ve tekrar deneyin",
         "profileAddParseFailed": "Profil Ayrıştırma başarısız oldu",

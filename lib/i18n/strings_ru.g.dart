@@ -854,6 +854,8 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(несколько ссылок сразу), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).';
 	@override String get profileUrlOrContentCannotEmpty => 'Ссылка на подписку не может быть пустой';
 	@override String profileAddFailedFormatException({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Эти узлы используются группами с разными настройками фронтального прокси, поэтому узел не может следовать настройкам каждой группы:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Чтобы использовать разные фронтальные прокси, скопируйте узел и добавьте каждую копию только в одну группу.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Не удалось добавить: ${p}, Включите прокси или смените текущий прокси-узел и попробуйте снова.';
 	@override String get profileAddParseFailed => 'Не удалось разобрать профиль';
@@ -1508,6 +1510,8 @@ extension on TranslationsRu {
 			'meta.profileUrlOrContentHit' => 'Ссылка на подписку/содержание [обязательно] (Поддерживаются Clash, V2ray(несколько ссылок сразу), Stash, Karing, Sing-box, Shadowsocks, Sub, ссылки на конфигурацию).',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильный формат, исправьте его и добавьте еще раз:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Эти узлы используются группами с разными настройками фронтального прокси, поэтому узел не может следовать настройкам каждой группы:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Чтобы использовать разные фронтальные прокси, скопируйте узел и добавьте каждую копию только в одну группу.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не удалось добавить: ${p}. Попробуйте изменить [UserAgent] и повторите попытку, либо откройте ссылку в браузере и импортируйте скачанный файл вручную.',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Не удалось добавить: ${p}, Включите прокси или смените текущий прокси-узел и попробуйте снова.',
 			'meta.profileAddParseFailed' => 'Не удалось разобрать профиль',

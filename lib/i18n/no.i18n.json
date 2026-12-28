@@ -564,6 +564,8 @@
         "profileUrlOrContentHit": "Profilkobling/Innhold [Påkrevd] (Støtter Clash, V2ray (støttes i grupper), Stash, Karing, Sing-box, Shadowsocks, Sub-profilkoblinger)",
         "profileUrlOrContentCannotEmpty": "Profilkobling kan ikke være tomt",
         "profileAddFailedFormatException": "Formatet er feil, vennligst rett det og legg til på nytt:$p",
+        "urlTestCustomGroupSharedNodeConflict": "Disse nodene brukes av grupper med ulike innstillinger for frontproxy, så noden kan ikke følge innstillingene til alle gruppene:",
+        "urlTestCustomGroupSharedNodeHint": "Hvis du vil bruke ulike frontproxyer, kopierer du noden og legger til hver kopi i kun én gruppe.",
         "profileAddFailedThenDownloadAndImport": "Mislyktes i å legge til: $p, vennligst prøv å endre [UserAgent] og prøv på nytt, eller bruk enhetens innebygde nettleser for å åpne konfigurasjonskoblingen og importere konfigurasjonsfilen lastet ned av nettleseren til denne appen",
         "profileAddFailedHandshakeException": "Mislyktes i å legge til: $p, vennligst slå på proxy eller endre gjeldende proxynode og prøv på nytt",
         "profileAddParseFailed": "Mislyktes i å analysere profil",

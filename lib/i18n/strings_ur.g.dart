@@ -854,6 +854,8 @@ class _Translations$meta$ur implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'پروفائل لنک/مواد [ضروری] (Clash, V2ray (بیچ سپورٹڈ), Stash, Karing, Sing-box, Shadowsocks, Sub پروفائل لنکس کو سپورٹ کرتا ہے)';
 	@override String get profileUrlOrContentCannotEmpty => 'پروفائل لنک خالی نہیں ہو سکتا';
 	@override String profileAddFailedFormatException({required Object p}) => 'فارمیٹ غلط ہے، براہ کرم اسے درست کریں اور دوبارہ شامل کریں:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'ان نوڈز کا استعمال مختلف فرنٹ پراکسی سیٹنگز والے گروپس کرتے ہیں، لہٰذا نوڈ ہر گروپ کی سیٹنگ پر عمل نہیں کر سکتا:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'مختلف فرنٹ پراکسیز استعمال کرنے کے لیے، نوڈ کو کاپی کریں اور ہر کاپی کو صرف ایک گروپ میں شامل کریں۔';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'شامل کرنے میں ناکامی: ${p}، براہ کرم [UserAgent] کو تبدیل کرنے کی کوشش کریں اور دوبارہ کوشش کریں، یا کنفیگریشن لنک کھولنے کے لیے ڈیوائس کا بلٹ ان براؤزر استعمال کریں اور براؤزر کے ذریعے ڈاؤن لوڈ کی گئی کنفیگریشن فائل کو اس ایپلی کیشن میں درآمد کریں';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'شامل کرنے میں ناکامی: ${p}، براہ کرم پراکسی آن کریں یا موجودہ پراکسی نوڈ کو تبدیل کریں اور دوبارہ کوشش کریں';
 	@override String get profileAddParseFailed => 'پروفائل کا تجزیہ کرنے میں ناکامی';
@@ -1508,6 +1510,8 @@ extension on TranslationsUr {
 			'meta.profileUrlOrContentHit' => 'پروفائل لنک/مواد [ضروری] (Clash, V2ray (بیچ سپورٹڈ), Stash, Karing, Sing-box, Shadowsocks, Sub پروفائل لنکس کو سپورٹ کرتا ہے)',
 			'meta.profileUrlOrContentCannotEmpty' => 'پروفائل لنک خالی نہیں ہو سکتا',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'فارمیٹ غلط ہے، براہ کرم اسے درست کریں اور دوبارہ شامل کریں:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'ان نوڈز کا استعمال مختلف فرنٹ پراکسی سیٹنگز والے گروپس کرتے ہیں، لہٰذا نوڈ ہر گروپ کی سیٹنگ پر عمل نہیں کر سکتا:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'مختلف فرنٹ پراکسیز استعمال کرنے کے لیے، نوڈ کو کاپی کریں اور ہر کاپی کو صرف ایک گروپ میں شامل کریں۔',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'شامل کرنے میں ناکامی: ${p}، براہ کرم [UserAgent] کو تبدیل کرنے کی کوشش کریں اور دوبارہ کوشش کریں، یا کنفیگریشن لنک کھولنے کے لیے ڈیوائس کا بلٹ ان براؤزر استعمال کریں اور براؤزر کے ذریعے ڈاؤن لوڈ کی گئی کنفیگریشن فائل کو اس ایپلی کیشن میں درآمد کریں',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'شامل کرنے میں ناکامی: ${p}، براہ کرم پراکسی آن کریں یا موجودہ پراکسی نوڈ کو تبدیل کریں اور دوبارہ کوشش کریں',
 			'meta.profileAddParseFailed' => 'پروفائل کا تجزیہ کرنے میں ناکامی',

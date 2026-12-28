@@ -6,6 +6,7 @@ import 'package:karing/app/utils/proxy_conf_utils.dart';
 import 'package:karing/i18n/strings.g.dart';
 import 'package:karing/screens/dialog_utils.dart';
 import 'package:karing/screens/server_select_screen.dart';
+import 'package:karing/screens/urltest_group_custom_conflicts.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/theme_define.dart';
 import 'package:karing/screens/widgets/framework.dart';
@@ -41,6 +42,27 @@ class _UrlTestGroupCustomScreenState
       _groupData.add(Tuple2(urltest.remark, urltest.preProxy));
     }
     _groupData.sort((a, b) => a.item1.compareTo(b.item1));
+  }
+
+  void warnSharedNodeConflicts() async {
+    final tcontext = Translations.of(context);
+    ServerConfigGroupItem item = ServerManager.getOrCreateCustomGroup();
+    final List<PreProxyGroupTags> groups = [];
+    for (var urltest in item.urltests) {
+      groups.add(
+          PreProxyGroupTags(urltest.remark, urltest.preProxy, urltest.tags));
+    }
+    final conflicts = findPreProxySharedNodeConflicts(groups);
+    if (conflicts.isEmpty) {
+      return;
+    }
+    final lines = formatPreProxySharedNodeConflicts(conflicts).join("\n");
+    DialogUtils.showAlertDialog(
+      context,
+      "${tcontext.meta.urlTestCustomGroupSharedNodeConflict}\n"
+      "$lines\n\n"
+      "${tcontext.meta.urlTestCustomGroupSharedNodeHint}",
+    );
   }
 
   @override
@@ -335,6 +357,7 @@ class _UrlTestGroupCustomScreenState
         urltest.tags = newTags;
         ServerManager.setDirty(true);
         ServerManager.saveServerConfig();
+        warnSharedNodeConflicts();
       }
     } else if (result is Tuple2<List<String>, List<ProxyConfig>>) {
       List<String> newTags = [];
@@ -356,6 +379,7 @@ class _UrlTestGroupCustomScreenState
 
       if (ServerManager.getDirty()) {
         ServerManager.saveServerConfig();
+        warnSharedNodeConflicts();
       }
     }
   }
@@ -407,6 +431,7 @@ class _UrlTestGroupCustomScreenState
                 ServerManager.saveServerConfig();
                 _buildData();
                 setState(() {});
+                warnSharedNodeConflicts();
                 break;
               }
             }

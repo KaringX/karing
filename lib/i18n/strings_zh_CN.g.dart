@@ -854,6 +854,8 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)';
 	@override String get profileUrlOrContentCannotEmpty => '配置链接不能为空';
 	@override String profileAddFailedFormatException({required Object p}) => '格式错误,请订正后重新添加:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => '以下节点被设置了不同前置代理的分组共用, 节点无法同时按每个分组的设置转发:';
+	@override String get urlTestCustomGroupSharedNodeHint => '如需使用不同的前置代理, 请复制节点, 并将每个副本仅加入一个分组。';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => '添加失败:${p}, 请尝试修改[UserAgent]后重试,或者用设备自带的浏览器打开配置链接,并将浏览器下载的配置文件导入到本应用';
 	@override String profileAddFailedHandshakeException({required Object p}) => '添加失败:${p}, 请打开代理或者修改当前代理节点后重试';
 	@override String get profileAddParseFailed => '解析配置失败';
@@ -1508,6 +1510,8 @@ extension on TranslationsZhCn {
 			'meta.profileUrlOrContentHit' => '配置链接/内容[必填] (支持Clash,V2ray(支持批量),Stash,Karing,Sing-box,Shadowsocks,Sub,Github配置链接)',
 			'meta.profileUrlOrContentCannotEmpty' => '配置链接不能为空',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => '格式错误,请订正后重新添加:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => '以下节点被设置了不同前置代理的分组共用, 节点无法同时按每个分组的设置转发:',
+			'meta.urlTestCustomGroupSharedNodeHint' => '如需使用不同的前置代理, 请复制节点, 并将每个副本仅加入一个分组。',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => '添加失败:${p}, 请尝试修改[UserAgent]后重试,或者用设备自带的浏览器打开配置链接,并将浏览器下载的配置文件导入到本应用',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => '添加失败:${p}, 请打开代理或者修改当前代理节点后重试',
 			'meta.profileAddParseFailed' => '解析配置失败',

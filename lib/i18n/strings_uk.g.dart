@@ -854,6 +854,8 @@ class _Translations$meta$uk implements Translations$meta$en {
 	@override String get profileUrlOrContentHit => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)';
 	@override String get profileUrlOrContentCannotEmpty => 'Посилання на профіль не може бути порожнім';
 	@override String profileAddFailedFormatException({required Object p}) => 'Неправильний формат, будь ласка, виправте його та додайте знову:${p}';
+	@override String get urlTestCustomGroupSharedNodeConflict => 'Ці вузли використовуються групами з різними налаштуваннями переднього проксі-сервера, тому вузол не може застосовувати налаштування кожної групи:';
+	@override String get urlTestCustomGroupSharedNodeHint => 'Щоб використовувати різні передні проксі-сервери, скопіюйте вузол і додайте кожну копію лише до однієї групи.';
 	@override String profileAddFailedThenDownloadAndImport({required Object p}) => 'Не вдалося додати: ${p}, будь ласка, спробуйте змінити [UserAgent] і спробуйте знову, або скористайтеся вбудованим браузером пристрою, щоб відкрити посилання на конфігурацію та імпортувати файл конфігурації, завантажений браузером, у цю програму';
 	@override String profileAddFailedHandshakeException({required Object p}) => 'Не вдалося додати: ${p}, будь ласка, увімкніть проксі або змініть поточний проксі-вузол і спробуйте знову';
 	@override String get profileAddParseFailed => 'Не вдалося проаналізувати профіль';
@@ -1508,6 +1510,8 @@ extension on TranslationsUk {
 			'meta.profileUrlOrContentHit' => 'Посилання/вміст профілю [Обов\'язково] (Підтримує посилання на профілі Clash, V2ray (підтримується пакетно), Stash, Karing, Sing-box, Shadowsocks, Sub)',
 			'meta.profileUrlOrContentCannotEmpty' => 'Посилання на профіль не може бути порожнім',
 			'meta.profileAddFailedFormatException' => ({required Object p}) => 'Неправильний формат, будь ласка, виправте його та додайте знову:${p}',
+			'meta.urlTestCustomGroupSharedNodeConflict' => 'Ці вузли використовуються групами з різними налаштуваннями переднього проксі-сервера, тому вузол не може застосовувати налаштування кожної групи:',
+			'meta.urlTestCustomGroupSharedNodeHint' => 'Щоб використовувати різні передні проксі-сервери, скопіюйте вузол і додайте кожну копію лише до однієї групи.',
 			'meta.profileAddFailedThenDownloadAndImport' => ({required Object p}) => 'Не вдалося додати: ${p}, будь ласка, спробуйте змінити [UserAgent] і спробуйте знову, або скористайтеся вбудованим браузером пристрою, щоб відкрити посилання на конфігурацію та імпортувати файл конфігурації, завантажений браузером, у цю програму',
 			'meta.profileAddFailedHandshakeException' => ({required Object p}) => 'Не вдалося додати: ${p}, будь ласка, увімкніть проксі або змініть поточний проксі-вузол і спробуйте знову',
 			'meta.profileAddParseFailed' => 'Не вдалося проаналізувати профіль',
