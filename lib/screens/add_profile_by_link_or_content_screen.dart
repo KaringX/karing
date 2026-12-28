@@ -18,6 +18,7 @@ import 'package:karing/screens/file_view_screen.dart';
 import 'package:karing/screens/group_helper.dart';
 import 'package:karing/screens/group_item_creator.dart';
 import 'package:karing/screens/group_item_options.dart';
+import 'package:karing/screens/subscription_error_dialog.dart';
 import 'package:karing/screens/theme_config.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:karing/screens/widgets/text_field.dart';
@@ -337,33 +338,7 @@ class _AddProfileByLinkOrContentScreenState
     if (!mounted) {
       return;
     }
-    String err = result.error!.message;
-    if (result.error!.message.contains("download profile failed:")) {
-      if (result.error!.message.contains("401") ||
-          result.error!.message.contains("403")) {
-        err = tcontext.meta.profileAddFailedThenDownloadAndImport(
-          p: result.error!.message,
-        );
-      } else if (result.error!.message.contains("HandshakeException:")) {
-        err = tcontext.meta.profileAddFailedHandshakeException(
-          p: result.error!.message,
-        );
-      }
-    } else {
-      if (result.error!.message.contains("FormatException:")) {
-        err = tcontext.meta.profileAddFailedFormatException(
-          p: result.error!.message,
-        );
-      } /*else if (result.error!.message.contains("Unexpected character")) {}*/ //clash
-    }
-
-    DialogUtils.showAlertDialog(
-      context,
-      err,
-      showCopy: true,
-      showFAQ: true,
-      withVersion: true,
-    );
+    showSubscriptionErrorDialog(context, result.error!.message);
   }
 
   @override
