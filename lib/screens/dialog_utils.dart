@@ -97,74 +97,90 @@ class DialogUtils {
     if (!context.mounted || isCurrent?.call() == false) return;
     AccessibilityUtils.announce(context, text);
     final tcontext = Translations.of(context);
-    Widget builder(BuildContext context) {
-      return SimpleDialog(
-        title: Text(
-          title ?? tcontext.meta.tips,
-          style: const TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
-        ),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-            child: Text(
-              text,
-              style: const TextStyle(
-                fontSize: ThemeConfig.kFontSizeListSubItem,
-              ),
-            ),
+    return _showAlertDialogRoute(
+      context: context,
+      routeSettings: const RouteSettings(name: "showAlertDialog"),
+      dismissWhen: dismissWhen,
+      builder: (context) {
+        return SimpleDialog(
+          title: Text(
+            title ?? tcontext.meta.tips,
+            style: const TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
           ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton(
-                child: Text(tcontext.meta.ok),
-                onPressed: () {
-                  if (!context.mounted) {
-                    return;
-                  }
-                  Navigator.pop(context);
-                },
-              ),
-              if (showCopy) ...[
-                SizedBox(width: width),
-                ElevatedButton(
-                  child: Text(tcontext.meta.copy),
-                  onPressed: () async {
-                    try {
-                      await Clipboard.setData(ClipboardData(text: text));
-                    } catch (e) {}
-                  },
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 20),
-          if (showFAQ) ...[
+          children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-              child: ElevatedButton(
-                child: Text(tcontext.meta.faq),
-                onPressed: () async {
-                  await faqCallback?.call(context, text);
-                },
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: ThemeConfig.kFontSizeListSubItem,
+                ),
               ),
             ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  child: Text(tcontext.meta.ok),
+                  onPressed: () {
+                    if (!context.mounted) {
+                      return;
+                    }
+                    Navigator.pop(context);
+                  },
+                ),
+                if (showCopy) ...[
+                  SizedBox(width: width),
+                  ElevatedButton(
+                    child: Text(tcontext.meta.copy),
+                    onPressed: () async {
+                      try {
+                        await Clipboard.setData(ClipboardData(text: text));
+                      } catch (e) {}
+                    },
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 20),
+            if (showFAQ) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: ElevatedButton(
+                  child: Text(tcontext.meta.faq),
+                  onPressed: () async {
+                    await faqCallback?.call(context, text);
+                  },
+                ),
+              ),
+            ],
           ],
-        ],
-      );
-    }
+        );
+      },
+    );
+  }
 
-    const settings = RouteSettings(name: "showAlertDialog");
-    if (dismissWhen == null) {
-      return showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        routeSettings: settings,
-        builder: builder,
+  static Future<void> _showAlertDialogRoute({
+    required BuildContext context,
+    required RouteSettings routeSettings,
+    required WidgetBuilder builder,
+    Future<void>? dismissWhen,
+  }) {
+    if (dismissWhen != null) {
+      return showCancellableWarningRoute(
+        context,
+        routeSettings,
+        builder,
+        dismissWhen,
       );
     }
-    return showCancellableWarningRoute(context, settings, builder, dismissWhen);
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      routeSettings: routeSettings,
+      builder: builder,
+    );
   }
 
   static Future<bool?> showConfirmDialog(
