@@ -1233,7 +1233,7 @@ class GroupHelper {
       DialogUtils.showAlertDialog(context, result.error!.message);
       return;
     }
-    if (!context.mounted) {
+    if (result.handled == true || !context.mounted) {
       return;
     }
     final tcontext = Translations.of(context);
