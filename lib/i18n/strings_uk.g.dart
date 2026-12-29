@@ -139,6 +139,11 @@ class _Translations$AboutScreen$uk implements Translations$AboutScreen$en {
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Відомості про сторонні компоненти (неповні)';
+	@override String get thirdPartyNoticesScope => 'Ці відомості неповні. Реєстр Flutter і зазначення авторства Zashboard не охоплюють усі включені нативні, основні чи інші компоненти. Зазначення авторства не є повним текстом ліцензії.';
+	@override String get flutterLicenseRegistry => 'Реєстр ліцензій Flutter';
+	@override String get zashboardAttribution => 'Зазначення авторства Zashboard';
+	@override String get noticeLoadError => 'Не вдалося завантажити включене повідомлення.';
 	@override String get installRefer => 'Джерело встановлення';
 	@override String get installTime => 'Час встановлення';
 	@override String get versionChannel => 'Канал автоматичного оновлення';
@@ -988,6 +993,11 @@ class _Translations$main$tray$uk implements Translations$main$tray$en {
 extension on TranslationsUk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Відомості про сторонні компоненти (неповні)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Ці відомості неповні. Реєстр Flutter і зазначення авторства Zashboard не охоплюють усі включені нативні, основні чи інші компоненти. Зазначення авторства не є повним текстом ліцензії.',
+			'AboutScreen.flutterLicenseRegistry' => 'Реєстр ліцензій Flutter',
+			'AboutScreen.zashboardAttribution' => 'Зазначення авторства Zashboard',
+			'AboutScreen.noticeLoadError' => 'Не вдалося завантажити включене повідомлення.',
 			'AboutScreen.installRefer' => 'Джерело встановлення',
 			'AboutScreen.installTime' => 'Час встановлення',
 			'AboutScreen.versionChannel' => 'Канал автоматичного оновлення',
@@ -1495,13 +1505,13 @@ extension on TranslationsUk {
 			'meta.profileEdit' => 'Редагування профілю',
 			'meta.profileEditUrlExist' => 'URL-адреса вже існує, будь ласка, використовуйте іншу URL-адресу',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Перезавантажити після оновлення профілю',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Запускати тести затримки після автоматичного оновлення профілю',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN має бути підключений, а [Перезавантажити після оновлення профілю] увімкнено',
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматично видаляти сервери, які не пройшли тести затримки',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Спробуйте до 3 разів',
 			'meta.profileImport' => 'Імпортувати файл профілю',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Додати посилання на профіль',
 			'meta.profileExists' => 'Профіль вже існує, будь ласка, не додавайте його повторно',
 			'meta.profileUrlOrContent' => 'Посилання/вміст профілю',

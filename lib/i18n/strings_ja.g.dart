@@ -139,6 +139,11 @@ class _Translations$AboutScreen$ja implements Translations$AboutScreen$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'サードパーティの通知（一部のみ）';
+	@override String get thirdPartyNoticesScope => 'これらの通知は不完全です。Flutter のライセンス一覧と Zashboard の著作権表示には、同梱されたネイティブ、コア、その他のコンポーネントがすべて含まれているわけではありません。著作権表示はライセンスの全文ではありません。';
+	@override String get flutterLicenseRegistry => 'Flutter ライセンス一覧';
+	@override String get zashboardAttribution => 'Zashboard の著作権表示';
+	@override String get noticeLoadError => '同梱の通知を読み込めませんでした。';
 	@override String get installRefer => 'インストールリファラー';
 	@override String get installTime => 'インストール時間';
 	@override String get versionChannel => '自動更新チャネル';
@@ -988,6 +993,11 @@ class _Translations$main$tray$ja implements Translations$main$tray$en {
 extension on TranslationsJa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'サードパーティの通知（一部のみ）',
+			'AboutScreen.thirdPartyNoticesScope' => 'これらの通知は不完全です。Flutter のライセンス一覧と Zashboard の著作権表示には、同梱されたネイティブ、コア、その他のコンポーネントがすべて含まれているわけではありません。著作権表示はライセンスの全文ではありません。',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter ライセンス一覧',
+			'AboutScreen.zashboardAttribution' => 'Zashboard の著作権表示',
+			'AboutScreen.noticeLoadError' => '同梱の通知を読み込めませんでした。',
 			'AboutScreen.installRefer' => 'インストールリファラー',
 			'AboutScreen.installTime' => 'インストール時間',
 			'AboutScreen.versionChannel' => '自動更新チャネル',
@@ -1495,13 +1505,13 @@ extension on TranslationsJa {
 			'meta.profileEdit' => 'プロファイルを編集',
 			'meta.profileEditUrlExist' => 'URL が既に存在します。別の URL を使用してください',
 			'meta.profileEditReloadAfterProfileUpdate' => 'プロファイル更新後にリロードする',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'プロファイルの自動更新後にレイテンシテストを開始する',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN が接続されており、[プロファイル更新後にリロードする] がオンになっている必要があります',
 			'meta.profileEditTestLatencyAutoRemove' => 'レイテンシテストに失敗したサーバーを自動的に削除する',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最大3回試行します',
 			'meta.profileImport' => 'プロファイルファイルをインポート',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
 			'meta.profileExists' => 'プロファイルが既に存在します。重複して追加しないでください',
 			'meta.profileUrlOrContent' => 'プロファイルリンク/内容',

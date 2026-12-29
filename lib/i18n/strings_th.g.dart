@@ -139,6 +139,11 @@ class _Translations$AboutScreen$th implements Translations$AboutScreen$en {
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'ประกาศจากบุคคลที่สาม (ไม่ครบถ้วน)';
+	@override String get thirdPartyNoticesScope => 'ประกาศเหล่านี้ไม่ครบถ้วน ทะเบียน Flutter และการระบุที่มาของ Zashboard ไม่ครอบคลุมคอมโพเนนต์เนทีฟ แกนหลัก หรือคอมโพเนนต์อื่นทั้งหมดที่รวมมาด้วย การระบุที่มาไม่ใช่ข้อความใบอนุญาตฉบับเต็ม';
+	@override String get flutterLicenseRegistry => 'ทะเบียนใบอนุญาต Flutter';
+	@override String get zashboardAttribution => 'การระบุที่มา Zashboard';
+	@override String get noticeLoadError => 'ไม่สามารถโหลดประกาศที่รวมมาได้';
 	@override String get installRefer => 'แหล่งที่มาของการติดตั้ง';
 	@override String get installTime => 'เวลาติดตั้ง';
 	@override String get versionChannel => 'ช่องอัปเดตอัตโนมัติ';
@@ -988,6 +993,11 @@ class _Translations$main$tray$th implements Translations$main$tray$en {
 extension on TranslationsTh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'ประกาศจากบุคคลที่สาม (ไม่ครบถ้วน)',
+			'AboutScreen.thirdPartyNoticesScope' => 'ประกาศเหล่านี้ไม่ครบถ้วน ทะเบียน Flutter และการระบุที่มาของ Zashboard ไม่ครอบคลุมคอมโพเนนต์เนทีฟ แกนหลัก หรือคอมโพเนนต์อื่นทั้งหมดที่รวมมาด้วย การระบุที่มาไม่ใช่ข้อความใบอนุญาตฉบับเต็ม',
+			'AboutScreen.flutterLicenseRegistry' => 'ทะเบียนใบอนุญาต Flutter',
+			'AboutScreen.zashboardAttribution' => 'การระบุที่มา Zashboard',
+			'AboutScreen.noticeLoadError' => 'ไม่สามารถโหลดประกาศที่รวมมาได้',
 			'AboutScreen.installRefer' => 'แหล่งที่มาของการติดตั้ง',
 			'AboutScreen.installTime' => 'เวลาติดตั้ง',
 			'AboutScreen.versionChannel' => 'ช่องอัปเดตอัตโนมัติ',
@@ -1495,13 +1505,13 @@ extension on TranslationsTh {
 			'meta.profileEdit' => 'แก้ไขโปรไฟล์',
 			'meta.profileEditUrlExist' => 'URL มีอยู่แล้ว โปรดใช้ URL อื่น',
 			'meta.profileEditReloadAfterProfileUpdate' => 'โหลดใหม่หลังอัปเดตโปรไฟล์',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'เริ่มการทดสอบความล่าช้าหลังอัปเดตโปรไฟล์โดยอัตโนมัติ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN จำเป็นต้องเชื่อมต่อ และ [โหลดใหม่หลังอัปเดตโปรไฟล์] เปิดใช้งาน',
 			'meta.profileEditTestLatencyAutoRemove' => 'ลบเซิร์ฟเวอร์ที่ไม่ผ่านการทดสอบความล่าช้าโดยอัตโนมัติ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ลองสูงสุด 3 ครั้ง',
 			'meta.profileImport' => 'นำเข้าไฟล์โปรไฟล์',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'เพิ่มลิงก์โปรไฟล์',
 			'meta.profileExists' => 'โปรไฟล์มีอยู่แล้ว โปรดห้ามเพิ่มซ้ำ',
 			'meta.profileUrlOrContent' => 'ลิงก์/เนื้อหาโปรไฟล์',

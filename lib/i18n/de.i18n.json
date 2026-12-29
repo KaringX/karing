@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Drittanbieterhinweise (unvollständig)",
+        "thirdPartyNoticesScope": "Diese Hinweise sind unvollständig. Das Flutter-Register und die Zashboard-Namensnennung decken nicht alle enthaltenen nativen, Kern- oder sonstigen Komponenten ab. Die Namensnennung ist nicht der vollständige Lizenztext.",
+        "flutterLicenseRegistry": "Flutter-Lizenzregister",
+        "zashboardAttribution": "Zashboard-Namensnennung",
+        "noticeLoadError": "Der enthaltene Hinweis konnte nicht geladen werden.",
         "installRefer": "Installationsquelle",
         "installTime": "Installationszeit",
         "versionChannel": "Auto-Update-Kanal",

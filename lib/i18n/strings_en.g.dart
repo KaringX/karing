@@ -207,6 +207,21 @@ class Translations$AboutScreen$en {
 
 	// Translations
 
+	/// en: 'Third-party notices (partial)'
+	String get thirdPartyNotices => 'Third-party notices (partial)';
+
+	/// en: 'These notices are incomplete. The Flutter registry and Zashboard attribution do not cover all bundled native, core, or other components. The attribution is not the full license text.'
+	String get thirdPartyNoticesScope => 'These notices are incomplete. The Flutter registry and Zashboard attribution do not cover all bundled native, core, or other components. The attribution is not the full license text.';
+
+	/// en: 'Flutter license registry'
+	String get flutterLicenseRegistry => 'Flutter license registry';
+
+	/// en: 'Zashboard attribution'
+	String get zashboardAttribution => 'Zashboard attribution';
+
+	/// en: 'Could not load the bundled notice.'
+	String get noticeLoadError => 'Could not load the bundled notice.';
+
 	/// en: 'Install Refer'
 	String get installRefer => 'Install Refer';
 
@@ -2173,6 +2188,11 @@ class Translations$main$tray$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Third-party notices (partial)',
+			'AboutScreen.thirdPartyNoticesScope' => 'These notices are incomplete. The Flutter registry and Zashboard attribution do not cover all bundled native, core, or other components. The attribution is not the full license text.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter license registry',
+			'AboutScreen.zashboardAttribution' => 'Zashboard attribution',
+			'AboutScreen.noticeLoadError' => 'Could not load the bundled notice.',
 			'AboutScreen.installRefer' => 'Install Refer',
 			'AboutScreen.installTime' => 'Install Time',
 			'AboutScreen.versionChannel' => 'Auto Update Channel',
@@ -2680,13 +2700,13 @@ extension on Translations {
 			'meta.profileEdit' => 'Profile Edit',
 			'meta.profileEditUrlExist' => 'URL already exists, please use another URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Reload after Profile update',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Start latency tests after Profile Automatically update',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN needs to be connected, and [Reload after Profile update] Enabled',
 			'meta.profileEditTestLatencyAutoRemove' => 'Automatically remove servers that fail latency tests',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Try up to 3 times',
 			'meta.profileImport' => 'Import Profile File',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			'meta.profileExists' => 'The Profile already exists, please do not add it repeatedly',
 			'meta.profileUrlOrContent' => 'Profile Link/Content',

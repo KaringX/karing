@@ -139,6 +139,11 @@ class _Translations$AboutScreen$ru implements Translations$AboutScreen$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Сведения о сторонних компонентах (неполные)';
+	@override String get thirdPartyNoticesScope => 'Эти сведения неполные. Реестр Flutter и информация о Zashboard не охватывают все включённые нативные, основные и другие компоненты. Атрибуция не содержит полного текста лицензии.';
+	@override String get flutterLicenseRegistry => 'Реестр лицензий Flutter';
+	@override String get zashboardAttribution => 'Атрибуция Zashboard';
+	@override String get noticeLoadError => 'Не удалось загрузить встроенное уведомление.';
 	@override String get installRefer => 'Источник установки';
 	@override String get installTime => 'Время установки';
 	@override String get versionChannel => 'Канал автоматического обновления';
@@ -988,6 +993,11 @@ class _Translations$main$tray$ru implements Translations$main$tray$en {
 extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Сведения о сторонних компонентах (неполные)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Эти сведения неполные. Реестр Flutter и информация о Zashboard не охватывают все включённые нативные, основные и другие компоненты. Атрибуция не содержит полного текста лицензии.',
+			'AboutScreen.flutterLicenseRegistry' => 'Реестр лицензий Flutter',
+			'AboutScreen.zashboardAttribution' => 'Атрибуция Zashboard',
+			'AboutScreen.noticeLoadError' => 'Не удалось загрузить встроенное уведомление.',
 			'AboutScreen.installRefer' => 'Источник установки',
 			'AboutScreen.installTime' => 'Время установки',
 			'AboutScreen.versionChannel' => 'Канал автоматического обновления',
@@ -1495,13 +1505,13 @@ extension on TranslationsRu {
 			'meta.profileEdit' => 'Редактирование профилей',
 			'meta.profileEditUrlExist' => 'Этот URL уже добавлен, укажите другой',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Перезагрузить после обновления профиля',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Начать тестирование задержек после обновления профиля',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN необходимо подключить, и включить [Перезагрузить после обновления профиля]',
 			'meta.profileEditTestLatencyAutoRemove' => 'Автоматически удалять серверы, не прошедшие тесты на задержку',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'До 3 попыток',
 			'meta.profileImport' => 'Импорт файла конфигурации',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileExists' => 'Профиль уже существует. Пожалуйста, не добавляйте его повторно',
 			'meta.profileUrlOrContent' => 'Ссылка на подписку/содержание',

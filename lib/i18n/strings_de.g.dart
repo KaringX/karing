@@ -139,6 +139,11 @@ class _Translations$AboutScreen$de implements Translations$AboutScreen$en {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Drittanbieterhinweise (unvollständig)';
+	@override String get thirdPartyNoticesScope => 'Diese Hinweise sind unvollständig. Das Flutter-Register und die Zashboard-Namensnennung decken nicht alle enthaltenen nativen, Kern- oder sonstigen Komponenten ab. Die Namensnennung ist nicht der vollständige Lizenztext.';
+	@override String get flutterLicenseRegistry => 'Flutter-Lizenzregister';
+	@override String get zashboardAttribution => 'Zashboard-Namensnennung';
+	@override String get noticeLoadError => 'Der enthaltene Hinweis konnte nicht geladen werden.';
 	@override String get installRefer => 'Installationsquelle';
 	@override String get installTime => 'Installationszeit';
 	@override String get versionChannel => 'Auto-Update-Kanal';
@@ -988,6 +993,11 @@ class _Translations$main$tray$de implements Translations$main$tray$en {
 extension on TranslationsDe {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Drittanbieterhinweise (unvollständig)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Diese Hinweise sind unvollständig. Das Flutter-Register und die Zashboard-Namensnennung decken nicht alle enthaltenen nativen, Kern- oder sonstigen Komponenten ab. Die Namensnennung ist nicht der vollständige Lizenztext.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter-Lizenzregister',
+			'AboutScreen.zashboardAttribution' => 'Zashboard-Namensnennung',
+			'AboutScreen.noticeLoadError' => 'Der enthaltene Hinweis konnte nicht geladen werden.',
 			'AboutScreen.installRefer' => 'Installationsquelle',
 			'AboutScreen.installTime' => 'Installationszeit',
 			'AboutScreen.versionChannel' => 'Auto-Update-Kanal',
@@ -1495,13 +1505,13 @@ extension on TranslationsDe {
 			'meta.profileEdit' => 'Profil bearbeiten',
 			'meta.profileEditUrlExist' => 'URL existiert bereits, bitte verwenden Sie eine andere URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Nach Profil-Update neu laden',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Latenztests nach automatischem Profil-Update starten',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN muss verbunden sein und [Nach Profil-Update neu laden] aktiviert sein',
 			'meta.profileEditTestLatencyAutoRemove' => 'Server, die Latenztests nicht bestehen, automatisch entfernen',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Bis zu 3 Versuche',
 			'meta.profileImport' => 'Profil-Datei importieren',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profil-Link hinzufügen',
 			'meta.profileExists' => 'Das Profil existiert bereits, bitte fügen Sie es nicht wiederholt hinzu',
 			'meta.profileUrlOrContent' => 'Profil-Link/Inhalt',

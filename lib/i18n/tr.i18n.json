@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Üçüncü taraf bildirimleri (eksik)",
+        "thirdPartyNoticesScope": "Bu bildirimler eksiktir. Flutter kaydı ve Zashboard atfı, birlikte sunulan tüm yerel, çekirdek veya diğer bileşenleri kapsamaz. Atıf, lisansın tam metni değildir.",
+        "flutterLicenseRegistry": "Flutter lisans kaydı",
+        "zashboardAttribution": "Zashboard atfı",
+        "noticeLoadError": "Birlikte sunulan bildirim yüklenemedi.",
         "installRefer": "Kurulum Referansı",
         "installTime": "Kurulum Zamanı",
         "versionChannel": "Otomatik Güncelleme Kanalı",

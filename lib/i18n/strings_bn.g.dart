@@ -139,6 +139,11 @@ class _Translations$AboutScreen$bn implements Translations$AboutScreen$en {
 	final TranslationsBn _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'তৃতীয় পক্ষের বিজ্ঞপ্তি (অসম্পূর্ণ)';
+	@override String get thirdPartyNoticesScope => 'এই বিজ্ঞপ্তিগুলি অসম্পূর্ণ। Flutter রেজিস্ট্রি ও Zashboard-এর স্বীকৃতিতে অন্তর্ভুক্ত সব নেটিভ, কোর বা অন্যান্য উপাদান নেই। স্বীকৃতিটি সম্পূর্ণ লাইসেন্সের পাঠ নয়।';
+	@override String get flutterLicenseRegistry => 'Flutter লাইসেন্স রেজিস্ট্রি';
+	@override String get zashboardAttribution => 'Zashboard স্বীকৃতি';
+	@override String get noticeLoadError => 'অন্তর্ভুক্ত বিজ্ঞপ্তিটি লোড করা যায়নি।';
 	@override String get installRefer => 'ইনস্টলেশন সূত্র';
 	@override String get installTime => 'ইনস্টলেশন সময়';
 	@override String get versionChannel => 'অটো আপডেট চ্যানেল';
@@ -988,6 +993,11 @@ class _Translations$main$tray$bn implements Translations$main$tray$en {
 extension on TranslationsBn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'তৃতীয় পক্ষের বিজ্ঞপ্তি (অসম্পূর্ণ)',
+			'AboutScreen.thirdPartyNoticesScope' => 'এই বিজ্ঞপ্তিগুলি অসম্পূর্ণ। Flutter রেজিস্ট্রি ও Zashboard-এর স্বীকৃতিতে অন্তর্ভুক্ত সব নেটিভ, কোর বা অন্যান্য উপাদান নেই। স্বীকৃতিটি সম্পূর্ণ লাইসেন্সের পাঠ নয়।',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter লাইসেন্স রেজিস্ট্রি',
+			'AboutScreen.zashboardAttribution' => 'Zashboard স্বীকৃতি',
+			'AboutScreen.noticeLoadError' => 'অন্তর্ভুক্ত বিজ্ঞপ্তিটি লোড করা যায়নি।',
 			'AboutScreen.installRefer' => 'ইনস্টলেশন সূত্র',
 			'AboutScreen.installTime' => 'ইনস্টলেশন সময়',
 			'AboutScreen.versionChannel' => 'অটো আপডেট চ্যানেল',
@@ -1495,13 +1505,13 @@ extension on TranslationsBn {
 			'meta.profileEdit' => 'প্রোফাইল সম্পাদনা করুন',
 			'meta.profileEditUrlExist' => 'URL ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে অন্য একটি URL ব্যবহার করুন',
 			'meta.profileEditReloadAfterProfileUpdate' => 'প্রোফাইল আপডেটের পরে পুনরায় লোড করুন',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'স্বয়ংক্রিয় প্রোফাইল আপডেটের পরে ল্যাটেন্সি পরীক্ষা শুরু করুন',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN সংযুক্ত থাকতে হবে এবং [প্রোফাইল আপডেটের পরে পুনরায় লোড করুন] সক্ষম থাকতে হবে',
 			'meta.profileEditTestLatencyAutoRemove' => 'ল্যাটেন্সি পরীক্ষায় ব্যর্থ হওয়া সার্ভারগুলি স্বয়ংক্রিয়ভাবে সরিয়ে দিন',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '৩ বার পর্যন্ত চেষ্টা করুন',
 			'meta.profileImport' => 'প্রোফাইল ফাইল আমদানি করুন',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'প্রোফাইল লিঙ্ক যুক্ত করুন',
 			'meta.profileExists' => 'প্রোফাইলটি ইতিমধ্যে বিদ্যমান, অনুগ্রহ করে এটি বারবার যুক্ত করবেন না',
 			'meta.profileUrlOrContent' => 'প্রোফাইল লিঙ্ক/বিষয়বস্তু',

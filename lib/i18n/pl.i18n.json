@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Informacje o składnikach firm trzecich (niepełne)",
+        "thirdPartyNoticesScope": "Te informacje są niepełne. Rejestr Flutter i informacje o autorstwie Zashboard nie obejmują wszystkich dołączonych składników natywnych, podstawowych ani innych. Informacja o autorstwie nie jest pełnym tekstem licencji.",
+        "flutterLicenseRegistry": "Rejestr licencji Flutter",
+        "zashboardAttribution": "Informacje o autorstwie Zashboard",
+        "noticeLoadError": "Nie udało się wczytać dołączonej informacji.",
         "installRefer": "Źródło instalacji",
         "installTime": "Czas instalacji",
         "versionChannel": "Kanał automatycznych aktualizacji",

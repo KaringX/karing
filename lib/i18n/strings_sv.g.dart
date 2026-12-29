@@ -139,6 +139,11 @@ class _Translations$AboutScreen$sv implements Translations$AboutScreen$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Tredjepartsmeddelanden (ofullständiga)';
+	@override String get thirdPartyNoticesScope => 'Dessa meddelanden är ofullständiga. Flutter-registret och Zashboard-erkännandet omfattar inte alla medföljande inbyggda komponenter, kärnkomponenter eller andra komponenter. Erkännandet är inte den fullständiga licenstexten.';
+	@override String get flutterLicenseRegistry => 'Flutter-licensregister';
+	@override String get zashboardAttribution => 'Zashboard-erkännande';
+	@override String get noticeLoadError => 'Det medföljande meddelandet kunde inte läsas in.';
 	@override String get installRefer => 'Installationskälla';
 	@override String get installTime => 'Installationstid';
 	@override String get versionChannel => 'Automatisk uppdateringskanal';
@@ -988,6 +993,11 @@ class _Translations$main$tray$sv implements Translations$main$tray$en {
 extension on TranslationsSv {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Tredjepartsmeddelanden (ofullständiga)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Dessa meddelanden är ofullständiga. Flutter-registret och Zashboard-erkännandet omfattar inte alla medföljande inbyggda komponenter, kärnkomponenter eller andra komponenter. Erkännandet är inte den fullständiga licenstexten.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter-licensregister',
+			'AboutScreen.zashboardAttribution' => 'Zashboard-erkännande',
+			'AboutScreen.noticeLoadError' => 'Det medföljande meddelandet kunde inte läsas in.',
 			'AboutScreen.installRefer' => 'Installationskälla',
 			'AboutScreen.installTime' => 'Installationstid',
 			'AboutScreen.versionChannel' => 'Automatisk uppdateringskanal',
@@ -1495,13 +1505,13 @@ extension on TranslationsSv {
 			'meta.profileEdit' => 'Redigera profil',
 			'meta.profileEditUrlExist' => 'URL:en finns redan, använd en annan URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Ladda om efter profiluppdatering',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Starta latenstester efter automatisk profiluppdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN måste vara anslutet och [Ladda om efter profiluppdatering] aktiverat',
 			'meta.profileEditTestLatencyAutoRemove' => 'Ta automatiskt bort servrar som misslyckas med latenstester',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Upp till 3 försök',
 			'meta.profileImport' => 'Importera profilfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Lägg till profillänk',
 			'meta.profileExists' => 'Profilen finns redan, lägg inte till den flera gånger',
 			'meta.profileUrlOrContent' => 'Profillänk/Innehåll',

@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Tredjepartsmerknader (ufullstendige)",
+        "thirdPartyNoticesScope": "Disse merknadene er ufullstendige. Flutter-registeret og Zashboard-krediteringen dekker ikke alle medfølgende native komponenter, kjernekomponenter eller andre komponenter. Krediteringen er ikke den fullstendige lisensteksten.",
+        "flutterLicenseRegistry": "Flutter-lisensregister",
+        "zashboardAttribution": "Zashboard-kreditering",
+        "noticeLoadError": "Den medfølgende merknaden kunne ikke lastes inn.",
         "installRefer": "Installasjonskilde",
         "installTime": "Installasjonstid",
         "versionChannel": "Automatisk oppdateringskanal",

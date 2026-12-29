@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Σημειώσεις τρίτων (ελλιπείς)",
+        "thirdPartyNoticesScope": "Αυτές οι σημειώσεις είναι ελλιπείς. Το μητρώο Flutter και η αναφορά δημιουργών του Zashboard δεν καλύπτουν όλα τα ενσωματωμένα εγγενή, βασικά ή άλλα συστατικά. Η αναφορά δεν είναι το πλήρες κείμενο της άδειας.",
+        "flutterLicenseRegistry": "Μητρώο αδειών Flutter",
+        "zashboardAttribution": "Αναφορά δημιουργών Zashboard",
+        "noticeLoadError": "Δεν ήταν δυνατή η φόρτωση της ενσωματωμένης σημείωσης.",
         "installRefer": "Πηγή εγκατάστασης",
         "installTime": "Ώρα εγκατάστασης",
         "versionChannel": "Κανάλι αυτόματης ενημέρωσης",

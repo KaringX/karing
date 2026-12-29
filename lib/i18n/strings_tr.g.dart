@@ -139,6 +139,11 @@ class _Translations$AboutScreen$tr implements Translations$AboutScreen$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Üçüncü taraf bildirimleri (eksik)';
+	@override String get thirdPartyNoticesScope => 'Bu bildirimler eksiktir. Flutter kaydı ve Zashboard atfı, birlikte sunulan tüm yerel, çekirdek veya diğer bileşenleri kapsamaz. Atıf, lisansın tam metni değildir.';
+	@override String get flutterLicenseRegistry => 'Flutter lisans kaydı';
+	@override String get zashboardAttribution => 'Zashboard atfı';
+	@override String get noticeLoadError => 'Birlikte sunulan bildirim yüklenemedi.';
 	@override String get installRefer => 'Kurulum Referansı';
 	@override String get installTime => 'Kurulum Zamanı';
 	@override String get versionChannel => 'Otomatik Güncelleme Kanalı';
@@ -988,6 +993,11 @@ class _Translations$main$tray$tr implements Translations$main$tray$en {
 extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Üçüncü taraf bildirimleri (eksik)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Bu bildirimler eksiktir. Flutter kaydı ve Zashboard atfı, birlikte sunulan tüm yerel, çekirdek veya diğer bileşenleri kapsamaz. Atıf, lisansın tam metni değildir.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter lisans kaydı',
+			'AboutScreen.zashboardAttribution' => 'Zashboard atfı',
+			'AboutScreen.noticeLoadError' => 'Birlikte sunulan bildirim yüklenemedi.',
 			'AboutScreen.installRefer' => 'Kurulum Referansı',
 			'AboutScreen.installTime' => 'Kurulum Zamanı',
 			'AboutScreen.versionChannel' => 'Otomatik Güncelleme Kanalı',
@@ -1495,13 +1505,13 @@ extension on TranslationsTr {
 			'meta.profileEdit' => 'Profili Düzenle',
 			'meta.profileEditUrlExist' => 'URL zaten mevcut, lütfen başka bir URL kullanın',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Profil güncellemesinden sonra yeniden yükle',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Profil otomatik güncellemesinden sonra gecikme testlerini başlat',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN bağlı olmalı ve [Profil güncellemesinden sonra yeniden yükle] Etkinleştirilmelidir',
 			'meta.profileEditTestLatencyAutoRemove' => 'Gecikme testlerinde başarısız olan sunucuları otomatik olarak kaldır',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'En fazla 3 kez dene',
 			'meta.profileImport' => 'Profil Dosyasını İçe Aktar',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profil Bağlantısı Ekle',
 			'meta.profileExists' => 'Profil zaten mevcut, lütfen tekrar eklemeyin',
 			'meta.profileUrlOrContent' => 'Profil Bağlantısı/İçeriği',

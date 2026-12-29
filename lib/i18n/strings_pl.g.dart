@@ -139,6 +139,11 @@ class _Translations$AboutScreen$pl implements Translations$AboutScreen$en {
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Informacje o składnikach firm trzecich (niepełne)';
+	@override String get thirdPartyNoticesScope => 'Te informacje są niepełne. Rejestr Flutter i informacje o autorstwie Zashboard nie obejmują wszystkich dołączonych składników natywnych, podstawowych ani innych. Informacja o autorstwie nie jest pełnym tekstem licencji.';
+	@override String get flutterLicenseRegistry => 'Rejestr licencji Flutter';
+	@override String get zashboardAttribution => 'Informacje o autorstwie Zashboard';
+	@override String get noticeLoadError => 'Nie udało się wczytać dołączonej informacji.';
 	@override String get installRefer => 'Źródło instalacji';
 	@override String get installTime => 'Czas instalacji';
 	@override String get versionChannel => 'Kanał automatycznych aktualizacji';
@@ -988,6 +993,11 @@ class _Translations$main$tray$pl implements Translations$main$tray$en {
 extension on TranslationsPl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Informacje o składnikach firm trzecich (niepełne)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Te informacje są niepełne. Rejestr Flutter i informacje o autorstwie Zashboard nie obejmują wszystkich dołączonych składników natywnych, podstawowych ani innych. Informacja o autorstwie nie jest pełnym tekstem licencji.',
+			'AboutScreen.flutterLicenseRegistry' => 'Rejestr licencji Flutter',
+			'AboutScreen.zashboardAttribution' => 'Informacje o autorstwie Zashboard',
+			'AboutScreen.noticeLoadError' => 'Nie udało się wczytać dołączonej informacji.',
 			'AboutScreen.installRefer' => 'Źródło instalacji',
 			'AboutScreen.installTime' => 'Czas instalacji',
 			'AboutScreen.versionChannel' => 'Kanał automatycznych aktualizacji',
@@ -1495,13 +1505,13 @@ extension on TranslationsPl {
 			'meta.profileEdit' => 'Edycja profilu',
 			'meta.profileEditUrlExist' => 'Adres URL już istnieje, użyj innego adresu',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Przeładuj po aktualizacji profilu',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Uruchom testy opóźnienia po automatycznej aktualizacji profilu',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN musi być połączony, a opcja [Przeładuj po aktualizacji profilu] musi być włączona',
 			'meta.profileEditTestLatencyAutoRemove' => 'Automatycznie usuwaj serwery, które nie przejdą testów opóźnienia',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Próbuj do 3 razy',
 			'meta.profileImport' => 'Importuj plik profilu',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Dodaj link do profilu',
 			'meta.profileExists' => 'Profil już istnieje, nie dodawaj go wielokrotnie',
 			'meta.profileUrlOrContent' => 'Link/Zawartość profilu',

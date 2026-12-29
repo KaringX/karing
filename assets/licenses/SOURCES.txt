@@ -1,0 +1,69 @@
+Source scope (not a complete software bill of materials)
+
+This is an explanatory source-attribution list, not a license or a complete
+inventory. Evidence refers to the author's current source at commit
+04d402495bb3e276ad6d189729e9c1f580cb8289; it does not establish the contents
+or exact build inputs of any platform distribution.
+
+Karing — LICENSE.md and GPL-3.0.txt
+The author's root LICENSE.md states Copyright (C) 2024 by nebula, GPL version 3
+or (at the user's option) any later version, and an additional condition about
+use of the name and association. Read the unchanged original LICENSE.md for
+its complete terms, including that condition, alongside GPL-3.0.txt, the GPL
+version 3 text. These statements concern Karing, not all third-party assets.
+https://github.com/KaringX/karing/blob/04d402495bb3e276ad6d189729e9c1f580cb8289/LICENSE.md
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+CC-BY-4.0.txt — Solar System Scope Earth and stars textures
+The author's assets/zashboard/THIRD_PARTY_NOTICES.md credits Solar System Scope,
+https://www.solarsystemscope.com/textures/, under CC BY 4.0. It describes changes
+and combinations of original day/night/bump/roughness/cloud images and separately
+mentions the 2K stars background.jpg. The current source's
+assets/zashboard/assets/earth-renderer-Dh_x8rMR.js references these files:
+assets/zashboard/assets/earth-day-O5DYyPrv.webp
+assets/zashboard/assets/earth-night-DiMNTAKM.webp
+assets/zashboard/assets/earth-surface-DQPefyI6.webp
+assets/zashboard/assets/background-DTLDDGUj.jpg
+The mapping of every original image to every output channel and byte-level
+provenance were not independently reconstructed. Read the original notice for
+the attribution and changes; this text and the legal code do not replace it.
+The notice describes DB-IP as downloaded on request, not bundled. CC BY 4.0 is
+not claimed for Karing, all images, or all emoji.
+https://github.com/KaringX/karing/blob/04d402495bb3e276ad6d189729e9c1f580cb8289/assets/zashboard/THIRD_PARTY_NOTICES.md
+https://creativecommons.org/licenses/by/4.0/legalcode.txt
+
+Noto-Emoji-OFL-1.1.txt — fonts identified by embedded metadata
+assets/fonts/Emoji.ttf: Noto Color Emoji; Copyright 2022 Google Inc.;
+Version 2.042;GOOG;noto-emoji:20231129:7f49a00d523ae5f94e52fd9f9a39bac9cf65f958
+assets/zashboard/assets/NotoColorEmoji-flagsonly-CWWDk9km.ttf: Noto Color
+Emoji Flags; Copyright 2022 Google Inc.;
+Version 2.047;GOOG;noto-emoji:20240827:6c211821b8442ab3683a502f9a79b2034293fced
+These are embedded metadata strings, not proof of the exact upstream build or
+all authors. The upstream fonts/LICENSE texts at the cited revisions match the
+OFL document here. The source font binaries are not byte-identical to the
+published builds at those revisions; their exact intermediate builds and
+transformations are unknown. The upstream license alone does not establish a
+complete chain of provenance or who made any changes to each copy.
+https://github.com/googlefonts/noto-emoji/blob/7f49a00d523ae5f94e52fd9f9a39bac9cf65f958/fonts/LICENSE
+https://github.com/googlefonts/noto-emoji/blob/6c211821b8442ab3683a502f9a79b2034293fced/fonts/LICENSE
+
+three.js-r185-MIT.txt — Three.js and adapted Earth example
+The source assets/zashboard/assets/earth-renderer-Dh_x8rMR.js contains Three.js
+r185 markers. assets/zashboard/THIRD_PARTY_NOTICES.md describes the WebGPU TSL
+Earth example adaptation. The MIT text is from the upstream r185 tag, not a
+proof that all bundled bytes are identical to that tag or that it licenses all
+of Karing or Zashboard.
+https://github.com/mrdoob/three.js/blob/r185/LICENSE
+
+core-js-3.6.5-MIT.txt — identified core-js code
+assets/zashboard/assets/index-Bis4tMDI.js contains a core-js version 3.6.5
+marker and a 2020 Denis Pushkarev copyright marker. The MIT text comes from the
+upstream v3.6.5 tag; it is not proof of an unchanged complete upstream package
+or that other versions are absent.
+https://github.com/zloirock/core-js/blob/v3.6.5/LICENSE
+
+These JS version markers identify code in the specified files, not a complete
+web inventory. The Flutter license registry reflects dependencies registered by
+the particular Flutter build; it is not a complete inventory of native, core,
+WebView, downloaded or other components. Absence here does not establish absence
+of a component or obligation.

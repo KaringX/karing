@@ -139,6 +139,11 @@ class _Translations$AboutScreen$id implements Translations$AboutScreen$en {
 	final TranslationsId _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Pemberitahuan pihak ketiga (tidak lengkap)';
+	@override String get thirdPartyNoticesScope => 'Pemberitahuan ini tidak lengkap. Registri Flutter dan atribusi Zashboard tidak mencakup semua komponen native, inti, atau lainnya yang disertakan. Atribusi bukan teks lisensi lengkap.';
+	@override String get flutterLicenseRegistry => 'Registri lisensi Flutter';
+	@override String get zashboardAttribution => 'Atribusi Zashboard';
+	@override String get noticeLoadError => 'Pemberitahuan yang disertakan tidak dapat dimuat.';
 	@override String get installRefer => 'Referensi instalasi';
 	@override String get installTime => 'Waktu instalasi';
 	@override String get versionChannel => 'Kanal pembaruan otomatis';
@@ -988,6 +993,11 @@ class _Translations$main$tray$id implements Translations$main$tray$en {
 extension on TranslationsId {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Pemberitahuan pihak ketiga (tidak lengkap)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Pemberitahuan ini tidak lengkap. Registri Flutter dan atribusi Zashboard tidak mencakup semua komponen native, inti, atau lainnya yang disertakan. Atribusi bukan teks lisensi lengkap.',
+			'AboutScreen.flutterLicenseRegistry' => 'Registri lisensi Flutter',
+			'AboutScreen.zashboardAttribution' => 'Atribusi Zashboard',
+			'AboutScreen.noticeLoadError' => 'Pemberitahuan yang disertakan tidak dapat dimuat.',
 			'AboutScreen.installRefer' => 'Referensi instalasi',
 			'AboutScreen.installTime' => 'Waktu instalasi',
 			'AboutScreen.versionChannel' => 'Kanal pembaruan otomatis',
@@ -1495,13 +1505,13 @@ extension on TranslationsId {
 			'meta.profileEdit' => 'Edit konfigurasi',
 			'meta.profileEditUrlExist' => 'URL sudah ada, silakan gunakan URL lain',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Muat ulang setelah konfigurasi diperbarui',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Mulai tes latensi setelah pembaruan konfigurasi otomatis',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN harus dalam keadaan terhubung, dan [Muat ulang setelah konfigurasi diperbarui] harus diaktifkan',
 			'meta.profileEditTestLatencyAutoRemove' => 'Hapus otomatis server yang gagal tes latensi',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maksimal coba 3 kali',
 			'meta.profileImport' => 'Impor file konfigurasi',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Tambahkan tautan konfigurasi',
 			'meta.profileExists' => 'Konfigurasi sudah ada, jangan tambahkan dua kali',
 			'meta.profileUrlOrContent' => 'Tautan/isi konfigurasi',

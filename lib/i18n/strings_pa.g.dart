@@ -139,6 +139,11 @@ class _Translations$AboutScreen$pa implements Translations$AboutScreen$en {
 	final TranslationsPa _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'ਤੀਜੀ ਧਿਰ ਦੇ ਨੋਟਿਸ (ਅਧੂਰੇ)';
+	@override String get thirdPartyNoticesScope => 'ਇਹ ਨੋਟਿਸ ਅਧੂਰੇ ਹਨ। Flutter ਰਜਿਸਟਰੀ ਅਤੇ Zashboard ਦੀ ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਵਿੱਚ ਸ਼ਾਮਲ ਸਾਰੇ ਨੇਟਿਵ, ਕੋਰ ਜਾਂ ਹੋਰ ਹਿੱਸੇ ਨਹੀਂ ਹਨ। ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਲਾਇਸੈਂਸ ਦਾ ਪੂਰਾ ਪਾਠ ਨਹੀਂ ਹੈ।';
+	@override String get flutterLicenseRegistry => 'Flutter ਲਾਇਸੈਂਸ ਰਜਿਸਟਰੀ';
+	@override String get zashboardAttribution => 'Zashboard ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ';
+	@override String get noticeLoadError => 'ਸ਼ਾਮਲ ਨੋਟਿਸ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।';
 	@override String get installRefer => 'ਇੰਸਟਾਲੇਸ਼ਨ ਸਰੋਤ';
 	@override String get installTime => 'ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਸਮਾਂ';
 	@override String get versionChannel => 'ਆਟੋ ਅੱਪਡੇਟ ਚੈਨਲ';
@@ -988,6 +993,11 @@ class _Translations$main$tray$pa implements Translations$main$tray$en {
 extension on TranslationsPa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'ਤੀਜੀ ਧਿਰ ਦੇ ਨੋਟਿਸ (ਅਧੂਰੇ)',
+			'AboutScreen.thirdPartyNoticesScope' => 'ਇਹ ਨੋਟਿਸ ਅਧੂਰੇ ਹਨ। Flutter ਰਜਿਸਟਰੀ ਅਤੇ Zashboard ਦੀ ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਵਿੱਚ ਸ਼ਾਮਲ ਸਾਰੇ ਨੇਟਿਵ, ਕੋਰ ਜਾਂ ਹੋਰ ਹਿੱਸੇ ਨਹੀਂ ਹਨ। ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਲਾਇਸੈਂਸ ਦਾ ਪੂਰਾ ਪਾਠ ਨਹੀਂ ਹੈ।',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter ਲਾਇਸੈਂਸ ਰਜਿਸਟਰੀ',
+			'AboutScreen.zashboardAttribution' => 'Zashboard ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ',
+			'AboutScreen.noticeLoadError' => 'ਸ਼ਾਮਲ ਨੋਟਿਸ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।',
 			'AboutScreen.installRefer' => 'ਇੰਸਟਾਲੇਸ਼ਨ ਸਰੋਤ',
 			'AboutScreen.installTime' => 'ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਸਮਾਂ',
 			'AboutScreen.versionChannel' => 'ਆਟੋ ਅੱਪਡੇਟ ਚੈਨਲ',
@@ -1495,13 +1505,13 @@ extension on TranslationsPa {
 			'meta.profileEdit' => 'ਪ੍ਰੋਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ',
 			'meta.profileEditUrlExist' => 'URL ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ URL ਵਰਤੋ',
 			'meta.profileEditReloadAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'ਪ੍ਰੋਫਾਈਲ ਦੇ ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਲੇਟੈਂਸੀ ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN ਕਨੈਕਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ [ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਲੋਡ ਕਰੋ] ਸਮਰੱਥ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ',
 			'meta.profileEditTestLatencyAutoRemove' => 'ਲੇਟੈਂਸੀ ਟੈਸਟ ਵਿੱਚ ਅਸਫਲ ਹੋਣ ਵਾਲੇ ਸਰਵਰਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਹਟਾਓ',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'ਵੱਧ ਤੋਂ ਵੱਧ 3 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ',
 			'meta.profileImport' => 'ਪ੍ਰੋਫਾਈਲ ਫਾਈਲ ਆਯਾਤ ਕਰੋ',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ ਜੋੜੋ',
 			'meta.profileExists' => 'ਪ੍ਰੋਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਨਾ ਜੋੜੋ',
 			'meta.profileUrlOrContent' => 'ਪ੍ਰੋਫਾਈਲ ਲਿੰਕ/ਸਮੱਗਰੀ',

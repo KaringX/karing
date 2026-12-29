@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "اعلان‌های شخص ثالث (ناقص)",
+        "thirdPartyNoticesScope": "این اعلان‌ها ناقص‌اند. فهرست Flutter و ذکر منبع Zashboard همهٔ اجزای بومی، هسته‌ای یا سایر اجزای همراه را پوشش نمی‌دهند. ذکر منبع، متن کامل مجوز نیست.",
+        "flutterLicenseRegistry": "فهرست مجوزهای Flutter",
+        "zashboardAttribution": "ذکر منبع Zashboard",
+        "noticeLoadError": "بارگیری اعلان همراه برنامه ممکن نشد.",
         "installRefer": "منبع نصب",
         "installTime": "زمان نصب",
         "versionChannel": "کانال به‌روزرسانی خودکار",

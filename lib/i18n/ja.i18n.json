@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "サードパーティの通知（一部のみ）",
+        "thirdPartyNoticesScope": "これらの通知は不完全です。Flutter のライセンス一覧と Zashboard の著作権表示には、同梱されたネイティブ、コア、その他のコンポーネントがすべて含まれているわけではありません。著作権表示はライセンスの全文ではありません。",
+        "flutterLicenseRegistry": "Flutter ライセンス一覧",
+        "zashboardAttribution": "Zashboard の著作権表示",
+        "noticeLoadError": "同梱の通知を読み込めませんでした。",
         "installRefer": "インストールリファラー",
         "installTime": "インストール時間",
         "versionChannel": "自動更新チャネル",

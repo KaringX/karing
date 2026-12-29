@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Thông báo của bên thứ ba (chưa đầy đủ)",
+        "thirdPartyNoticesScope": "Các thông báo này chưa đầy đủ. Danh mục Flutter và phần ghi công Zashboard không bao gồm mọi thành phần native, lõi hoặc thành phần khác được đóng gói. Phần ghi công không phải toàn văn giấy phép.",
+        "flutterLicenseRegistry": "Danh mục giấy phép Flutter",
+        "zashboardAttribution": "Ghi công Zashboard",
+        "noticeLoadError": "Không thể tải thông báo đi kèm.",
         "installRefer": "Mã giới thiệu cài đặt",
         "installTime": "Thời gian cài đặt",
         "versionChannel": "Kênh cập nhật tự động",

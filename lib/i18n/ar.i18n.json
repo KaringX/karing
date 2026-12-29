@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "إشعارات الجهات الخارجية (غير مكتملة)",
+        "thirdPartyNoticesScope": "هذه الإشعارات غير مكتملة. لا يغطي سجل Flutter وإسناد Zashboard جميع المكونات الأصلية أو الأساسية أو غيرها المضمنة. الإسناد ليس نص الترخيص الكامل.",
+        "flutterLicenseRegistry": "سجل تراخيص Flutter",
+        "zashboardAttribution": "إسناد Zashboard",
+        "noticeLoadError": "تعذّر تحميل الإشعار المضمّن.",
         "installRefer": "مصدر التثبيت",
         "installTime": "وقت التثبيت",
         "versionChannel": "قناة التحديث التلقائي",

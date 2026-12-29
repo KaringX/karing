@@ -139,6 +139,11 @@ class _Translations$AboutScreen$nl implements Translations$AboutScreen$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Meldingen van derden (onvolledig)';
+	@override String get thirdPartyNoticesScope => 'Deze meldingen zijn onvolledig. Het Flutter-register en de Zashboard-naamsvermelding omvatten niet alle meegeleverde native, kern- of andere componenten. De naamsvermelding is niet de volledige licentietekst.';
+	@override String get flutterLicenseRegistry => 'Flutter-licentieregister';
+	@override String get zashboardAttribution => 'Zashboard-naamsvermelding';
+	@override String get noticeLoadError => 'De meegeleverde melding kon niet worden geladen.';
 	@override String get installRefer => 'Installatiebron';
 	@override String get installTime => 'Installatietijd';
 	@override String get versionChannel => 'Auto Update-kanaal';
@@ -988,6 +993,11 @@ class _Translations$main$tray$nl implements Translations$main$tray$en {
 extension on TranslationsNl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Meldingen van derden (onvolledig)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Deze meldingen zijn onvolledig. Het Flutter-register en de Zashboard-naamsvermelding omvatten niet alle meegeleverde native, kern- of andere componenten. De naamsvermelding is niet de volledige licentietekst.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter-licentieregister',
+			'AboutScreen.zashboardAttribution' => 'Zashboard-naamsvermelding',
+			'AboutScreen.noticeLoadError' => 'De meegeleverde melding kon niet worden geladen.',
 			'AboutScreen.installRefer' => 'Installatiebron',
 			'AboutScreen.installTime' => 'Installatietijd',
 			'AboutScreen.versionChannel' => 'Auto Update-kanaal',
@@ -1495,13 +1505,13 @@ extension on TranslationsNl {
 			'meta.profileEdit' => 'Profiel bewerken',
 			'meta.profileEditUrlExist' => 'URL bestaat al, gebruik een andere URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Herladen na profielupdate',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Vertragingscontroles starten na automatische profielupdate',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN moet verbonden zijn en [Herladen na profielupdate] ingeschakeld',
 			'meta.profileEditTestLatencyAutoRemove' => 'Servers die de vertragingstest niet halen automatisch verwijderen',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Maximaal 3 pogingen',
 			'meta.profileImport' => 'Profielbestand importeren',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Profiellink toevoegen',
 			'meta.profileExists' => 'Het profiel bestaat al, voeg het niet herhaaldelijk toe',
 			'meta.profileUrlOrContent' => 'Profiellink/Inhoud',

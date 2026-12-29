@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Note di terze parti (incomplete)",
+        "thirdPartyNoticesScope": "Queste note sono incomplete. Il registro Flutter e l’attribuzione di Zashboard non coprono tutti i componenti nativi, del nucleo o altri componenti inclusi. L’attribuzione non è il testo completo della licenza.",
+        "flutterLicenseRegistry": "Registro delle licenze Flutter",
+        "zashboardAttribution": "Attribuzione di Zashboard",
+        "noticeLoadError": "Impossibile caricare la nota inclusa.",
         "installRefer": "Riferimento di Installazione",
         "installTime": "Ora di Installazione",
         "versionChannel": "Canale di Aggiornamento Automatico",

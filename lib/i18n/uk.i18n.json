@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Відомості про сторонні компоненти (неповні)",
+        "thirdPartyNoticesScope": "Ці відомості неповні. Реєстр Flutter і зазначення авторства Zashboard не охоплюють усі включені нативні, основні чи інші компоненти. Зазначення авторства не є повним текстом ліцензії.",
+        "flutterLicenseRegistry": "Реєстр ліцензій Flutter",
+        "zashboardAttribution": "Зазначення авторства Zashboard",
+        "noticeLoadError": "Не вдалося завантажити включене повідомлення.",
         "installRefer": "Джерело встановлення",
         "installTime": "Час встановлення",
         "versionChannel": "Канал автоматичного оновлення",

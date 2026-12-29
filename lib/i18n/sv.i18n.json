@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Tredjepartsmeddelanden (ofullständiga)",
+        "thirdPartyNoticesScope": "Dessa meddelanden är ofullständiga. Flutter-registret och Zashboard-erkännandet omfattar inte alla medföljande inbyggda komponenter, kärnkomponenter eller andra komponenter. Erkännandet är inte den fullständiga licenstexten.",
+        "flutterLicenseRegistry": "Flutter-licensregister",
+        "zashboardAttribution": "Zashboard-erkännande",
+        "noticeLoadError": "Det medföljande meddelandet kunde inte läsas in.",
         "installRefer": "Installationskälla",
         "installTime": "Installationstid",
         "versionChannel": "Automatisk uppdateringskanal",

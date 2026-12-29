@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Meldingen van derden (onvolledig)",
+        "thirdPartyNoticesScope": "Deze meldingen zijn onvolledig. Het Flutter-register en de Zashboard-naamsvermelding omvatten niet alle meegeleverde native, kern- of andere componenten. De naamsvermelding is niet de volledige licentietekst.",
+        "flutterLicenseRegistry": "Flutter-licentieregister",
+        "zashboardAttribution": "Zashboard-naamsvermelding",
+        "noticeLoadError": "De meegeleverde melding kon niet worden geladen.",
         "installRefer": "Installatiebron",
         "installTime": "Installatietijd",
         "versionChannel": "Auto Update-kanaal",
