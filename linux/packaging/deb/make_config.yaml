@@ -24,6 +24,9 @@ keywords:
 
 generic_name: Karing
 
+supported_mime_type:
+  - x-scheme-handler/karing
+
 categories:
   - Network
 
