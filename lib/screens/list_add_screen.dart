@@ -136,7 +136,7 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SizedBox(
+                    Expanded(
                       child: EmojiText(
                         current,
                         overflow: TextOverflow.ellipsis,
