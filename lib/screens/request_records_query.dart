@@ -1,5 +1,5 @@
 /// SQL and bound values for a page of request records.
-/// Filter categories intentionally retain the existing OR semantics.
+/// Values within each category are alternatives; categories narrow the result.
 ({String sql, List<Object?> parameters}) buildRequestRecordsQuery({
   required String coreStart,
   required String begin,
@@ -16,32 +16,30 @@
   final conditions = <String>[];
   final values = <Object?>[coreStart, begin, end];
 
-  void add(String condition, String value, {bool twice = false}) {
-    conditions.add(condition);
-    values.add(value);
-    if (twice) values.add(value);
+  void addCategory(
+    Iterable<String> items,
+    String condition, {
+    bool twice = false,
+  }) {
+    final alternatives = <String>[];
+    for (final value in items) {
+      alternatives.add(condition);
+      values.add(value);
+      if (twice) values.add(value);
+    }
+    if (alternatives.isNotEmpty) {
+      conditions.add('(${alternatives.join(' OR ')})');
+    }
   }
 
-  for (final value in networks) {
-    add('network = ?', value);
-  }
-  for (final value in hosts) {
-    add('(host = ? OR destination_ip = ?)', value, twice: true);
-  }
-  for (final value in ports) {
-    add('destination_port = ?', value);
-  }
-  for (final value in processes) {
-    add('(process = ? OR package = ?)', value, twice: true);
-  }
-  for (final value in chains) {
-    add('chain1 = ?', value);
-  }
-  for (final value in rules) {
-    add('rule0 = ?', value);
-  }
+  addCategory(networks, 'network = ?');
+  addCategory(hosts, '(host = ? OR destination_ip = ?)', twice: true);
+  addCategory(ports, 'destination_port = ?');
+  addCategory(processes, '(process = ? OR package = ?)', twice: true);
+  addCategory(chains, 'chain1 = ?');
+  addCategory(rules, 'rule0 = ?');
 
-  final filter = conditions.isEmpty ? '' : ' AND (${conditions.join(' OR ')})';
+  final filter = conditions.isEmpty ? '' : ' AND ${conditions.join(' AND ')}';
   values.addAll([limit, offset]);
   return (
     sql:
