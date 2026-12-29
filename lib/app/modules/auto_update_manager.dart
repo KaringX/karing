@@ -102,6 +102,11 @@ class AutoUpdateManager {
   static bool _downloading = false;
   static Duration _duration = const Duration(hours: 3);
   static DateTime? _lastCheck;
+  static int _channelGeneration = 0;
+  static int _checkLifecycle = 0;
+  static int _runningLifecycle = 0;
+  static bool _checkRequestedAfterRestart = false;
+  static bool _lifecycleActive = true;
   static final AutoUpdateCheckVersion _versionCheck = AutoUpdateCheckVersion();
 
   static bool isSupport() {
@@ -118,6 +123,7 @@ class AutoUpdateManager {
   static Future<void> init() async {
     _fileSaver.setSavePath(await PathUtils.autoUpdateFilePath());
     await load();
+    _lifecycleActive = true;
     String version = AppUtils.getBuildinVersion();
 
     if (VersionCompareUtils.compareVersion(version, _versionCheck.version) >=
@@ -166,10 +172,24 @@ class AutoUpdateManager {
   static Future<void> uninit() async {
     _timerChecker?.cancel();
     _timerChecker = null;
+    _checkLifecycle++;
+    _checkRequestedAfterRestart = false;
+    _lifecycleActive = false;
   }
 
   static void updateChannelChanged() {
+    final channelGeneration = ++_channelGeneration;
+    final lifecycle = _checkLifecycle;
     _versionCheck.clear();
+    Future.delayed(Duration.zero, () {
+      if (channelGeneration != _channelGeneration ||
+          lifecycle != _checkLifecycle) {
+        return;
+      }
+      for (var callback in onEventCheck) {
+        callback();
+      }
+    });
     _check();
   }
 
@@ -238,6 +258,15 @@ class AutoUpdateManager {
     if (_downloading) {
       return;
     }
+    final downloadVersion = _versionCheck.version;
+    final downloadUrl = _versionCheck.url;
+    final downloadSha256 = _versionCheck.sha256;
+    final downloadLifecycle = _checkLifecycle;
+    bool sameSelection() =>
+        downloadLifecycle == _checkLifecycle &&
+        _versionCheck.version == downloadVersion &&
+        _versionCheck.url == downloadUrl &&
+        _versionCheck.sha256 == downloadSha256;
     List<int?> ports = [];
     if (SettingManager.getConfig().checkByProxy) {
       final started = await VPNService.getStarted();
@@ -248,17 +277,24 @@ class AutoUpdateManager {
     } else {
       ports = await VPNService.getPortsByPrefer(true);
     }
+    if (!sameSelection()) {
+      return;
+    }
     String version = AppUtils.getBuildinVersion();
     if (VersionCompareUtils.compareVersion(version, _versionCheck.version) <
         0) {
       String downloadPath = await _versionCheck.getDownloadPath();
-      if (downloadPath.isEmpty) {
+      if (!sameSelection() || downloadPath.isEmpty) {
         return;
       }
-      if (await File(downloadPath).exists()) {
+      final exists = await File(downloadPath).exists();
+      if (!sameSelection() || exists) {
         return;
       }
       String dir = await PathUtils.cacheDir();
+      if (!sameSelection()) {
+        return;
+      }
       final ext = _versionCheck.getExtension();
       if (ext.isEmpty) {
         return;
@@ -266,8 +302,11 @@ class AutoUpdateManager {
       var files = FileUtils.recursionFile(dir, extensionFilter: {ext});
       for (var file in files) {
         await FileUtils.deletePath(file);
+        if (!sameSelection()) {
+          return;
+        }
       }
-      Uri? uri = Uri.tryParse(_versionCheck.url);
+      Uri? uri = Uri.tryParse(downloadUrl);
       if (uri == null) {
         return;
       }
@@ -290,7 +329,10 @@ class AutoUpdateManager {
       }
 
       if (result.error != null) {
-        if (result.error!.message.contains("404")) {
+        if (result.error!.message.contains("404") &&
+            downloadLifecycle == _checkLifecycle &&
+            _versionCheck.version == downloadVersion &&
+            _versionCheck.url == downloadUrl) {
           _versionCheck.newVersion = false;
           _versionCheck.version = "";
           _versionCheck.url = "";
@@ -299,7 +341,7 @@ class AutoUpdateManager {
           save();
         }
       }
-      if (_versionCheck.sha256.isNotEmpty) {
+      if (_versionCheck.sha256.isNotEmpty || downloadSha256.isNotEmpty) {
         final hash = await CryptoUtils.getFileSha256(downloadPath);
         if (hash != null) {
           if (_versionCheck.sha256 != hash) {
@@ -310,6 +352,9 @@ class AutoUpdateManager {
       await _sanitizeMacOSInstaller(downloadPath);
       _downloading = false;
       Future.delayed(const Duration(milliseconds: 300), () async {
+        if (downloadLifecycle != _checkLifecycle) {
+          return;
+        }
         for (var callback in onEventCheck) {
           callback();
         }
@@ -358,11 +403,21 @@ class AutoUpdateManager {
 
   static Future<void> _check() async {
     if (_checking) {
+      if (_lifecycleActive && _runningLifecycle != _checkLifecycle) {
+        _checkRequestedAfterRestart = true;
+      }
       return;
     }
+    if (!_lifecycleActive) {
+      return;
+    }
+    final channelGeneration = _channelGeneration;
+    final lifecycle = _checkLifecycle;
     if (SettingManager.getConfig().checkByProxy) {
       final started = await VPNService.getStarted();
-      if (!started) {
+      if (!started ||
+          channelGeneration != _channelGeneration ||
+          lifecycle != _checkLifecycle) {
         return;
       }
       if (VPNService.currentIsDirect()) {
@@ -379,11 +434,15 @@ class AutoUpdateManager {
       }
     }
     var autoUpdateChannel = SettingManager.getConfig().autoUpdateChannel;
+    if (_checking) {
+      return;
+    }
     if (!updateChannels().contains(autoUpdateChannel)) {
       autoUpdateChannel = "stable";
     }
     _versionCheck.latestCheck = now.toString();
     _checking = true;
+    _runningLifecycle = lifecycle;
     try {
       bool body =
           _lastCheck == null ||
@@ -393,6 +452,10 @@ class AutoUpdateManager {
             body,
             SettingManager.getConfig().checkByProxy,
           );
+      if (channelGeneration != _channelGeneration ||
+          lifecycle != _checkLifecycle) {
+        return;
+      }
       _lastCheck = DateTime.now();
       if (items.error != null) {
         _checking = false;
@@ -405,6 +468,10 @@ class AutoUpdateManager {
         final abis = VPNService.getABIs();
 
         String channel = await InstallReferrerUtils.getString();
+        if (channelGeneration != _channelGeneration ||
+            lifecycle != _checkLifecycle) {
+          return;
+        }
         String version = AppUtils.getBuildinVersion();
 
         _versionCheck.newVersion = false;
@@ -451,6 +518,10 @@ class AutoUpdateManager {
         }
 
         Future.delayed(const Duration(milliseconds: 300), () async {
+          if (channelGeneration != _channelGeneration ||
+              lifecycle != _checkLifecycle) {
+            return;
+          }
           for (var callback in onEventCheck) {
             callback();
           }
@@ -460,11 +531,34 @@ class AutoUpdateManager {
       }
     } catch (err, _) {
       Log.w("AutoUpdateManager._check exception ${err.toString()}");
+    } finally {
+      _checking = false;
+      if (lifecycle != _checkLifecycle &&
+          _versionCheck.latestCheck == now.toString()) {
+        _versionCheck.latestCheck = "";
+      }
+      final requestedAfterRestart = _checkRequestedAfterRestart;
+      final restart =
+          requestedAfterRestart ||
+          (channelGeneration != _channelGeneration &&
+              lifecycle == _checkLifecycle);
+      _checkRequestedAfterRestart = false;
+      if (requestedAfterRestart) {
+        _versionCheck.latestCheck = "";
+      }
+      if (restart) {
+        _check();
+      }
     }
 
-    _checking = false;
+    if (channelGeneration != _channelGeneration ||
+        lifecycle != _checkLifecycle) {
+      return;
+    }
     Future.delayed(_duration, () async {
-      _check();
+      if (lifecycle == _checkLifecycle) {
+        _check();
+      }
     });
   }
 }
