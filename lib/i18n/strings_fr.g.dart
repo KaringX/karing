@@ -139,6 +139,11 @@ class _Translations$AboutScreen$fr implements Translations$AboutScreen$en {
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Mentions de tiers (incomplètes)';
+	@override String get thirdPartyNoticesScope => 'Ces mentions sont incomplètes. Le registre Flutter et l’attribution de Zashboard ne couvrent pas tous les composants natifs, du cœur ou autres inclus. L’attribution ne constitue pas le texte intégral de la licence.';
+	@override String get flutterLicenseRegistry => 'Registre des licences Flutter';
+	@override String get zashboardAttribution => 'Attribution de Zashboard';
+	@override String get noticeLoadError => 'Impossible de charger la mention incluse.';
 	@override String get installRefer => 'Référent d\'installation';
 	@override String get installTime => 'Heure d\'installation';
 	@override String get versionChannel => 'Canal de mise à jour automatique';
@@ -988,6 +993,11 @@ class _Translations$main$tray$fr implements Translations$main$tray$en {
 extension on TranslationsFr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Mentions de tiers (incomplètes)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Ces mentions sont incomplètes. Le registre Flutter et l’attribution de Zashboard ne couvrent pas tous les composants natifs, du cœur ou autres inclus. L’attribution ne constitue pas le texte intégral de la licence.',
+			'AboutScreen.flutterLicenseRegistry' => 'Registre des licences Flutter',
+			'AboutScreen.zashboardAttribution' => 'Attribution de Zashboard',
+			'AboutScreen.noticeLoadError' => 'Impossible de charger la mention incluse.',
 			'AboutScreen.installRefer' => 'Référent d\'installation',
 			'AboutScreen.installTime' => 'Heure d\'installation',
 			'AboutScreen.versionChannel' => 'Canal de mise à jour automatique',
@@ -1495,13 +1505,13 @@ extension on TranslationsFr {
 			'meta.profileEdit' => 'Modifier le profil',
 			'meta.profileEditUrlExist' => 'L\'URL existe déjà, veuillez utiliser une autre URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Recharger après la mise à jour du profil',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Démarrer les tests de latence après la mise à jour automatique du profil',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'Le VPN doit être connecté, et [Recharger après la mise à jour du profil] activé',
 			'meta.profileEditTestLatencyAutoRemove' => 'Supprimer automatiquement les serveurs échouant aux tests de latence',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Essayer jusqu\'à 3 fois',
 			'meta.profileImport' => 'Importer un fichier de profil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Ajouter un lien de profil',
 			'meta.profileExists' => 'Le profil existe déjà, veuillez ne pas l\'ajouter à plusieurs reprises',
 			'meta.profileUrlOrContent' => 'Lien/Contenu du profil',

@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "তৃতীয় পক্ষের বিজ্ঞপ্তি (অসম্পূর্ণ)",
+        "thirdPartyNoticesScope": "এই বিজ্ঞপ্তিগুলি অসম্পূর্ণ। Flutter রেজিস্ট্রি ও Zashboard-এর স্বীকৃতিতে অন্তর্ভুক্ত সব নেটিভ, কোর বা অন্যান্য উপাদান নেই। স্বীকৃতিটি সম্পূর্ণ লাইসেন্সের পাঠ নয়।",
+        "flutterLicenseRegistry": "Flutter লাইসেন্স রেজিস্ট্রি",
+        "zashboardAttribution": "Zashboard স্বীকৃতি",
+        "noticeLoadError": "অন্তর্ভুক্ত বিজ্ঞপ্তিটি লোড করা যায়নি।",
         "installRefer": "ইনস্টলেশন সূত্র",
         "installTime": "ইনস্টলেশন সময়",
         "versionChannel": "অটো আপডেট চ্যানেল",

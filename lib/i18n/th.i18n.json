@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "ประกาศจากบุคคลที่สาม (ไม่ครบถ้วน)",
+        "thirdPartyNoticesScope": "ประกาศเหล่านี้ไม่ครบถ้วน ทะเบียน Flutter และการระบุที่มาของ Zashboard ไม่ครอบคลุมคอมโพเนนต์เนทีฟ แกนหลัก หรือคอมโพเนนต์อื่นทั้งหมดที่รวมมาด้วย การระบุที่มาไม่ใช่ข้อความใบอนุญาตฉบับเต็ม",
+        "flutterLicenseRegistry": "ทะเบียนใบอนุญาต Flutter",
+        "zashboardAttribution": "การระบุที่มา Zashboard",
+        "noticeLoadError": "ไม่สามารถโหลดประกาศที่รวมมาได้",
         "installRefer": "แหล่งที่มาของการติดตั้ง",
         "installTime": "เวลาติดตั้ง",
         "versionChannel": "ช่องอัปเดตอัตโนมัติ",

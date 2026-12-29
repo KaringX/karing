@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Pemberitahuan pihak ketiga (tidak lengkap)",
+        "thirdPartyNoticesScope": "Pemberitahuan ini tidak lengkap. Registri Flutter dan atribusi Zashboard tidak mencakup semua komponen native, inti, atau lainnya yang disertakan. Atribusi bukan teks lisensi lengkap.",
+        "flutterLicenseRegistry": "Registri lisensi Flutter",
+        "zashboardAttribution": "Atribusi Zashboard",
+        "noticeLoadError": "Pemberitahuan yang disertakan tidak dapat dimuat.",
         "installRefer": "Referensi instalasi",
         "installTime": "Waktu instalasi",
         "versionChannel": "Kanal pembaruan otomatis",

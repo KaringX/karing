@@ -139,6 +139,11 @@ class _Translations$AboutScreen$ar implements Translations$AboutScreen$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'إشعارات الجهات الخارجية (غير مكتملة)';
+	@override String get thirdPartyNoticesScope => 'هذه الإشعارات غير مكتملة. لا يغطي سجل Flutter وإسناد Zashboard جميع المكونات الأصلية أو الأساسية أو غيرها المضمنة. الإسناد ليس نص الترخيص الكامل.';
+	@override String get flutterLicenseRegistry => 'سجل تراخيص Flutter';
+	@override String get zashboardAttribution => 'إسناد Zashboard';
+	@override String get noticeLoadError => 'تعذّر تحميل الإشعار المضمّن.';
 	@override String get installRefer => 'مصدر التثبيت';
 	@override String get installTime => 'وقت التثبيت';
 	@override String get versionChannel => 'قناة التحديث التلقائي';
@@ -988,6 +993,11 @@ class _Translations$main$tray$ar implements Translations$main$tray$en {
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'إشعارات الجهات الخارجية (غير مكتملة)',
+			'AboutScreen.thirdPartyNoticesScope' => 'هذه الإشعارات غير مكتملة. لا يغطي سجل Flutter وإسناد Zashboard جميع المكونات الأصلية أو الأساسية أو غيرها المضمنة. الإسناد ليس نص الترخيص الكامل.',
+			'AboutScreen.flutterLicenseRegistry' => 'سجل تراخيص Flutter',
+			'AboutScreen.zashboardAttribution' => 'إسناد Zashboard',
+			'AboutScreen.noticeLoadError' => 'تعذّر تحميل الإشعار المضمّن.',
 			'AboutScreen.installRefer' => 'مصدر التثبيت',
 			'AboutScreen.installTime' => 'وقت التثبيت',
 			'AboutScreen.versionChannel' => 'قناة التحديث التلقائي',
@@ -1495,13 +1505,13 @@ extension on TranslationsAr {
 			'meta.profileEdit' => 'تحرير الملف الشخصي',
 			'meta.profileEditUrlExist' => 'عنوان URL موجود بالفعل ، يرجى استخدام عنوان URL آخر',
 			'meta.profileEditReloadAfterProfileUpdate' => 'إعادة التحميل بعد تحديث الملف الشخصي',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'ابدأ اختبارات الكمون بعد التحديث تلقائيًا',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'يجب توصيل VPN ، وتمكين [إعادة التحميل بعد تحديث الملف الشخصي]',
 			'meta.profileEditTestLatencyAutoRemove' => 'إزالة الخوادم التي تفشل تلقائيا اختبارات الكمون',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'جرب ما يصل إلى 3 مرات',
 			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			'meta.profileExists' => 'الملف الشخصي موجود بالفعل ، من فضلك لا تضيفه مرارًا وتكرارًا',
 			'meta.profileUrlOrContent' => 'رابط/محتوى الملف الشخصي',

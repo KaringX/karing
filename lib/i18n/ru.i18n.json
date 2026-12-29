@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Сведения о сторонних компонентах (неполные)",
+        "thirdPartyNoticesScope": "Эти сведения неполные. Реестр Flutter и информация о Zashboard не охватывают все включённые нативные, основные и другие компоненты. Атрибуция не содержит полного текста лицензии.",
+        "flutterLicenseRegistry": "Реестр лицензий Flutter",
+        "zashboardAttribution": "Атрибуция Zashboard",
+        "noticeLoadError": "Не удалось загрузить встроенное уведомление.",
         "installRefer": "Источник установки",
         "installTime": "Время установки",
         "versionChannel": "Канал автоматического обновления",

@@ -139,6 +139,11 @@ class _Translations$AboutScreen$fa implements Translations$AboutScreen$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'اعلان‌های شخص ثالث (ناقص)';
+	@override String get thirdPartyNoticesScope => 'این اعلان‌ها ناقص‌اند. فهرست Flutter و ذکر منبع Zashboard همهٔ اجزای بومی، هسته‌ای یا سایر اجزای همراه را پوشش نمی‌دهند. ذکر منبع، متن کامل مجوز نیست.';
+	@override String get flutterLicenseRegistry => 'فهرست مجوزهای Flutter';
+	@override String get zashboardAttribution => 'ذکر منبع Zashboard';
+	@override String get noticeLoadError => 'بارگیری اعلان همراه برنامه ممکن نشد.';
 	@override String get installRefer => 'منبع نصب';
 	@override String get installTime => 'زمان نصب';
 	@override String get versionChannel => 'کانال به‌روزرسانی خودکار';
@@ -988,6 +993,11 @@ class _Translations$main$tray$fa implements Translations$main$tray$en {
 extension on TranslationsFa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'اعلان‌های شخص ثالث (ناقص)',
+			'AboutScreen.thirdPartyNoticesScope' => 'این اعلان‌ها ناقص‌اند. فهرست Flutter و ذکر منبع Zashboard همهٔ اجزای بومی، هسته‌ای یا سایر اجزای همراه را پوشش نمی‌دهند. ذکر منبع، متن کامل مجوز نیست.',
+			'AboutScreen.flutterLicenseRegistry' => 'فهرست مجوزهای Flutter',
+			'AboutScreen.zashboardAttribution' => 'ذکر منبع Zashboard',
+			'AboutScreen.noticeLoadError' => 'بارگیری اعلان همراه برنامه ممکن نشد.',
 			'AboutScreen.installRefer' => 'منبع نصب',
 			'AboutScreen.installTime' => 'زمان نصب',
 			'AboutScreen.versionChannel' => 'کانال به‌روزرسانی خودکار',
@@ -1495,13 +1505,13 @@ extension on TranslationsFa {
 			'meta.profileEdit' => 'ویرایش پروفایل',
 			'meta.profileEditUrlExist' => 'آدرس URL از‌قبل وجود دارد، لطفاً از URL دیگری استفاده کنید',
 			'meta.profileEditReloadAfterProfileUpdate' => 'بارگذاری مجدد پس از به‌روزرسانی پروفایل',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'شروع تست تاخیر پس از به‌روزرسانی خودکار پروفایل',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'وی‌پی‌ان باید روشن و [بارگذاری مجدد پس از به‌روزرسانی پروفایل] فعال باشد',
 			'meta.profileEditTestLatencyAutoRemove' => 'خودکار سرورهای ناموفق در تست تاخیر را حذف کن',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'تا سه بار امتحان کنید',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			'meta.profileExists' => 'پروفایل از‌قبل وجود دارد، لطفاً آن را به‌طور مکرر اضافه نکنید',
 			'meta.profileUrlOrContent' => 'لینک/محتوای پروفایل',

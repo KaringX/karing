@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "타사 고지 (불완전)",
+        "thirdPartyNoticesScope": "이 고지는 불완전합니다. Flutter 등록부와 Zashboard 저작자 표시는 포함된 모든 네이티브, 코어 또는 기타 구성 요소를 다루지 않습니다. 저작자 표시는 라이선스 전문이 아닙니다.",
+        "flutterLicenseRegistry": "Flutter 라이선스 등록부",
+        "zashboardAttribution": "Zashboard 저작자 표시",
+        "noticeLoadError": "포함된 고지를 불러올 수 없습니다.",
         "installRefer": "설치 리퍼러",
         "installTime": "설치 시간",
         "versionChannel": "자동 업데이트 채널",

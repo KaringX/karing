@@ -139,6 +139,11 @@ class _Translations$AboutScreen$el implements Translations$AboutScreen$en {
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Σημειώσεις τρίτων (ελλιπείς)';
+	@override String get thirdPartyNoticesScope => 'Αυτές οι σημειώσεις είναι ελλιπείς. Το μητρώο Flutter και η αναφορά δημιουργών του Zashboard δεν καλύπτουν όλα τα ενσωματωμένα εγγενή, βασικά ή άλλα συστατικά. Η αναφορά δεν είναι το πλήρες κείμενο της άδειας.';
+	@override String get flutterLicenseRegistry => 'Μητρώο αδειών Flutter';
+	@override String get zashboardAttribution => 'Αναφορά δημιουργών Zashboard';
+	@override String get noticeLoadError => 'Δεν ήταν δυνατή η φόρτωση της ενσωματωμένης σημείωσης.';
 	@override String get installRefer => 'Πηγή εγκατάστασης';
 	@override String get installTime => 'Ώρα εγκατάστασης';
 	@override String get versionChannel => 'Κανάλι αυτόματης ενημέρωσης';
@@ -988,6 +993,11 @@ class _Translations$main$tray$el implements Translations$main$tray$en {
 extension on TranslationsEl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Σημειώσεις τρίτων (ελλιπείς)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Αυτές οι σημειώσεις είναι ελλιπείς. Το μητρώο Flutter και η αναφορά δημιουργών του Zashboard δεν καλύπτουν όλα τα ενσωματωμένα εγγενή, βασικά ή άλλα συστατικά. Η αναφορά δεν είναι το πλήρες κείμενο της άδειας.',
+			'AboutScreen.flutterLicenseRegistry' => 'Μητρώο αδειών Flutter',
+			'AboutScreen.zashboardAttribution' => 'Αναφορά δημιουργών Zashboard',
+			'AboutScreen.noticeLoadError' => 'Δεν ήταν δυνατή η φόρτωση της ενσωματωμένης σημείωσης.',
 			'AboutScreen.installRefer' => 'Πηγή εγκατάστασης',
 			'AboutScreen.installTime' => 'Ώρα εγκατάστασης',
 			'AboutScreen.versionChannel' => 'Κανάλι αυτόματης ενημέρωσης',
@@ -1495,13 +1505,13 @@ extension on TranslationsEl {
 			'meta.profileEdit' => 'Επεξεργασία προφίλ',
 			'meta.profileEditUrlExist' => 'Το URL υπάρχει ήδη, παρακαλούμε χρησιμοποιήστε άλλο URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Επαναφόρτωση μετά την ενημέρωση του προφίλ',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Έναρξη δοκιμών καθυστέρησης μετά από αυτόματη ενημέρωση προφίλ',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'Το VPN πρέπει να είναι συνδεδεμένο και η [Επαναφόρτωση μετά την ενημέρωση του προφίλ] ενεργοποιημένη',
 			'meta.profileEditTestLatencyAutoRemove' => 'Αυτόματη κατάργηση διακομιστών που αποτυγχάνουν στις δοκιμές καθυστέρησης',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Έως 3 προσπάθειες',
 			'meta.profileImport' => 'Εισαγωγή αρχείου προφίλ',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Προσθήκη συνδέσμου προφίλ',
 			'meta.profileExists' => 'Το προφίλ υπάρχει ήδη, παρακαλούμε μην το προσθέτετε επανειλημμένα',
 			'meta.profileUrlOrContent' => 'Σύνδεσμος/Περιεχόμενο προφίλ',

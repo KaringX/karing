@@ -139,6 +139,11 @@ class Translations$AboutScreen$zh_TW implements Translations$AboutScreen$en {
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => '第三方聲明（不完整）';
+	@override String get thirdPartyNoticesScope => '這些聲明不完整。Flutter 授權登記和 Zashboard 署名未涵蓋所有打包的原生、核心及其他元件。署名不包含完整授權條款。';
+	@override String get flutterLicenseRegistry => 'Flutter 授權登記';
+	@override String get zashboardAttribution => 'Zashboard 署名';
+	@override String get noticeLoadError => '無法載入內建聲明。';
 	@override String get installRefer => '安裝來源';
 	@override String get installTime => '安裝時間';
 	@override String get versionChannel => '自動更新通道';
@@ -988,6 +993,11 @@ class Translations$main$tray$zh_TW implements Translations$main$tray$en {
 extension on TranslationsZhTw {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => '第三方聲明（不完整）',
+			'AboutScreen.thirdPartyNoticesScope' => '這些聲明不完整。Flutter 授權登記和 Zashboard 署名未涵蓋所有打包的原生、核心及其他元件。署名不包含完整授權條款。',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter 授權登記',
+			'AboutScreen.zashboardAttribution' => 'Zashboard 署名',
+			'AboutScreen.noticeLoadError' => '無法載入內建聲明。',
 			'AboutScreen.installRefer' => '安裝來源',
 			'AboutScreen.installTime' => '安裝時間',
 			'AboutScreen.versionChannel' => '自動更新通道',
@@ -1495,13 +1505,13 @@ extension on TranslationsZhTw {
 			'meta.profileEdit' => '編輯配置',
 			'meta.profileEditUrlExist' => 'URL 已存在, 請使用其他 URL',
 			'meta.profileEditReloadAfterProfileUpdate' => '配置更新後重新載入',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => '配置自動更新後啟動延遲檢測',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN 需要處於已連線狀態, 並且開啟 [配置更新後重新載入]',
 			'meta.profileEditTestLatencyAutoRemove' => '自動移除延遲檢測失敗的伺服器',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '最多嘗試 3 次',
 			'meta.profileImport' => '匯入設定檔',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => '新增配置連結',
 			'meta.profileExists' => '配置已存在, 請勿重複新增',
 			'meta.profileUrlOrContent' => '配置連結/內容',

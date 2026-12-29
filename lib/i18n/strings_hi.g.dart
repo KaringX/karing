@@ -139,6 +139,11 @@ class _Translations$AboutScreen$hi implements Translations$AboutScreen$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'तृतीय-पक्ष सूचनाएँ (अधूरी)';
+	@override String get thirdPartyNoticesScope => 'ये सूचनाएँ अधूरी हैं। Flutter रजिस्ट्री और Zashboard का श्रेय सभी शामिल नेटिव, कोर या अन्य घटकों को कवर नहीं करते। श्रेय लाइसेंस का पूरा पाठ नहीं है।';
+	@override String get flutterLicenseRegistry => 'Flutter लाइसेंस रजिस्ट्री';
+	@override String get zashboardAttribution => 'Zashboard का श्रेय';
+	@override String get noticeLoadError => 'शामिल सूचना लोड नहीं हो सकी।';
 	@override String get installRefer => 'इंस्टॉलेशन स्रोत';
 	@override String get installTime => 'इंस्टॉलेशन का समय';
 	@override String get versionChannel => 'ऑटो अपडेट चैनल';
@@ -988,6 +993,11 @@ class _Translations$main$tray$hi implements Translations$main$tray$en {
 extension on TranslationsHi {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'तृतीय-पक्ष सूचनाएँ (अधूरी)',
+			'AboutScreen.thirdPartyNoticesScope' => 'ये सूचनाएँ अधूरी हैं। Flutter रजिस्ट्री और Zashboard का श्रेय सभी शामिल नेटिव, कोर या अन्य घटकों को कवर नहीं करते। श्रेय लाइसेंस का पूरा पाठ नहीं है।',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter लाइसेंस रजिस्ट्री',
+			'AboutScreen.zashboardAttribution' => 'Zashboard का श्रेय',
+			'AboutScreen.noticeLoadError' => 'शामिल सूचना लोड नहीं हो सकी।',
 			'AboutScreen.installRefer' => 'इंस्टॉलेशन स्रोत',
 			'AboutScreen.installTime' => 'इंस्टॉलेशन का समय',
 			'AboutScreen.versionChannel' => 'ऑटो अपडेट चैनल',
@@ -1495,13 +1505,13 @@ extension on TranslationsHi {
 			'meta.profileEdit' => 'प्रोफ़ाइल संपादित करें',
 			'meta.profileEditUrlExist' => 'URL पहले से मौजूद है, कृपया दूसरा URL उपयोग करें',
 			'meta.profileEditReloadAfterProfileUpdate' => 'प्रोफ़ाइल अपडेट के बाद पुनः लोड करें',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'स्वचालित प्रोफ़ाइल अपडेट के बाद विलंबता परीक्षण शुरू करें',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN कनेक्ट होना चाहिए और [प्रोफ़ाइल अपडेट के बाद पुनः लोड करें] सक्षम होना चाहिए',
 			'meta.profileEditTestLatencyAutoRemove' => 'विलंबता परीक्षण में विफल होने वाले सर्वरों को स्वचालित रूप से हटा दें',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 बार तक प्रयास करें',
 			'meta.profileImport' => 'प्रोफ़ाइल फ़ाइल आयात करें',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'प्रोफ़ाइल लिंक जोड़ें',
 			'meta.profileExists' => 'प्रोफ़ाइल पहले से मौजूद है, कृपया इसे बार-बार न जोड़ें',
 			'meta.profileUrlOrContent' => 'प्रोफ़ाइल लिंक/सामग्री',

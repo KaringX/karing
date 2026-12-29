@@ -196,6 +196,8 @@ dependency_overrides:
 flutter:
   uses-material-design: true
   assets:
+    - LICENSE.md
+    - assets/licenses/
     - assets/zashboard/
     - assets/zashboard/assets/
     - assets/txts/

@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "तृतीय-पक्ष सूचनाएँ (अधूरी)",
+        "thirdPartyNoticesScope": "ये सूचनाएँ अधूरी हैं। Flutter रजिस्ट्री और Zashboard का श्रेय सभी शामिल नेटिव, कोर या अन्य घटकों को कवर नहीं करते। श्रेय लाइसेंस का पूरा पाठ नहीं है।",
+        "flutterLicenseRegistry": "Flutter लाइसेंस रजिस्ट्री",
+        "zashboardAttribution": "Zashboard का श्रेय",
+        "noticeLoadError": "शामिल सूचना लोड नहीं हो सकी।",
         "installRefer": "इंस्टॉलेशन स्रोत",
         "installTime": "इंस्टॉलेशन का समय",
         "versionChannel": "ऑटो अपडेट चैनल",

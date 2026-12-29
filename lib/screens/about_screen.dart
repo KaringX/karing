@@ -27,6 +27,7 @@ import 'package:karing/screens/group_item_options.dart';
 import 'package:karing/screens/group_screen.dart';
 import 'package:karing/screens/hash_string_screen.dart';
 import 'package:karing/screens/theme_config.dart';
+import 'package:karing/screens/third_party_notices_screen.dart';
 import 'package:karing/screens/webview_helper.dart';
 import 'package:karing/screens/widgets/framework.dart';
 import 'package:path/path.dart' as path;
@@ -135,10 +136,21 @@ class _AboutScreenState extends LasyRenderingState<AboutScreen> {
                               ? snapshot.data!
                               : [];
                           return Column(
-                            children: GroupItemCreator.createGroups(
-                              context,
-                              data,
-                            ),
+                            children: [
+                              ...GroupItemCreator.createGroups(context, data),
+                              ThirdPartyNoticesEntry(
+                                label: tcontext.AboutScreen.thirdPartyNotices,
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    settings: const RouteSettings(
+                                      name: 'ThirdPartyNotices',
+                                    ),
+                                    builder: (_) =>
+                                        const ThirdPartyNoticesScreen.localized(),
+                                  ),
+                                ),
+                              ),
+                            ],
                           );
                         },
                   ),

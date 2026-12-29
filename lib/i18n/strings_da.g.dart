@@ -139,6 +139,11 @@ class _Translations$AboutScreen$da implements Translations$AboutScreen$en {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Tredjepartsmeddelelser (ufuldstændige)';
+	@override String get thirdPartyNoticesScope => 'Disse meddelelser er ufuldstændige. Flutter-registret og Zashboard-krediteringen dækker ikke alle medfølgende native komponenter, kernekomponenter eller andre komponenter. Krediteringen er ikke den fulde licenstekst.';
+	@override String get flutterLicenseRegistry => 'Flutter-licensregister';
+	@override String get zashboardAttribution => 'Zashboard-kreditering';
+	@override String get noticeLoadError => 'Den medfølgende meddelelse kunne ikke indlæses.';
 	@override String get installRefer => 'Installationskilde';
 	@override String get installTime => 'Installationstidspunkt';
 	@override String get versionChannel => 'Auto-opdateringskanal';
@@ -988,6 +993,11 @@ class _Translations$main$tray$da implements Translations$main$tray$en {
 extension on TranslationsDa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Tredjepartsmeddelelser (ufuldstændige)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Disse meddelelser er ufuldstændige. Flutter-registret og Zashboard-krediteringen dækker ikke alle medfølgende native komponenter, kernekomponenter eller andre komponenter. Krediteringen er ikke den fulde licenstekst.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter-licensregister',
+			'AboutScreen.zashboardAttribution' => 'Zashboard-kreditering',
+			'AboutScreen.noticeLoadError' => 'Den medfølgende meddelelse kunne ikke indlæses.',
 			'AboutScreen.installRefer' => 'Installationskilde',
 			'AboutScreen.installTime' => 'Installationstidspunkt',
 			'AboutScreen.versionChannel' => 'Auto-opdateringskanal',
@@ -1495,13 +1505,13 @@ extension on TranslationsDa {
 			'meta.profileEdit' => 'Rediger profil',
 			'meta.profileEditUrlExist' => 'URL findes allerede, brug venligst en anden URL',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Genindlæs efter profilopdatering',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Start latenstest efter automatisk profilopdatering',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN skal være forbundet og [Genindlæs efter profilopdatering] aktiveret',
 			'meta.profileEditTestLatencyAutoRemove' => 'Fjern automatisk servere, der ikke består latenstest',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Op til 3 forsøg',
 			'meta.profileImport' => 'Importer profilfil',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Tilføj profillink',
 			'meta.profileExists' => 'Profilen findes allerede, tilføj den ikke gentagne gange',
 			'meta.profileUrlOrContent' => 'Profillink/indhold',

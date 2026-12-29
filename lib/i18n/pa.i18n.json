@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "ਤੀਜੀ ਧਿਰ ਦੇ ਨੋਟਿਸ (ਅਧੂਰੇ)",
+        "thirdPartyNoticesScope": "ਇਹ ਨੋਟਿਸ ਅਧੂਰੇ ਹਨ। Flutter ਰਜਿਸਟਰੀ ਅਤੇ Zashboard ਦੀ ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਵਿੱਚ ਸ਼ਾਮਲ ਸਾਰੇ ਨੇਟਿਵ, ਕੋਰ ਜਾਂ ਹੋਰ ਹਿੱਸੇ ਨਹੀਂ ਹਨ। ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ ਲਾਇਸੈਂਸ ਦਾ ਪੂਰਾ ਪਾਠ ਨਹੀਂ ਹੈ।",
+        "flutterLicenseRegistry": "Flutter ਲਾਇਸੈਂਸ ਰਜਿਸਟਰੀ",
+        "zashboardAttribution": "Zashboard ਸਰੋਤ-ਸਵੀਕ੍ਰਿਤੀ",
+        "noticeLoadError": "ਸ਼ਾਮਲ ਨੋਟਿਸ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
         "installRefer": "ਇੰਸਟਾਲੇਸ਼ਨ ਸਰੋਤ",
         "installTime": "ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਸਮਾਂ",
         "versionChannel": "ਆਟੋ ਅੱਪਡੇਟ ਚੈਨਲ",

@@ -139,6 +139,11 @@ class _Translations$AboutScreen$vi implements Translations$AboutScreen$en {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'Thông báo của bên thứ ba (chưa đầy đủ)';
+	@override String get thirdPartyNoticesScope => 'Các thông báo này chưa đầy đủ. Danh mục Flutter và phần ghi công Zashboard không bao gồm mọi thành phần native, lõi hoặc thành phần khác được đóng gói. Phần ghi công không phải toàn văn giấy phép.';
+	@override String get flutterLicenseRegistry => 'Danh mục giấy phép Flutter';
+	@override String get zashboardAttribution => 'Ghi công Zashboard';
+	@override String get noticeLoadError => 'Không thể tải thông báo đi kèm.';
 	@override String get installRefer => 'Mã giới thiệu cài đặt';
 	@override String get installTime => 'Thời gian cài đặt';
 	@override String get versionChannel => 'Kênh cập nhật tự động';
@@ -988,6 +993,11 @@ class _Translations$main$tray$vi implements Translations$main$tray$en {
 extension on TranslationsVi {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'Thông báo của bên thứ ba (chưa đầy đủ)',
+			'AboutScreen.thirdPartyNoticesScope' => 'Các thông báo này chưa đầy đủ. Danh mục Flutter và phần ghi công Zashboard không bao gồm mọi thành phần native, lõi hoặc thành phần khác được đóng gói. Phần ghi công không phải toàn văn giấy phép.',
+			'AboutScreen.flutterLicenseRegistry' => 'Danh mục giấy phép Flutter',
+			'AboutScreen.zashboardAttribution' => 'Ghi công Zashboard',
+			'AboutScreen.noticeLoadError' => 'Không thể tải thông báo đi kèm.',
 			'AboutScreen.installRefer' => 'Mã giới thiệu cài đặt',
 			'AboutScreen.installTime' => 'Thời gian cài đặt',
 			'AboutScreen.versionChannel' => 'Kênh cập nhật tự động',
@@ -1495,13 +1505,13 @@ extension on TranslationsVi {
 			'meta.profileEdit' => 'Sửa cấu hình',
 			'meta.profileEditUrlExist' => 'URL đã tồn tại, vui lòng sử dụng URL khác',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Tải lại sau khi cập nhật cấu hình',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'Bắt đầu kiểm tra độ trễ sau khi cấu hình tự động cập nhật',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN cần được kết nối, và bật [Tải lại sau khi cập nhật cấu hình]',
 			'meta.profileEditTestLatencyAutoRemove' => 'Tự động loại bỏ máy chủ kiểm tra độ trễ thất bại',
 			'meta.profileEditTestLatencyAutoRemoveTips' => 'Thử tối đa 3 lần',
 			'meta.profileImport' => 'Nhập tệp cấu hình',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'Thêm liên kết cấu hình',
 			'meta.profileExists' => 'Cấu hình đã tồn tại, vui lòng không thêm lặp lại',
 			'meta.profileUrlOrContent' => 'Liên kết/Nội dung cấu hình',

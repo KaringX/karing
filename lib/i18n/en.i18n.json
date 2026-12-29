@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Third-party notices (partial)",
+        "thirdPartyNoticesScope": "These notices are incomplete. The Flutter registry and Zashboard attribution do not cover all bundled native, core, or other components. The attribution is not the full license text.",
+        "flutterLicenseRegistry": "Flutter license registry",
+        "zashboardAttribution": "Zashboard attribution",
+        "noticeLoadError": "Could not load the bundled notice.",
         "installRefer": "Install Refer",
         "installTime": "Install Time",
         "versionChannel": "Auto Update Channel",

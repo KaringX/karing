@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "第三方聲明（不完整）",
+        "thirdPartyNoticesScope": "這些聲明不完整。Flutter 授權登記和 Zashboard 署名未涵蓋所有打包的原生、核心及其他元件。署名不包含完整授權條款。",
+        "flutterLicenseRegistry": "Flutter 授權登記",
+        "zashboardAttribution": "Zashboard 署名",
+        "noticeLoadError": "無法載入內建聲明。",
         "installRefer": "安裝來源",
         "installTime": "安裝時間",
         "versionChannel": "自動更新通道",

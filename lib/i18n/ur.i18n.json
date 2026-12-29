@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "فریقِ ثالث کے نوٹس (نامکمل)",
+        "thirdPartyNoticesScope": "یہ نوٹس نامکمل ہیں۔ Flutter رجسٹری اور Zashboard کا انتساب شامل کردہ تمام مقامی، بنیادی یا دیگر اجزا کا احاطہ نہیں کرتے۔ انتساب لائسنس کا مکمل متن نہیں ہے۔",
+        "flutterLicenseRegistry": "Flutter لائسنس رجسٹری",
+        "zashboardAttribution": "Zashboard کا انتساب",
+        "noticeLoadError": "شامل کردہ نوٹس لوڈ نہیں ہو سکا۔",
         "installRefer": "انسٹالیشن کا ذریعہ",
         "installTime": "انسٹالیشن کا وقت",
         "versionChannel": "آٹو اپ ڈیٹ چینل",

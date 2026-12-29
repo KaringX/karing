@@ -1,5 +1,10 @@
 ﻿{
     "AboutScreen": {
+        "thirdPartyNotices": "Avisos de terceros (incompletos)",
+        "thirdPartyNoticesScope": "Estos avisos están incompletos. El registro de Flutter y la atribución de Zashboard no cubren todos los componentes nativos, del núcleo u otros incluidos. La atribución no es el texto completo de la licencia.",
+        "flutterLicenseRegistry": "Registro de licencias de Flutter",
+        "zashboardAttribution": "Atribución de Zashboard",
+        "noticeLoadError": "No se pudo cargar el aviso incluido.",
         "installRefer": "Referente de instalación",
         "installTime": "Hora de instalación",
         "versionChannel": "Canal de actualización automática",

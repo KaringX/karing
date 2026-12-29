@@ -139,6 +139,11 @@ class _Translations$AboutScreen$ko implements Translations$AboutScreen$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => '타사 고지 (불완전)';
+	@override String get thirdPartyNoticesScope => '이 고지는 불완전합니다. Flutter 등록부와 Zashboard 저작자 표시는 포함된 모든 네이티브, 코어 또는 기타 구성 요소를 다루지 않습니다. 저작자 표시는 라이선스 전문이 아닙니다.';
+	@override String get flutterLicenseRegistry => 'Flutter 라이선스 등록부';
+	@override String get zashboardAttribution => 'Zashboard 저작자 표시';
+	@override String get noticeLoadError => '포함된 고지를 불러올 수 없습니다.';
 	@override String get installRefer => '설치 리퍼러';
 	@override String get installTime => '설치 시간';
 	@override String get versionChannel => '자동 업데이트 채널';
@@ -988,6 +993,11 @@ class _Translations$main$tray$ko implements Translations$main$tray$en {
 extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => '타사 고지 (불완전)',
+			'AboutScreen.thirdPartyNoticesScope' => '이 고지는 불완전합니다. Flutter 등록부와 Zashboard 저작자 표시는 포함된 모든 네이티브, 코어 또는 기타 구성 요소를 다루지 않습니다. 저작자 표시는 라이선스 전문이 아닙니다.',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter 라이선스 등록부',
+			'AboutScreen.zashboardAttribution' => 'Zashboard 저작자 표시',
+			'AboutScreen.noticeLoadError' => '포함된 고지를 불러올 수 없습니다.',
 			'AboutScreen.installRefer' => '설치 리퍼러',
 			'AboutScreen.installTime' => '설치 시간',
 			'AboutScreen.versionChannel' => '자동 업데이트 채널',
@@ -1495,13 +1505,13 @@ extension on TranslationsKo {
 			'meta.profileEdit' => '프로필 편집',
 			'meta.profileEditUrlExist' => 'URL이 이미 존재합니다. 다른 URL을 사용하십시오',
 			'meta.profileEditReloadAfterProfileUpdate' => '프로필 업데이트 후 다시 로드',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => '프로필 자동 업데이트 후 지연 시간 테스트 시작',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN이 연결되어 있어야 하며 [프로필 업데이트 후 다시 로드]가 켜져 있어야 합니다',
 			'meta.profileEditTestLatencyAutoRemove' => '지연 시간 테스트 실패 서버 자동 제거',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '최대 3회 시도',
 			'meta.profileImport' => '프로필 파일 가져오기',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
 			'meta.profileExists' => '프로필이 이미 존재합니다. 중복해서 추가하지 마십시오',
 			'meta.profileUrlOrContent' => '프로필 링크/내용',

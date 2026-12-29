@@ -139,6 +139,11 @@ class _Translations$AboutScreen$ur implements Translations$AboutScreen$en {
 	final TranslationsUr _root; // ignore: unused_field
 
 	// Translations
+	@override String get thirdPartyNotices => 'فریقِ ثالث کے نوٹس (نامکمل)';
+	@override String get thirdPartyNoticesScope => 'یہ نوٹس نامکمل ہیں۔ Flutter رجسٹری اور Zashboard کا انتساب شامل کردہ تمام مقامی، بنیادی یا دیگر اجزا کا احاطہ نہیں کرتے۔ انتساب لائسنس کا مکمل متن نہیں ہے۔';
+	@override String get flutterLicenseRegistry => 'Flutter لائسنس رجسٹری';
+	@override String get zashboardAttribution => 'Zashboard کا انتساب';
+	@override String get noticeLoadError => 'شامل کردہ نوٹس لوڈ نہیں ہو سکا۔';
 	@override String get installRefer => 'انسٹالیشن کا ذریعہ';
 	@override String get installTime => 'انسٹالیشن کا وقت';
 	@override String get versionChannel => 'آٹو اپ ڈیٹ چینل';
@@ -988,6 +993,11 @@ class _Translations$main$tray$ur implements Translations$main$tray$en {
 extension on TranslationsUr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'AboutScreen.thirdPartyNotices' => 'فریقِ ثالث کے نوٹس (نامکمل)',
+			'AboutScreen.thirdPartyNoticesScope' => 'یہ نوٹس نامکمل ہیں۔ Flutter رجسٹری اور Zashboard کا انتساب شامل کردہ تمام مقامی، بنیادی یا دیگر اجزا کا احاطہ نہیں کرتے۔ انتساب لائسنس کا مکمل متن نہیں ہے۔',
+			'AboutScreen.flutterLicenseRegistry' => 'Flutter لائسنس رجسٹری',
+			'AboutScreen.zashboardAttribution' => 'Zashboard کا انتساب',
+			'AboutScreen.noticeLoadError' => 'شامل کردہ نوٹس لوڈ نہیں ہو سکا۔',
 			'AboutScreen.installRefer' => 'انسٹالیشن کا ذریعہ',
 			'AboutScreen.installTime' => 'انسٹالیشن کا وقت',
 			'AboutScreen.versionChannel' => 'آٹو اپ ڈیٹ چینل',
@@ -1495,13 +1505,13 @@ extension on TranslationsUr {
 			'meta.profileEdit' => 'پروفائل میں ترمیم کریں',
 			'meta.profileEditUrlExist' => 'یو آر ایل پہلے سے موجود ہے، براہ کرم کوئی اور یو آر ایل استعمال کریں',
 			'meta.profileEditReloadAfterProfileUpdate' => 'پروفائل اپ ڈیٹ کے بعد دوبارہ لوڈ کریں',
+			_ => null,
+		} ?? switch (path) {
 			'meta.profileEditTestLatencyAfterProfileUpdate' => 'خودکار پروفائل اپ ڈیٹ کے بعد تاخیر کے ٹیسٹ شروع کریں',
 			'meta.profileEditTestLatencyAfterProfileUpdateTips' => 'VPN منسلک ہونا چاہیے اور [پروفائل اپ ڈیٹ کے بعد دوبارہ لوڈ کریں] فعال ہونا چاہیے',
 			'meta.profileEditTestLatencyAutoRemove' => 'تاخیر کے ٹیسٹ میں ناکام ہونے والے سرورز کو خود بخود ہٹا دیں',
 			'meta.profileEditTestLatencyAutoRemoveTips' => '3 بار تک کوشش کریں',
 			'meta.profileImport' => 'پروفائل فائل درآمد کریں',
-			_ => null,
-		} ?? switch (path) {
 			'meta.profileAddUrlOrContent' => 'پروفائل لنک شامل کریں',
 			'meta.profileExists' => 'پروفائل پہلے سے موجود ہے، براہ کرم اسے بار بار شامل نہ کریں',
 			'meta.profileUrlOrContent' => 'پروفائل لنک/مواد',
