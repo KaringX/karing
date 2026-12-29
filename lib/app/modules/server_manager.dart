@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:karing/app/local_services/vpn_service.dart';
 import 'package:karing/app/modules/board_provider_manager.dart';
+import 'package:karing/app/modules/reload_all_reservations.dart';
 
 //import 'package:class_to_string/class_to_string.dart';
 import 'package:karing/app/modules/setting_manager.dart';
@@ -431,6 +432,7 @@ class ServerManager {
   static final Map<int, void Function()> _onEventLatencyHistoryUpdated = {};
 
   static final Set<String> _remoteReloading = {};
+  static final Map<String, Object> _reloadAllOwners = {};
   static final Set<String> _remoteTrafficReloading = {};
 
   static final List<ServerConfigGroupItem> _updatedConfigs = [];
@@ -622,7 +624,11 @@ class ServerManager {
               "ServerManager.updateSubscription exception ${err.toString()}",
             );
           } finally {
-            _remoteReloading.remove(item.groupid);
+            ReloadAllReservations.releaseNonBatch(
+              item.groupid,
+              _remoteReloading,
+              _reloadAllOwners,
+            );
           }
           if (result?.error != null) {
             Log.w(
@@ -1020,7 +1026,8 @@ class ServerManager {
     Set<String> removeGroupIds = {};
     if (_serverConfig.removeGroup(groupid, removeGroupIds)) {
       _updatedConfigs.removeWhere((element) => element.groupid == groupid);
-      _remoteReloading.removeWhere((element) => element == groupid);
+      _reloadAllOwners.remove(groupid);
+      _remoteReloading.remove(groupid);
       _remoteTrafficReloading.removeWhere((element) => element == groupid);
       _testingOutboundServerLatency.removeWhere(
         (key, value) => removeGroupIds.contains(key),
@@ -2321,7 +2328,11 @@ class ServerManager {
       preferOutboundDns: item.preferOutboundDns,
       supportX25519MLKEM768: item.supportX25519MLKEM768,
     );
-    _remoteReloading.remove(groupid);
+    ReloadAllReservations.releaseNonBatch(
+      groupid,
+      _remoteReloading,
+      _reloadAllOwners,
+    );
     if (result.error != null) {
       Log.w(
         "ServerManager.reload err ${item.urlOrPath} ${result.error!.message}",
@@ -2357,25 +2368,22 @@ class ServerManager {
     return result.error;
   }
 
-  static Future<void> reloadAll() async {
+  static Future<void> _reloadAllReserved(
+    ReloadAllReservations reservations,
+  ) async {
     for (var item in _serverConfig.items) {
-      if (!item.isRemote()) {
-        continue;
+      if (item.isRemote()) {
+        reservations.reserve(item.groupid);
       }
-      if (isReloading(item.groupid)) {
-        continue;
-      }
-      _remoteReloading.add(item.groupid);
     }
 
-    for (;;) {
-      if (_remoteReloading.isEmpty) {
-        break;
+    for (final groupid in reservations.groupIds) {
+      if (!reservations.owns(groupid)) {
+        continue;
       }
-      var groupid = _remoteReloading.first;
       ServerConfigGroupItem? item = getByGroupId(groupid);
       if (item == null || !item.isRemote()) {
-        _remoteReloading.remove(groupid);
+        reservations.release(groupid);
         continue;
       }
 
@@ -2406,7 +2414,7 @@ class ServerManager {
         preferOutboundDns: item.preferOutboundDns,
         supportX25519MLKEM768: item.supportX25519MLKEM768,
       );
-      _remoteReloading.remove(groupid);
+      reservations.release(groupid);
       if (result.error != null) {
         Log.w(
           "ServerManager.reloadAll err ${item.urlOrPath} ${result.error!.message}",
@@ -2424,6 +2432,18 @@ class ServerManager {
         );
         _updatedConfigs.add(item);
       }
+    }
+  }
+
+  static Future<void> reloadAll() async {
+    final reservations = ReloadAllReservations(
+      _remoteReloading,
+      _reloadAllOwners,
+    );
+    try {
+      await _reloadAllReserved(reservations);
+    } finally {
+      reservations.releaseAll();
     }
     if (_updatedConfigs.isNotEmpty &&
         _remoteReloading.isEmpty &&
