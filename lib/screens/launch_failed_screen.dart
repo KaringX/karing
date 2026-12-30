@@ -95,76 +95,85 @@ class _LaunchFailedScreenState extends LasyRenderingState<LaunchFailedScreen> {
     }
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 20),
-                    SizedBox(
-                      height: 45.0,
-                      child: ElevatedButton.icon(
-                        icon: const Icon(Icons.webhook_rounded),
-                        label: Text(tcontext.meta.website),
-                        onPressed: () async {
-                          await WebviewHelper.loadUrl(
-                            context,
-                            "https://$host",
-                            "LFS_website",
-                          );
-                        },
-                      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
+                    alignment: Alignment.center,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(height: 20),
+                            SizedBox(
+                              height: 45.0,
+                              child: ElevatedButton.icon(
+                                icon: const Icon(Icons.webhook_rounded),
+                                label: Text(tcontext.meta.website),
+                                onPressed: () async {
+                                  await WebviewHelper.loadUrl(
+                                    context,
+                                    "https://$host",
+                                    "LFS_website",
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            SizedBox(
+                              height: 45.0,
+                              child: !Platform.isIOS
+                                  ? ElevatedButton(
+                                      child: Text(tcontext.meta.quit),
+                                      onPressed: () async {
+                                        Biz.quit();
+                                      },
+                                    )
+                                  : null,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 20),
-                    SizedBox(
-                      height: 45.0,
-                      child: !Platform.isIOS
-                          ? ElevatedButton(
-                              child: Text(tcontext.meta.quit),
-                              onPressed: () async {
-                                Biz.quit();
-                              },
-                            )
-                          : null,
+                  ),
+                  const SizedBox(height: 30),
+                  Container(
+                    margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
+                    alignment: Alignment.center,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          error,
+                          style: const TextStyle(
+                            fontSize: ThemeConfig.kFontSizeListSubItem,
+                            color: Colors.red,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          widget.startFailedReasonDesc ?? "",
+                          style: const TextStyle(
+                            fontSize: ThemeConfig.kFontSizeListSubItem,
+                            color: Colors.red,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 30),
-          Container(
-            margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  error,
-                  style: const TextStyle(
-                    fontSize: ThemeConfig.kFontSizeListSubItem,
-                    color: Colors.red,
                   ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  widget.startFailedReasonDesc ?? "",
-                  style: const TextStyle(
-                    fontSize: ThemeConfig.kFontSizeListSubItem,
-                    color: Colors.red,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
