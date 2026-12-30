@@ -106,6 +106,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   static final Set<String> _expandGroup = {};
   final _searchController = TextEditingController();
   String _searchText = "";
+  bool _candidateSearch = false;
 
   final Map<String, ProxyConfig> _allOutboundTagMap = {};
   List<SingboxOutboundUrltest> _urltests = [];
@@ -261,6 +262,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
   }
 
   void _loadSearch(String? textVal) {
+    _candidateSearch = false;
     _searchText = (textVal ?? "").toLowerCase();
     _buildData();
     setState(() {});
@@ -268,6 +270,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
 
   void _clearSearch() {
     _searchController.clear();
+    _candidateSearch = false;
     _searchText = "";
     _buildData();
     setState(() {});
@@ -291,17 +294,44 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
         ),
       ),
     );
+    if (_candidateSearch) {
+      _searchText = multiSelectSearchKeywords.join("|");
+    }
     _buildData();
     setState(() {});
     if (searchText == null) {
       return;
     }
+    _candidateSearch = false;
     _searchText = searchText;
     _searchController.value = _searchController.value.copyWith(
       text: _searchText,
     );
     _buildData();
     setState(() {});
+  }
+
+  // Search each valid candidate separately to preserve its regex semantics.
+  List<ProxyConfig> _searchServers(List<ProxyConfig> servers) {
+    if (!_candidateSearch || multiSelectSearchKeywords.isEmpty) {
+      return ServerManager.searchIn(servers, _searchText, true);
+    }
+    if (multiSelectSearchKeywords.every((keyword) => keyword.isEmpty)) {
+      return ServerManager.searchIn(servers, "", true);
+    }
+    final matches = Set<ProxyConfig>.identity();
+    for (final keyword in multiSelectSearchKeywords) {
+      if (keyword.isEmpty) {
+        continue;
+      }
+      try {
+        RegExp(keyword, caseSensitive: false);
+      } on FormatException {
+        continue;
+      }
+      matches.addAll(ServerManager.searchIn(servers, keyword, true));
+    }
+    return servers.where(matches.contains).toList();
   }
 
   void _buildData() {
@@ -737,11 +767,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
           servers.addAll(serversLatencyError);
         }
       }
-      List<ProxyConfig> searchServers = ServerManager.searchIn(
-        servers,
-        _searchText,
-        true,
-      );
+      List<ProxyConfig> searchServers = _searchServers(servers);
 
       for (int i = 0; i < searchServers.length; ++i) {
         ListViewMultiPartsItem item = ListViewMultiPartsItem();
@@ -779,6 +805,7 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                   } else {
                     multiSelectSearchKeywords.remove(keyword);
                   }
+                  _candidateSearch = multiSelectSearchKeywords.isNotEmpty;
                   _searchText = multiSelectSearchKeywords.join("|");
                   _buildData();
                   setState(() {});
@@ -849,12 +876,9 @@ class _ServerSelectScreenState extends LasyRenderingState<ServerSelectScreen> {
                           for (var server in item.servers) {
                             widget.multiSelect!.selectedServers.remove(server);
                           }
-                          List<ProxyConfig> searchServers =
-                              ServerManager.searchIn(
-                                item.servers,
-                                _searchText,
-                                true,
-                              );
+                          List<ProxyConfig> searchServers = _searchServers(
+                            item.servers,
+                          );
                           for (var server in searchServers) {
                             widget.multiSelect!.selectedServers.add(server);
                           }
