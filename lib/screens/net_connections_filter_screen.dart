@@ -66,47 +66,47 @@ class _NetConnectionsFilterScreenState
       RegExp? searchTextReg;
       String searchText = textVal.toLowerCase();
       try {
-        searchTextReg = RegExp(searchText, caseSensitive: false);
+        searchTextReg = RegExp(textVal, caseSensitive: false);
       } catch (err, stacktrace) {}
       for (var item in widget.options.networks) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.networks.add(item);
         }
       }
       for (var item in widget.options.hosts) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.hosts.add(item);
         }
       }
       for (var item in widget.options.ports) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.ports.add(item);
         }
       }
       for (var item in widget.options.process) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.process.add(item);
         }
       }
       for (var item in widget.options.chains) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.chains.add(item);
         }
       }
       for (var item in widget.options.rules) {
         if (item.toLowerCase().contains(searchText) ||
             (searchTextReg != null &&
-                searchTextReg.hasMatch(item.toLowerCase()))) {
+                searchTextReg.hasMatch(item))) {
           _options.rules.add(item);
         }
       }
