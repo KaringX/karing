@@ -67,7 +67,9 @@ class _UserAgreementScreenState
                             String data = snapshot.hasData
                                 ? snapshot.data!
                                 : "";
-                            return Text.rich(TextSpan(text: data));
+                            return SingleChildScrollView(
+                              child: Text.rich(TextSpan(text: data)),
+                            );
                           },
                     ),
                   ),
