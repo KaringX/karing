@@ -352,20 +352,27 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         width: double.infinity,
-        height: ThemeConfig.kListItemHeight + 5,
+        constraints: const BoxConstraints(
+          minHeight: ThemeConfig.kListItemHeight + 5,
+        ),
         child: Row(
           children: [
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     isp,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
                   ),
                   Text(
                     addr,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
                   ),
                 ],
