@@ -556,8 +556,13 @@ class _DnsSettingsScreenState extends LasyRenderingState<DnsSettingsScreen> {
                       );
                       return;
                     }
-                    if (!SettingConfigItemDNS.containsDNSURL(urlText)) {
-                      SettingManager.getConfig().dns.list.add({
+                    final customDns = SettingManager.getConfig().dns.list;
+                    if (!SettingConfigItemDNS.containsDNSURL(urlText) &&
+                        !customDns.any(
+                          (entry) =>
+                              entry[SettingConfigItemDNS.kDNSUrl] == urlText,
+                        )) {
+                      customDns.add({
                         SettingConfigItemDNS.kDNSIsp: ispText,
                         SettingConfigItemDNS.kDNSUrl: urlText,
                       });
