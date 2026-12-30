@@ -1854,6 +1854,7 @@ class _SettingScreenState extends LasyRenderingState<SettingsScreen> {
                   settingConfig.proxy.mixedForwardNetSharePort,
                   settingConfig.proxy.controlPort,
                   settingConfig.proxy.clusterPort,
+                  settingConfig.htmlBoardPort,
                 ];
                 if (ports.contains(p)) {
                   await DialogUtils.showAlertDialog(
