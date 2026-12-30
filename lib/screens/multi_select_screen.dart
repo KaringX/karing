@@ -58,9 +58,12 @@ class _MultiSelectScreenState extends LasyRenderingState<MultiSelectScreen> {
   }
 
   void _loadData() async {
-    _allData = await widget.getData();
-    _searchedData = _allData;
-    setState(() {});
+    final data = await widget.getData();
+    if (!mounted) {
+      return;
+    }
+    _allData = data;
+    _loadSearch(_searchController.text);
   }
 
   void _loadSearch(String? textVal) {
