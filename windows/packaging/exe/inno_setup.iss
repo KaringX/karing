@@ -108,6 +108,12 @@ var
   MsgTitle: string;
 begin
   Result := True;
+  if UninstallSilent then
+  begin
+    PreserveUserData := True;
+    Exit;
+  end;
+
   LocalAppDataPath := GetLocalAppDataPath();
 
   if DirExists(LocalAppDataPath) then
