@@ -291,7 +291,9 @@ class _MyProfilesEditScreenState
       return null;
     }
     Uri? uri = Uri.tryParse(url);
-    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+    if (uri == null ||
+        uri.host.isEmpty ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
       return tcontext.meta.urlInvalid;
     }
     if (ServerManager.hasGroupByUrlOrPath(url)) {
