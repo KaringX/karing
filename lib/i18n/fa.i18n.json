@@ -55,7 +55,7 @@
         "disabledServer": "[$p] غیرفعال شده است، لطفاً دوباره یک سرور انتخاب کنید",
         "expiredServer": "هیچ سروری در دسترس نیست: ممکن است پیکربندی قدیمی یا غیرفعال باشد",
         "systemProxyTips": "socks:$sp,http(s):$hp",
-        "myLinkEmpty": "لطفاًً پیش از استفاده [لینک میان‌بر] را راه‌اندازی کنید",
+        "myLinkEmpty": "لطفاً پیش از استفاده [لینک میان‌بر] را راه‌اندازی کنید",
         "tooMuchServers": "تعداد زیادی سرور پروکسی [$p>$p1] وجود دارد و ممکن است به دلیل محدودیت حافظه سیستم، اتصال امکان‌پذیر نباشد.",
         "tooMuchServers2": "تعداد زیاد سرورهای پروکسی [$p>$p1] ممکن است باعث کندی یا عدم دسترسی به اتصالات شود"
     },
@@ -105,7 +105,7 @@
     "NetConnectionsScreen": {
         "copyAsCSV": "در فرمت CSV کپی شد",
         "selectType": "انتخاب نوع انحراف",
-        "loopbackWarning": "ممکن است حلقه شبکه رخ داده باشد. لطفاًً تنظیمات آداپتور شبکه را بررسی کنید"
+        "loopbackWarning": "ممکن است حلقه شبکه رخ داده باشد. لطفاً تنظیمات آداپتور شبکه را بررسی کنید"
     },
     "PerAppAndroidScreen": {
         "title": "پروکسی به‌تفکیک برنامه",
@@ -232,7 +232,7 @@
         "tunDefaultRoute": "مسیر پیش‌فرض",
         "tunAutoRedirect": "تغییر مسیر خودکار",
         "tunStrictRoute": "مسیر سخت‌گیرانه",
-        "tunStrictRouteTips": "اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاًً این سوئیچ را خاموش کنید.",
+        "tunStrictRouteTips": "اگر پس از روشن کردن اشتراک‌گذاری، دیگران نمی‌توانند به این دستگاه دسترسی داشته باشند، لطفاً این سوئیچ را خاموش کنید.",
         "tunRouteExclude": "استثنای مسیر",
         "tunRouteExcludeTips": "ترافیک محدوده‌های آدرس مستثنا دیگر وارد TUN نخواهد شد",
         "tunRouteExcludeMulticast": "چندپخشی",
@@ -300,7 +300,7 @@
     },
     "CommonWidget": {
         "diableAlwayOnVPN": "اگر [وی‌پی‌ان همیشه روشن] روشن است لطفاً [وی‌پی‌ان همیشه روشن] را خاموش کنید و مجدد برای اتصال تلاش کنید",
-        "resetPort": "لطفاًً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید."
+        "resetPort": "لطفاً پورت را به پورت موجود دیگری تغییر دهید یا برنامه ای را که پورت را اشغال می کند ببندید."
     },
     "main": {
         "tray": {
@@ -499,10 +499,10 @@
         "appNotifyWithReason": "اقدام: $p\nدلیل: $p1",
         "sort": "مرتب‌سازی",
         "novice": "حالت مبتدی",
-        "willCompleteAfterRebootInstall": "لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود.",
-        "willCompleteAfterRebootUninstall": "لطفاًً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود",
+        "willCompleteAfterRebootInstall": "لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود.",
+        "willCompleteAfterRebootUninstall": "لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود",
         "requestNeedsUserApproval": "۱. [تنظیمات سیستم]-[حریم خصوصی و امنیت] - [مجاز کردن] Karing برای نصب افزونه‌های سیستم\n۲. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید\n۳. [تنظیمات سیستم]-[عمومی]-[آیتم‌های ورود و افزونه‌ها]-[افزونه‌ها] فعال‌سازی [karingServiceSE]\nپس از اتمام، دوباره متصل شوید",
-        "FullDiskAccessPermissionRequired": "لطفاًً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.",
+        "FullDiskAccessPermissionRequired": "لطفاً مجوز [karingServiceSE] را در [System Settings] - [Privacy and Security] - [Full Disk Access] فعال کنید و دوباره متصل شوید.",
         "tvMode": "حالت تلویزیون",
         "recommended": "پیشنهادی",
         "innerError": "خطای داخلی: $p",
@@ -523,7 +523,7 @@
         "circularDependency": "وابستگی چرخه‌ای",
         "urlTestCustomGroup": "انتخاب خودکار سفارشی",
         "urlTestCustomGroupPreProxyWarn": "توجه: اگر '[@:{SettingsScreen.frontProxy}]' را برای '[@:{meta.urlTestCustomGroup}]' تنظیم کنید، قابلیت اصلی '[@:{SettingsScreen.chainProxy}]' غیرفعال می‌شود و در نسخه‌ای از آینده منسوخ خواهد شد",
-        "urlTestCustomGroupChainProxyDeprecated": "قابلیت اصلی '[@:{SettingsScreen.chainProxy}]' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاًً به‌جای آن از '[@:{SettingsScreen.frontProxy}]' برای '[@:{meta.urlTestCustomGroup}]' استفاده کنید",
+        "urlTestCustomGroupChainProxyDeprecated": "قابلیت اصلی '[@:{SettingsScreen.chainProxy}]' در نسخه‌ای از آینده منسوخ خواهد شد. لطفاً به‌جای آن از '[@:{SettingsScreen.frontProxy}]' برای '[@:{meta.urlTestCustomGroup}]' استفاده کنید",
         "setting": "تنظیمات",
         "iCloud": "iCloud",
         "appleTV": "Apple TV",
@@ -564,11 +564,11 @@
         "profileUrlOrContentHit": "لینک/محتوای پروفایل [الزامی] (پشتیبانی از Clash، V2ray (پشتیبانی به‌صورت دسته‌ای)، Stash، Karing، Sing-box، Shadowsocks و لینک‌های پروفایل Sub)",
         "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد",
         "profileAddFailedFormatException": "فرمت اشتباه است، لطفاً آن را اصلاح کرده و مجدد اضافه کنید:$p",
-        "profileAddFailedThenDownloadAndImport": "افزودن نشد: $p، لطفاًً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.",
-        "profileAddFailedHandshakeException": "افزودن ناموفق بود: $p، لطفاًً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید",
+        "profileAddFailedThenDownloadAndImport": "افزودن نشد: $p، لطفاً [UserAgent] را تغییر دهید و دوباره امتحان کنید، یا از مرورگر خود دستگاه برای باز کردن پیوند پیکربندی و وارد کردن فایل پیکربندی دانلود شده توسط مرورگر به این برنامه استفاده کنید.",
+        "profileAddFailedHandshakeException": "افزودن ناموفق بود: $p، لطفاً پروکسی را روشن کنید یا گره پروکسی فعلی را تغییر دهید و دوباره امتحان کنید",
         "profileAddParseFailed": "تجزیه پروفایل انجام نشد",
-        "profileAddNoServerAvaliable": "هیچ سروری در دسترس نیست، لطفاًً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاًً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید",
-        "profileAddWrapSuccess": "پیکربندی با موفقیت ایجاد شد، لطفاًً برای مشاهده به [@:{meta.myProfiles}] بروید"
+        "profileAddNoServerAvaliable": "هیچ سروری در دسترس نیست، لطفاً مطمئن شوید که پیوند پیکربندی یا فایل پیکربندی معتبر است، اگر پیکربندی شما از GitHub آمده است، لطفاً آدرس پیوند را از دکمه [Raw] در صفحه دریافت کنید",
+        "profileAddWrapSuccess": "پیکربندی با موفقیت ایجاد شد، لطفاً برای مشاهده به [@:{meta.myProfiles}] بروید"
     },
     "diversionRulesKeep": "@:{meta.diversionRules} [@:{meta.isp}] را نگه دارید",
     "diversionCustomGroupPreset": "از پیش تنظیم‌شده [@:{meta.diversionCustomGroup}]",
@@ -590,7 +590,7 @@
         "screen": "ضبط صفحه",
         "appQuery": "دریافت فهرست برنامه‌ها",
         "request": "مجوزهای [$p] را فعال کنید",
-        "requestNeed": "لطفاًً مجوز [$p] را فعال کنید"
+        "requestNeed": "لطفاً مجوز [$p] را فعال کنید"
     },
     "tls": {
         "insecure": "رد شدن از تأیید گواهی",
@@ -634,15 +634,15 @@
     "routeFinal": "نهایی",
     "protocolSniff": "تشخیص پروتکل",
     "sendOrReceiveNotMatch": "لطفاً از [$p] استفاده کنید",
-    "turnOffPrivateDirect": "لطفاًً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید",
-    "targetConnectFailed": "اتصال به [$p] ناموفق بود، لطفاًً مطمئن شوید که دستگاه در همان LAN است",
+    "turnOffPrivateDirect": "لطفاً ابتدا [اتصال مستقیم شبکه خصوصی] را فعال کنید",
+    "targetConnectFailed": "اتصال به [$p] ناموفق بود، لطفاً مطمئن شوید که دستگاه در همان LAN است",
     "appleTVSync": "همگام‌سازی پیکربندی هسته فعلی با Apple TV - Karing",
-    "appleTVSyncDone": "همگام‌سازی کامل شد، لطفاًً برای باز کردن/راه‌اندازی مجدد اتصال به Apple TV - Karing بروید",
+    "appleTVSyncDone": "همگام‌سازی کامل شد، لطفاً برای باز کردن/راه‌اندازی مجدد اتصال به Apple TV - Karing بروید",
     "appleTVRemoveCoreConfig": "حذف پیکربندی هسته Apple TV - Karing",
     "appleTVRemoveCoreConfigDone": "پیکربندی هسته Apple TV - Karing حذف شد؛ سرویس VPN قطع شد",
-    "appleTVUrlInvalid": "URL نامعتبر است، لطفاًً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید",
+    "appleTVUrlInvalid": "URL نامعتبر است، لطفاً Apple TV - Karing را باز کنید، کد QR نمایش داده شده توسط Karing را اسکن کنید",
     "appleTV404": "AppleTV:Karing[$p] این عملکرد را ندارد، لطفاً ارتقا دهید و دوباره امتحان کنید",
-    "appleCoreVersionNotMatch": "نسخه اصلی هسته مطابقت ندارد، لطفاًً [$p] را ارتقا دهید و دوباره امتحان کنید",
+    "appleCoreVersionNotMatch": "نسخه اصلی هسته مطابقت ندارد، لطفاً [$p] را ارتقا دهید و دوباره امتحان کنید",
     "remoteProfileEditConfirm": "پس از به‌روز رسانی تنظیمات، تغییرات گره بازیابی می شوند آیا می خواهید ادامه دهید؟",
     "continueConnectConfirm": "آیا می‌خواهید اتصال را ادامه دهید؟",
     "mustBeValidHttpsURL": "باید یک URL معتبر https باشد",
@@ -652,7 +652,7 @@
     "turnOffNetworkBeforeInstall": "توصیه می‌شود قبل از نصب به‌روزرسانی، به [حالت هواپیما] بروید",
     "latencyTestResolveIP": "در هنگام بررسی دستی، IP خروجی حل شود",
     "latencyTestConcurrency": "همزمانی",
-    "edgeRuntimeNotInstalled": "زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاًً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.",
+    "edgeRuntimeNotInstalled": "زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.",
     "locales(map)": {
         "en": "English",
         "zh-CN": "简体中文",
