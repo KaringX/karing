@@ -208,7 +208,12 @@ class _SpeedTestSettingsScreenState
   }
 
   void onTapDelete(String url) {
-    SettingManager.getConfig().speedTestList.remove(url);
+    var settingConfig = SettingManager.getConfig();
+    settingConfig.speedTestList.remove(url);
+    if (settingConfig.speedTest == url) {
+      settingConfig.speedTest = SettingConfig.kSpeedTestList[0];
+      SettingManager.setDirty(true);
+    }
     SettingManager.save();
     _buildData();
     setState(() {});
