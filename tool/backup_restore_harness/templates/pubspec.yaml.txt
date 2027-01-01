@@ -1,0 +1,12 @@
+name: backup_restore_regression
+publish_to: none
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  archive: 4.7.1
+  path: 1.9.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
