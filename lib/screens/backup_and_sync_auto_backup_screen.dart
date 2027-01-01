@@ -248,7 +248,7 @@ class _BackupAndSyncAutoBackupScreenState
       context,
       "",
       filePath,
-      confirm: false,
+      confirm: true,
     );
   }
 

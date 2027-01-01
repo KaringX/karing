@@ -1,0 +1,219 @@
+// ignore_for_file: deprecated_member_use
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:archive/archive.dart';
+import 'package:flutter/material.dart';
+
+// Test doubles: file names, validation, ZIP extraction, UI adapters and
+// application managers are not the production implementations.
+class TestEnvironment {
+  static late Directory root;
+  static late Directory profiles;
+  static late Directory backups;
+  static int reloadCalls = 0;
+  static int settingsSaves = 0;
+  static int downloadCalls = 0;
+  static Completer<void>? downloadGate;
+  static Set<String>? lastWhitelist;
+  static final List<String> alerts = [];
+  static void reset() {
+    root = Directory.systemTemp.createTempSync('karing-restore-fixture-');
+    profiles = Directory('${root.path}/profile')..createSync();
+    backups = Directory('${root.path}/backup')..createSync();
+    reloadCalls = 0;
+    settingsSaves = 0;
+    downloadCalls = 0;
+    downloadGate = null;
+    lastWhitelist = null;
+    alerts.clear();
+    SettingManager.config = TestConfig(false, ['old.app']);
+  }
+  static void dispose() {
+    if (root.existsSync()) root.deleteSync(recursive: true);
+  }
+  static void writeProfile(String name, String text) =>
+      File('${profiles.path}/$name').writeAsStringSync(text);
+  static String readProfile(String name) =>
+      File('${profiles.path}/$name').readAsStringSync();
+  static void zipFixture(String filename, Map<String, String> entries) {
+    final archive = Archive();
+    for (final e in entries.entries) {
+      final bytes = utf8.encode(e.value);
+      archive.addFile(ArchiveFile(e.key, bytes.length, bytes));
+    }
+    File('${backups.path}/$filename')
+        .writeAsBytesSync(ZipEncoder().encode(archive));
+  }
+}
+class ReturnResultError {
+  ReturnResultError(this.message);
+  final String message;
+}
+class ZipListResult {
+  ZipListResult({this.data, this.error});
+  final List<String>? data;
+  final ReturnResultError? error;
+}
+class ZipUtils {
+  static Archive _read(String file) =>
+      ZipDecoder().decodeBytes(File(file).readAsBytesSync(), verify: true);
+  static Future<ZipListResult> list(String file) async {
+    try {
+      return ZipListResult(data: _read(file).files.map((f) => f.name).toList());
+    } catch (_) {
+      return ZipListResult(error: ReturnResultError('Invalid ZIP'));
+    }
+  }
+  static Future<ReturnResultError?> unzip(String file, String dest,
+      {required Set<String> whiteList}) async {
+    TestEnvironment.lastWhitelist = Set.of(whiteList);
+    try {
+      for (final entry in _read(file).files) {
+        if (!entry.isFile || !whiteList.contains(entry.name)) continue;
+        File('$dest/${entry.name}').writeAsBytesSync(entry.content as List<int>);
+      }
+      return null;
+    } catch (_) {
+      return ReturnResultError('ZIP extraction failed');
+    }
+  }
+}
+class BackupAndSyncUtils {
+  static String getZipFileName() => 'icloud.zip';
+  static Future<ReturnResultError?> validZip(String file) async =>
+      (await ZipUtils.list(file)).error;
+}
+class ICloudUtils {
+  static Future<ReturnResultError?> download({
+    required String relativePath,
+    required String localPath,
+  }) async {
+    TestEnvironment.downloadCalls++;
+    final gate = TestEnvironment.downloadGate;
+    if (gate != null) await gate.future;
+    final source = File('${TestEnvironment.backups.path}/$relativePath');
+    if (!source.existsSync()) {
+      File(localPath).writeAsStringSync('partial download');
+      return ReturnResultError('Download failed');
+    }
+    source.copySync(localPath);
+    return null;
+  }
+}
+class FileUtils {
+  static Future<void> deletePath(String path) async => File(path).deleteSync();
+}
+class PathUtils {
+  static Future<String> cacheDir() async => TestEnvironment.root.path;
+  static String subscribeFileName() => 'profiles.json';
+  static String diversionGroupFileName() => 'diversion.json';
+  static String subscribeUseFileName() => 'uses.json';
+  static String settingFileName() => 'settings.json';
+  static String remoteISPConfigFileName() => 'isp.json';
+  static Future<String> profileDir() async => TestEnvironment.profiles.path;
+  static Future<String> backupDir() async => TestEnvironment.backups.path;
+}
+class TestTun { TestTun(this.enable); bool enable; }
+class TestPerApp { TestPerApp(this.list); List<String> list; }
+class TestConfig {
+  TestConfig(bool enabled, List<String> apps)
+      : tun = TestTun(enabled), perapp = TestPerApp(apps);
+  TestTun tun;
+  TestPerApp perapp;
+}
+class SettingManager {
+  static TestConfig config = TestConfig(false, []);
+  static TestConfig getConfig() => config;
+  static Future<void> init({required bool fromBackupRestore}) async {
+    final file = File('${TestEnvironment.profiles.path}/settings.json');
+    if (file.existsSync()) {
+      final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      config = TestConfig(data['tun'] as bool, List<String>.from(data['apps']));
+    }
+  }
+  static void save() {
+    TestEnvironment.settingsSaves++;
+    TestEnvironment.writeProfile('settings.json',
+        jsonEncode({'tun': config.tun.enable, 'apps': config.perapp.list}));
+  }
+  static void setDirty(bool value) {}
+}
+class BoardProviderManager { static Future<void> init() async {} }
+class Log { static void w(String text) {} }
+class VPNService { static bool isRunAsAdmin() => false; }
+class ThemeConfig { static const double kFontSizeListSubItem = 14; }
+class TranslationMeta {
+  String get myProfiles => 'Profiles';
+  String get diversion => 'Diversion';
+  String get setting => 'Settings';
+  String get isp => 'ISP';
+  String get ok => 'OK';
+  String get cancel => 'Cancel';
+}
+class TranslationSettings {
+  String get tunMode => 'TUN';
+  String get mergePerapp => 'Merge per-app';
+  String get needRunAsAdmin => 'Administrator required';
+  String get rewriteConfirm => 'Confirm restore';
+  String get importSuccess => 'Restore succeeded';
+}
+class TranslationContext {
+  final meta = TranslationMeta();
+  final SettingsScreen = TranslationSettings();
+}
+class Translations {
+  static TranslationContext of(BuildContext context) => TranslationContext();
+}
+class DialogUtils {
+  static Future<bool?> showConfirmDialog(BuildContext context, String message) =>
+      showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(message),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, true),
+                child: const Text('OK')),
+            TextButton(onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancel')),
+          ],
+        ),
+      );
+  static Future<void> showAlertDialog(BuildContext context, String message,
+      {bool showCopy = false, bool showFAQ = false, bool withVersion = false}) async {
+    TestEnvironment.alerts.add(message);
+  }
+}
+class GroupItemSwitchOptions {
+  GroupItemSwitchOptions({required this.name, required this.switchValue,
+      required this.onSwitch});
+  final String name;
+  final bool switchValue;
+  final Future<void> Function(bool) onSwitch;
+}
+class GroupItemOptions {
+  GroupItemOptions({required this.switchOptions});
+  final GroupItemSwitchOptions switchOptions;
+}
+class GroupItem {
+  GroupItem({required this.options});
+  final List<GroupItemOptions> options;
+}
+class GroupItemCreator {
+  static List<Widget> createGroups(BuildContext context, List<GroupItem> groups) => [
+    for (final group in groups)
+      for (final item in group.options)
+        SwitchListTile(
+          key: ValueKey(item.switchOptions.name),
+          title: Text(item.switchOptions.name),
+          value: item.switchOptions.switchValue,
+          onChanged: item.switchOptions.onSwitch,
+        ),
+  ];
+}
+class ImportConfirmResult {
+  ImportConfirmResult({this.whiletList, this.tun, this.mergePerapp = false});
+  Set<String>? whiletList;
+  bool? tun;
+  bool mergePerapp;
+}

@@ -1,0 +1,217 @@
+// ignore_for_file: deprecated_member_use
+import 'dart:async';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:backup_restore_regression/extracted.dart';
+import 'package:backup_restore_regression/support.dart';
+
+const originalSettings = '{"tun":false,"apps":["old.app"]}';
+const backupSettings = '{"tun":true,"apps":["new.app"]}';
+
+void prepare({bool withIsp = false}) {
+  TestEnvironment.reset();
+  TestEnvironment.writeProfile('profiles.json', 'old profiles');
+  TestEnvironment.writeProfile('diversion.json', 'old diversion');
+  TestEnvironment.writeProfile('uses.json', 'old uses');
+  TestEnvironment.writeProfile('settings.json', originalSettings);
+  TestEnvironment.writeProfile('isp.json', 'old isp');
+  TestEnvironment.zipFixture('fixture.zip', {
+    'profiles.json': 'new profiles',
+    'diversion.json': 'new diversion',
+    'uses.json': 'new uses',
+    'settings.json': backupSettings,
+    if (withIsp) 'isp.json': 'new isp',
+  });
+}
+Future<void> openRestore(WidgetTester tester, {
+  String zip = 'fixture.zip',
+  bool icloud = false,
+  bool waitForDownload = true,
+}) async {
+  ICloudBackupAction? icloudAction;
+  tester.view.physicalSize = const Size(1200, 1600);
+  tester.view.devicePixelRatio = 1;
+  await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) => Scaffold(
+    body: ElevatedButton(
+      key: const ValueKey('restore'),
+      onPressed: () => icloud
+          ? (icloudAction ??= ICloudBackupAction(context)).onTapDownload(zip)
+          : AutoBackupAction(context).onTapDownload(zip),
+      child: const Text('Restore'),
+    ),
+  ))));
+  await tester.tap(find.byKey(const ValueKey('restore')));
+  if (waitForDownload) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}
+
+List<FileSystemEntity> restoreTempDirs() => TestEnvironment.root
+    .listSync()
+    .where((entity) => entity.path.split('/').last.startsWith('karing_icloud_restore_'))
+    .toList();
+
+Future<void> toggle(WidgetTester tester, String name) async {
+  await tester.tap(find.byKey(ValueKey(name)));
+  await tester.pumpAndSettle();
+}
+Future<void> confirm(WidgetTester tester) async {
+  await tester.tap(find.text('OK'));
+  await tester.pumpAndSettle();
+}
+void main() {
+  tearDown(() => TestEnvironment.dispose());
+
+  testWidgets('shows confirmation before any writes; cancel preserves files', (tester) async {
+    prepare();
+    await openRestore(tester);
+    expect(find.text('Confirm restore'), findsOneWidget);
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+    expect(TestEnvironment.readProfile('settings.json'), originalSettings);
+  });
+
+  testWidgets('iCloud opens category selection directly; cancel leaves files intact', (tester) async {
+    prepare();
+    TestEnvironment.downloadGate = Completer<void>();
+    await openRestore(tester, icloud: true, waitForDownload: false);
+    await tester.tap(find.byKey(const ValueKey('restore')));
+    await tester.pump();
+    expect(TestEnvironment.downloadCalls, 1);
+    TestEnvironment.downloadGate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Confirm restore'), findsOneWidget);
+    expect(find.byKey(const ValueKey('Settings')), findsOneWidget);
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('settings.json'), originalSettings);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+    expect(restoreTempDirs(), isEmpty);
+  });
+
+  testWidgets('iCloud restores selected categories and removes cached ZIP', (tester) async {
+    prepare();
+    await openRestore(tester, icloud: true);
+    await toggle(tester, 'Settings');
+    await confirm(tester);
+    expect(TestEnvironment.reloadCalls, 1);
+    expect(TestEnvironment.readProfile('profiles.json'), 'new profiles');
+    expect(TestEnvironment.readProfile('settings.json'), originalSettings);
+    expect(TestEnvironment.settingsSaves, 0);
+    expect(restoreTempDirs(), isEmpty);
+  });
+
+  testWidgets('iCloud download failure does not open restore or modify files', (tester) async {
+    prepare();
+    await openRestore(tester, zip: 'missing.zip', icloud: true);
+    expect(find.text('Confirm restore'), findsNothing);
+    expect(TestEnvironment.alerts, ['Download failed']);
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+    expect(restoreTempDirs(), isEmpty);
+
+    TestEnvironment.downloadGate = Completer<void>();
+    await openRestore(tester, icloud: true, waitForDownload: false);
+    await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+    TestEnvironment.downloadGate!.complete();
+    await tester.pumpAndSettle();
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(restoreTempDirs(), isEmpty);
+  });
+
+  testWidgets('selected profile restored while unchecked categories remain', (tester) async {
+    prepare();
+    await openRestore(tester);
+    await toggle(tester, 'Diversion');
+    await toggle(tester, 'Settings');
+    await confirm(tester);
+    expect(TestEnvironment.reloadCalls, 1);
+    expect(TestEnvironment.readProfile('profiles.json'), 'new profiles');
+    expect(TestEnvironment.readProfile('diversion.json'), 'old diversion');
+    expect(TestEnvironment.readProfile('uses.json'), 'old uses');
+    expect(TestEnvironment.readProfile('settings.json'), originalSettings);
+    expect(TestEnvironment.readProfile('isp.json'), 'old isp');
+    expect(TestEnvironment.settingsSaves, 0);
+    expect(TestEnvironment.alerts, ['Restore succeeded']);
+  });
+
+  testWidgets('explicit TUN choice is applied with settings unchecked', (tester) async {
+    prepare();
+    await openRestore(tester);
+    await toggle(tester, 'Settings');
+    await toggle(tester, 'TUN');
+    await confirm(tester);
+    expect(SettingManager.getConfig().tun.enable, isTrue);
+    expect(TestEnvironment.settingsSaves, 1);
+    expect(TestEnvironment.readProfile('profiles.json'), 'new profiles');
+  });
+
+  testWidgets('restoring settings keeps the chosen TUN value', (tester) async {
+    prepare();
+    await openRestore(tester);
+    await confirm(tester);
+    expect(SettingManager.getConfig().tun.enable, isFalse);
+    expect(TestEnvironment.settingsSaves, 1);
+    expect(SettingManager.getConfig().perapp.list, ['new.app']);
+  });
+
+  testWidgets('absent ISP file is neither displayed nor selected', (tester) async {
+    prepare();
+    await openRestore(tester);
+    expect(find.text('ISP'), findsNothing);
+    await confirm(tester);
+    expect(TestEnvironment.lastWhitelist, isNot(contains('isp.json')));
+    expect(TestEnvironment.readProfile('isp.json'), 'old isp');
+  });
+
+  testWidgets('ISP entry is selectable and can be excluded', (tester) async {
+    prepare(withIsp: true);
+    await openRestore(tester);
+    expect(find.text('ISP'), findsOneWidget);
+    await toggle(tester, 'ISP');
+    await confirm(tester);
+    expect(TestEnvironment.lastWhitelist, isNot(contains('isp.json')));
+    expect(TestEnvironment.readProfile('isp.json'), 'old isp');
+  });
+
+  testWidgets('selected ISP entry is restored from real ZIP', (tester) async {
+    prepare(withIsp: true);
+    await openRestore(tester);
+    await confirm(tester);
+    expect(TestEnvironment.lastWhitelist, contains('isp.json'));
+    expect(TestEnvironment.readProfile('isp.json'), 'new isp');
+  });
+
+  testWidgets('empty selection does not invoke restore', (tester) async {
+    prepare();
+    await openRestore(tester);
+    await toggle(tester, 'Profiles');
+    await toggle(tester, 'Diversion');
+    await toggle(tester, 'Settings');
+    await confirm(tester);
+    expect(TestEnvironment.lastWhitelist, isNull);
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+  });
+
+  testWidgets('corrupt ZIP reports validation failure without profile writes', (tester) async {
+    prepare();
+    File('${TestEnvironment.backups.path}/bad.zip').writeAsStringSync('not a zip');
+    await openRestore(tester, zip: 'bad.zip');
+    await confirm(tester);
+    expect(TestEnvironment.lastWhitelist, isNull);
+    expect(TestEnvironment.reloadCalls, 0);
+    expect(TestEnvironment.alerts, ['Invalid ZIP']);
+    expect(TestEnvironment.readProfile('profiles.json'), 'old profiles');
+    expect(TestEnvironment.readProfile('settings.json'), originalSettings);
+  });
+}

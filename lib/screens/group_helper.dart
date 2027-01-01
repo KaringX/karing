@@ -2633,6 +2633,7 @@ class GroupHelper {
     bool settings = true;
     bool isp = true;
     bool tun = SettingManager.getConfig().tun.enable;
+    bool tunChanged = false;
     if (tun && Platform.isWindows) {
       bool admin = VPNService.isRunAsAdmin();
       if (!admin) {
@@ -2702,6 +2703,7 @@ class GroupHelper {
                 }
               }
               tun = value;
+              tunChanged = true;
               setState(() {});
             },
           ),
@@ -2803,13 +2805,13 @@ class GroupHelper {
     if (settings) {
       whiteList.add(PathUtils.settingFileName());
     }
-    if (isp) {
+    if (hasISP && isp) {
       whiteList.add(PathUtils.remoteISPConfigFileName());
     }
     return ImportConfirmResult(
       whiletList: whiteList,
-      tun: tun,
-      mergePerapp: mergePerapp,
+      tun: settings || tunChanged ? tun : null,
+      mergePerapp: settings && mergePerapp,
     );
   }
 
