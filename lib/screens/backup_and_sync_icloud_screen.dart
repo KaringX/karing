@@ -1,6 +1,7 @@
 // ignore_for_file: empty_catches, unused_catch_stack
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:after_layout/after_layout.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,6 +36,7 @@ class _BackupAndSyncIcloudScreenState
     with AfterLayoutMixin {
   bool _loading = false;
   bool _uploading = false;
+  bool _restoring = false;
   List<String> _fileList = [];
 
   @override
@@ -314,40 +316,52 @@ class _BackupAndSyncIcloudScreenState
   }
 
   Future<void> onTapDownload(String filename) async {
-    final tcontext = Translations.of(context);
-    bool? ok = await DialogUtils.showConfirmDialog(
-      context,
-      tcontext.SettingsScreen.rewriteConfirm,
-    );
-    if (ok != true) {
+    if (_restoring) {
       return;
     }
-    String dir = await PathUtils.cacheDir();
-    String filePath = path.join(dir, BackupAndSyncUtils.getZipFileName());
-    ReturnResultError? error = await ICloudUtils.download(
-      relativePath: filename,
-      localPath: filePath,
-    );
-    if (!mounted) {
-      return;
-    }
-    if (error != null) {
-      DialogUtils.showAlertDialog(
-        context,
-        error.message,
-        showCopy: true,
-        showFAQ: true,
-        withVersion: true,
+    _restoring = true;
+    Directory? restoreDir;
+    try {
+      String dir = await PathUtils.cacheDir();
+      restoreDir = Directory(dir).createTempSync('karing_icloud_restore_');
+      String filePath = path.join(
+        restoreDir.path,
+        BackupAndSyncUtils.getZipFileName(),
       );
-      return;
+      ReturnResultError? error = await ICloudUtils.download(
+        relativePath: filename,
+        localPath: filePath,
+      );
+      if (!mounted) {
+        return;
+      }
+      if (error != null) {
+        DialogUtils.showAlertDialog(
+          context,
+          error.message,
+          showCopy: true,
+          showFAQ: true,
+          withVersion: true,
+        );
+        return;
+      }
+      await GroupHelper.backupRestoreFromZip(
+        context,
+        "",
+        filePath,
+        confirm: true,
+      );
+    } finally {
+      try {
+        if (restoreDir != null) {
+          restoreDir.deleteSync(recursive: true);
+        }
+      } on FileSystemException {
+        debugPrint('Could not clean up temporary iCloud restore files');
+      } finally {
+        _restoring = false;
+      }
     }
-    await GroupHelper.backupRestoreFromZip(
-      context,
-      "",
-      filePath,
-      confirm: false,
-    );
-    await FileUtils.deletePath(filePath);
   }
 
   Future<void> onTapDelete(String filename) async {

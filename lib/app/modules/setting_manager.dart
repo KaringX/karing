@@ -2015,18 +2015,25 @@ class SettingManager {
   static bool _dirty = false;
   static final SettingConfig _config = SettingConfig();
   static final FileSaver _fileSaver = FileSaver();
-  static Future<void> init({bool fromBackupRestore = false}) async {
+  static Future<void> init({
+    bool fromBackupRestore = false,
+    bool? backupRestoreTunOverride,
+  }) async {
     _fileSaver.setSavePath(await PathUtils.settingFilePath());
     await load();
+    bool restoredTunChanged = false;
     if (fromBackupRestore) {
-      if (!Platform.isWindows) {
+      if (backupRestoreTunOverride != null) {
+        restoredTunChanged = _config.tun.enable != backupRestoreTunOverride;
+        _config.tun.enable = backupRestoreTunOverride;
+      } else if (!Platform.isWindows) {
         _config.tun.enable = true;
       }
     }
 
     bool needSave = await parseConfig();
-    if (needSave) {
-      save();
+    if (needSave || restoredTunChanged) {
+      await save();
     }
   }
 

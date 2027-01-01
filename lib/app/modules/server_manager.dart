@@ -2850,15 +2850,82 @@ class ServerManager {
     }
   }
 
+  static Future<bool> _readBackupTunMode(String zipPath) async {
+    final cacheDir = await PathUtils.cacheDir();
+    final tempDir = await Directory(cacheDir).createTemp('karing_tun_import_');
+    try {
+      final settingsFileName = PathUtils.settingFileName();
+      final error = await ZipUtils.unzip(
+        zipPath,
+        tempDir.path,
+        whiteList: {settingsFileName},
+      );
+      if (error != null) {
+        throw const FormatException('Could not extract backup settings');
+      }
+      final settingsFile = File(path.join(tempDir.path, settingsFileName));
+      final data = jsonDecode(await settingsFile.readAsString());
+      if (data is! Map<String, dynamic>) {
+        throw const FormatException('Invalid backup settings');
+      }
+      final tunData = data['tun'] is Map ? data['tun'] as Map : data;
+      final value =
+          tunData['enable'] ?? tunData['tun'] ?? SettingConfigItemTUN.getTun();
+      if (value is! bool) {
+        throw const FormatException('Backup has no valid TUN mode');
+      }
+      return value;
+    } finally {
+      try {
+        await tempDir.delete(recursive: true);
+      } on FileSystemException {
+        Log.w('Could not clean up temporary TUN import files');
+      }
+    }
+  }
+
   static Future<ReturnResultError?> reloadFromZip(
     String zipPath, {
     Set<String> whiteList = const {},
-    bool? tun,
+    bool? importTunMode,
     bool mergePerapp = false,
   }) async {
+    final currentTun = SettingManager.getConfig().tun.enable;
     var result = await BackupAndSyncUtils.validZip(zipPath);
     if (result != null) {
       return result;
+    }
+    bool? restoredTun;
+    if (importTunMode != null) {
+      restoredTun = currentTun;
+      if (importTunMode) {
+        try {
+          restoredTun = await _readBackupTunMode(zipPath);
+        } catch (_) {
+          return ReturnResultError('Could not read TUN mode from backup');
+        }
+        if (restoredTun && Platform.isWindows && !VPNService.isRunAsAdmin()) {
+          return ReturnResultError(
+            'TUN mode requires administrator privileges on Windows',
+          );
+        }
+      }
+    }
+    if (whiteList.isEmpty) {
+      final previousTun = SettingManager.getConfig().tun.enable;
+      if (restoredTun != null && restoredTun != previousTun) {
+        SettingManager.getConfig().tun.enable = restoredTun;
+        try {
+          await SettingManager.save();
+        } catch (_) {
+          if (SettingManager.getConfig().tun.enable == restoredTun) {
+            SettingManager.getConfig().tun.enable = previousTun;
+          }
+          return ReturnResultError('Could not save TUN mode');
+        }
+        SettingManager.setDirty(true);
+      }
+      return null;
     }
     var dir = await PathUtils.profileDir();
     var error = await ZipUtils.unzip(zipPath, dir, whiteList: whiteList);
@@ -2873,20 +2940,49 @@ class ServerManager {
     await loadDiversionGroupConfig();
     await loadUse();
 
-    await SettingManager.init(fromBackupRestore: true);
+    ReturnResultError? restoreError;
+    final settingsSelected = whiteList.contains(PathUtils.settingFileName());
+    if (importTunMode != null && !settingsSelected) {
+      final previousTun = SettingManager.getConfig().tun.enable;
+      if (importTunMode && restoredTun != null && restoredTun != previousTun) {
+        SettingManager.getConfig().tun.enable = restoredTun;
+        try {
+          await SettingManager.save();
+        } catch (_) {
+          if (SettingManager.getConfig().tun.enable == restoredTun) {
+            SettingManager.getConfig().tun.enable = previousTun;
+          }
+          restoreError = ReturnResultError(
+            'Some backup data may have been restored, but TUN mode could not be saved',
+          );
+        }
+      }
+    } else {
+      try {
+        await SettingManager.init(
+          fromBackupRestore: true,
+          backupRestoreTunOverride: restoredTun,
+        );
+      } catch (_) {
+        restoreError = ReturnResultError(
+          'Some backup data may have been restored, but applying settings failed',
+        );
+      }
+    }
     await BoardProviderManager.init();
 
-    if (tun != null || mergePerapp) {
-      if (tun != null) {
-        SettingManager.getConfig().tun.enable = tun;
+    if (mergePerapp && settingsSelected && restoreError == null) {
+      Set<String> perAppListNew = SettingManager.getConfig().perapp.list
+          .toSet();
+      perAppListNew.addAll(perAppList);
+      SettingManager.getConfig().perapp.list = perAppListNew.toList();
+      try {
+        await SettingManager.save();
+      } catch (_) {
+        restoreError = ReturnResultError(
+          'Some backup data may have been restored, but saving merged settings failed',
+        );
       }
-      if (mergePerapp) {
-        Set<String> perAppListNew = SettingManager.getConfig().perapp.list
-            .toSet();
-        perAppListNew.addAll(perAppList);
-        SettingManager.getConfig().perapp.list = perAppListNew.toList();
-      }
-      SettingManager.save();
     }
 
     var list = _onEventReloadFromZip.values.toList();
@@ -2901,6 +2997,6 @@ class ServerManager {
     }
     SettingManager.setDirty(true);
     setDirty(true);
-    return null;
+    return restoreError;
   }
 }
