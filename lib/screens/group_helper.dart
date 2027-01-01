@@ -66,10 +66,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 class ImportConfirmResult {
   Set<String>? whiletList;
-  bool? tun;
+  bool? importTunMode;
   bool mergePerapp;
 
-  ImportConfirmResult({this.whiletList, this.tun, this.mergePerapp = false});
+  ImportConfirmResult({
+    this.whiletList,
+    this.importTunMode,
+    this.mergePerapp = false,
+  });
 }
 
 class GroupHelper {
@@ -2632,13 +2636,7 @@ class GroupHelper {
     bool diversion = true;
     bool settings = true;
     bool isp = true;
-    bool tun = SettingManager.getConfig().tun.enable;
-    if (tun && Platform.isWindows) {
-      bool admin = VPNService.isRunAsAdmin();
-      if (!admin) {
-        tun = false;
-      }
-    }
+    bool importTunMode = false;
     bool mergePerapp = Platform.isAndroid;
     Future<List<GroupItem>> getGroupOptions(StateSetter setState) async {
       List<GroupItemOptions> options = [
@@ -2688,20 +2686,10 @@ class GroupHelper {
       List<GroupItemOptions> options1 = [
         GroupItemOptions(
           switchOptions: GroupItemSwitchOptions(
-            name: tcontext.SettingsScreen.tunMode,
-            switchValue: tun,
+            name: '${tcontext.meta.import} ${tcontext.SettingsScreen.tunMode}',
+            switchValue: importTunMode,
             onSwitch: (bool value) async {
-              if (value && Platform.isWindows) {
-                bool admin = VPNService.isRunAsAdmin();
-                if (!admin) {
-                  await DialogUtils.showAlertDialog(
-                    context,
-                    tcontext.SettingsScreen.needRunAsAdmin,
-                  );
-                  return;
-                }
-              }
-              tun = value;
+              importTunMode = value;
               setState(() {});
             },
           ),
@@ -2803,13 +2791,13 @@ class GroupHelper {
     if (settings) {
       whiteList.add(PathUtils.settingFileName());
     }
-    if (isp) {
+    if (hasISP && isp) {
       whiteList.add(PathUtils.remoteISPConfigFileName());
     }
     return ImportConfirmResult(
       whiletList: whiteList,
-      tun: tun,
-      mergePerapp: mergePerapp,
+      importTunMode: importTunMode,
+      mergePerapp: settings && mergePerapp,
     );
   }
 
@@ -2891,14 +2879,16 @@ class GroupHelper {
       );
     }
 
-    if (importResult.whiletList == null || importResult.whiletList!.isEmpty) {
+    if (importResult.whiletList == null ||
+        (importResult.whiletList!.isEmpty &&
+            importResult.importTunMode != true)) {
       return;
     }
 
     var error = await ServerManager.reloadFromZip(
       zipPath,
       whiteList: importResult.whiletList!,
-      tun: importResult.tun,
+      importTunMode: importResult.importTunMode,
       mergePerapp: importResult.mergePerapp,
     );
     if (!context.mounted) {
